@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ogretmen() {
+      return request.auth != null && request.auth.token.email == 'burak@kocluk-takip.app';
+    }
+    function kendiOgrencisi(ogr) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/ogrenciler/$(ogr))
+        && get(/databases/$(database)/documents/ogrenciler/$(ogr)).data.uid == request.auth.uid;
+    }
+    match /ogrenciler/{id} {
+      allow read: if ogretmen() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow write: if ogretmen();
+    }
+    match /{kol}/{id} {
+      allow read: if kol in ['denemeler', 'calismalar', 'soruTakip', 'notlar']
+        && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));
+      allow write: if kol in ['denemeler', 'calismalar', 'soruTakip', 'notlar'] && ogretmen();
+    }
+  }
+}

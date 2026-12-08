@@ -199,6 +199,7 @@ body.girissiz main.band{padding:0}body.girissiz .wrap{max-width:none}
 body.ogr-mod nav.tabs a[href="#ogrenciler"],body.ogr-mod nav.tabs a[href="#frekans"],body.ogr-mod nav.tabs a[href="#sinif"],body.ogr-mod nav.tabs a[href="#plan"],body.ogr-mod nav.tabs a[href="#veli"]{display:none}
 body.ogr-mod #yeniOgr,body.ogr-mod #dersChips,body.ogr-mod #ogrSec,body.ogr-mod label[for=ogrSec],body.ogr-mod #waBtn,body.ogr-mod button[data-sil-den],body.ogr-mod button[data-tekrar],body.ogr-mod button[data-durum]{display:none!important}
 body.ogr-mod nav.tabs .brand small{visibility:hidden}
+body.veli-mod nav.tabs a[href="#veli"]{display:flex}
 /* A4 yazdırma / PDF */
 @page{size:A4;margin:11mm 10mm}
 @media print{
@@ -248,7 +249,7 @@ body.ogr-mod nav.tabs .brand small{visibility:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="ayar.js?v=2"></script>
+<script src="ayar.js?v=3"></script>
 <script>
 {
 const DERS=[{k:'turkce',ad:'Türkçe',c:'#2f7fd1'},{k:'matematik',ad:'Matematik',c:'#d2482c'},{k:'fen',ad:'Fen Bilimleri',c:'#23845a'},{k:'sosyal',ad:'Sosyal Bilgiler',c:'#b98a00'},{k:'din',ad:'Din Kültürü',c:'#8a5ac8'},{k:'ingilizce',ad:'İngilizce',c:'#1a9aa0'}];
@@ -416,9 +417,9 @@ function veli(o){
 }
 
 function ogrenciler(){
-  return `<div class="grid2"><section class="card"><h2>Öğrenciler</h2>${S.ogr.length?`<ul class="plain">${S.ogr.map(x=>`<li><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a> <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}<button data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span></li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}</section>
+  return `<div class="grid2"><section class="card"><h2>Öğrenciler</h2>${S.ogr.length?`<ul class="plain">${S.ogr.map(x=>`<li><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a> <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}${(x.veliKullanicilar||[]).map(v=>`<span class="tag t-gray" title="Velinin giriş adı">veli: ${esc(v)}</span>`).join('')}<button data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span></li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}</section>
   <section class="card"><h2>Öğrenci ekle</h2><form id="ogrForm" class="stackgap"><input id="fAd" required placeholder="Ad Soyad" aria-label="Ad Soyad" style="width:100%"><div class="row"><input id="fSinif" type="number" min="1" max="12" value="7" aria-label="Sınıf" style="width:7em"><input id="fHedef" placeholder="Hedef (isteğe bağlı)" aria-label="Hedef" style="flex:1"></div><button type="submit" class="btn-teal">Ekle ve panelini aç</button><p class="small">Eklenen öğrencinin paneli hemen açılır. Türkçe seçili gelir; diğer dersleri üstteki düğmelerden açarsın. Bir öğrencinin adına dokununca paneli açılır.</p></form><p class="small" id="silOnay"></p></section>
-  <section class="card"><h2>Öğrenciye giriş hesabı ver</h2><form id="hesapForm" class="stackgap"><select id="hOgr" aria-label="Öğrenci" style="width:100%">${S.ogr.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}${x.kullanici?' · hesabı var: '+esc(x.kullanici):''}</option>`).join('')}</select><div class="row"><input id="hKad" required placeholder="Kullanıcı adı (ör. taha)" aria-label="Kullanıcı adı" autocomplete="off" style="flex:1"><input id="hSifre" required minlength="6" placeholder="Şifre (en az 6)" aria-label="Şifre" autocomplete="new-password" style="flex:1"></div><button type="submit" class="btn-teal">Hesabı oluştur</button><p class="small" id="hesapDurum">Öğrenci bu kullanıcı adı ve şifreyle girer; yalnızca kendi sonuçlarını görür, hiçbir şeyi değiştiremez. Şifreyi bir yere not edin.</p></form></section>
+  <section class="card"><h2>Giriş hesabı ver</h2><form id="hesapForm" class="stackgap"><div class="row" role="radiogroup" aria-label="Hesap kimin için"><label class="row" style="gap:6px"><input type="radio" name="hTur" value="ogrenci" checked style="min-height:auto"> Öğrenci</label><label class="row" style="gap:6px"><input type="radio" name="hTur" value="veli" style="min-height:auto"> Veli</label></div><select id="hOgr" aria-label="Öğrenci" style="width:100%">${S.ogr.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}${x.kullanici?' · hesabı var: '+esc(x.kullanici):''}</option>`).join('')}</select><div class="row"><input id="hKad" required placeholder="Kullanıcı adı (ör. taha / taha.veli)" aria-label="Kullanıcı adı" autocomplete="off" style="flex:1"><input id="hSifre" required minlength="6" placeholder="Şifre (en az 6)" aria-label="Şifre" autocomplete="new-password" style="flex:1"></div><button type="submit" class="btn-teal">Hesabı oluştur</button><p class="small" id="hesapDurum">Öğrenci ve veli yalnızca o öğrencinin sonuçlarını görür, hiçbir şeyi değiştiremez. Veli ayrıca veli raporunu görür. Bir öğrenciye birden fazla veli hesabı açabilirsiniz. Şifreyi bir yere not edin.</p></form></section>
   <section class="card"><h2>Eski verileri içe aktar</h2><p class="small">Claude'un verdiği <b>veri.json</b> dosyasını seçin. Aynı kayıtlar varsa üzerine yazılır, başka bir şey silinmez.</p><input type="file" id="iceAktar" accept=".json,application/json"><p class="small" id="iceDurum"></p></section></div>`;
 }
 
@@ -680,13 +681,14 @@ function koclukPlan(o){
   <div class="gz-row scroll">${haftalar.map(kart).join('')}</div></section>`;
 }
 function planOku(){const m={};for(const tr of document.querySelectorAll('#planTablo tbody tr[data-key]')){const x={};for(const i of tr.querySelectorAll('input.pin'))x[i.dataset.f]=i.value===''?null:+i.value;m[tr.dataset.key]=x}return m}
-const OGR_SEKME=['ozet','sinav','karne','konular','gelisim','calisma'];
+const OGR_SEKME=['ozet','sinav','karne','konular','gelisim','calisma'];const VELI_SEKME=[...OGR_SEKME,'veli'];
+const salt=()=>S.rol==='ogrenci'||S.rol==='veli';
 const SEKME={ozet,karne,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:koclukPlan};
 function ciz(){
   cizBaslik();
-  document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',S.rol==='ogrenci');
+  document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');
   if(!S.kullanici){$('sayfa').innerHTML=girisEkrani();return}
-  let h=(location.hash||'#ozet').slice(1);if(S.rol==='ogrenci'&&!OGR_SEKME.includes(h))h='ozet';
+  let h=(location.hash||'#ozet').slice(1);if(salt()&&!(S.rol==='veli'?VELI_SEKME:OGR_SEKME).includes(h))h='ozet';
   for(const a of $('tabs').querySelectorAll('a'))a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false');
   const o=ogrenci(),p=$('sayfa');
   let ust=S.hata?`<div class="note">${esc(S.hata)}</div>`:'';
@@ -694,7 +696,7 @@ function ciz(){
   if(h==='ogrenciler'||!o){p.innerHTML=ust+(o?'':'<div class="note">İlk öğrenciyi ekle ya da deneme sonucunu sohbete gönder; öğrenciyi ben oluştururum.</div>')+ogrenciler();return}
   p.innerHTML=ust+(SEKME[h]||ozet)(o);
   if(h==='gelisim')grafikCiz();
-  const w=$('waBtn');if(w){const vm=veliMetni(o);w.hidden=!vm||h==='ogrenciler'||S.rol==='ogrenci';if(vm)w.href='https://wa.me/?text='+encodeURIComponent(vm)}
+  const w=$('waBtn');if(w){const vm=veliMetni(o);w.hidden=!vm||h==='ogrenciler'||salt();if(vm)w.href='https://wa.me/?text='+encodeURIComponent(vm)}
 }
 const ro=new ResizeObserver(()=>grafikCiz());ro.observe(document.body);
 addEventListener('hashchange',ciz);
@@ -766,10 +768,10 @@ function baglan(){
     const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;ciz()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
     if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);return}
     let bagli=null;
-    dinleyiciler.push(fs.collection('ogrenciler').where('uid','==',u.uid).onSnapshot(s=>{
+    dinleyiciler.push(fs.collection('ogrenciler').where('erisenler','array-contains',u.uid).onSnapshot(s=>{
       S.dOgr=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.silindi);const o=S.dOgr[0];
       if(!o){clearTimeout(zam);S.hata='Bu hesaba bağlı öğrenci kaydı bulunamadı. Öğretmeninize haber verin.';S.yuklendi=true;ciz();return}
-      S.sec=o.id;
+      S.sec=o.id;S.rol=(o.veliler||[]).includes(u.uid)?'veli':'ogrenci';
       if(bagli!==o.id){bagli=o.id;for(const [c,k] of KOL.slice(1))dinle(fs.collection(c).where('ogrenci','==',o.id),k)}
       clearTimeout(zam);S.yuklendi=true;ciz();
     },err=>{clearTimeout(zam);S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
@@ -786,8 +788,9 @@ document.addEventListener('submit',async e=>{
     durumYaz('hesapDurum','Hesap oluşturuluyor…');
     try{const ikinci=firebase.apps.find(a=>a.name==='ikinci')||firebase.initializeApp(AY.firebase,'ikinci');
       const c=await ikinci.auth().createUserWithEmailAndPassword(ePosta(kad),sifre);await ikinci.auth().signOut();
-      await fs.doc('ogrenciler/'+oid).set({...o,uid:c.user.uid,kullanici:kad});
-      durumYaz('hesapDurum',`${o.ad} için hesap hazır. Kullanıcı adı: ${kad} · Şifre: ${sifre}. Bu bilgileri öğrenciye verin.`)}
+      const veli=(document.querySelector('input[name=hTur]:checked')||{}).value==='veli',FV=firebase.firestore.FieldValue,yeniUid=c.user.uid;
+      await fs.doc('ogrenciler/'+oid).update(veli?{veliler:FV.arrayUnion(yeniUid),veliKullanicilar:FV.arrayUnion(kad),erisenler:FV.arrayUnion(yeniUid)}:{uid:yeniUid,kullanici:kad,erisenler:FV.arrayUnion(yeniUid)});
+      durumYaz('hesapDurum',`${o.ad} için ${veli?'veli':'öğrenci'} hesabı hazır. Kullanıcı adı: ${kad} · Şifre: ${sifre}. Bu bilgileri ${veli?'veliye':'öğrenciye'} verin.`)}
     catch(x){durumYaz('hesapDurum',hataMetni(x))}}
 });
 document.addEventListener('click',async e=>{

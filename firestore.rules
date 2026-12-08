@@ -7,10 +7,10 @@ service cloud.firestore {
     function kendiOgrencisi(ogr) {
       return request.auth != null
         && exists(/databases/$(database)/documents/ogrenciler/$(ogr))
-        && get(/databases/$(database)/documents/ogrenciler/$(ogr)).data.uid == request.auth.uid;
+        && request.auth.uid in get(/databases/$(database)/documents/ogrenciler/$(ogr)).data.get('erisenler', []);
     }
     match /ogrenciler/{id} {
-      allow read: if ogretmen() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow read: if ogretmen() || (request.auth != null && request.auth.uid in resource.data.get('erisenler', []));
       allow write: if ogretmen();
     }
     match /{kol}/{id} {

@@ -136,10 +136,11 @@ async function sohbet(istek, env, g) {
     .filter(m => m.parts[0].text);
   if (!mesajlar.length || mesajlar[mesajlar.length - 1].role !== 'user') return { cevap: 'Bir şey yazmadın gibi görünüyor.' };
 
-  const ortak = `Sen "Koçluk Takip" sitesinin yardımcı asistanısın. Site, Türkçe öğretmeni ve eğitim koçu Mehmet Burak ARI'nın 7. sınıf öğrencileri için tuttuğu deneme takip panelidir: deneme karneleri, ders ve konu analizi, ilerleme grafiği, haftalık koçluk planı, veli raporu.
+  const ortak = `Sen "Koçluk Takip" sitesinin yardımcı asistanısın. Site, Türkçe öğretmeni ve eğitim koçu Mehmet Burak ARI'nın 5, 6 ve 7. sınıf öğrencileri ile LGS'ye hazırlanan 8. sınıf öğrencileri için tuttuğu deneme takip panelidir: deneme karneleri, ders ve konu analizi, ilerleme grafiği, haftalık koçluk planı, veli raporu.
 Kurallar:
 - Her zaman Türkçe, sade ve sıcak yaz; kısa tut (en fazla 6-8 cümle ya da kısa bir liste).
-- Konuştuğun kişi 12-13 yaşında bir öğrenci olabilir: uygun, nazik, cesaretlendirici ol; asla küçümseme.
+- Konuştuğun kişi 10-14 yaşında bir öğrenci olabilir: uygun, nazik, cesaretlendirici ol; asla küçümseme.
+- Öğrencinin sınıfını verilerden anla ve önerilerini o sınıfın seviyesine göre yap. Sınıf belli değilse varsayımda bulunma. 8. sınıfta Sosyal Bilgiler yerine T.C. İnkılap Tarihi ve Atatürkçülük dersi vardır; LGS 8. sınıfın sonunda yapılır.
 - Yalnızca ders çalışma, LGS hazırlığı, deneme sonuçlarını anlama, çalışma planı ve sitenin kullanımı konularında yardım et. Başka konulara nazikçe "Bu konuda yardımcı olamıyorum, derslerinle ilgili sorabilirsin" diye dön.
 - Elindeki verilerde olmayan bir sonucu ya da sayıyı uydurma. Bilmiyorsan söyle.
 - Net = doğru − yanlış ÷ 3.

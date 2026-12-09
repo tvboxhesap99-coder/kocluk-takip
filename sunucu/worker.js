@@ -165,7 +165,7 @@ Kurallar:
     try {
       const dus = !dusunmeHata.has(m);
       let r = await gonder(dus), g2 = await r.json().catch(() => ({}));
-      if (r.status === 400 && dus && /think/i.test(JSON.stringify(g2))) { dusunmeHata.add(m); r = await gonder(false); g2 = await r.json().catch(() => ({})); }
+      if (r.status === 400 && dus) { dusunmeHata.add(m); r = await gonder(false); g2 = await r.json().catch(() => ({})); }
       denenen.push(`${m}:${r.status}:${Date.now() - t0}ms`);
       if (r.status === 404) modeller = null;
       if (!r.ok) { sonHata = (g2.error && g2.error.message) || ('durum ' + r.status); throw new Error(sonHata); }
@@ -175,10 +175,19 @@ Kurallar:
     } catch (e) { if (!denenen.some(x => x.startsWith(m + ':'))) denenen.push(`${m}:hata:${Date.now() - t0}ms`); throw e; }
     finally { clearTimeout(zam); }
   };
-  const bekle = (ms) => new Promise(r => setTimeout(r, ms));
-  const yarislar = sira3.map((m, i) => (i === 0 ? Promise.resolve() : bekle(i * 3000)).then(() => dene(m)));
+  // Sıradaki model: öncekisi hata verince hemen, cevapsız kalırsa 3 saniye sonra başlar.
   let sonuc = null;
-  try { sonuc = await Promise.any(yarislar); } catch {}
+  await new Promise((bitti) => {
+    let i = 0, acik = 0, saat = null;
+    const sonraki = () => {
+      clearTimeout(saat);
+      if (sonuc || i >= sira3.length) { if (!acik) bitti(); return; }
+      const m = sira3[i++]; acik++;
+      dene(m).then(s => { if (!sonuc) { sonuc = s; bitti(); } }, () => {}).finally(() => { acik--; if (!sonuc) sonraki(); });
+      saat = setTimeout(sonraki, 3000);
+    };
+    sonraki();
+  });
   kontrol.forEach(c => { try { c.abort(); } catch {} });
   console.log('gemini', Date.now() - bas, 'ms', denenen.join(' | '));
   if (!sonuc) return { cevap: 'Yapay zekâ şu an çok yoğun. Birkaç dakika sonra tekrar dener misin?', hata: sonHata, denenen };

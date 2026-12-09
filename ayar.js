@@ -9,5 +9,6 @@ window.KOCLUK_AYAR={
     appId:"1:492920268408:web:a363ef23bfe2286cb86f8d"
   },
   ogretmen:'burak', // öğretmenin kullanıcı adı
-  alan:'kocluk-takip.app' // kullanıcı adlarının arka plandaki e-posta uzantısı
+  alan:'kocluk-takip.app', // kullanıcı adlarının arka plandaki e-posta uzantısı
+  sunucu:'https://kocluk-api.tvboxhesap99.workers.dev' // şifre işlemleri ve yapay zekâ sohbeti (Cloudflare)
 };

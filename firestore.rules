@@ -13,6 +13,24 @@ service cloud.firestore {
       allow read: if ogretmen() || (request.auth != null && request.auth.uid in resource.data.get('erisenler', []));
       allow write: if ogretmen();
     }
+    // Hesaplar: kayıt istekleri, onay durumu, çevrimiçi bilgisi
+    match /kullanicilar/{uid} {
+      allow read: if ogretmen() || (request.auth != null && request.auth.uid == uid);
+      allow delete: if ogretmen();
+      // Kişi yalnızca kendi kayıt isteğini "bekliyor" olarak açabilir
+      allow create: if ogretmen() || (request.auth != null && request.auth.uid == uid && (
+        (request.resource.data.durum == 'bekliyor'
+          && request.resource.data.rol in ['ogrenci', 'veli']
+          && request.resource.data.keys().hasOnly(['kad', 'ad', 'rol', 'ogrenciAd', 'sinif', 'durum', 'olusturma'])
+          && request.resource.data.kad is string && request.resource.data.kad.size() <= 40
+          && request.resource.data.ad is string && request.resource.data.ad.size() <= 80)
+        || (request.resource.data.durum == 'onayli' && kendiOgrencisi(request.resource.data.ogrenci)
+          && request.resource.data.keys().hasOnly(['kad', 'ad', 'rol', 'durum', 'ogrenci', 'kaynak', 'olusturma']))
+      ));
+      // Kişi kendi kaydında yalnızca çevrimiçi bilgisini değiştirebilir; onayı yalnızca öğretmen verir
+      allow update: if ogretmen() || (request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cevrimici', 'sonGorulme']));
+    }
     match /{kol}/{id} {
       allow read: if kol in ['denemeler', 'calismalar', 'soruTakip', 'notlar']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));

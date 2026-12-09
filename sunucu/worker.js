@@ -1,0 +1,150 @@
+// Koçluk Takip · küçük sunucu (Cloudflare Worker)
+// Görevleri: öğretmen için şifre değiştirme / hesap silme, herkes için yapay zekâ sohbeti.
+// Gizli değerler Cloudflare'de "Secret" olarak durur, bu dosyada yoktur:
+//   SA_JSON     : Firebase hizmet hesabı anahtarı (JSON dosyasının tamamı)
+//   GEMINI_KEY  : Google AI Studio API anahtarı
+// Açık değerler (wrangler.toml / Variables):
+//   FIREBASE_API_KEY, PROJE, OGRETMEN_EPOSTA, IZINLI_KOKENLER
+
+const yanit = (veri, durum = 200, koken = '*') => new Response(JSON.stringify(veri), {
+  status: durum,
+  headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': koken, 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'POST, OPTIONS', 'vary': 'origin' }
+});
+
+export default {
+  async fetch(istek, env) {
+    const izinli = (env.IZINLI_KOKENLER || 'https://kocluktakip.com.tr').split(',').map(s => s.trim());
+    const gelen = istek.headers.get('origin') || '';
+    const koken = izinli.includes(gelen) ? gelen : izinli[0];
+    if (istek.method === 'OPTIONS') return yanit({}, 204, koken);
+    if (istek.method !== 'POST') return yanit({ hata: 'Yalnızca POST.' }, 405, koken);
+    const yol = new URL(istek.url).pathname;
+    let govde = {};
+    try { govde = await istek.json(); } catch { return yanit({ hata: 'Geçersiz istek.' }, 400, koken); }
+    try {
+      if (yol === '/sohbet') return yanit(await sohbet(istek, env, govde), 200, koken);
+      if (yol === '/yonetim') {
+        const kim = await kimlik(istek, env);
+        if (!kim || kim.email !== env.OGRETMEN_EPOSTA) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        return yanit(await yonetim(env, govde), 200, koken);
+      }
+      return yanit({ hata: 'Bulunamadı.' }, 404, koken);
+    } catch (e) {
+      return yanit({ hata: String(e && e.message || e) }, 500, koken);
+    }
+  }
+};
+
+// ---- Firebase kimliği: istekteki oturum belirtecini Google'a sorarak doğrular ----
+async function kimlik(istek, env) {
+  const t = (istek.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!t) return null;
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${env.FIREBASE_API_KEY}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: t })
+  });
+  if (!r.ok) return null;
+  const j = await r.json();
+  const u = j.users && j.users[0];
+  return u ? { uid: u.localId, email: u.email } : null;
+}
+
+// ---- Hizmet hesabıyla Google erişim anahtarı (RS256 imzalı JWT) ----
+let onbellek = { anahtar: null, bitis: 0 };
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+const b64uMetin = s => b64u(new TextEncoder().encode(s));
+async function erisimAnahtari(env) {
+  if (onbellek.anahtar && Date.now() < onbellek.bitis - 60000) return onbellek.anahtar;
+  const sa = JSON.parse(env.SA_JSON);
+  const simdi = Math.floor(Date.now() / 1000);
+  const bas = b64uMetin(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const yuk = b64uMetin(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/identitytoolkit https://www.googleapis.com/auth/cloud-platform', aud: 'https://oauth2.googleapis.com/token', iat: simdi, exp: simdi + 3600 }));
+  const pem = sa.private_key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+  const der = Uint8Array.from(atob(pem), c => c.charCodeAt(0));
+  const k = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const imza = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', k, new TextEncoder().encode(`${bas}.${yuk}`));
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${bas}.${yuk}.${b64u(imza)}`
+  });
+  const j = await r.json();
+  if (!j.access_token) throw new Error('Google erişimi alınamadı: ' + (j.error_description || j.error || r.status));
+  onbellek = { anahtar: j.access_token, bitis: Date.now() + (j.expires_in || 3600) * 1000 };
+  return onbellek.anahtar;
+}
+
+async function yonetim(env, g) {
+  const uid = String(g.uid || '');
+  if (!/^[A-Za-z0-9]{10,128}$/.test(uid)) throw new Error('Geçersiz hesap.');
+  const ak = await erisimAnahtari(env);
+  const temel = `https://identitytoolkit.googleapis.com/v1/projects/${env.PROJE}/accounts`;
+  const cagir = async (yol, veri) => {
+    const r = await fetch(`${temel}:${yol}`, { method: 'POST', headers: { authorization: `Bearer ${ak}`, 'content-type': 'application/json' }, body: JSON.stringify(veri) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || ('Google hatası ' + r.status));
+    return j;
+  };
+  if (g.islem === 'sifre') {
+    const s = String(g.sifre || '');
+    if (s.length < 6) throw new Error('Şifre en az 6 karakter olmalı.');
+    await cagir('update', { localId: uid, password: s });
+    return { tamam: true };
+  }
+  if (g.islem === 'sil') { await cagir('delete', { localId: uid }); return { tamam: true }; }
+  if (g.islem === 'askiya') { await cagir('update', { localId: uid, disableUser: !!g.kapali }); return { tamam: true }; }
+  throw new Error('Bilinmeyen işlem.');
+}
+
+// ---- Yapay zekâ sohbeti (Google Gemini) ----
+const sinir = new Map(); // ip -> [zamanlar]; çok sık istekleri yavaşlatır
+let model = null;
+async function modelBul(env) {
+  if (model) return model;
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${env.GEMINI_KEY}`);
+    const j = await r.json();
+    const ad = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''));
+    model = ad.find(n => n === 'gemini-flash-latest') || ad.find(n => /flash/.test(n) && !/(lite|image|tts|live|audio|preview|exp|thinking)/.test(n)) || ad.find(n => /flash/.test(n)) || 'gemini-flash-latest';
+  } catch { model = 'gemini-flash-latest'; }
+  return model;
+}
+
+async function sohbet(istek, env, g) {
+  const ip = istek.headers.get('cf-connecting-ip') || 'x';
+  const simdi = Date.now(), liste = (sinir.get(ip) || []).filter(t => simdi - t < 600000);
+  if (liste.length >= 25) return { cevap: 'Biraz hızlı gittik. Birkaç dakika sonra tekrar yazar mısın?' };
+  liste.push(simdi); sinir.set(ip, liste);
+
+  const kim = await kimlik(istek, env).catch(() => null);
+  const rol = kim ? (g.rol === 'veli' ? 'veli' : 'ogrenci') : 'misafir';
+  const baglam = kim ? String(g.baglam || '').slice(0, 6000) : '';
+  const mesajlar = (Array.isArray(g.mesajlar) ? g.mesajlar : []).slice(-12)
+    .map(m => ({ role: m.kim === 'bot' ? 'model' : 'user', parts: [{ text: String(m.metin || '').slice(0, 1500) }] }))
+    .filter(m => m.parts[0].text);
+  if (!mesajlar.length || mesajlar[mesajlar.length - 1].role !== 'user') return { cevap: 'Bir şey yazmadın gibi görünüyor.' };
+
+  const ortak = `Sen "Koçluk Takip" sitesinin yardımcı asistanısın. Site, Türkçe öğretmeni ve eğitim koçu Mehmet Burak ARI'nın 7. sınıf öğrencileri için tuttuğu deneme takip panelidir: deneme karneleri, ders ve konu analizi, ilerleme grafiği, haftalık koçluk planı, veli raporu.
+Kurallar:
+- Her zaman Türkçe, sade ve sıcak yaz; kısa tut (en fazla 6-8 cümle ya da kısa bir liste).
+- Konuştuğun kişi 12-13 yaşında bir öğrenci olabilir: uygun, nazik, cesaretlendirici ol; asla küçümseme.
+- Yalnızca ders çalışma, LGS hazırlığı, deneme sonuçlarını anlama, çalışma planı ve sitenin kullanımı konularında yardım et. Başka konulara nazikçe "Bu konuda yardımcı olamıyorum, derslerinle ilgili sorabilirsin" diye dön.
+- Elindeki verilerde olmayan bir sonucu ya da sayıyı uydurma. Bilmiyorsan söyle.
+- Net = doğru − yanlış ÷ 3.
+- Kişisel bilgi (adres, telefon, şifre) isteme. Şifre sorunlarında öğretmene başvurmalarını söyle.
+- Ciddi bir sıkıntı, üzüntü ya da güvenlik meselesi anlatılırsa: nazikçe dinle ve öğretmenine ya da ailesine haber vermesini öner.
+- Sınav sorusunun cevabını doğrudan vermek yerine çözüm yolunu adım adım anlat.`;
+  const rolMetni = rol === 'misafir'
+    ? 'Şu an giriş yapmamış biriyle konuşuyorsun. Öğrenci verilerine erişimin yok. Siteyi, nasıl giriş yapılacağını ve kayıt olunacağını anlat: Öğrenci ya da Veli sekmesinden "Kayıt ol" ile başvurulur, öğretmen onaylayınca hesap açılır.'
+    : rol === 'veli'
+      ? `Bir veliyle konuşuyorsun. Çocuğunun verileri aşağıda. Saygılı ve "siz" diliyle konuş; çocuğun güçlü yönlerini ve eksiklerini anlaşılır anlat, evde nasıl destek olunacağına dair somut öneriler ver.\n\nVERİLER:\n${baglam}`
+      : `Bir öğrenciyle konuşuyorsun ("sen" dili). Kendi verileri aşağıda. Neye çalışması gerektiğini, eksik konularını, ilerlemesini bu verilere dayanarak anlat; küçük, uygulanabilir hedefler öner.\n\nVERİLER:\n${baglam}`;
+
+  const m = await modelBul(env);
+  const istekGovde = JSON.stringify({ systemInstruction: { parts: [{ text: ortak + '\n\n' + rolMetni }] }, contents: mesajlar, generationConfig: { temperature: 0.6, maxOutputTokens: 700 } });
+  let r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: istekGovde });
+  if (r.status === 404) { model = null; const m2 = await modelBul(env); r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m2}:generateContent?key=${env.GEMINI_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: istekGovde }); }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 429) return { cevap: 'Şu an çok fazla soru geldi. Biraz sonra tekrar dener misin?' };
+  if (!r.ok) throw new Error((j.error && j.error.message) || 'Yapay zekâ cevap vermedi.');
+  const metin = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).map(p => p.text || '').join('').trim();
+  return { cevap: metin || 'Buna şu an cevap veremedim. Soruyu biraz farklı sorar mısın?' };
+}

@@ -99,6 +99,7 @@ async function yonetim(env, g) {
 // ---- Yapay zekâ sohbeti (Google Gemini) ----
 const sinir = new Map(); // ip -> [zamanlar]; çok sık istekleri yavaşlatır
 let modeller = null;
+const dusunmeHata = new Set(); // düşünme ayarını kabul etmeyen modeller
 async function modelListesi(env) {
   if (modeller) return modeller;
   let ad = [];
@@ -151,23 +152,35 @@ Kurallar:
       ? `Bir veliyle konuşuyorsun. Çocuğunun verileri aşağıda. Saygılı ve "siz" diliyle konuş; çocuğun güçlü yönlerini ve eksiklerini anlaşılır anlat, evde nasıl destek olunacağına dair somut öneriler ver.\n\nVERİLER:\n${baglam}`
       : `Bir öğrenciyle konuşuyorsun ("sen" dili). Kendi verileri aşağıda. Neye çalışması gerektiğini, eksik konularını, ilerlemesini bu verilere dayanarak anlat; küçük, uygulanabilir hedefler öner.\n\nVERİLER:\n${baglam}`;
 
-  const istekGovde = JSON.stringify({ systemInstruction: { parts: [{ text: ortak + '\n\n' + rolMetni }] }, contents: mesajlar, generationConfig: { temperature: 0.6, maxOutputTokens: 1500 } });
-  let j = null, sonHata = '';const denenen = [];const bas = Date.now();
-  for (const [i, m] of (await modelListesi(env)).slice(0, 4).entries()) {
-    const kalan = 45000 - (Date.now() - bas);
-    if (kalan < 4000) break;
-    const t0 = Date.now(), ac = new AbortController(), zam = setTimeout(() => ac.abort(), Math.min(i === 0 ? 25000 : 15000, kalan));
-    let r, g2 = {};
-    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: istekGovde, signal: ac.signal }); g2 = await r.json().catch(() => ({})); }
-    catch (e) { r = { ok: false, status: 504 }; g2 = { error: { message: 'zaman aşımı' } }; }
+  const govde = (dusunmesiz) => JSON.stringify({ systemInstruction: { parts: [{ text: ortak + '\n\n' + rolMetni }] }, contents: mesajlar,
+    generationConfig: Object.assign({ temperature: 0.6, maxOutputTokens: 1200 }, dusunmesiz ? { thinkingConfig: { thinkingBudget: 0 } } : {}) });
+  // Hızlı yanıt: ilk model birkaç saniyede dönmezse sıradaki model de paralel başlatılır; ilk gelen cevap kullanılır.
+  const sira3 = (await modelListesi(env)).slice(0, 3), bas = Date.now(), denenen = [], kontrol = [];
+  let sonHata = '';
+  const dene = async (m) => {
+    const ac = new AbortController(); kontrol.push(ac);
+    const zam = setTimeout(() => ac.abort(), 22000);
+    const t0 = Date.now();
+    const gonder = (dus) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: govde(dus), signal: ac.signal });
+    try {
+      const dus = !dusunmeHata.has(m);
+      let r = await gonder(dus), g2 = await r.json().catch(() => ({}));
+      if (r.status === 400 && dus && /think/i.test(JSON.stringify(g2))) { dusunmeHata.add(m); r = await gonder(false); g2 = await r.json().catch(() => ({})); }
+      denenen.push(`${m}:${r.status}:${Date.now() - t0}ms`);
+      if (r.status === 404) modeller = null;
+      if (!r.ok) { sonHata = (g2.error && g2.error.message) || ('durum ' + r.status); throw new Error(sonHata); }
+      const metin = ((g2.candidates && g2.candidates[0] && g2.candidates[0].content && g2.candidates[0].content.parts) || []).map(p => p.text || '').join('').trim();
+      if (!metin) throw new Error('boş cevap');
+      return { metin, m };
+    } catch (e) { if (!denenen.some(x => x.startsWith(m + ':'))) denenen.push(`${m}:hata:${Date.now() - t0}ms`); throw e; }
     finally { clearTimeout(zam); }
-    denenen.push(`${m}:${r.status}:${Date.now() - t0}ms`); console.log('gemini', denenen[denenen.length - 1]);
-    if (r.ok) { j = g2; break; }
-    sonHata = (g2.error && g2.error.message) || ('durum ' + r.status);
-    if (r.status === 404) modeller = null;           // liste eskidiyse yenile
-    if (![404, 429, 500, 503, 504].includes(r.status)) break; // anahtar hatası gibi durumlarda boşuna deneme
-  }
-  if (!j) return { cevap: 'Yapay zekâ şu an çok yoğun. Birkaç dakika sonra tekrar dener misin?', hata: sonHata, denenen };
-  const metin = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).map(p => p.text || '').join('').trim();
-  return { cevap: metin || 'Buna şu an cevap veremedim. Soruyu biraz farklı sorar mısın?' };
+  };
+  const bekle = (ms) => new Promise(r => setTimeout(r, ms));
+  const yarislar = sira3.map((m, i) => (i === 0 ? Promise.resolve() : bekle(i * 3000)).then(() => dene(m)));
+  let sonuc = null;
+  try { sonuc = await Promise.any(yarislar); } catch {}
+  kontrol.forEach(c => { try { c.abort(); } catch {} });
+  console.log('gemini', Date.now() - bas, 'ms', denenen.join(' | '));
+  if (!sonuc) return { cevap: 'Yapay zekâ şu an çok yoğun. Birkaç dakika sonra tekrar dener misin?', hata: sonHata, denenen };
+  return { cevap: sonuc.metin, model: sonuc.m, sure: Date.now() - bas };
 }

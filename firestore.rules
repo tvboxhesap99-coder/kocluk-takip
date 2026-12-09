@@ -31,10 +31,26 @@ service cloud.firestore {
       allow update: if ogretmen() || (request.auth != null && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cevrimici', 'sonGorulme']));
     }
+    // Öğrencinin kendi girdiği çözülen/doğru soru sayıları (veli yazamaz)
+    match /soruGiris/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow delete: if ogretmen();
+      allow create, update: if ogretmen() || (
+        kendiOgrencisi(request.resource.data.ogrenci)
+        && !(request.auth.uid in get(/databases/$(database)/documents/ogrenciler/$(request.resource.data.ogrenci)).data.get('veliler', []))
+        && id == request.resource.data.ogrenci + '_' + request.resource.data.hafta
+        && request.resource.data.keys().hasOnly(['ogrenci', 'hafta', 'girdi', 'guncelleme'])
+        && request.resource.data.girdi is map && request.resource.data.girdi.size() <= 30
+        && (resource == null || resource.data.ogrenci == request.resource.data.ogrenci));
+    }
+    // Koç notları yalnızca öğretmende
+    match /notlar/{id} {
+      allow read, write: if ogretmen();
+    }
     match /{kol}/{id} {
-      allow read: if kol in ['denemeler', 'calismalar', 'soruTakip', 'notlar']
+      allow read: if kol in ['denemeler', 'calismalar', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));
-      allow write: if kol in ['denemeler', 'calismalar', 'soruTakip', 'notlar'] && ogretmen();
+      allow write: if kol in ['denemeler', 'calismalar', 'soruTakip'] && ogretmen();
     }
   }
 }

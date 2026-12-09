@@ -984,6 +984,7 @@ const SEKME={ozet,karne,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frek
 const HAREKET=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAYANLAR=new Set();
 function sayiSay(el,gecikme=0,sure=1100){
+  if(el.__sayildi)return;el.__sayildi=true;
   const tn=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.nodeValue));if(!tn)return;
   const m=tn.nodeValue.match(/^(\s*[%+−-]?)([\d.]*\d(?:,\d+)?)(.*)$/s);if(!m)return;
   const hedef=+m[2].replace(/\./g,'').replace(',','.'),ond=(m[2].split(',')[1]||'').length;if(!isFinite(hedef))return;

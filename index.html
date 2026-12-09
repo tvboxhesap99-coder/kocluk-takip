@@ -675,6 +675,11 @@ nav.tabs .brand i.zl-ikon{width:44px;height:auto}
 .yh-rol{grid-column:1/-1;max-width:320px}.yh-yeni{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:12px;border:1px dashed var(--line);border-radius:12px}
 .yh-yeni[hidden]{display:none}.yh-form>.row{grid-column:1/-1}.yh-not{margin:0}
 @media(max-width:700px){.yh-form,.yh-yeni{grid-template-columns:1fr}}
+/* öğrenci ve veli: yazdırma, kopyalama ve görsel kaydetme kapalı */
+body.ogr-mod #sayfa{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.ogr-mod #sayfa input,body.ogr-mod #sayfa textarea,body.ogr-mod #sohbet{-webkit-user-select:text;user-select:text}
+body.ogr-mod img,body.ogr-mod svg{-webkit-user-drag:none;pointer-events:auto}
+@media print{body.ogr-mod>*{display:none!important}body.ogr-mod::before{content:"Bu sayfa yazdırılamaz.";display:block;padding:40px;font:600 18px system-ui;color:#333}}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -1044,7 +1049,7 @@ function karne(o){
   const donut=`<svg width="86" height="86" viewBox="0 0 86 86" aria-label="Genel başarı ${pct(gb)}"><circle cx="43" cy="43" r="32" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="halka-dol" cx="43" cy="43" r="32" fill="none" stroke="#3b7cf6" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*gb} ${C}" transform="rotate(-90 43 43)"/><text class="say" x="43" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">%${Math.round(gb*100)}</text></svg>`;
   const kl=(arr,cls)=>arr.length?`<ul class="plain">${arr.map(a=>`<li><span><b>${esc(a.konu)}</b> <span class="small">· ${esc(dersAd(a.ders))} · ${a.soru} soru</span></span><span class="dpill ${cls}">%${Math.round(a.b*100)}</span></li>`).join('')}</ul>`:'<p class="small">Bu ölçüte uyan konu yok.</p>';
   return `<div class="karne">
-  <div class="row noprint" style="justify-content:flex-end;margin-bottom:10px"><button id="yazdir">PDF olarak kaydet</button></div>
+  <div class="row noprint" style="justify-content:flex-end;margin-bottom:10px">${S.rol==='ogretmen'?'<button id="yazdir">PDF olarak kaydet</button>':''}</div>
   <div class="k-head"><div class="row" style="gap:14px"><div class="k-logo zl-ikon" data-zl="sabit"></div><div><div class="k-eyebrow">Mehmet Burak ARI · Eğitim Koçluğu</div><div class="k-title">Özet Rapor</div><div style="font-weight:700;font-size:14px">Son ${n} deneme</div></div></div>
    <div style="text-align:right"><div style="font-weight:800">${trTarih(T[0].d.tarih)} – ${trTarih(son.d.tarih)}</div><div style="font-size:12px;opacity:.9">Rapor: ${trTarih(bugun)}</div></div></div>
   <div class="k-who" style="justify-content:space-between"><div class="row" style="gap:12px"><div class="k-av">${esc(ini)}</div><div><div style="font-weight:800;font-size:19px">${esc(o.ad)}</div><div class="row" style="gap:6px">${o.no?`<span class="k-pill">No ${esc(o.no)}</span>`:''}<span class="k-pill">${esc(o.sube||((o.sinif||7)+'. Sınıf'))}</span><span class="k-pill">${ders.map(d=>KISA[d]||d).join(' · ')}</span></div></div></div><span class="dpill ${trend[1]}" style="font-size:13px;padding:4px 10px">${trend[0]}</span></div>
@@ -1081,7 +1086,7 @@ function karne(o){
 }
 // ---------- PDF olarak kaydet (downloads yeteneği) ----------
 const scriptYukle=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('yüklenemedi'));document.head.appendChild(s)});
-function pdfKaydet(){
+function pdfKaydet(){if(S.rol!=='ogretmen')return;
   const tema=document.documentElement.dataset.theme;document.documentElement.dataset.theme='light';
   const geri=()=>{if(tema)document.documentElement.dataset.theme=tema;else delete document.documentElement.dataset.theme;removeEventListener('afterprint',geri)};
   addEventListener('afterprint',geri);setTimeout(()=>window.print(),60);
@@ -1154,7 +1159,7 @@ function sinavKarne(o){
   const once=Object.fromEntries((pt?pt.r:[]).map(r=>[r.k,r]));
   const onceKonu=k=>{for(let j=i-1;j>=0;j--){const q=(dn[j].konular||[]).find(x=>x.ders===k.ders&&x.konu===k.konu&&+x.soru);if(q)return q.d/q.soru}return null};
   const kon=(d.konular||[]).filter(k=>ders.includes(k.ders)&&+k.soru>0);
-  const secim=`<div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><label class="row small" style="gap:8px">Deneme <select id="denSec">${dn.map(x=>`<option value="${esc(x.id)}"${x===d?' selected':''}>${trTarih(x.tarih)} · ${esc(x.ad||'Deneme')}</option>`).join('')}</select></label><button id="yazdir">PDF olarak kaydet</button></div>`;
+  const secim=`<div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><label class="row small" style="gap:8px">Deneme <select id="denSec">${dn.map(x=>`<option value="${esc(x.id)}"${x===d?' selected':''}>${trTarih(x.tarih)} · ${esc(x.ad||'Deneme')}</option>`).join('')}</select></label>${S.rol==='ogretmen'?'<button id="yazdir">PDF olarak kaydet</button>':''}</div>`;
   return `<div class="karne">${secim}
   ${kHead('Sınav Karnesi',esc(d.ad||'Deneme'),trTarih(d.tarih),'Sınav tarihi')}
   ${kWho(o,ders,pt?`<span class="dpill ${t.net>=pt.net?'dp-ok':'dp-bad'}" style="font-size:13px;padding:4px 10px">${t.net>=pt.net?'▲ Yükselişte':'▼ Düşüşte'}</span>`:'')}
@@ -1191,7 +1196,7 @@ function frekans(o){
       const yanlislar=Object.entries(say).filter(([s])=>s!==dog&&s!=='–').sort((a,b)=>b[1]-a[1]);const celd=yanlislar[0]&&yanlislar[0][1]>0?yanlislar[0][0]:'';
       return `<tr><td class="n">${j+1}</td><td style="text-align:center"><b>${dog}</b></td><td style="text-align:center"><span class="hc ${my===dog?'h3':my==='–'?'':'h0'}">${my}</span></td>${['A','B','C','D','–'].map(s=>`<td><div class="fbar"><i class="${s===dog?'fd':s===celd?'fc':'fx'}" style="width:${n?say[s]/n*100:0}%"></i><span>${n>1?'%'+Math.round(say[s]/n*100):say[s]?'●':''}</span></div></td>`).join('')}<td>${celd?`<span class="dpill dp-mid">${celd}</span>`:''}</td></tr>`}).join('');
     return `<div class="kb-h"><b>${esc(dersAd(k))}</b><span class="small">${a.length} soru · ${ayni.length} öğrenci</span></div><div class="scroll"><table class="kt"><thead><tr><th>#</th><th>Doğru</th><th>${esc(String(o.ad).split(' ')[0])}</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Boş</th><th>Çeldirici</th></tr></thead><tbody>${satir}</tbody></table></div>`}).join('');
-  return `<div class="karne"><div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><label class="row small" style="gap:8px">Deneme <select id="denSec">${dn.map(x=>`<option value="${esc(x.id)}"${x===d?' selected':''}>${trTarih(x.tarih)} · ${esc(x.ad||'')}</option>`).join('')}</select></label><button id="yazdir">PDF olarak kaydet</button></div>
+  return `<div class="karne"><div class="row noprint" style="justify-content:space-between;margin-bottom:10px"><label class="row small" style="gap:8px">Deneme <select id="denSec">${dn.map(x=>`<option value="${esc(x.id)}"${x===d?' selected':''}>${trTarih(x.tarih)} · ${esc(x.ad||'')}</option>`).join('')}</select></label>${S.rol==='ogretmen'?'<button id="yazdir">PDF olarak kaydet</button>':''}</div>
   ${kHead('Deneme Frekans Analizi',esc(d.ad||''),trTarih(d.tarih),'Şık dağılımı ve çeldiriciler')}
   <section class="card k-sec">${blok}<div class="row small" style="gap:14px;margin-top:10px"><span><span class="dot" style="background:#3f8f1f"></span>Doğru şık</span><span><span class="dot" style="background:#f59e0b"></span>En çok seçilen yanlış (çeldirici)</span><span><span class="dot" style="background:#94a3b8"></span>Diğer</span></div></section></div>`;
 }
@@ -1613,6 +1618,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
 const lpGozcu='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add('gorundu');(S.lpGordu=S.lpGordu||new Set()).add(x.target.className.replace(/ (izleniyor|gorundu)/g,''));lpGozcu.unobserve(x.target)}},{threshold:.15}):null;
 new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').forEach(el=>{el.classList.add('izleniyor');if(S.lpGordu&&S.lpGordu.has(el.className.replace(/ izleniyor/,'')))el.classList.add('gorundu');else if(lpGozcu)lpGozcu.observe(el);else el.classList.add('gorundu')});
   if(S.kullanici)document.documentElement.style.overflow=''}).observe(document.documentElement,{childList:true,subtree:true});
+
+// öğrenci ve veli: sağ tık, kopyalama, sürükleme ve Ctrl+P / Ctrl+S kapalı
+const kisitli=()=>document.body.classList.contains('ogr-mod')&&S.kullanici;
+const yazilabilir=t=>t&&t.closest&&t.closest('input,textarea,#sohbet');
+['contextmenu','copy','cut','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(kisitli()&&!yazilabilir(e.target))e.preventDefault()},true));
+document.addEventListener('keydown',e=>{if(!kisitli())return;const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='p'||k==='s')){e.preventDefault();e.stopPropagation()}},true);
 
 // ---------- Bildirim zili (veriden türetilir; okunanlar tarayıcıda tutulur) ----------
 const tarihMs=t=>t?(msOf(t)||+new Date(String(t)+'T12:00:00')||0):0;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-tema="kurumsal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -221,6 +221,148 @@ body.veli-mod nav.tabs a[href="#veli"]{display:flex}
  .card{padding:12px}
 }
 
+/* ===== TEMA: KURUMSAL (sade, beyaz ağırlıklı, tek vurgu rengi lacivert) =====
+   Başka tarz denemek için <html data-tema="..."> değerini değiştirmek yeter; bu blok yalnızca data-tema="kurumsal" iken çalışır. */
+[data-tema=kurumsal]{
+ --bg:light-dark(#f6f7f9,#0f141b);--paper:light-dark(#fff,#161c25);--ink:light-dark(#18212f,#e6eaf0);
+ --mute:light-dark(#667085,#98a2b3);--line:light-dark(#e4e7ec,#273141);--line2:light-dark(#d0d5dd,#344054);
+ --acc:light-dark(#1f3a5f,#8fb0d9);--acc-bg:light-dark(#eef2f7,#1b2636);--acc-ink:light-dark(#fff,#0f141b);
+ --ok:light-dark(#1e7a4f,#5cc292);--mid:light-dark(#a16207,#d9a441);--bad:light-dark(#b42318,#f07a6a);
+ --teal:var(--acc);--navy:var(--acc);
+}
+[data-tema=kurumsal] body{font:15px/1.55 Inter,system-ui,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+/* yan menü: beyaz, ince çizgi */
+[data-tema=kurumsal] body:not(.girissiz){background:linear-gradient(90deg,var(--paper) 248px,var(--bg) 248px);grid-template-columns:248px minmax(0,1fr)}
+[data-tema=kurumsal] nav.tabs{background:var(--paper);border-right:1px solid var(--line)!important;padding:22px 14px 24px}
+[data-tema=kurumsal] nav.tabs .brand{color:var(--ink);padding:0 8px 18px;margin-bottom:6px;border-bottom:1px solid var(--line);font-size:15.5px;letter-spacing:-.01em}
+[data-tema=kurumsal] nav.tabs .brand i{background:var(--acc);border-radius:8px;color:var(--acc-ink);font-weight:700;width:34px;height:34px;font-size:16px}
+[data-tema=kurumsal] nav.tabs .brand small{color:var(--mute);font-weight:500;margin-top:2px}
+[data-tema=kurumsal] nav.tabs .grp{color:var(--mute);font-weight:600;font-size:11px;letter-spacing:.08em;padding:16px 10px 6px}
+[data-tema=kurumsal] nav.tabs a{color:light-dark(#344054,#c3cad5);border-radius:6px;font-weight:500;font-size:14.5px;padding:8px 10px;position:relative}
+[data-tema=kurumsal] nav.tabs a svg{opacity:.7}
+[data-tema=kurumsal] nav.tabs a:hover{background:var(--bg);color:var(--ink)}
+[data-tema=kurumsal] nav.tabs a[aria-current=page]{background:var(--acc-bg);color:var(--acc)!important;font-weight:600}
+[data-tema=kurumsal] nav.tabs a[aria-current=page] svg{opacity:1}
+[data-tema=kurumsal] nav.tabs a[aria-current=page]::before{content:"";position:absolute;left:-14px;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--acc)}
+[data-tema=kurumsal] nav.tabs a .yeni{background:transparent;color:var(--acc);border:1px solid var(--line2);font-weight:600;letter-spacing:.03em}
+/* üst bant */
+[data-tema=kurumsal] header.band{background:var(--paper);border-bottom:1px solid var(--line);padding:22px 36px 18px}
+[data-tema=kurumsal] header.band h1{font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+[data-tema=kurumsal] header.band .sub{font-size:14px}
+[data-tema=kurumsal] main.band{padding:28px 36px 90px}
+[data-tema=kurumsal] select,[data-tema=kurumsal] input{border-radius:6px;border-color:var(--line2);min-height:40px;font-size:15px}
+[data-tema=kurumsal] button{border-radius:6px;min-height:40px;font-size:15px;font-weight:600;border-color:var(--line2);padding:7px 14px}
+[data-tema=kurumsal] button:hover{background:var(--bg)}
+[data-tema=kurumsal] .btn-teal{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+[data-tema=kurumsal] .btn-teal:hover{background:light-dark(#162b47,#a6c1e3)}
+[data-tema=kurumsal] button:focus-visible,[data-tema=kurumsal] select:focus-visible,[data-tema=kurumsal] input:focus-visible,[data-tema=kurumsal] a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[data-tema=kurumsal] .chips{gap:6px;margin-top:14px}
+[data-tema=kurumsal] .chip{border:1px solid var(--line2);border-radius:6px;min-height:34px;padding:4px 12px;font-size:14px;font-weight:500;color:var(--mute);background:var(--paper)}
+[data-tema=kurumsal] .chip[aria-pressed=true]{background:var(--acc-bg);color:var(--acc);border-color:var(--acc);font-weight:600}
+[data-tema=kurumsal] .chip[aria-pressed=true]::before{content:"✓ "}
+/* kartlar ve başlıklar */
+[data-tema=kurumsal] .card,[data-tema=kurumsal] .kpi,[data-tema=kurumsal] .nt,[data-tema=kurumsal] .ka-kart,[data-tema=kurumsal] .kblok{border-radius:8px;box-shadow:none;border-color:var(--line)}
+[data-tema=kurumsal] .card{padding:20px 22px}
+[data-tema=kurumsal] h2,[data-tema=kurumsal] .karne h2{border:0;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:700;letter-spacing:-.005em}
+[data-tema=kurumsal] .row>h2{border:0;padding:0;margin-bottom:8px}
+[data-tema=kurumsal] h3{font-size:15px;font-weight:700}
+[data-tema=kurumsal] .track{height:10px;border-radius:2px;background:light-dark(#eef0f3,#222b38)}
+[data-tema=kurumsal] .fill{border-radius:2px}
+[data-tema=kurumsal] .bar{padding:12px 0}
+[data-tema=kurumsal] .num{font-weight:700}
+[data-tema=kurumsal] .tag,[data-tema=kurumsal] .dpill,[data-tema=kurumsal] .hc{border-radius:4px;font-weight:600}
+[data-tema=kurumsal] .note{border-radius:6px}
+/* tablolar */
+[data-tema=kurumsal] th,[data-tema=kurumsal] table.kt th,[data-tema=kurumsal] .ka-kart table.kt th{background:light-dark(#f9fafb,#1a212c);color:var(--mute);font-weight:600;font-size:11.5px;letter-spacing:.05em;border-bottom:1px solid var(--line2)}
+[data-tema=kurumsal] table.kt tr.top td{background:var(--acc-bg);font-weight:700;border-top:1px solid var(--acc)}
+[data-tema=kurumsal] table.kt tr.sec td,[data-tema=kurumsal] tr.kg td{background:light-dark(#f9fafb,#1a212c)}
+[data-tema=kurumsal] table.kt tr.sec td:first-child,[data-tema=kurumsal] tr.kg td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+[data-tema=kurumsal] tbody tr:hover td{background:light-dark(#fafbfc,#1a212c)}
+/* karne / rapor başlığı: resmî belge görünümü */
+[data-tema=kurumsal] .k-head{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:8px;padding:18px 22px}
+[data-tema=kurumsal] .k-logo{background:var(--acc);color:var(--acc-ink);border-radius:8px;width:46px;height:46px;font-size:21px;font-weight:700}
+[data-tema=kurumsal] .k-eyebrow{color:var(--mute);opacity:1;font-weight:600;letter-spacing:.07em}
+[data-tema=kurumsal] .k-title{color:var(--acc);font-weight:700;font-size:21px}
+[data-tema=kurumsal] .k-head>div:last-child{color:var(--ink)}
+[data-tema=kurumsal] .k-head *{opacity:1}
+[data-tema=kurumsal] .k-av{border:1px solid var(--line2);color:var(--acc);background:var(--acc-bg);font-weight:700}
+[data-tema=kurumsal] .k-pill{border-radius:4px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+[data-tema=kurumsal] .kpi.vurgu{border:1px solid var(--line);border-top:3px solid var(--acc)}
+[data-tema=kurumsal] .kpi .l{font-weight:600;letter-spacing:.06em}
+[data-tema=kurumsal] .kpi .v{color:var(--ink);font-weight:700}
+[data-tema=kurumsal] .kpi .v.up{color:var(--ok)}[data-tema=kurumsal] .kpi .v.down{color:var(--bad)}
+[data-tema=kurumsal] .ka-h{background:light-dark(#f9fafb,#1a212c)}
+[data-tema=kurumsal] .ka-h b,[data-tema=kurumsal] .nt-a,[data-tema=kurumsal] .nt-v,[data-tema=kurumsal] .kb-h{color:var(--acc)}
+[data-tema=kurumsal] .kbox{border-radius:8px}
+[data-tema=kurumsal] .kbox.red,[data-tema=kurumsal] .kbox.green{background:var(--paper);border:1px solid var(--line)}
+[data-tema=kurumsal] .kbox.red{border-left:3px solid var(--bad)}[data-tema=kurumsal] .kbox.green{border-left:3px solid var(--ok)}
+[data-tema=kurumsal] .kbox.red h3{color:var(--bad)}[data-tema=kurumsal] .kbox.green h3{color:var(--ok)}
+[data-tema=kurumsal] .gbar>i{background:var(--acc)}
+[data-tema=kurumsal] button.gz{border-radius:8px}
+[data-tema=kurumsal] pre.rapor{font:15px/1.7 Inter,sans-serif}
+/* WhatsApp düğmesi daha sakin */
+[data-tema=kurumsal] #waBtn b{border-radius:6px;box-shadow:none;border-color:var(--line2)}
+[data-tema=kurumsal] #waBtn i{width:50px;height:50px;box-shadow:0 2px 8px rgba(16,24,40,.18)}
+/* giriş ekranı: iki bölmeli */
+[data-tema=kurumsal] .giris{background:var(--bg);padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);place-items:stretch;min-height:100vh}
+[data-tema=kurumsal] .giris-yan{display:flex;flex-direction:column;justify-content:space-between;background:#1f3a5f;color:#fff;padding:48px clamp(32px,5vw,72px)}
+[data-tema=kurumsal] .giris-yan .gy-marka{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+[data-tema=kurumsal] .giris-yan .gy-marka i{width:38px;height:38px;border-radius:8px;background:#fff;color:#1f3a5f;display:grid;place-items:center;font-style:normal;font-weight:700}
+[data-tema=kurumsal] .giris-yan h2{color:#fff;border:0;padding:0;font-size:clamp(26px,2.6vw,34px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0 0 16px;max-width:15em}
+[data-tema=kurumsal] .giris-yan ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;color:#d5deea;font-size:15px}
+[data-tema=kurumsal] .giris-yan li{display:flex;gap:10px;align-items:baseline}
+[data-tema=kurumsal] .giris-yan li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#8fb0d9;transform:translateY(-2px)}
+[data-tema=kurumsal] .giris-yan .gy-alt{font-size:13px;color:#a9b8cc}
+[data-tema=kurumsal] .giris-sag{display:grid;place-items:center;padding:40px 24px;background:var(--paper)}
+[data-tema=kurumsal] .giris-kutu{box-shadow:none;border:0;padding:0;width:min(360px,100%);gap:6px;background:transparent}
+[data-tema=kurumsal] .giris-kutu .giris-logo{display:none}
+[data-tema=kurumsal] .giris-kutu h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+[data-tema=kurumsal] .giris-kutu label{font-weight:600;font-size:13.5px;margin-top:12px;color:light-dark(#344054,#c3cad5)}
+[data-tema=kurumsal] .giris-kutu input{min-height:44px}
+[data-tema=kurumsal] .giris-kutu button[type=submit]{min-height:46px;margin-top:14px!important}
+[data-tema=kurumsal] .giris-kutu details{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+/* telefon */
+@media(max-width:900px){
+ [data-tema=kurumsal] body:not(.girissiz){display:block;background:var(--bg)}
+ [data-tema=kurumsal] nav.tabs{border-right:0!important;border-bottom:1px solid var(--line)!important;padding:0 8px;gap:0;box-shadow:0 1px 0 var(--line)}
+ [data-tema=kurumsal] nav.tabs a{border-radius:0;padding:13px 12px 11px;font-size:14px}
+ [data-tema=kurumsal] nav.tabs a svg{display:none}
+ [data-tema=kurumsal] nav.tabs a[aria-current=page]{background:transparent}
+ [data-tema=kurumsal] nav.tabs a[aria-current=page]::before{left:8px;right:8px;top:auto;bottom:0;width:auto;height:3px;border-radius:3px 3px 0 0}
+ [data-tema=kurumsal] header.band{padding:16px 16px 14px}
+ [data-tema=kurumsal] header.band>.wrap>.row{flex-wrap:nowrap;align-items:flex-start;gap:12px}
+ [data-tema=kurumsal] header.band>.wrap>.row>div:first-child{flex:1 1 auto}
+ [data-tema=kurumsal] header.band>.wrap>.row>.row{flex:none;justify-content:flex-end}
+ [data-tema=kurumsal] header.band h1{font-size:20px}
+ [data-tema=kurumsal] header.band .sub{font-size:13px}
+ [data-tema=kurumsal] main.band{padding:16px 12px 90px}
+ [data-tema=kurumsal] .card{padding:16px}
+ [data-tema=kurumsal] .giris{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ [data-tema=kurumsal] .giris-yan{padding:22px 22px 26px;gap:14px}
+ [data-tema=kurumsal] .giris-yan h2{font-size:21px;margin:0}
+ [data-tema=kurumsal] .giris-yan ul,[data-tema=kurumsal] .giris-yan .gy-alt{display:none}
+ [data-tema=kurumsal] .giris-sag{place-items:start center;padding:28px 22px 40px}
+}
+@media(max-width:600px){
+ [data-tema=kurumsal] body:not(.ogr-mod) header.band>.wrap>.row{flex-wrap:wrap}
+ [data-tema=kurumsal] body:not(.ogr-mod) header.band>.wrap>.row>.row{flex:1 1 100%;justify-content:flex-start}
+ [data-tema=kurumsal] body:not(.ogr-mod) #ogrSec{flex:1 1 140px}
+ [data-tema=kurumsal] #cikis{min-height:34px;padding:4px 10px;font-size:13.5px}
+ [data-tema=kurumsal] .k-head{padding:14px 16px}
+ [data-tema=kurumsal] .k-title{font-size:18px}
+}
+@media print{
+ [data-tema=kurumsal] .k-head{border:1px solid #d0d5dd;border-top:4px solid #1f3a5f}
+ [data-tema=kurumsal] body{background:#fff!important}
+}
+/* grafikler: parlak maviyi kurumsal laciverte çevir */
+[data-tema=kurumsal] svg [stop-color="#3b7cf6"]{stop-color:#3d5f8c}
+[data-tema=kurumsal] svg [stop-color="#1e40af"]{stop-color:#1f3a5f}
+[data-tema=kurumsal] svg [stroke="#2563eb"],[data-tema=kurumsal] svg [stroke="#3b7cf6"],[data-tema=kurumsal] svg [stroke="#1e40af"]{stroke:var(--acc)}
+[data-tema=kurumsal] svg [fill="#2563eb"],[data-tema=kurumsal] svg [fill="#1e40af"],[data-tema=kurumsal] svg [fill="#1e3a8a"],[data-tema=kurumsal] svg [fill="#3b7cf6"]{fill:var(--acc)}
+[data-tema=kurumsal] [style*="#2563eb"]{background:var(--acc)!important}
+[data-tema=kurumsal] [style*="border-bottom:3px solid #1e40af"]{border-bottom-color:var(--acc)!important}
+.giris-yan{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -252,7 +394,8 @@ body.veli-mod nav.tabs a[href="#veli"]{display:flex}
 <script src="ayar.js?v=3"></script>
 <script>
 {
-const DERS=[{k:'turkce',ad:'Türkçe',c:'#2f7fd1'},{k:'matematik',ad:'Matematik',c:'#d2482c'},{k:'fen',ad:'Fen Bilimleri',c:'#23845a'},{k:'sosyal',ad:'Sosyal Bilgiler',c:'#b98a00'},{k:'din',ad:'Din Kültürü',c:'#8a5ac8'},{k:'ingilizce',ad:'İngilizce',c:'#1a9aa0'}];
+const KURUMSAL=document.documentElement.dataset.tema==='kurumsal';
+const DERS=[{k:'turkce',ad:'Türkçe',c:KURUMSAL?'#2e5b8a':'#2f7fd1'},{k:'matematik',ad:'Matematik',c:KURUMSAL?'#a8473a':'#d2482c'},{k:'fen',ad:'Fen Bilimleri',c:KURUMSAL?'#3b7458':'#23845a'},{k:'sosyal',ad:'Sosyal Bilgiler',c:KURUMSAL?'#94702a':'#b98a00'},{k:'din',ad:'Din Kültürü',c:KURUMSAL?'#6a5a8c':'#8a5ac8'},{k:'ingilizce',ad:'İngilizce',c:KURUMSAL?'#2d7378':'#1a9aa0'}];
 const dersAd=k=>(DERS.find(d=>d.k===k)||{ad:k}).ad;
 const dersRenk=k=>(DERS.find(d=>d.k===k)||{c:'#888'}).c;
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -744,12 +887,12 @@ S.authHazir=false;S.kullanici=null;S.rol=null;
 function girisEkrani(){
   if(S.kurulumEksik)return `<div class="giris"><div class="giris-kutu"><div class="giris-logo">K</div><h1>Koçluk Takip</h1><p class="small">Site henüz Firebase'e bağlanmadı. Kurulum bitince burada giriş ekranı açılır.</p></div></div>`;
   if(!S.authHazir)return '<div class="empty">Açılıyor…</div>';
-  return `<div class="giris"><form class="giris-kutu" id="girisForm"><div class="giris-logo">K</div><h1>Koçluk Takip</h1><p class="small" style="margin-top:-4px">Mehmet Burak ARI · Eğitim Koçluğu</p>
+  return `<div class="giris"><aside class="giris-yan"><div class="gy-marka"><i>K</i>Koçluk Takip</div><div><h2>Deneme sonuçları, konu analizi ve çalışma planı tek yerde.</h2><ul><li>Her denemenin ders ve konu bazında karnesi</li><li>Güçlü yönler, eksikler ve ilerleme grafiği</li><li>Haftalık koçluk planı ve veli raporu</li></ul></div><div class="gy-alt">Mehmet Burak ARI · Eğitim Koçluğu</div></aside><div class="giris-sag"><form class="giris-kutu" id="girisForm"><div class="giris-logo">K</div><h1>Koçluk Takip</h1><p class="small" style="margin-top:-4px">Mehmet Burak ARI · Eğitim Koçluğu</p>
   <label for="gKad">Kullanıcı adı</label><input id="gKad" autocomplete="username" autocapitalize="none" required>
   <label for="gSifre">Şifre</label><input id="gSifre" type="password" autocomplete="current-password" required>
   <button type="submit" class="btn-teal" style="width:100%;margin-top:6px">Giriş yap</button>
   <p class="small" id="girisDurum" role="status"></p>
-  <details class="small"><summary>Öğretmen hesabını ilk kez oluştur</summary><p>Yalnızca ilk kurulumda bir kez: kullanıcı adı <b>${esc(AY.ogretmen||'burak')}</b> olarak yazıp bir şifre belirleyin, sonra bu düğmeye basın.</p><button type="button" id="ilkHesap">Öğretmen hesabını oluştur</button></details></form></div>`;
+  <details class="small"><summary>Öğretmen hesabını ilk kez oluştur</summary><p>Yalnızca ilk kurulumda bir kez: kullanıcı adı <b>${esc(AY.ogretmen||'burak')}</b> olarak yazıp bir şifre belirleyin, sonra bu düğmeye basın.</p><button type="button" id="ilkHesap">Öğretmen hesabını oluştur</button></details></form></div></div>`;
 }
 function durumYaz(id,t){const d=$(id);if(d)d.textContent=t}
 

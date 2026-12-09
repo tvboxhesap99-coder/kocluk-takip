@@ -670,6 +670,11 @@ nav.tabs .brand i.zl-ikon{width:44px;height:auto}
  [data-tema=kurumsal] .giris-modal .giris-sag{padding:28px 20px 20px}
 }
 @media(max-width:560px){.lp-kartlar{grid-template-columns:1fr}.lp-giris{padding:9px 14px!important}}
+.yh-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:6px}
+.yh-form label{display:grid;gap:5px;font-weight:600;font-size:14px}.yh-form input,.yh-form select{width:100%}
+.yh-rol{grid-column:1/-1;max-width:320px}.yh-yeni{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.yh-yeni[hidden]{display:none}.yh-form>.row{grid-column:1/-1}.yh-not{margin:0}
+@media(max-width:700px){.yh-form,.yh-yeni{grid-template-columns:1fr}}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -1441,7 +1446,7 @@ const cevrimici=k=>!!(k&&k.cevrimici&&Date.now()-msOf(k.sonGorulme)<180000);
 function sonGorulmeMetni(k){if(!k||!k.sonGorulme)return 'Hiç giriş yapmadı';if(cevrimici(k))return 'Çevrimiçi';const d=Math.round((Date.now()-msOf(k.sonGorulme))/60000);
   return d<1?'Az önce':d<60?d+' dk önce':d<1440?Math.round(d/60)+' saat önce':Math.round(d/1440)+' gün önce'}
 const durumNokta=k=>`<span class="cn ${cevrimici(k)?'on':''}" title="${esc(sonGorulmeMetni(k))}"></span>`;
-setInterval(()=>{if(S.rol==='ogretmen'&&S.kullanici&&(location.hash==='#hesaplar'))ciz();else if(S.rol==='ogretmen')try{istekPanelCiz();cizBaslik()}catch(x){}},30000);
+setInterval(()=>{if(S.rol==='ogretmen'&&S.kullanici&&(location.hash==='#hesaplar')&&!(S.yeniHesap&&S.yeniHesap.acik)&&!S.hesapAc)ciz();else if(S.rol==='ogretmen')try{istekPanelCiz();cizBaslik()}catch(x){}},30000);
 
 // hesap listesi (yeni kayıtlar + öğretmenin elle açtığı eski hesaplar)
 function hesapListesi(){
@@ -1490,6 +1495,7 @@ function hesaplarSayfa(){
     <td data-l="İşlemler"><div class="row h-dug"><button data-hsif="${esc(h.uid)}"${sv?'':' disabled'}>Şifre değiştir</button><button data-hsfr="${esc(h.uid)}"${sv?'':' disabled'}>Sıfırla</button><button class="red" data-hsil="${esc(h.uid)}"${sv?'':' disabled'}>Sil</button></div>
     ${acik?`<form class="row h-form" data-uid="${esc(h.uid)}"><input type="text" class="h-yeni" placeholder="Yeni şifre (en az 6)" minlength="6" required autocomplete="off"><button class="btn-teal">Kaydet</button></form>`:''}${not?`<div class="h-not">${not}</div>`:''}</td></tr>`};
   return `<div class="stackgap"><div class="k-kpis"><div class="kpi"><div class="l">Toplam hesap</div><div class="v">${L.length}</div><div class="s">${L.filter(h=>h.rol!=='veli').length} öğrenci · ${L.filter(h=>h.rol==='veli').length} veli</div></div><div class="kpi"><div class="l">Şu an çevrimiçi</div><div class="v up">${on}</div><div class="s">son 3 dakikada sitede</div></div><div class="kpi${b.length?' vurgu':''}"><div class="l">Bekleyen istek</div><div class="v">${b.length}</div><div class="s">${b.length?'onayınızı bekliyor':'hepsi yanıtlandı'}</div></div></div>
+  ${yeniHesapKart()}
   ${b.length?`<section class="card"><h2>Bekleyen kayıt istekleri</h2><div class="istek-grid">${b.map(k=>istekKart(k,true)).join('')}</div></section>`:''}
   <section class="card"><h2>Hesaplar</h2>${sv?'':'<div class="note">Şifre değiştirme, sıfırlama ve silme, sunucu kurulumu bitince açılacak.</div>'}
   ${L.length?`<div class="scroll"><table class="stack h-tablo"><thead><tr><th>Durum</th><th>Ad</th><th>Kullanıcı adı</th><th>Rol</th><th>Öğrenci</th><th>İşlemler</th></tr></thead><tbody>${L.map(satir).join('')}</tbody></table></div>`:'<p class="small">Henüz öğrenci ya da veli hesabı yok. Kayıt istekleri geldikçe burada görünecek.</p>'}</section></div>`;
@@ -1501,6 +1507,49 @@ document.addEventListener('submit',async e=>{
     S.hesapNot[uid]='Kaydediliyor…';ciz();
     try{await api('/yonetim',{islem:'sifre',uid,sifre:v});S.hesapAc=null;S.hesapNot[uid]=`Şifre değişti. Yeni şifre: <b>${esc(v)}</b>`}catch(x){S.hesapNot[uid]='Olmadı: '+esc(x.message)}ciz()}
 });
+
+// öğretmenin kendi açtığı hesap
+S.yeniHesap={acik:false,rol:'ogrenci',not:''};
+function yeniHesapKart(){const Y=S.yeniHesap;
+  if(!Y.acik)return `<div class="row" style="justify-content:flex-end"><button class="btn-teal" data-yh-ac>＋ Yeni hesap aç</button></div>${Y.not?`<div class="note yh-not">${Y.not}</div>`:''}`;
+  const veli=Y.rol==='veli',sinifSec=id=>`<select id="${id}">${[5,6,7,8].map(s=>`<option value="${s}"${s===7?' selected':''}>${s}. sınıf${s===8?' (LGS)':''}</option>`).join('')}</select>`;
+  return `<section class="card yh"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Yeni hesap aç</h2><button type="button" data-yh-kapat>Vazgeç</button></div>
+  <p class="small">Açtığınız hesap onay beklemeden hemen kullanılabilir. Kullanıcı adını ve şifreyi kişiye siz iletirsiniz.</p>
+  <form id="yhForm" class="yh-form" autocomplete="off">
+   <div class="g-sekme yh-rol" role="tablist"><button type="button" data-yh-rol="ogrenci" aria-selected="${!veli}">Öğrenci</button><button type="button" data-yh-rol="veli" aria-selected="${veli}">Veli</button></div>
+   <label>${veli?'Velinin adı soyadı':'Öğrencinin adı soyadı'}<input id="yhAd" required maxlength="80" placeholder="${veli?'Örn. Ayşe Kaya':'Örn. Ali Yılmaz'}"></label>
+   <label>Kullanıcı adı<input id="yhKad" required maxlength="40" placeholder="Örn. ${veli?'ayse.kaya':'ali.yilmaz'}" autocapitalize="none"></label>
+   <label>Şifre<input id="yhSifre" required minlength="6" value="${yeniSifre()}"></label>
+   <label>${veli?'Hangi öğrencinin velisi?':'Hangi öğrenci kaydına bağlansın?'}<select id="yhOgr"><option value="__yeni">＋ Yeni öğrenci kaydı oluştur</option>${S.ogr.filter(o=>veli||!o.uid).map(o=>`<option value="${esc(o.id)}">${esc(o.ad)}${o.sube?' · '+esc(o.sube):(o.sinif?' · '+o.sinif+'. sınıf':'')}</option>`).join('')}</select></label>
+   <div class="yh-yeni">${veli?'<label>Öğrencinin adı soyadı<input id="yhOgrAd" maxlength="80"></label>':''}<label>Sınıfı${sinifSec('yhSinif')}</label><label>Şube <span class="small">(isteğe bağlı)</span><input id="yhSube" maxlength="20" placeholder="Örn. 7/A"></label></div>
+   <div class="row"><button class="btn-teal" id="yhGonder">Hesabı aç</button><span class="small" id="yhDurum"></span></div>
+  </form></section>`}
+async function yeniHesapAc(){const Y=S.yeniHesap,veli=Y.rol==='veli',FV=firebase.firestore.FieldValue;
+  const ad=$('yhAd').value.trim(),kad=kadTemiz($('yhKad').value),sifre=$('yhSifre').value.trim(),sec=$('yhOgr').value;
+  const ogrAd=veli?($('yhOgrAd')?.value||'').trim():ad,sinif=+($('yhSinif')?.value||7),sube=($('yhSube')?.value||'').trim();
+  if(ad.length<3)return durumYaz('yhDurum','Ad soyadı yazın.');
+  if(kad.length<3)return durumYaz('yhDurum','Kullanıcı adı en az 3 harf olmalı (Türkçe karakterler otomatik düzeltilir).');
+  if(kad===ogrtKad())return durumYaz('yhDurum','Bu kullanıcı adı alınamaz.');
+  if(sifre.length<6)return durumYaz('yhDurum','Şifre en az 6 karakter olmalı.');
+  if(sec==='__yeni'&&veli&&ogrAd.length<3)return durumYaz('yhDurum','Öğrencinin adını yazın.');
+  const dug=$('yhGonder');dug.disabled=true;durumYaz('yhDurum','Hesap açılıyor…');
+  let kul=null;
+  try{const app=firebase.apps.find(a=>a.name==='kayit')||firebase.initializeApp(AY.firebase,'kayit');
+    const c=await app.auth().createUserWithEmailAndPassword(ePosta(kad),sifre);kul=c.user;const uid=kul.uid;await app.auth().signOut();
+    let oid=sec;
+    if(sec==='__yeni'){oid='o'+Date.now().toString(36);await fs.doc('ogrenciler/'+oid).set({ad:ogrAd,sinif,sube,dersler:['turkce'],olusturma:bugun})}
+    await fs.doc('ogrenciler/'+oid).update(veli?{veliler:FV.arrayUnion(uid),veliKullanicilar:FV.arrayUnion(kad),erisenler:FV.arrayUnion(uid)}:{uid,kullanici:kad,erisenler:FV.arrayUnion(uid)});
+    await fs.doc('kullanicilar/'+uid).set({kad,ad,rol:veli?'veli':'ogrenci',durum:'onayli',ogrenci:oid,kaynak:'ogretmen',olusturma:FV.serverTimestamp(),onayTarihi:FV.serverTimestamp()});
+    S.yeniHesap={acik:false,rol:Y.rol,not:`<b>${esc(ad)}</b> için ${veli?'veli':'öğrenci'} hesabı açıldı. Kişiye iletin: kullanıcı adı <b>${esc(kad)}</b> · şifre <b>${esc(sifre)}</b> · giriş: <b>kocluktakip.com.tr</b>, ${veli?'Veli':'Öğrenci'} sekmesi. <button type="button" class="baglanti" data-yh-kopya="1">Bilgileri kopyala</button>`,kopya:`Koçluk Takip giriş bilgileri\nAdres: kocluktakip.com.tr (${veli?'Veli':'Öğrenci'} sekmesi)\nKullanıcı adı: ${kad}\nŞifre: ${sifre}`};ciz()}
+  catch(x){dug.disabled=false;durumYaz('yhDurum',(x&&x.code==='auth/email-already-in-use')?'Bu kullanıcı adı kullanılıyor; başka bir ad seçin.':hataMetni(x))}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yh-ac],[data-yh-kapat],[data-yh-rol],[data-yh-kopya]');if(!b)return;
+  if(b.dataset.yhKopya!==undefined){const m=S.yeniHesap.kopya||'';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>{b.textContent='Kopyalandı'},()=>{b.textContent='Kopyalanamadı'});return}
+  if(b.hasAttribute('data-yh-ac')){S.yeniHesap={acik:true,rol:S.yeniHesap.rol,not:''};ciz();setTimeout(()=>{const i=$('yhAd');if(i)i.focus()},30);return}
+  if(b.hasAttribute('data-yh-kapat')){S.yeniHesap={acik:false,rol:S.yeniHesap.rol,not:''};ciz();return}
+  if(b.dataset.yhRol){const ad=$('yhAd')?.value||'',kad=$('yhKad')?.value||'';S.yeniHesap.rol=b.dataset.yhRol;ciz();if($('yhAd')){$('yhAd').value=ad;$('yhKad').value=kad}}});
+document.addEventListener('change',e=>{if(e.target.id==='yhOgr'){const y=document.querySelector('.yh-yeni');if(y)y.hidden=e.target.value!=='__yeni'}});
+document.addEventListener('submit',e=>{if(e.target.id!=='yhForm')return;e.preventDefault();yeniHesapAc()});
 let hesapOnay=null;
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='kayitAc'){S.girisMod='kayit';S.kayitTamam=null;S.girisMesaj='';ciz();setTimeout(()=>{const k=$('kAd');if(k)k.focus()},30);return}

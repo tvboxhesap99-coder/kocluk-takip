@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Koçluk Takip Defteri</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -512,6 +513,22 @@ body.sohbet-var #sohbet{display:block}
 .gk-marka{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px;font-weight:800;font-size:19px;color:var(--acc)}
 .gk-marka i{width:56px;height:56px;border-radius:16px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-size:26px;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 30%,transparent)}
 [data-tema=kurumsal] .giris-kutu h1.gk-hos{text-align:center;font-size:24px;line-height:1.25}
+/* zirve logosu */
+.zl{display:inline-flex;align-items:center;gap:12px}
+.zl-svg{width:100%;height:auto;overflow:visible;display:block}
+.zl-yazi{display:grid;line-height:1;font-weight:800;letter-spacing:-.02em}
+.zl-yazi b:first-child{color:#1f2a33}.zl-yazi b:last-child{color:#1b9f8e}
+:root[data-theme=dark] .zl-svg [fill="#1e262c"]{fill:#e6ecf1}
+:root[data-theme=dark] .zl-svg [stroke="#1e262c"]{stroke:#e6ecf1}
+:root[data-theme=dark] .zl-yazi b:first-child{color:#eef2f6}
+.zl-ikon,[data-tema=kurumsal] .zl-ikon,[data-tema=kurumsal] nav.tabs .brand i.zl-ikon,nav.tabs .brand i.zl-ikon{background:none!important;box-shadow:none!important;border-radius:0;display:block}
+nav.tabs .brand i.zl-ikon{width:44px;height:auto}
+.k-logo.zl-ikon,[data-tema=kurumsal] .k-logo.zl-ikon{width:64px;height:auto}
+.gk-marka[data-zl]{flex-direction:row;justify-content:center;margin-bottom:10px}
+.gk-marka .zl-svg{width:118px}.gk-marka .zl-yazi{font-size:27px}
+.hk-zirve{width:92px;flex:none;align-self:center}.hk-zirve+div{flex:1}
+@media(max-width:600px){.hk-zirve{width:70px}.gk-marka .zl-svg{width:96px}.gk-marka .zl-yazi{font-size:23px}}
+@media print{.zl-svg [fill="#1e262c"]{fill:#1e262c!important}.zl-svg [stroke="#1e262c"]{stroke:#1e262c!important}}
 .gk-alt{text-align:center;margin:2px 0 6px!important}
 .gk-alan{position:relative;display:flex;align-items:center}
 .gk-alan>svg{position:absolute;left:13px;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -587,7 +604,7 @@ body.sohbet-var #sohbet{display:block}
   <div class="row chips" id="dersChips" role="group" aria-label="Takip edilecek dersler"></div>
 </div></header>
 <nav class="tabs scroll" id="tabs">
-  <div class="brand"><i>K</i><span>Koçluk Takip<small>Mehmet Burak ARI</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Birleştirilmiş karne</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Frekans analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
+  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Mehmet Burak ARI</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Birleştirilmiş karne</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Frekans analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
 </nav>
 <main class="band"><div class="wrap" id="sayfa"><div class="empty">Defter açılıyor…</div></div></main>
 <a id="waBtn" target="_blank" rel="noopener" hidden><b>Veliye WhatsApp'tan gönder</b><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg></i></a>
@@ -596,6 +613,25 @@ body.sohbet-var #sohbet{display:block}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="ayar.js?v=4"></script>
+<script src="zirve-logo.js?v=2"></script>
+<script>
+/* data-zl taşıyan kutulara zirve logosunu yerleştir */
+(function(){
+  const oynayan=new Set();
+  function doldur(kok){
+    if(!window.zirveLogo)return;
+    for(const el of (kok.querySelectorAll?kok.querySelectorAll('[data-zl]'):[])){
+      if(el.__zl)continue;el.__zl=1;const tur=el.dataset.zl;
+      if(tur==='sabit'){zirveLogo(el,{oran:1,hareket:false,yazi:false});continue}
+      if(tur==='giris'){const ilk=!window.__zlGiris;window.__zlGiris=1;zirveLogo(el,{oran:1,hareket:ilk,gecikme:350});continue}
+      if(tur==='hedef'){const oran=+el.dataset.oran||0,k=(el.dataset.anahtar||'')+'|'+oran,yeni=!oynayan.has(k);oynayan.add(k);
+        zirveLogo(el,{oran,yazi:false,hareket:yeni&&!document.body.classList.contains('yazdir'),gecikme:300})}
+    }
+  }
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.dataset&&n.dataset.zl)doldur(n.parentNode||document);else doldur(n)}}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',()=>doldur(document));doldur(document);
+})();
+</script>
 <script>
 {
 const KURUMSAL=document.documentElement.dataset.tema==='kurumsal';
@@ -673,7 +709,7 @@ function hedefKart(o){
   const son3=dn.slice(-3).map(d=>tumNet(d).reduce((t,x)=>t+x.net,0)),ort3=son3.length?son3.reduce((a,b)=>a+b,0)/son3.length:0;
   const hn=+o.hedefNet||0,yuz=hn?Math.min(100,Math.max(0,top/hn*100)):0,kalan=hn-top;
   const hd=o.hedefDers||{},dersSat=Object.keys(hd).filter(k=>+hd[k]>0).map(k=>{const x=r.find(y=>y.k===k),n=x?x.net:0,h=+hd[k];return `<div class="hd-sat"><span>${esc(dersAd(k))}</span><div class="hd-bar"><i style="width:${Math.min(100,Math.max(0,n/h*100))}%;background:${n>=h?'var(--ok)':'var(--acc)'}"></i><b style="left:100%"></b></div><span class="n">${f1(n)} <span class="small">/ ${f1(h)}</span></span></div>`}).join('');
-  return `<section class="card hedef-kart"><div class="hk-ust"><div><div class="hk-eyebrow">Hedef</div><h3>${esc(o.hedefOkul||'Hedef belirlendi')}</h3>
+  return `<section class="card hedef-kart"><div class="hk-ust">${hn&&son?`<div class="hk-zirve" data-zl="hedef" data-oran="${(Math.min(1,top/hn)).toFixed(3)}" data-anahtar="${esc(o.id)}" title="Hedefe yakınlık %${Math.round(yuz)}"></div>`:''}<div><div class="hk-eyebrow">Hedef</div><h3>${esc(o.hedefOkul||'Hedef belirlendi')}</h3>
    <div class="row" style="gap:6px;margin-top:6px">${o.hedefPuan?`<span class="k-pill">Hedef puan ${esc(o.hedefPuan)}</span>`:''}${o.hedefYuzdelik?`<span class="k-pill">Yüzdelik ${esc(o.hedefYuzdelik)}</span>`:''}${hn?`<span class="k-pill">Hedef ${f1(hn)} net</span>`:''}</div></div>
    ${ogrt?'<button id="hedefDuz" class="noprint">Düzenle</button>':''}</div>
    ${hn&&son?`<div class="hk-ana"><div class="hk-say"><b>${f1(top)}</b><span class="small"> / ${f1(hn)} net · son deneme</span></div><div class="hk-bar"><i style="width:${yuz}%"></i></div>
@@ -874,7 +910,7 @@ function karne(o){
   const kl=(arr,cls)=>arr.length?`<ul class="plain">${arr.map(a=>`<li><span><b>${esc(a.konu)}</b> <span class="small">· ${esc(dersAd(a.ders))} · ${a.soru} soru</span></span><span class="dpill ${cls}">%${Math.round(a.b*100)}</span></li>`).join('')}</ul>`:'<p class="small">Bu ölçüte uyan konu yok.</p>';
   return `<div class="karne">
   <div class="row noprint" style="justify-content:flex-end;margin-bottom:10px"><button id="yazdir">PDF olarak kaydet</button></div>
-  <div class="k-head"><div class="row" style="gap:14px"><div class="k-logo">K</div><div><div class="k-eyebrow">Mehmet Burak ARI · Eğitim Koçluğu</div><div class="k-title">Özet Rapor</div><div style="font-weight:700;font-size:14px">Son ${n} deneme</div></div></div>
+  <div class="k-head"><div class="row" style="gap:14px"><div class="k-logo zl-ikon" data-zl="sabit"></div><div><div class="k-eyebrow">Mehmet Burak ARI · Eğitim Koçluğu</div><div class="k-title">Özet Rapor</div><div style="font-weight:700;font-size:14px">Son ${n} deneme</div></div></div>
    <div style="text-align:right"><div style="font-weight:800">${trTarih(T[0].d.tarih)} – ${trTarih(son.d.tarih)}</div><div style="font-size:12px;opacity:.9">Rapor: ${trTarih(bugun)}</div></div></div>
   <div class="k-who" style="justify-content:space-between"><div class="row" style="gap:12px"><div class="k-av">${esc(ini)}</div><div><div style="font-weight:800;font-size:19px">${esc(o.ad)}</div><div class="row" style="gap:6px">${o.no?`<span class="k-pill">No ${esc(o.no)}</span>`:''}<span class="k-pill">${esc(o.sube||((o.sinif||7)+'. Sınıf'))}</span><span class="k-pill">${ders.map(d=>KISA[d]||d).join(' · ')}</span></div></div></div><span class="dpill ${trend[1]}" style="font-size:13px;padding:4px 10px">${trend[0]}</span></div>
   <div class="k-kpis">
@@ -959,7 +995,7 @@ const ALTIN_DEFS=`<linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop o
 const zirveBul=T=>T.length>1?T.reduce((m,t,i)=>t.net>T[m].net?i:m,0):-1;
 const sutunCiz=(i,z,x,yy,w,h,fill,extra='')=>z?`<rect class="sutun zirve" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="url(#altin)"/><rect class="sutun parilti" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="url(#parilti)"/>`:`<rect class="sutun" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="${fill}"${extra}/>`;
 const halka=(oran,boy=86)=>{const r=boy*.37,C=2*Math.PI*r,c=boy/2;return `<svg width="${boy}" height="${boy}" viewBox="0 0 ${boy} ${boy}" aria-label="%${Math.round(oran*100)}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${boy*.1}"/><circle class="halka-dol" cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#3b7cf6" stroke-width="${boy*.1}" stroke-linecap="round" stroke-dasharray="${C*Math.max(0,oran)} ${C}" transform="rotate(-90 ${c} ${c})"/><text class="say" x="${c}" y="${c+5}" text-anchor="middle" font-size="${boy*.19}" font-weight="800" fill="var(--ink)">%${Math.round(oran*100)}</text></svg>`};
-const kHead=(baslik,alt,sagUst,sagAlt)=>`<div class="k-head"><div class="row" style="gap:14px"><div class="k-logo">K</div><div><div class="k-eyebrow">Mehmet Burak ARI · Eğitim Koçluğu</div><div class="k-title">${baslik}</div><div style="font-weight:700;font-size:14px">${alt}</div></div></div><div style="text-align:right"><div style="font-weight:800">${sagUst}</div><div style="font-size:12px;opacity:.9">${sagAlt}</div></div></div>`;
+const kHead=(baslik,alt,sagUst,sagAlt)=>`<div class="k-head"><div class="row" style="gap:14px"><div class="k-logo zl-ikon" data-zl="sabit"></div><div><div class="k-eyebrow">Mehmet Burak ARI · Eğitim Koçluğu</div><div class="k-title">${baslik}</div><div style="font-weight:700;font-size:14px">${alt}</div></div></div><div style="text-align:right"><div style="font-weight:800">${sagUst}</div><div style="font-size:12px;opacity:.9">${sagAlt}</div></div></div>`;
 const kWho=(o,ders,sag='')=>{const ini=String(o.ad||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toLocaleUpperCase('tr');return `<div class="k-who" style="justify-content:space-between"><div class="row" style="gap:12px"><div class="k-av">${esc(ini)}</div><div><div style="font-weight:800;font-size:19px">${esc(o.ad)}</div><div class="row" style="gap:6px">${o.no?`<span class="k-pill">No ${esc(o.no)}</span>`:''}<span class="k-pill">${esc(o.sube||((o.sinif||7)+'. Sınıf'))}</span><span class="k-pill">${ders.map(d=>KISA2[d]||d).join(' · ')}</span></div></div></div>${sag}</div>`};
 function sutunGrafik(T,ort,etiket,hedef){
   const n=T.length;if(!n)return '';const ust=Math.max(Math.ceil(Math.max(...T.map(t=>t.soru||t.net))/10)*10||10,hedef?Math.ceil(hedef/10)*10:0);
@@ -1180,7 +1216,7 @@ function girisEkrani(){
   if(!S.authHazir)return '<div class="empty">Açılıyor…</div>';
   const GT=girisTur();
   const sag=(GT!=='ogretmen'&&S.girisMod==='kayit')?kayitFormu(GT):null;
-  return `<div class="giris"><aside class="giris-yan foto" style="--foto:url('${girisFoto()}')"><div class="gy-cam"><h2>Deneme sonuçları, konu analizi ve çalışma planı tek yerde.</h2><div class="gy-etiket">${['Sınav karnesi','Birleştirilmiş karne','Konu analizi','Koçluk planı','Soru takibi','Öğrenme güzergahı','Veli paneli','Yapay zekâ asistanı'].map(x=>`<span>${x}</span>`).join('')}</div><small>Mehmet Burak ARI · Eğitim Koçluğu</small></div></aside><div class="giris-sag" style="position:relative"><button type="button" class="tema-dug giris-tema" data-tema-dug title="Koyu / açık mod"></button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka"><i>K</i><span>Koçluk Takip</span></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
+  return `<div class="giris"><aside class="giris-yan foto" style="--foto:url('${girisFoto()}')"><div class="gy-cam"><h2>Deneme sonuçları, konu analizi ve çalışma planı tek yerde.</h2><div class="gy-etiket">${['Sınav karnesi','Birleştirilmiş karne','Konu analizi','Koçluk planı','Soru takibi','Öğrenme güzergahı','Veli paneli','Yapay zekâ asistanı'].map(x=>`<span>${x}</span>`).join('')}</div><small>Mehmet Burak ARI · Eğitim Koçluğu</small></div></aside><div class="giris-sag" style="position:relative"><button type="button" class="tema-dug giris-tema" data-tema-dug title="Koyu / açık mod"></button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${Object.keys(GTAD).map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
   <label for="gKad">Kullanıcı adı</label><div class="gk-alan"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><input id="gKad" placeholder="Kullanıcı adınız" ${GT==='ogretmen'?'autocomplete="username" name="username"':'autocomplete="off" name="kad-'+GT+'" data-lpignore="true"'} autocapitalize="none" required></div>
   <label for="gSifre">Şifre</label><div class="gk-alan"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="gSifre" type="password" placeholder="••••••••" ${GT==='ogretmen'?'autocomplete="current-password" name="password"':'autocomplete="new-password" name="sifre-'+GT+'"'} required><button type="button" class="gk-goz" data-goz aria-label="Şifreyi göster"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>

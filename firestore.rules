@@ -43,14 +43,17 @@ service cloud.firestore {
         && request.resource.data.girdi is map && request.resource.data.girdi.size() <= 30
         && (resource == null || resource.data.ogrenci == request.resource.data.ogrenci));
     }
-    // Koç notları yalnızca öğretmende
+    // Koç notları ve çalışmalar yalnızca öğretmende
+    match /calismalar/{id} {
+      allow read, write: if ogretmen();
+    }
     match /notlar/{id} {
       allow read, write: if ogretmen();
     }
     match /{kol}/{id} {
-      allow read: if kol in ['denemeler', 'calismalar', 'soruTakip']
+      allow read: if kol in ['denemeler', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));
-      allow write: if kol in ['denemeler', 'calismalar', 'soruTakip'] && ogretmen();
+      allow write: if kol in ['denemeler', 'soruTakip'] && ogretmen();
     }
   }
 }

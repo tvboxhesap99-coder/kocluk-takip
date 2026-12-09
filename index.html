@@ -975,7 +975,7 @@ function koclukPlan(o){
 }
 function planOku(){const m={};for(const tr of document.querySelectorAll('#planTablo tbody tr[data-key]')){const x={};for(const i of tr.querySelectorAll('input.pin'))x[i.dataset.f]=i.value===''?null:+i.value;m[tr.dataset.key]=x}return m}
 // Öğrencinin ve velinin görebileceği sayfalar (Burak ile birlikte karar verildi, Aralık 2026)
-const OGR_SEKME=['ozet','sinav','karne','plan','calisma'];const VELI_SEKME=['ozet','sinav','karne','gelisim','calisma','plan'];
+const OGR_SEKME=['ozet','sinav','karne','plan'];const VELI_SEKME=['ozet','sinav','karne','gelisim','plan'];
 const salt=()=>S.rol==='ogrenci'||S.rol==='veli';
 const SEKME={ozet,karne,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:koclukPlan};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
@@ -1271,7 +1271,7 @@ function baglan(){
       S.bekTur=null;
       if(!S.benimKul){S.benimKul={kad:(u.email||'').split('@')[0],ad:S.rol==='veli'?'Veli · '+o.ad:o.ad,rol:S.rol,durum:'onayli',ogrenci:o.id,kaynak:'eski'};fs.doc('kullanicilar/'+u.uid).set({...S.benimKul,olusturma:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})}
       if(!S.varlik)varlikBaslat(u.uid);
-      if(bagli!==o.id){bagli=o.id;for(const [c,k] of KOL.slice(1).filter(([c])=>c!=='notlar'))dinle(fs.collection(c).where('ogrenci','==',o.id),k)}
+      if(bagli!==o.id){bagli=o.id;for(const [c,k] of KOL.slice(1).filter(([c])=>c!=='notlar'&&c!=='calismalar'))dinle(fs.collection(c).where('ogrenci','==',o.id),k)}
       clearTimeout(zam);S.yuklendi=true;ciz();
     },err=>{clearTimeout(zam);S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
     }

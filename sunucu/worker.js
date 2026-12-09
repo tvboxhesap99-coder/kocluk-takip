@@ -107,13 +107,15 @@ async function modelListesi(env) {
     const j = await r.json();
     ad = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', ''));
   } catch {}
-  const temiz = n => !/(image|tts|live|audio|embedding|exp|thinking|native|computer)/.test(n);
+  const temiz = n => !/(image|tts|live|audio|embedding|exp|thinking|native|computer|omni|pro|ultra|argon)/.test(n);
+  const surumlu = ad.filter(n => /^gemini-[\d.]+-flash$/.test(n)).sort((x, y) => parseFloat(y.split('-')[1]) - parseFloat(x.split('-')[1]));
   const sira = [
-    ...ad.filter(n => n === 'gemini-flash-latest'),
-    ...ad.filter(n => /flash/.test(n) && !/lite/.test(n) && !/preview/.test(n) && temiz(n)).sort().reverse(),
+    ...surumlu.slice(0, 1),
     ...ad.filter(n => n === 'gemini-flash-lite-latest'),
-    ...ad.filter(n => /flash-lite/.test(n) && !/preview/.test(n) && temiz(n)).sort().reverse(),
-    ...ad.filter(n => /flash/.test(n) && /preview/.test(n) && temiz(n)).sort().reverse()
+    ...ad.filter(n => /^gemini-[\d.]+-flash-lite$/.test(n)).sort().reverse().slice(0, 1),
+    ...ad.filter(n => n === 'gemini-flash-latest'),
+    ...surumlu.slice(1, 2),
+    ...ad.filter(n => /flash/.test(n) && temiz(n))
   ];
   modeller = [...new Set(sira.length ? sira : ['gemini-flash-latest', 'gemini-flash-lite-latest'])].slice(0, 5);
   return modeller;
@@ -149,11 +151,12 @@ Kurallar:
       ? `Bir veliyle konuşuyorsun. Çocuğunun verileri aşağıda. Saygılı ve "siz" diliyle konuş; çocuğun güçlü yönlerini ve eksiklerini anlaşılır anlat, evde nasıl destek olunacağına dair somut öneriler ver.\n\nVERİLER:\n${baglam}`
       : `Bir öğrenciyle konuşuyorsun ("sen" dili). Kendi verileri aşağıda. Neye çalışması gerektiğini, eksik konularını, ilerlemesini bu verilere dayanarak anlat; küçük, uygulanabilir hedefler öner.\n\nVERİLER:\n${baglam}`;
 
-  const istekGovde = JSON.stringify({ systemInstruction: { parts: [{ text: ortak + '\n\n' + rolMetni }] }, contents: mesajlar, generationConfig: { temperature: 0.6, maxOutputTokens: 700 } });
+  const istekGovde = JSON.stringify({ systemInstruction: { parts: [{ text: ortak + '\n\n' + rolMetni }] }, contents: mesajlar, generationConfig: { temperature: 0.6, maxOutputTokens: 1500 } });
   let j = null, sonHata = '';const denenen = [];const bas = Date.now();
-  for (const m of (await modelListesi(env)).slice(0, 4)) {
-    if (Date.now() - bas > 22000) break;
-    const t0 = Date.now(), ac = new AbortController(), zam = setTimeout(() => ac.abort(), 12000);
+  for (const [i, m] of (await modelListesi(env)).slice(0, 4).entries()) {
+    const kalan = 45000 - (Date.now() - bas);
+    if (kalan < 4000) break;
+    const t0 = Date.now(), ac = new AbortController(), zam = setTimeout(() => ac.abort(), Math.min(i === 0 ? 25000 : 15000, kalan));
     let r, g2 = {};
     try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: istekGovde, signal: ac.signal }); g2 = await r.json().catch(() => ({})); }
     catch (e) { r = { ok: false, status: 504 }; g2 = { error: { message: 'zaman aşımı' } }; }

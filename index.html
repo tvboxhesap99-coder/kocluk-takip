@@ -553,6 +553,62 @@ nav.tabs .brand i.zl-ikon{width:44px;height:auto}
 [data-yan=c].giris-yan.foto{background:var(--foto) center/cover no-repeat,#1f3a5f!important}
 @media(prefers-reduced-motion:no-preference){.gy-yazi{animation:gyYukari .8s .2s cubic-bezier(.2,.7,.2,1) both}}
 @media(max-width:900px){[data-tema=kurumsal] .gy-yazi h2{font-size:21px;margin:0 0 6px}[data-yan=c] .gy-yazi{padding:14px 16px}}
+/* ===== Giriş sol panel: hareketli vitrin ===== */
+[data-tema=kurumsal] .giris-yan.vitrin{background:radial-gradient(90% 70% at 100% 0%,#173a5c 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,#123a3a 0%,transparent 60%),#0d1b2e;justify-content:space-between;gap:22px;padding:clamp(28px,3.6vw,52px);overflow:hidden;color:#fff}
+[data-tema=kurumsal] .giris-yan.vitrin::before{display:block;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 70% at 50% 40%,#000 30%,transparent 100%)}
+.vt-isik{position:absolute!important;border-radius:50%;filter:blur(70px);pointer-events:none}
+.vt-isik.v1{width:360px;height:360px;background:#1b9f8e;opacity:.28;right:-120px;top:20%}
+.vt-isik.v2{width:300px;height:300px;background:#f4a261;opacity:.16;left:-100px;bottom:-80px}
+.vt-rozet{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#9fe3d6;border:1px solid rgba(159,227,214,.3);background:rgba(27,159,142,.1);border-radius:999px;padding:7px 14px;margin-bottom:20px}
+.vt-rozet i{width:7px;height:7px;border-radius:50%;background:#4fd1b8;box-shadow:0 0 0 4px rgba(79,209,184,.18)}
+[data-tema=kurumsal] .giris-yan.vitrin h2{color:#fff;font-size:clamp(30px,3.3vw,50px);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin:0;max-width:11em}
+.vitrin h2 span{display:inline-block}
+.vitrin .vt-r1{background:linear-gradient(90deg,#5eead4,#7dd3a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vitrin .vt-r2{background:linear-gradient(90deg,#f6d38b,#f4a261);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vt-sahne{position:relative;flex:1;min-height:330px;max-height:430px}
+.vt-tarayici{position:absolute;right:0;top:0;width:88%;border-radius:12px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.vt-cubuk{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:#eef1f5;border-bottom:1px solid #dde3ea}
+.vt-cubuk i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.vt-cubuk i:nth-child(2){background:#febc2e}.vt-cubuk i:nth-child(3){background:#28c840}
+.vt-cubuk span{margin:0 auto;font-size:10.5px;color:#6b7785;background:#fff;border-radius:6px;padding:2px 26px}
+.vt-ekran img{display:block;width:100%;height:auto}
+.vt-karne{position:absolute;left:0;bottom:4%;width:40%;aspect-ratio:3/4;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.5);transform:rotate(-5deg)}
+.vt-kaydir img{display:block;width:100%;height:auto}
+.vt-telefon{position:absolute;right:4%;bottom:-6%;width:27%;aspect-ratio:9/18.5;border-radius:26px;background:#0b0f14;padding:7px;box-shadow:0 28px 60px rgba(0,0,0,.55),inset 0 0 0 2px #2a313b}
+.vt-centik{position:absolute;top:12px;left:50%;width:34%;height:14px;margin-left:-17%;background:#0b0f14;border-radius:10px;z-index:2}
+.vt-tel-ekran{width:100%;height:100%;border-radius:20px;overflow:hidden;background:#fff}
+.vt-tel-ekran img{display:block;width:100%;height:auto}
+.vt-balon{position:absolute;z-index:3;background:rgba(255,255,255,.96);color:#12263e;border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;box-shadow:0 14px 30px rgba(0,0,0,.35);display:grid;gap:1px}
+.vt-balon b{font-size:18px;color:#15803d;line-height:1}.vt-balon small{color:#64748b;font-weight:500;font-size:11px}
+.vt-balon.b1{left:31%;top:40%}
+.vt-balon.b2{left:8%;top:6%;display:flex;align-items:center;gap:8px}
+.vt-balon.b2 i{width:9px;height:9px;border-radius:50%;background:#f4a261}
+.vt-imza{font-size:12px;color:rgba(255,255,255,.55);position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .vt-rozet{animation:gyYukari .6s .1s ease both}
+ .vitrin h2 span{animation:gyYukari .7s cubic-bezier(.2,.7,.2,1) both}
+ .vitrin h2 span:nth-child(1){animation-delay:.2s}.vitrin h2 span:nth-child(2){animation-delay:.32s}.vitrin h2 span:nth-child(3){animation-delay:.44s}.vitrin h2 span:nth-child(4){animation-delay:.56s}
+ .vt-tarayici{animation:vtGir 1s .5s cubic-bezier(.2,.7,.2,1) both,vtSuz 7s 1.6s ease-in-out infinite}
+ .vt-karne{animation:vtGirK 1s .75s cubic-bezier(.2,.7,.2,1) both,vtSuzK 8s 1.8s ease-in-out infinite}
+ .vt-telefon{animation:vtGir 1s .95s cubic-bezier(.2,.7,.2,1) both,vtSuz 6s 2s ease-in-out infinite reverse}
+ .vt-kaydir{animation:vtKaydir 16s 2s ease-in-out infinite}
+ .vt-tel-ekran img{animation:vtTel 18s 2.2s ease-in-out infinite}
+ .vt-balon{animation:vtBalon .6s cubic-bezier(.2,.9,.3,1.3) both,vtSuz 5s ease-in-out infinite}
+ .vt-balon.b1{animation-delay:1.5s,2.1s}.vt-balon.b2{animation-delay:1.8s,2.4s}
+ .vt-isik.v1{animation:gyIsik 14s ease-in-out infinite}.vt-isik.v2{animation:gyIsik 18s ease-in-out infinite reverse}
+}
+@keyframes vtGir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes vtGirK{from{opacity:0;transform:translate(-30px,40px) rotate(-12deg)}to{opacity:1;transform:rotate(-5deg)}}
+@keyframes vtSuz{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes vtSuzK{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -7px;rotate:1deg}}
+@keyframes vtKaydir{0%,12%{transform:translateY(0)}45%,60%{transform:translateY(-55%)}92%,100%{transform:translateY(0)}}
+@keyframes vtTel{0%,10%{transform:translateY(0)}45%,58%{transform:translateY(-52%)}92%,100%{transform:translateY(0)}}
+@keyframes vtBalon{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.giris.sakin .vitrin *{animation-delay:0s!important}
+.giris.sakin .vitrin h2 span,.giris.sakin .vt-rozet{animation:none!important}
+.giris.sakin .vt-tarayici,.giris.sakin .vt-telefon,.giris.sakin .vt-balon{animation:vtSuz 7s ease-in-out infinite!important}
+.giris.sakin .vt-karne{animation:vtSuzK 8s ease-in-out infinite!important}
+.giris.sakin .vt-kaydir{animation:vtKaydir 16s ease-in-out infinite!important}.giris.sakin .vt-tel-ekran img{animation:vtTel 18s ease-in-out infinite!important}
+@media(max-width:900px){[data-tema=kurumsal] .giris-yan.vitrin{min-height:0;padding:22px 20px 24px;gap:0}.vt-sahne,.vt-imza,.vt-isik{display:none!important}.vt-rozet{margin-bottom:12px;font-size:12px}[data-tema=kurumsal] .giris-yan.vitrin h2{font-size:27px}}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -1228,7 +1284,17 @@ function girisEkrani(){
   if(!S.authHazir)return '<div class="empty">Açılıyor…</div>';
   const GT=girisTur();
   const sag=(GT!=='ogretmen'&&S.girisMod==='kayit')?kayitFormu(GT):null;
-  return `<div class="giris"><aside class="giris-yan foto" data-yan="c" style="--foto:url('${girisFoto()}')"><div class="gy-yazi"><h2>Her denemede<br>zirveye bir adım daha.</h2><small>Mehmet Burak ARI · Eğitim Koçluğu</small></div></aside><div class="giris-sag" style="position:relative"><button type="button" class="tema-dug giris-tema" data-tema-dug title="Koyu / açık mod"></button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
+  return `<div class="giris"><aside class="giris-yan vitrin"><i class="vt-isik v1"></i><i class="vt-isik v2"></i>
+<div class="vt-ust"><span class="vt-rozet"><i></i>Öğrenci koçluğu · Ölçme değerlendirme</span>
+<h2><span>Deneme sonuçları</span> <span class="vt-r1">tek panelde,</span> <span>hedefe</span> <span class="vt-r2">adım adım.</span></h2></div>
+<div class="vt-sahne" aria-hidden="true">
+ <div class="vt-tarayici"><div class="vt-cubuk"><i></i><i></i><i></i><span>kocluktakip.com.tr</span></div><div class="vt-ekran"><img src="img/vitrin-panel.webp?v=1" alt="" loading="eager"></div></div>
+ <div class="vt-karne"><div class="vt-kaydir"><img src="img/vitrin-karne.webp?v=1" alt=""></div></div>
+ <div class="vt-telefon"><div class="vt-centik"></div><div class="vt-tel-ekran"><img src="img/vitrin-telefon.webp?v=1" alt=""></div></div>
+ <div class="vt-balon b1"><b>+6 net</b><small>son denemede</small></div>
+ <div class="vt-balon b2"><i></i>Hedefe 8,67 net kaldı</div>
+</div>
+<small class="vt-imza">Mehmet Burak ARI · Eğitim Koçluğu · Örnek verilerle gösterilmiştir</small></aside><div class="giris-sag" style="position:relative"><button type="button" class="tema-dug giris-tema" data-tema-dug title="Koyu / açık mod"></button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${Object.keys(GTAD).map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
   <label for="gKad">Kullanıcı adı</label><div class="gk-alan"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><input id="gKad" placeholder="Kullanıcı adınız" ${GT==='ogretmen'?'autocomplete="username" name="username"':'autocomplete="off" name="kad-'+GT+'" data-lpignore="true"'} autocapitalize="none" required></div>
   <label for="gSifre">Şifre</label><div class="gk-alan"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="gSifre" type="password" placeholder="••••••••" ${GT==='ogretmen'?'autocomplete="current-password" name="password"':'autocomplete="new-password" name="sifre-'+GT+'"'} required><button type="button" class="gk-goz" data-goz aria-label="Şifreyi göster"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>

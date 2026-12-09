@@ -5,7 +5,7 @@
 //   GEMINI_KEY  : Google AI Studio API anahtarı
 // Açık değerler aşağıdaki VARSAYILAN içinde (Firebase web ayarı zaten herkese açıktır).
 
-const yanit = (veri, durum = 200, koken = '*') => new Response(JSON.stringify(veri), {
+const yanit = (veri, durum = 200, koken = '*') => new Response(durum === 204 ? null : JSON.stringify(veri), {
   status: durum,
   headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': koken, 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'POST, OPTIONS', 'vary': 'origin' }
 });

@@ -541,6 +541,18 @@ nav.tabs .brand i.zl-ikon{width:44px;height:auto}
 [data-tema=kurumsal] .giris-kutu button[type=submit]{border-radius:10px;min-height:50px;font-size:16px}
 .gk-unut{font-size:13px;color:var(--mute);text-align:center;margin:4px 0 0}.gk-unut:empty{display:none}
 @media(max-width:900px){[data-tema=kurumsal] .giris-yan.foto{min-height:200px;justify-content:flex-end;padding:18px}.gy-cam{padding:16px 18px}.gy-etiket{display:none}[data-tema=kurumsal] .gy-cam h2{font-size:19px;margin:0 0 6px}}
+/* giriş sol panel: sade */
+[data-tema=kurumsal] .giris-yan.foto{justify-content:flex-end;background:linear-gradient(180deg,rgba(8,16,30,0) 35%,rgba(8,16,30,.72) 100%),var(--foto) center/cover no-repeat,#1f3a5f}
+.gy-yazi{max-width:520px}
+[data-tema=kurumsal] .gy-yazi h2{color:#fff;font-size:clamp(28px,2.8vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;max-width:none;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.gy-yazi small{color:rgba(255,255,255,.82);font-size:13.5px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.gy-yazi small::before{content:"";width:28px;height:2px;background:#f4a261;border-radius:2px}
+[data-yan=b] .gy-yazi h2{display:none}
+[data-yan=c] .gy-yazi{background:rgba(20,36,60,.86);border-left:3px solid #f4a261;border-radius:14px;padding:22px 26px;backdrop-filter:blur(6px)}
+[data-yan=c] .gy-yazi h2{font-size:clamp(22px,2.1vw,28px);text-shadow:none}
+[data-yan=c].giris-yan.foto{background:var(--foto) center/cover no-repeat,#1f3a5f!important}
+@media(prefers-reduced-motion:no-preference){.gy-yazi{animation:gyYukari .8s .2s cubic-bezier(.2,.7,.2,1) both}}
+@media(max-width:900px){[data-tema=kurumsal] .gy-yazi h2{font-size:21px;margin:0 0 6px}[data-yan=c] .gy-yazi{padding:14px 16px}}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -1216,7 +1228,7 @@ function girisEkrani(){
   if(!S.authHazir)return '<div class="empty">Açılıyor…</div>';
   const GT=girisTur();
   const sag=(GT!=='ogretmen'&&S.girisMod==='kayit')?kayitFormu(GT):null;
-  return `<div class="giris"><aside class="giris-yan foto" style="--foto:url('${girisFoto()}')"><div class="gy-cam"><h2>Deneme sonuçları, konu analizi ve çalışma planı tek yerde.</h2><div class="gy-etiket">${['Sınav karnesi','Birleştirilmiş karne','Konu analizi','Koçluk planı','Soru takibi','Öğrenme güzergahı','Veli paneli','Yapay zekâ asistanı'].map(x=>`<span>${x}</span>`).join('')}</div><small>Mehmet Burak ARI · Eğitim Koçluğu</small></div></aside><div class="giris-sag" style="position:relative"><button type="button" class="tema-dug giris-tema" data-tema-dug title="Koyu / açık mod"></button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
+  return `<div class="giris"><aside class="giris-yan foto" data-yan="c" style="--foto:url('${girisFoto()}')"><div class="gy-yazi"><h2>Her denemede<br>zirveye bir adım daha.</h2><small>Mehmet Burak ARI · Eğitim Koçluğu</small></div></aside><div class="giris-sag" style="position:relative"><button type="button" class="tema-dug giris-tema" data-tema-dug title="Koyu / açık mod"></button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${Object.keys(GTAD).map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
   <label for="gKad">Kullanıcı adı</label><div class="gk-alan"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><input id="gKad" placeholder="Kullanıcı adınız" ${GT==='ogretmen'?'autocomplete="username" name="username"':'autocomplete="off" name="kad-'+GT+'" data-lpignore="true"'} autocapitalize="none" required></div>
   <label for="gSifre">Şifre</label><div class="gk-alan"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="gSifre" type="password" placeholder="••••••••" ${GT==='ogretmen'?'autocomplete="current-password" name="password"':'autocomplete="new-password" name="sifre-'+GT+'"'} required><button type="button" class="gk-goz" data-goz aria-label="Şifreyi göster"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>

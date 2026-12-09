@@ -5,6 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="surum" content="20261210003046">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1650,6 +1651,13 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 const alintiTusu=e=>e.key==='PrintScreen'||((e.metaKey||e.key==='Meta'||e.key==='OS')&&e.shiftKey)||(e.metaKey&&e.shiftKey&&/^[345s]$/i.test(e.key||''));
 document.addEventListener('keydown',e=>{if(kisitli()&&alintiTusu(e))bulaniklastir(1500)},true);
 document.addEventListener('keyup',e=>{if(!kisitli())return;if(e.key==='PrintScreen'){bulaniklastir(1500);try{navigator.clipboard&&navigator.clipboard.writeText('Koçluk Takip: bu içerik kişiye özeldir.').catch(()=>{})}catch(x){}}},true);
+
+// ---------- Güncelleme: sitenin yeni sürümü yayındaysa sayfa kendini yeniler ----------
+(function(){const benim=()=>document.querySelector('meta[name=surum]')?.content||'';let son=0;
+  async function bak(){if(Date.now()-son<60000)return;son=Date.now();
+    try{const t=await (await fetch(location.pathname+'?s='+Date.now(),{cache:'no-store'})).text();const m=t.match(/<meta name="surum" content="([^"]+)"/);
+      if(m&&m[1]!==benim()){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)return;location.reload()}}catch(x){}}
+  addEventListener('load',()=>setTimeout(bak,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,5*60000)})();
 
 // ---------- Bildirim zili (veriden türetilir; okunanlar tarayıcıda tutulur) ----------
 const tarihMs=t=>t?(msOf(t)||+new Date(String(t)+'T12:00:00')||0):0;

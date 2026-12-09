@@ -1477,7 +1477,7 @@ async function api(yol,veri){if(!AY.sunucu)throw new Error('Sunucu henüz kurulm
   const r=await fetch(AY.sunucu.replace(/\/$/,'')+yol,{method:'POST',headers:{'content-type':'application/json',...(t?{authorization:'Bearer '+t}:{})},body:JSON.stringify(veri)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.hata||('Sunucu hatası '+r.status));return j}
 async function onayla(uid,secim){const k=(S.dKul||[]).find(x=>x.id===uid);if(!k)return;const FV=firebase.firestore.FieldValue,veli=k.rol==='veli';let oid=secim;
-  if(secim==='__yeni'){oid='o'+Date.now().toString(36);await fs.doc('ogrenciler/'+oid).set({ad:veli?k.ogrenciAd:k.ad,sinif:7,sube:veli?'':(k.sinif||''),dersler:['turkce'],olusturma:bugun})}
+  if(secim==='__yeni'){const ayni=S.ogr.find(o=>adNorm(o.ad)===adNorm(veli?k.ogrenciAd:k.ad));if(ayni&&!confirm(`"${ayni.ad}" adında bir öğrenci zaten var. Yine de yeni, boş bir kayıt açılsın mı?`))throw new Error('Vazgeçildi. Listeden var olan öğrenciyi seçin.');oid='o'+Date.now().toString(36);await fs.doc('ogrenciler/'+oid).set({ad:veli?k.ogrenciAd:k.ad,sinif:7,sube:veli?'':(k.sinif||''),dersler:['turkce'],olusturma:bugun})}
   await fs.doc('ogrenciler/'+oid).update(veli?{veliler:FV.arrayUnion(uid),veliKullanicilar:FV.arrayUnion(k.kad),erisenler:FV.arrayUnion(uid)}:{uid,kullanici:k.kad,erisenler:FV.arrayUnion(uid)});
   await fs.doc('kullanicilar/'+uid).update({durum:'onayli',ogrenci:oid,onayTarihi:FV.serverTimestamp()})}
 async function reddet(uid){try{await api('/yonetim',{islem:'sil',uid});await fs.doc('kullanicilar/'+uid).delete()}catch(x){await fs.doc('kullanicilar/'+uid).update({durum:'reddedildi'})}}
@@ -1520,8 +1520,8 @@ function yeniHesapKart(){const Y=S.yeniHesap;
    <label>${veli?'Velinin adı soyadı':'Öğrencinin adı soyadı'}<input id="yhAd" required maxlength="80" placeholder="${veli?'Örn. Ayşe Kaya':'Örn. Ali Yılmaz'}"></label>
    <label>Kullanıcı adı<input id="yhKad" required maxlength="40" placeholder="Örn. ${veli?'ayse.kaya':'ali.yilmaz'}" autocapitalize="none"></label>
    <label>Şifre<input id="yhSifre" required minlength="6" value="${yeniSifre()}"></label>
-   <label>${veli?'Hangi öğrencinin velisi?':'Hangi öğrenci kaydına bağlansın?'}<select id="yhOgr"><option value="__yeni">＋ Yeni öğrenci kaydı oluştur</option>${S.ogr.filter(o=>veli||!o.uid).map(o=>`<option value="${esc(o.id)}">${esc(o.ad)}${o.sube?' · '+esc(o.sube):(o.sinif?' · '+o.sinif+'. sınıf':'')}</option>`).join('')}</select></label>
-   <div class="yh-yeni">${veli?'<label>Öğrencinin adı soyadı<input id="yhOgrAd" maxlength="80"></label>':''}<label>Sınıfı${sinifSec('yhSinif')}</label><label>Şube <span class="small">(isteğe bağlı)</span><input id="yhSube" maxlength="20" placeholder="Örn. 7/A"></label></div>
+   <label>${veli?'Hangi öğrencinin velisi?':'Hangi öğrenci kaydına bağlansın?'}<select id="yhOgr" required><option value="" selected disabled>Seçin…</option>${S.ogr.filter(o=>veli||!o.uid).map(o=>`<option value="${esc(o.id)}">${esc(o.ad)}${o.sube?' · '+esc(o.sube):(o.sinif?' · '+o.sinif+'. sınıf':'')}</option>`).join('')}<option value="__yeni">＋ Sistemde yok, yeni öğrenci kaydı oluştur</option></select></label>
+   <div class="yh-yeni" hidden>${veli?'<label>Öğrencinin adı soyadı<input id="yhOgrAd" maxlength="80"></label>':''}<label>Sınıfı${sinifSec('yhSinif')}</label><label>Şube <span class="small">(isteğe bağlı)</span><input id="yhSube" maxlength="20" placeholder="Örn. 7/A"></label></div>
    <div class="row"><button class="btn-teal" id="yhGonder">Hesabı aç</button><span class="small" id="yhDurum"></span></div>
   </form></section>`}
 async function yeniHesapAc(){const Y=S.yeniHesap,veli=Y.rol==='veli',FV=firebase.firestore.FieldValue;
@@ -1532,6 +1532,8 @@ async function yeniHesapAc(){const Y=S.yeniHesap,veli=Y.rol==='veli',FV=firebase
   if(kad===ogrtKad())return durumYaz('yhDurum','Bu kullanıcı adı alınamaz.');
   if(sifre.length<6)return durumYaz('yhDurum','Şifre en az 6 karakter olmalı.');
   if(sec==='__yeni'&&veli&&ogrAd.length<3)return durumYaz('yhDurum','Öğrencinin adını yazın.');
+  if(!sec)return durumYaz('yhDurum','Hangi öğrenciye bağlanacağını seçin.');
+  if(sec==='__yeni'){const ayni=S.ogr.find(o=>adNorm(o.ad)===adNorm(ogrAd));if(ayni)return durumYaz('yhDurum',`"${ayni.ad}" adında bir öğrenci zaten var. Listeden onu seçin; yeni kayıt açılırsa denemeleri görünmez.`)}
   const dug=$('yhGonder');dug.disabled=true;durumYaz('yhDurum','Hesap açılıyor…');
   let kul=null;
   try{const app=firebase.apps.find(a=>a.name==='kayit')||firebase.initializeApp(AY.firebase,'kayit');
@@ -1548,6 +1550,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-yh-ac],[da
   if(b.hasAttribute('data-yh-ac')){S.yeniHesap={acik:true,rol:S.yeniHesap.rol,not:''};ciz();setTimeout(()=>{const i=$('yhAd');if(i)i.focus()},30);return}
   if(b.hasAttribute('data-yh-kapat')){S.yeniHesap={acik:false,rol:S.yeniHesap.rol,not:''};ciz();return}
   if(b.dataset.yhRol){const ad=$('yhAd')?.value||'',kad=$('yhKad')?.value||'';S.yeniHesap.rol=b.dataset.yhRol;ciz();if($('yhAd')){$('yhAd').value=ad;$('yhKad').value=kad}}});
+document.addEventListener('input',e=>{if(e.target.id!=='yhAd'&&e.target.id!=='yhOgrAd')return;if(S.yeniHesap.rol==='veli'&&e.target.id==='yhAd')return;const s=$('yhOgr');if(!s||s.value&&s.value!=='__yeni')return;const o=S.ogr.find(x=>adNorm(x.ad)===adNorm(e.target.value));if(o&&[...s.options].some(p=>p.value===o.id)){s.value=o.id;const y=document.querySelector('.yh-yeni');if(y)y.hidden=true}});
 document.addEventListener('change',e=>{if(e.target.id==='yhOgr'){const y=document.querySelector('.yh-yeni');if(y)y.hidden=e.target.value!=='__yeni'}});
 document.addEventListener('submit',e=>{if(e.target.id!=='yhForm')return;e.preventDefault();yeniHesapAc()});
 let hesapOnay=null;

@@ -2,9 +2,9 @@ name = "kocluk-api"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
-[vars]
-FIREBASE_API_KEY = "AIzaSyD3f6awezfWIZKcRLPlnAk5m0JxVfPwXnc"
-PROJE = "kocluk-takip-2766f"
-OGRETMEN_EPOSTA = "burak@kocluk-takip.app"
-IZINLI_KOKENLER = "https://kocluktakip.com.tr,https://www.kocluktakip.com.tr"
+
+
+
+
+
 # Gizliler (Cloudflare panelinde "Secret" olarak): SA_JSON, GEMINI_KEY

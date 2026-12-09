@@ -3,16 +3,18 @@
 // Gizli değerler Cloudflare'de "Secret" olarak durur, bu dosyada yoktur:
 //   SA_JSON     : Firebase hizmet hesabı anahtarı (JSON dosyasının tamamı)
 //   GEMINI_KEY  : Google AI Studio API anahtarı
-// Açık değerler (wrangler.toml / Variables):
-//   FIREBASE_API_KEY, PROJE, OGRETMEN_EPOSTA, IZINLI_KOKENLER
+// Açık değerler aşağıdaki VARSAYILAN içinde (Firebase web ayarı zaten herkese açıktır).
 
 const yanit = (veri, durum = 200, koken = '*') => new Response(JSON.stringify(veri), {
   status: durum,
   headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': koken, 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'POST, OPTIONS', 'vary': 'origin' }
 });
 
+const VARSAYILAN = { FIREBASE_API_KEY: 'AIzaSyD3f6awezfWIZKcRLPlnAk5m0JxVfPwXnc', PROJE: 'kocluk-takip-2766f', OGRETMEN_EPOSTA: 'burak@kocluk-takip.app', IZINLI_KOKENLER: 'https://kocluktakip.com.tr,https://www.kocluktakip.com.tr' };
+
 export default {
-  async fetch(istek, env) {
+  async fetch(istek, ortam) {
+    const env = { ...VARSAYILAN, ...ortam };
     const izinli = (env.IZINLI_KOKENLER || 'https://kocluktakip.com.tr').split(',').map(s => s.trim());
     const gelen = istek.headers.get('origin') || '';
     const koken = izinli.includes(gelen) ? gelen : izinli[0];

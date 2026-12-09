@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="tr" data-tema="kurumsal">
+<html lang="tr" data-tema="kurumsal" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Koçluk Takip Defteri</title>
@@ -374,20 +375,6 @@ body.ogr-mod nav.tabs .brand small{visibility:hidden}
 [data-tema=kurumsal] .giris-yan h2 span{display:inline-block}
 [data-tema=kurumsal] .giris-yan h2 .vurgu{background:linear-gradient(90deg,#9cc3f2,#7ee0d3);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gy-sahne{position:relative;height:230px;max-width:460px}
-.gy-kart{position:absolute;background:rgba(255,255,255,.97);color:#18212f;border-radius:12px;box-shadow:0 18px 40px rgba(4,12,28,.35);padding:14px 16px;font-size:13px}
-.gy-kart small{color:#667085;font-size:12px}
-.gy-kart.k1{left:0;top:0;width:260px}
-.gk-ust{display:flex;justify-content:space-between;align-items:center}.gk-ust b{font-size:13px;color:#1f3a5f}
-.gk-art{font-size:11.5px;font-weight:700;color:#1e7a4f;background:#e3f4ea;border-radius:4px;padding:1px 6px}
-.gk-net{margin:6px 0 8px}.gk-net .sayac{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.gk-bar{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#475467}
-.gk-bar i{height:7px;border-radius:4px;background:#eef0f3;overflow:hidden}.gk-bar i b{display:block;height:100%;width:var(--w);background:#1f3a5f;border-radius:4px}
-.gy-kart.k2{left:200px;top:150px;display:flex;gap:10px;align-items:center;width:250px}
-.gy-kart.k2 b{display:block;font-size:13px}
-.gk-ik{flex:none;width:28px;height:28px;border-radius:50%;background:#e3f4ea;color:#1e7a4f;display:grid;place-items:center;font-weight:800}
-.gy-kart.k3{left:300px;top:20px;width:150px;padding:10px 12px}
-.gy-kart.k3 svg{width:100%;height:auto;display:block}.gy-kart.k3 polyline{fill:none;stroke:#22a39a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:0}
-@media(max-width:1100px){.gy-kart.k3{display:none}.gy-kart.k2{left:120px}}
 @media(max-width:900px){.gy-sahne,.gy-rozet,.gy-isik{display:none!important}[data-tema=kurumsal] .gy-orta{gap:0}}
 @media(prefers-reduced-motion:no-preference){
  @keyframes gyYukari{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -405,10 +392,6 @@ body.ogr-mod nav.tabs .brand small{visibility:hidden}
  [data-tema=kurumsal] .giris-yan h2 .vurgu{background-size:200% 100%;background-image:linear-gradient(90deg,#9cc3f2,#7ee0d3,#9cc3f2);animation:gyYukari .7s .44s cubic-bezier(.2,.7,.2,1) both,gyParla 4s 1.2s linear infinite}
  [data-tema=kurumsal] .giris-yan li{animation:gyYukari .5s ease both}
  [data-tema=kurumsal] .giris-yan li:nth-child(1){animation-delay:.75s}[data-tema=kurumsal] .giris-yan li:nth-child(2){animation-delay:.87s}[data-tema=kurumsal] .giris-yan li:nth-child(3){animation-delay:.99s}
- .gy-kart{animation:gyYukari .7s cubic-bezier(.2,.7,.2,1) both,gyYuz 6s ease-in-out infinite}
- .gy-kart.k1{animation-delay:.9s,1.6s}.gy-kart.k3{animation-delay:1.15s,2.4s}.gy-kart.k2{animation-delay:1.4s,3.1s}
- .gk-bar i b{animation:gyBuyu 1s calc(1.3s + var(--d,0s)) cubic-bezier(.2,.7,.2,1) both}
- .gy-kart.k3 polyline{animation:gyCiz 1.4s 1.5s ease both}
  .gy-isik.i1{animation:gyIsik 14s ease-in-out infinite}.gy-isik.i2{animation:gyIsik 18s ease-in-out infinite reverse}
  [data-tema=kurumsal] .giris-sag .giris-kutu{animation:gySag .7s .3s cubic-bezier(.2,.7,.2,1) both}
  .g-sekme button{transition:background .2s,color .2s,box-shadow .2s}
@@ -501,6 +484,20 @@ body.sohbet-var #sohbet{display:block}
 #sohbetForm input{flex:1;min-height:42px}#sohbetForm button{min-height:42px;width:46px;padding:0;background:var(--acc,#1d4ed8);color:var(--acc-ink,#fff);border:0}
 @media(max-width:600px){#sohbetAc span{display:none}#sohbetAc{padding:12px;bottom:16px;right:16px}#sohbetPanel{right:8px;bottom:8px;height:calc(100vh - 16px)}}
 @media print{#sohbet{display:none!important}}
+/* ===== Giriş ekranı: özellik kutuları ===== */
+.gy-sahne{height:auto!important;max-width:460px}
+.gy-c{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gy-c svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gy-c>div{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:12px;padding:14px;display:grid;gap:3px;color:#cfe0f5}
+.gy-c b{color:#fff;font-size:14.5px;margin-top:6px}.gy-c small{color:#a9b8cc;font-size:12.5px}
+@media(prefers-reduced-motion:no-preference){
+ .gy-c>div{animation:gyYukari .5s ease both}.gy-c>div:nth-child(1){animation-delay:.8s}.gy-c>div:nth-child(2){animation-delay:.95s}.gy-c>div:nth-child(3){animation-delay:1.1s}.gy-c>div:nth-child(4){animation-delay:1.25s}
+}
+/* koyu/açık mod düğmesi */
+.tema-dug{width:40px;padding:0!important;display:grid;place-items:center;font-size:17px}
+.tema-dug::before{content:"☾"}
+:root[data-theme=dark] .tema-dug::before{content:"☀"}
+.giris-tema{position:absolute;top:18px;right:18px;z-index:2}
 /* giriş türü sekmeleri */
 .g-sekme{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:8px;background:light-dark(#f2f4f7,#1a212c);border:1px solid var(--line);margin:14px 0 4px}
 .g-sekme button{min-height:36px;padding:4px 6px;border:0;border-radius:6px;background:transparent;color:var(--mute);font-size:14px;font-weight:600}
@@ -521,6 +518,7 @@ body.sohbet-var #sohbet{display:block}
       <label class="small" for="ogrSec">Öğrenci</label>
       <select id="ogrSec" aria-label="Öğrenci seç"></select>
       <button id="yeniOgr" class="btn-teal">+ Yeni öğrenci</button>
+      <button id="temaDug" class="tema-dug" title="Koyu / açık mod"></button>
       <button id="cikis" title="Çıkış yap">Çıkış</button>
     </div>
   </div>
@@ -1031,6 +1029,7 @@ document.addEventListener('input',e=>{if(e.target.id==='ara'){const q=e.target.v
 document.addEventListener('submit',e=>{if(e.target.id!=='ogrForm')return;e.preventDefault();const ad=$('fAd').value.trim();if(!ad)return;
   const id='o'+Date.now().toString(36);yaz(db=>db.doc('ogrenciler/'+id).set({ad,sinif:+$('fSinif').value||7,hedef:$('fHedef').value.trim(),dersler:['turkce'],olusturma:bugun})).then(()=>{if(S.hata)return;ogrAc(id);if(!S.dOgr.some(x=>x.id===id))S.dOgr=[...S.dOgr,{id,ad,sinif:+$('fSinif').value||7,dersler:['turkce']}];if(location.hash==='#ozet')ciz();else location.hash='#ozet';scrollTo({top:0})})});
 let silBekle=null;
+document.addEventListener('click',e=>{const b=e.target.closest('#temaDug,[data-tema-dug]');if(!b)return;const r=document.documentElement,y=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=y;try{localStorage.setItem('kocluk_tema',y)}catch(x){}});
 document.addEventListener('click',async e=>{
   const a=e.target.closest('a[data-git]');if(a){ogrAc(a.dataset.git);if(location.hash==='#ozet')ciz()}
   const b=e.target.closest('button');if(!b)return;const o=ogrenci();
@@ -1081,9 +1080,9 @@ function girisEkrani(){
   const GT=girisTur();
   const sag=(GT!=='ogretmen'&&S.girisMod==='kayit')?kayitFormu(GT):null;
   return `<div class="giris"><aside class="giris-yan"><span class="gy-isik i1"></span><span class="gy-isik i2"></span><div class="gy-marka"><i>K</i>Koçluk Takip</div><div class="gy-orta"><div><span class="gy-rozet">LGS yolunda adım adım</span><h2><span>Deneme sonuçları,</span> <span>konu analizi ve</span> <span class="vurgu">çalışma planı</span> <span>tek yerde.</span></h2><ul><li>Her denemenin ders ve konu bazında karnesi</li><li>Güçlü yönler, eksikler ve ilerleme grafiği</li><li>Haftalık koçluk planı ve veli raporu</li></ul></div>
-  <div class="gy-sahne" aria-hidden="true"><div class="gy-kart k1"><div class="gk-ust"><b>Sınav Karnesi</b><span class="gk-art">▲ +6 net</span></div><div class="gk-net"><span class="sayac" data-hedef="41.33">0</span><small> toplam net</small></div><div class="gk-bar"><span>Türkçe</span><i><b style="--w:85%"></b></i></div><div class="gk-bar"><span>Matematik</span><i><b style="--w:60%;--d:.15s"></b></i></div><div class="gk-bar"><span>Fen</span><i><b style="--w:75%;--d:.3s"></b></i></div></div>
-  <div class="gy-kart k2"><span class="gk-ik">✓</span><div><b>Çalışma paketi hazır</b><small>Fiilimsiler · 6 test + deneme</small></div></div>
-  <div class="gy-kart k3"><svg viewBox="0 0 120 44"><polyline points="4,36 30,30 56,24 82,16 116,6"/></svg><small>İlerleme</small></div></div></div><div class="gy-alt">Mehmet Burak ARI · Eğitim Koçluğu</div></aside><div class="giris-sag">${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="giris-logo">K</div><h1>${GTAD[GT]} girişi</h1><p class="small" style="margin-top:-4px">${GTACIK[GT]}</p>
+  <div class="gy-sahne" aria-hidden="true">
+   <div class="gy-c"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><b>Sınav karnesi</b><small>Her deneme ayrıntılı</small></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Konu analizi</b><small>Güçlü ve eksik konular</small></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg><b>Haftalık plan</b><small>Hedef ve takip</small></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg><b>Veli bilgisi</b><small>Gelişim tek bakışta</small></div></div>
+  </div><div class="gy-alt">Mehmet Burak ARI · Eğitim Koçluğu</div></aside><div class="giris-sag" style="position:relative"><button type="button" class="tema-dug giris-tema" data-tema-dug title="Koyu / açık mod"></button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="giris-logo">K</div><h1>${GTAD[GT]} girişi</h1><p class="small" style="margin-top:-4px">${GTACIK[GT]}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${Object.keys(GTAD).map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
   <label for="gKad">Kullanıcı adı</label><input id="gKad" ${GT==='ogretmen'?'autocomplete="username" name="username"':'autocomplete="off" name="kad-'+GT+'" data-lpignore="true"'} autocapitalize="none" required>
   <label for="gSifre">Şifre</label><input id="gSifre" type="password" ${GT==='ogretmen'?'autocomplete="current-password" name="password"':'autocomplete="new-password" name="sifre-'+GT+'"'} required>

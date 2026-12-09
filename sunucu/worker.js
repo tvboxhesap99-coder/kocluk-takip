@@ -150,16 +150,21 @@ Kurallar:
       : `Bir öğrenciyle konuşuyorsun ("sen" dili). Kendi verileri aşağıda. Neye çalışması gerektiğini, eksik konularını, ilerlemesini bu verilere dayanarak anlat; küçük, uygulanabilir hedefler öner.\n\nVERİLER:\n${baglam}`;
 
   const istekGovde = JSON.stringify({ systemInstruction: { parts: [{ text: ortak + '\n\n' + rolMetni }] }, contents: mesajlar, generationConfig: { temperature: 0.6, maxOutputTokens: 700 } });
-  let j = null, sonHata = '';
-  for (const m of await modelListesi(env)) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: istekGovde });
-    const g2 = await r.json().catch(() => ({}));
+  let j = null, sonHata = '';const denenen = [];const bas = Date.now();
+  for (const m of (await modelListesi(env)).slice(0, 4)) {
+    if (Date.now() - bas > 22000) break;
+    const t0 = Date.now(), ac = new AbortController(), zam = setTimeout(() => ac.abort(), 12000);
+    let r, g2 = {};
+    try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: istekGovde, signal: ac.signal }); g2 = await r.json().catch(() => ({})); }
+    catch (e) { r = { ok: false, status: 504 }; g2 = { error: { message: 'zaman aşımı' } }; }
+    finally { clearTimeout(zam); }
+    denenen.push(`${m}:${r.status}:${Date.now() - t0}ms`); console.log('gemini', denenen[denenen.length - 1]);
     if (r.ok) { j = g2; break; }
     sonHata = (g2.error && g2.error.message) || ('durum ' + r.status);
     if (r.status === 404) modeller = null;           // liste eskidiyse yenile
-    if (![404, 429, 500, 503].includes(r.status)) break; // anahtar hatası gibi durumlarda boşuna deneme
+    if (![404, 429, 500, 503, 504].includes(r.status)) break; // anahtar hatası gibi durumlarda boşuna deneme
   }
-  if (!j) return { cevap: 'Yapay zekâ şu an çok yoğun. Birkaç dakika sonra tekrar dener misin?', hata: sonHata };
+  if (!j) return { cevap: 'Yapay zekâ şu an çok yoğun. Birkaç dakika sonra tekrar dener misin?', hata: sonHata, denenen };
   const metin = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).map(p => p.text || '').join('').trim();
   return { cevap: metin || 'Buna şu an cevap veremedim. Soruyu biraz farklı sorar mısın?' };
 }

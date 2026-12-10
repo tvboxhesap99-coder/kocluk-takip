@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210003046">
+<meta name="surum" content="20261210041759">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -681,8 +681,6 @@ body.ogr-mod #sayfa{-webkit-user-select:none;user-select:none;-webkit-touch-call
 body.ogr-mod #sayfa input,body.ogr-mod #sayfa textarea,body.ogr-mod #sohbet{-webkit-user-select:text;user-select:text}
 body.ogr-mod img,body.ogr-mod svg{-webkit-user-drag:none;pointer-events:auto}
 @media print{body.ogr-mod>*{display:none!important}body.ogr-mod::before{content:"Bu sayfa yazdırılamaz.";display:block;padding:40px;font:600 18px system-ui;color:#333}}
-#filigran{position:fixed;inset:0;z-index:40;pointer-events:none;background-repeat:repeat;opacity:1}
-#filigran[hidden]{display:none}
 body.bulanik #sayfa,body.bulanik nav.tabs{filter:blur(22px);transition:none}
 body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;place-items:center;z-index:41;font:700 22px system-ui;color:#fff;background:rgba(13,27,46,.55)}
 @media(max-width:700px){[data-tema] body.cok-cocuk header.band>.wrap>.row{flex-wrap:wrap}[data-tema] body.cok-cocuk header.band>.wrap>.row>div:first-child{flex:1 1 100%;min-width:0}[data-tema] body.cok-cocuk header.band>.wrap>.row>.row{flex:1 1 100%;justify-content:flex-start}body.veli-mod.cok-cocuk #ogrSec{flex:1;min-width:0}}
@@ -1283,7 +1281,7 @@ function canlandir(kok){
 addEventListener('beforeprint',()=>{for(const k of SAYANLAR)k.tn.nodeValue=k.son;SAYANLAR.clear();for(const el of document.querySelectorAll('.ciz,.bekle'))el.classList.remove('ciz','bekle')});
 function ciz(){
   cizBaslik();try{istekPanelCiz();sohbetGorunum();zilCiz()}catch(x){}
-  document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');document.body.classList.toggle('cok-cocuk',S.rol==='veli'&&S.ogr.length>1);filigranCiz();
+  document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');document.body.classList.toggle('cok-cocuk',S.rol==='veli'&&S.ogr.length>1);
   if(!S.kullanici){const ilk=!S.girisCizildi;$('sayfa').innerHTML=girisEkrani();const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
   let h=(location.hash||'#ozet').slice(1);if(salt()&&!(S.rol==='veli'?VELI_SEKME:OGR_SEKME).includes(h))h='ozet';
   const izinli=salt()?(S.rol==='veli'?VELI_SEKME:OGR_SEKME):null;
@@ -1631,18 +1629,7 @@ const yazilabilir=t=>t&&t.closest&&t.closest('input,textarea,#sohbet');
 ['contextmenu','copy','cut','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(kisitli()&&!yazilabilir(e.target))e.preventDefault()},true));
 document.addEventListener('keydown',e=>{if(!kisitli())return;const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='p'||k==='s')){e.preventDefault();e.stopPropagation()}},true);
 
-// öğrenci ve veli: kişiye özel filigran ve bilgisayarda ekran alıntısı sırasında bulanıklaştırma
-function filigranCiz(){let f=document.getElementById('filigran');const ac=salt()&&S.kullanici;
-  if(!ac){if(f)f.hidden=true;return}
-  if(!f){f=document.createElement('div');f.id='filigran';f.setAttribute('aria-hidden','true');document.body.appendChild(f)}
-  const k=S.benimKul||{},kad=k.kad||(S.kullanici.email||'').split('@')[0],ad=k.ad||(ogrenci()&&ogrenci().ad)||'';
-  const t=new Date(),tarih=String(t.getDate()).padStart(2,'0')+'.'+String(t.getMonth()+1).padStart(2,'0')+'.'+t.getFullYear();
-  const metin=`${ad} · @${kad} · ${tarih}`,koyu=document.documentElement.dataset.theme==='dark',renk=koyu?'rgba(255,255,255,0.13)':'rgba(20,35,60,0.13)';
-  const anahtar=metin+renk;if(f.dataset.k===anahtar){f.hidden=false;return}f.dataset.k=anahtar;
-  const kac=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230"><g transform="rotate(-24 210 115)" fill="${renk}" font-family="system-ui,Segoe UI,Arial" font-weight="700"><text x="210" y="108" font-size="19" text-anchor="middle">${kac(metin)}</text><text x="210" y="134" font-size="13" text-anchor="middle">Koçluk Takip · kişiye özel</text></g></svg>`;
-  f.style.backgroundImage=`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;f.hidden=false}
-document.addEventListener('click',e=>{if(e.target.closest('[data-tema-dug],#temaDug'))setTimeout(filigranCiz,50)});
+// öğrenci ve veli: bilgisayarda ekran alıntısı sırasında bulanıklaştırma
 let bulZam=null;
 function bulaniklastir(sure){if(!kisitli())return;document.body.classList.add('bulanik');clearTimeout(bulZam);if(sure)bulZam=setTimeout(()=>{if(document.hasFocus()&&document.visibilityState==='visible')document.body.classList.remove('bulanik')},sure)}
 addEventListener('blur',()=>bulaniklastir(0));

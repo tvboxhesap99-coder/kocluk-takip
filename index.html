@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210215744">
+<meta name="surum" content="20261210220543">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1537,18 +1537,25 @@ function n80Svg(k,boyut){const b=boyut||150;
 }
 // tam ekran havai fişek + konfeti
 function havaiFisek(sure,kap){const c=document.createElement('canvas');c.className='n80-tuval';(kap||document.body).insertBefore(c,(kap||document.body).firstChild);const x=c.getContext('2d');let W,H;const oran=Math.min(devicePixelRatio||1,1)*.8;const boyut=()=>{W=c.width=innerWidth*oran;H=c.height=innerHeight*oran};boyut();addEventListener('resize',boyut);
-  const R=['#ffd23f','#ff6b6b','#5eead4','#1b9f8e','#f4a261','#a78bfa','#ffffff'],P=[],K=[];const d=oran;
-  for(let i=0;i<70;i++)K.push({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*2*d,vy:(2+Math.random()*3)*d,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:(6+Math.random()*6)*d,h:(10+Math.random()*8)*d,c:R[i%R.length]});
-  const patlat=()=>{const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),renk=R[Math.floor(Math.random()*6)],n=80;for(let i=0;i<n;i++){const a=i/n*6.283,h=(2.5+Math.random()*6)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}};
-  const fuzeler=[];const firlat=()=>fuzeler.push({x:W*(.15+Math.random()*.7),y:H,vy:-(9+Math.random()*4)*d,hedef:H*(.15+Math.random()*.35)});
-  const bas=performance.now();let son=0,dur=false;
-  (function kare(t){if(dur){removeEventListener('resize',boyut);c.remove();return}const gec=t-bas;x.clearRect(0,0,W,H);
-    if(gec<sure-1200&&t-son>260){son=t;firlat();patlat();if(Math.random()<.4)firlat()}
-    for(const f of fuzeler){f.y+=f.vy;x.fillStyle='#fff6c2';x.beginPath();x.arc(f.x,f.y,3.2*d,0,6.3);x.fill();x.globalAlpha=.35;x.fillRect(f.x-1.2*d,f.y,2.4*d,26*d);x.globalAlpha=1;if(f.y<=f.hedef){f.bitti=1;const cx=f.x,cy=f.y,renk=R[Math.floor(Math.random()*6)];for(let i=0;i<90;i++){const a=i/90*6.283+Math.random()*.05,h=(2.5+Math.random()*6)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}}}
-    for(let i=fuzeler.length-1;i>=0;i--)if(fuzeler[i].bitti)fuzeler.splice(i,1);
-    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.06*d;p.o-=.009;x.globalAlpha=Math.max(0,p.o);x.fillStyle=p.c;x.fillRect(p.x-1.6*d,p.y-1.6*d,3.2*d,3.2*d)}
-    for(let i=P.length-1;i>=0;i--)if(P[i].o<=0)P.splice(i,1);
-    x.globalAlpha=1;for(const k of K){k.x+=k.vx;k.y+=k.vy;k.r+=k.vr;if(k.y>H&&gec<sure-1500){k.y=-20;k.x=Math.random()*W}const kw=k.w*Math.abs(Math.cos(k.r));x.fillStyle=k.c;x.fillRect(k.x-kw/2,k.y-k.h/2,kw+1,k.h)}
+  const R=['#ffd23f','#ff6b6b','#5eead4','#1b9f8e','#f4a261','#a78bfa','#ffffff'],P=[],K=[],F=[];const d=oran;
+  for(let i=0;i<70;i++)K.push({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*1.6*d,vy:(2.2+Math.random()*2.6)*d,r:Math.random()*6.28,vr:(Math.random()-.5)*.25,w:(6+Math.random()*6)*d,h:(10+Math.random()*7)*d,c:R[i%R.length]});
+  const patla=(cx,cy)=>{const renk=R[Math.floor(Math.random()*6)],ikinci=R[Math.floor(Math.random()*6)],n=90+Math.floor(Math.random()*40);
+    for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.08,h=(3+Math.random()*5.5)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,s:(2.2+Math.random()*1.8)*d,c:Math.random()<.25?ikinci:renk,dus:.010+Math.random()*.010})}};
+  const firlat=()=>F.push({x:W*(.12+Math.random()*.76),y:H,vy:-(10+Math.random()*4)*d,hedef:H*(.12+Math.random()*.35)});
+  const bas=performance.now();let son=0,onceki=bas,dur=false;
+  (function kare(t){if(dur){removeEventListener('resize',boyut);c.remove();return}
+    const gec=t-bas,dt=Math.min(3,Math.max(.05,(t-onceki)/16.7));onceki=t;x.clearRect(0,0,W,H);
+    if(gec<sure-1400&&t-son>260){son=t;firlat();if(Math.random()<.6)patla(W*(.15+Math.random()*.7),H*(.12+Math.random()*.35))}
+    // roketler: yükselirken iz bırakır
+    for(let i=F.length-1;i>=0;i--){const f=F[i];f.y+=f.vy*dt;x.globalAlpha=1;x.strokeStyle='#fff6c2';x.lineWidth=2.2*d;x.beginPath();x.moveTo(f.x,f.y);x.lineTo(f.x,f.y+18*d);x.stroke();if(f.y<=f.hedef){patla(f.x,f.y);F.splice(i,1)}}
+    // kıvılcımlar: hareket çizgisiyle çizilir, yerçekimiyle düşer, sönerek kaybolur
+    x.lineCap='round';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];const ex=p.x,ey=p.y;p.vx*=Math.pow(.955,dt);p.vy=p.vy*Math.pow(.955,dt)+.11*d*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.o-=p.dus*dt;
+      if(p.o<=0){P.splice(i,1);continue}
+      if(p.o<.35&&Math.random()<.3)continue;
+      x.globalAlpha=p.o;x.strokeStyle=p.c;x.lineWidth=p.s*(.5+p.o*.6);x.beginPath();x.moveTo(ex-(p.x-ex)*1.5,ey-(p.y-ey)*1.5);x.lineTo(p.x,p.y);x.stroke()}
+    x.globalAlpha=1;
+    for(const k of K){k.x+=k.vx*dt;k.y+=k.vy*dt;k.r+=k.vr*dt;if(k.y>H&&gec<sure-1500){k.y=-20;k.x=Math.random()*W}const kw=k.w*Math.abs(Math.cos(k.r));x.fillStyle=k.c;x.fillRect(k.x-kw/2,k.y-k.h/2,kw+1,k.h)}
     if(gec<sure)requestAnimationFrame(kare);else{removeEventListener('resize',boyut);c.remove()}})(bas);
   return()=>{dur=true};
 }

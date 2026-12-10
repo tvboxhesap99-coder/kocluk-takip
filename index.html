@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210224541">
+<meta name="surum" content="20261211004824">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,7 +158,7 @@ tr.ks td:first-child{padding-left:26px;color:light-dark(#3b4a63,#c3cde0);font-si
 .ok-ic.d{background:#dff3d4;color:#2e7d16}.ok-ic.y{background:#fde1df;color:#c62828}.ok-ic.b{background:#e8edf3;color:#64748b}
 body.pdfmod .karne .noprint{display:none!important}body.pdfmod .karne .card,body.pdfmod .karne .kpi{box-shadow:none!important}body.pdfmod .karne{background:#fff;padding:6px}
 /* WhatsApp düğmesi */
-#waBtn{position:fixed;right:22px;bottom:22px;z-index:9;display:flex;align-items:center;gap:10px;text-decoration:none}
+#waBtn{position:fixed;right:22px;bottom:22px;z-index:9;display:flex;align-items:center;gap:10px;text-decoration:none}#waBtn[hidden]{display:none}
 #waBtn b{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(15,27,51,.12)}
 #waBtn i{width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(37,211,102,.4)}
 #waBtn i svg{width:28px;height:28px;fill:#fff}
@@ -906,7 +906,7 @@ body.coz-acik{overflow:hidden}
 .cz-soru{position:relative;min-height:240px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:17px;line-height:1.6;user-select:none;-webkit-user-select:none}
 .cz-soru img{display:block;max-width:100%;margin:6px auto;border-radius:6px;pointer-events:none}
 .cz-sno{font-weight:800;color:var(--mute);font-size:14px;margin-bottom:6px}
-.cz-metin{white-space:normal}
+.cz-metin{white-space:normal}.cz-meb{display:grid;gap:10px;justify-items:start;padding:6px 0}.cz-meb p{margin:0}.cz-meb a.btn-teal{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;text-decoration:none;position:relative;z-index:2}
 #czTuval{position:absolute;inset:0;pointer-events:none;border-radius:12px;touch-action:auto}
 #czTuval.aktif{pointer-events:auto;touch-action:none;cursor:crosshair}
 .cz-siklar{display:grid;gap:8px}
@@ -2176,6 +2176,7 @@ function etutSayfa(o){
     return `<section class="card"><h2 style="margin-top:0">${S.rol==='veli'?'Kazanım çalışmaları':'Çalışmalarım'}</h2>
       <p class="small">${S.rol==='veli'?'Koç, eksik kalan kazanımlar için çalışma hazırlar. Öğrenci önce bu konuda daha önce çıkmış soruları, sonra kolay, orta ve zor testleri süreli olarak çözer. Sonuçları burada görebilirsiniz.':'Eksik kalan konuların için hazırlanan çalışmalar. Önce çıkmış soruları çöz, sonra kolay, orta ve zor testlere geç. Testler sürelidir; süre bitince test kendiliğinden kapanır.'}</p>
       ${L.filter(x=>x.durum==='onayli').length?`<div class="et-liste">${L.filter(x=>x.durum==='onayli').map(kart).join('')}</div>`:'<p class="small">Şu an atanmış bir çalışma yok.</p>'}</section>`}
+  mebBankYukle();
   if(S.etDuz){const et=(S.dEtut||[]).find(x=>x.id===S.etDuz);if(et&&et.durum!=='onayli')return etDuzenle(o,et);S.etDuz=null}
   const ist=konuIstat(o).filter(k=>k.basari<.7).sort((a,b)=>a.basari-b.basari).slice(0,14);
   const aktif=new Set(L.map(x=>x.ders+'|'+etNorm(x.konu)));
@@ -2199,12 +2200,12 @@ function etDuzenle(o,et){
     <textarea data-korun data-etq="${sev}|${i}|metin" rows="${Math.min(10,Math.max(2,Math.ceil(String(q.metin||'').length/80)+String(q.metin||'').split('\n').length-1))}">${esc(q.metin||'')}</textarea>
     <div class="et-siklar">${[0,1,2,3].map(j=>`<label class="et-sik ${q.dogru===ET_HARF[j]?'dogru':''}"><input type="radio" name="d_${sev}_${i}" data-etq-dogru="${sev}|${i}|${ET_HARF[j]}"${q.dogru===ET_HARF[j]?' checked':''}><b>${ET_HARF[j]})</b><input data-korun data-etq="${sev}|${i}|sik${j}" value="${esc((q.siklar||[])[j]||'')}"></label>`).join('')}</div>
     <label class="small">Çözüm<textarea data-korun data-etq="${sev}|${i}|cozum" rows="2">${esc(q.cozum||'')}</textarea></label>${q.kaynak?`<span class="small">Kaynak: ${esc(q.kaynak)}</span>`:''}</div>`;
-  const banka=(S.dBank||[]).filter(b=>b.ders===et.ders);const sec=new Set(t.cikmis.map(q=>q.bid));
+  const banka=tumBanka().filter(b=>b.ders===et.ders);const sec=new Set(t.cikmis.map(q=>q.bid));
   const ilgili=banka.map(b=>({b,p:etBenzer(b.konu+' '+(b.kazanim||''),et.konu)})).sort((x,y)=>y.p-x.p);
   return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px"><div><span class="small">${esc(o.ad)} · ${esc(dersAdi(et.ders))}</span><h2 style="margin:2px 0 0">${esc(et.konu)}</h2></div><button type="button" class="baglanti" data-et-kapat>← Çalışmalara dön</button></div>
     <p class="small">Soruları oku; yanlış ya da uygunsuz olanı düzelt veya çıkar. "⚠" işaretli sorularda yapay zekânın ikinci kontrolü farklı bir cevap buldu, bunlara özellikle bak. Onayladığında çalışma öğrenciye açılır.</p></section>
     <section class="card"><h2 style="margin-top:0">Çıkmış sorular <span class="small">(${t.cikmis.length} soru seçili)</span></h2>
-      ${banka.length?`<div class="et-banka">${ilgili.slice(0,40).map(({b,p})=>`<label class="et-bs ${p>=.34?'yakin':''}"><input type="checkbox" data-et-bsec="${esc(b.id)}"${sec.has(b.id)?' checked':''}><span><b>${esc(b.konu)}</b><span class="small"> · ${esc(b.kaynak||'')} · ${b.sinif||''}. sınıf</span>${b.metin?`<span class="small et-bkisa">${esc(String(b.metin).slice(0,110))}</span>`:''}</span>${b.gorsel?`<img src="${esc(b.gorsel)}" alt="">`:''}</label>`).join('')}</div>`
+      ${banka.length?`<div class="et-banka">${ilgili.slice(0,40).map(({b,p})=>`<label class="et-bs ${p>=.34?'yakin':''}"><input type="checkbox" data-et-bsec="${esc(b.id)}"${sec.has(b.id)?' checked':''}><span><b>${esc(b.konu)}</b><span class="small"> · ${esc(b.kaynak||'')} · ${b.sinif||''}. sınıf</span>${b.kazanim?`<span class="small et-bkisa">${esc(b.kazanim)}</span>`:''}${b.metin?`<span class="small et-bkisa">${esc(String(b.metin).slice(0,110))}</span>`:''}${b.pdf?`<a class="small" href="${mebLink(b)}" target="_blank" rel="noopener">Soruyu MEB kitapçığında gör ↗</a>`:''}</span>${b.gorsel?`<img src="${esc(b.gorsel)}" alt="">`:''}</label>`).join('')}</div>`
       :`<p class="small">Soru bankasında bu derse ait çıkmış soru henüz yok. <a href="#banka">Soru bankasına</a> ekleyebilirsin; çıkmış soru olmadan da çalışma kolay testle başlar.</p>`}</section>
     ${['kolay','orta','zor'].map(sev=>{const L=t.taslak[sev]||[];return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">${ET_SEV.find(x=>x[0]===sev)[1]} <span class="small">(${L.length} soru)</span></h2>
       <span class="row" style="gap:8px"><label class="small">Süre <input type="number" min="3" max="60" data-korun data-et-sure="${sev}" value="${t.sure[sev]}" style="width:72px"> dk</label><button type="button" data-et-yenile="${sev}">Yeniden üret</button></span></div>
@@ -2216,7 +2217,7 @@ async function etUret(et,sev,o){const tk=await auth.currentUser.getIdToken();
   const r=await fetch((AY.sunucu||'').replace(/\/$/,'')+'/test-uret',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tk},body:JSON.stringify({ders:et.ders,konu:et.konu,sinif:o.sinif||7,seviye:sev,adet:10})});
   const j=await r.json().catch(()=>({}));if(!r.ok||!j.sorular)throw new Error(j.hata||('Sunucu hatası '+r.status));return j.sorular}
 async function etOlustur(o,ders,konu){const id='e'+Date.now().toString(36);
-  const banka=(S.dBank||[]).filter(b=>b.ders===ders).map(b=>({b,p:etBenzer(b.konu+' '+(b.kazanim||''),konu)})).filter(x=>x.p>=.5).sort((x,y)=>y.p-x.p).slice(0,8).map(x=>etBankaKopya(x.b));
+  const banka=tumBanka().filter(b=>b.ders===ders).map(b=>({b,p:etBenzer(b.konu+' '+(b.kazanim||''),konu)})).filter(x=>x.p>=.5).sort((x,y)=>y.p-x.p).slice(0,8).map(x=>etBankaKopya(x.b));
   await fs.doc('etutler/'+id).set({ogrenci:o.id,ders,konu,sinif:o.sinif||7,durum:'hazirlaniyor',olusturma:firebase.firestore.FieldValue.serverTimestamp(),cikmis:banka,taslak:{},sure:ET_SURE,ilerleme:{}});
   S.etDuz=id;S.etTaslak=null;ciz();
   const et={id,ders,konu};S.etUretiyor={kolay:1,orta:1,zor:1};
@@ -2224,14 +2225,19 @@ async function etOlustur(o,ders,konu){const id='e'+Date.now().toString(36);
   S.etUretiyor=null;S.etTaslak=null;
   await fs.doc('etutler/'+id).update({durum:'taslak'});
   const hata=sonuc.filter(x=>x.status==='rejected');if(hata.length)alert('Bazı testler hazırlanamadı: '+hata[0].reason.message+'\nTaslakta "Yeniden üret" ile tekrar deneyebilirsin.');}
-const etBankaKopya=b=>({bid:b.id,kaynak:b.kaynak||'',metin:b.metin||'',gorsel:b.gorsel||'',siklar:b.siklar||['','','',''],dogru:b.dogru,cozum:b.cozum||''});
+const etBankaKopya=b=>({bid:b.id,kaynak:b.kaynak||'',metin:b.metin||'',gorsel:b.gorsel||'',siklar:b.siklar||['','','',''],dogru:b.dogru,cozum:b.cozum||'',...(b.pdf?{pdf:b.pdf,sayfa:b.sayfa,no:b.no}:{})});
+// MEB çıkmış soruları: sitede kopyası tutulmaz; soru MEB'in kendi kitapçığında (sayfa ve soru numarasıyla) açılır
+S.mebBank=[];let mebYuklendi=false;
+function mebBankYukle(){if(mebYuklendi||S.rol!=='ogretmen')return;mebYuklendi=true;fetch('banka-meb.json?v='+(document.querySelector('meta[name=surum]')||{}).content).then(r=>r.json()).then(L=>{S.mebBank=L;ciz()}).catch(()=>{mebYuklendi=false})}
+const tumBanka=()=>[...(S.dBank||[]),...(S.mebBank||[])];
+const mebLink=q=>q.pdf?`${esc(q.pdf)}#page=${+q.sayfa||1}`:'';
 
 document.addEventListener('input',e=>{const t=S.etTaslak;if(!t)return;const x=e.target;
   if(x.dataset.etq){const [sev,i,alan]=x.dataset.etq.split('|'),q=(t.taslak[sev]||[])[+i];if(!q)return;if(alan.startsWith('sik')){(q.siklar=q.siklar||['','','',''])[+alan.slice(3)]=x.value}else q[alan]=x.value;t.degisti=true}
   if(x.dataset.etSure){t.sure[x.dataset.etSure]=Math.min(60,Math.max(3,+x.value||ET_SURE[x.dataset.etSure]));t.degisti=true}});
 document.addEventListener('change',e=>{const t=S.etTaslak,x=e.target;
   if(t&&x.dataset.etqDogru){const [sev,i,h]=x.dataset.etqDogru.split('|'),q=t.taslak[sev][+i];q.dogru=h;q.uyari=false;t.degisti=true;ciz()}
-  if(t&&x.dataset.etBsec){const b=(S.dBank||[]).find(y=>y.id===x.dataset.etBsec);if(!b)return;t.cikmis=x.checked?[...t.cikmis.filter(q=>q.bid!==b.id),etBankaKopya(b)]:t.cikmis.filter(q=>q.bid!==b.id);t.degisti=true;ciz()}});
+  if(t&&x.dataset.etBsec){const b=tumBanka().find(y=>y.id===x.dataset.etBsec);if(!b)return;t.cikmis=x.checked?[...t.cikmis.filter(q=>q.bid!==b.id),etBankaKopya(b)]:t.cikmis.filter(q=>q.bid!==b.id);t.degisti=true;ciz()}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='etElle')return;e.preventDefault();const o=ogrenci(),k=$('etKonu').value.trim();if(!k||!o)return;
   $('etDurum').textContent='Hazırlanıyor…';try{await etOlustur(o,$('etDers').value,k)}catch(x){alert('Çalışma hazırlanamadı: '+(x.message||x))}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-et-kapat]');if(!b||S.rol!=='ogretmen')return;const o=ogrenci();
@@ -2281,8 +2287,8 @@ function cozCiz(){const c=S.coz,d=$('cozucu');if(!c||!d)return;const et=(S.dEtut
   d.innerHTML=`<div class="cz-ust"><div><span class="small">${esc(dersAdi(et.ders))} · ${esc(et.konu)}</span><b>${ET_SEV.find(x=>x[0]===c.sev)[1]}${inc?' · inceleme':''}</b></div>
     ${!inc&&k!=null?`<span class="cz-saat${k<=60?' az':''}" id="czSaat" aria-live="off" title="Kalan süre">${etSure(k)}</span>`:''}<button type="button" class="cz-kapat" data-cz-kapat aria-label="Kapat">✕</button></div>
    <div class="cz-numaralar">${Q.map((_,i)=>{const v=c.cevap[i];const r=(inc||(cik&&v))&&an&&an[i]?(v===an[i].dogru?'dogru':v?'yanlis':'bos'):'';return `<button type="button" data-cz-git="${i}" class="${i===c.i?'simdi':''} ${v?'dolu':''} ${r}">${i+1}</button>`}).join('')}</div>
-   <div class="cz-govde"><div class="cz-arac" role="toolbar" aria-label="Çizim araçları">${[['','Seç','#64748b'],['kalem','Kalem','#1d4ed8'],['kirmizi','Kırmızı','#dc2626'],['fosfor','Fosforlu','#eab308'],['silgi','Silgi','#94a3b8']].map(([a,t,r])=>`<button type="button" data-cz-arac="${a}" class="${(c.arac||'')===a?'secili':''}"><i style="background:${r}"></i>${t}</button>`).join('')}<button type="button" data-cz-temizle>Temizle</button><span class="small cz-ipucu">${c.arac?'Soru alanının üzerine çizebilirsin.':'Soru üzerine not almak için bir kalem seç.'}</span></div>
-    <div class="cz-soru" id="czSoru"><div class="cz-sno">${c.i+1}. soru${q.kaynak?` <span class="small">· ${esc(q.kaynak)}</span>`:''}</div>${q.gorsel?`<img src="${esc(q.gorsel)}" alt="Soru görseli" draggable="false">`:''}${q.metin?`<div class="cz-metin">${etMetin(q.metin)}</div>`:''}<canvas id="czTuval" class="${c.arac?'aktif':''}"></canvas></div>
+   <div class="cz-govde"><div class="cz-arac" role="toolbar" aria-label="Çizim araçları"${q.pdf?' hidden':''}>${[['','Seç','#64748b'],['kalem','Kalem','#1d4ed8'],['kirmizi','Kırmızı','#dc2626'],['fosfor','Fosforlu','#eab308'],['silgi','Silgi','#94a3b8']].map(([a,t,r])=>`<button type="button" data-cz-arac="${a}" class="${(c.arac||'')===a?'secili':''}"><i style="background:${r}"></i>${t}</button>`).join('')}<button type="button" data-cz-temizle>Temizle</button><span class="small cz-ipucu">${c.arac?'Soru alanının üzerine çizebilirsin.':'Soru üzerine not almak için bir kalem seç.'}</span></div>
+    <div class="cz-soru" id="czSoru"><div class="cz-sno">${c.i+1}. soru${q.kaynak?` <span class="small">· ${esc(q.kaynak)}</span>`:''}</div>${q.pdf?`<div class="cz-meb"><p>Bu soru MEB'in resmî LGS kitapçığında yer alıyor. Soruyu kitapçıkta açıp oku, cevabını aşağıdan işaretle.</p><a class="btn-teal" href="${mebLink(q)}" target="_blank" rel="noopener">Soruyu aç · ${esc(q.kaynak||'')} (sayfa ${+q.sayfa||1}) ↗</a><span class="small">Kitapçıkta ${+q.no||''}. soruya bak. Telefonda sayfa açılmazsa ${+q.sayfa||1}. sayfaya kaydır.</span></div>`:''}${q.gorsel?`<img src="${esc(q.gorsel)}" alt="Soru görseli" draggable="false">`:''}${q.metin?`<div class="cz-metin">${etMetin(q.metin)}</div>`:''}<canvas id="czTuval" class="${c.arac?'aktif':''}"></canvas></div>
     <div class="cz-siklar">${[0,1,2,3].map(j=>{const h=ET_HARF[j],s=(q.siklar||[])[j],sec=c.cevap[c.i]===h||(cik&&!c.cevap[c.i]&&c.secim===h);const cls=bak&&dg?(h===dg?'dogru':sec?'yanlis':''):'';
       return `<button type="button" class="cz-sik ${sec?'secili':''} ${cls}" data-cz-sik="${h}"${bak?' disabled':''}><b>${h}</b>${s?`<span>${etMetin(s)}</span>`:''}</button>`}).join('')}</div>
     ${bak&&an&&an[c.i]?`<div class="cz-cozum ${c.cevap[c.i]===dg?'iyi':'kotu'}"><b>${!c.cevap[c.i]?'Boş bıraktın.':c.cevap[c.i]===dg?'Doğru!':'Yanlış.'}</b> Doğru cevap: <b>${dg}</b>${an[c.i].cozum?`<p>${etMetin(an[c.i].cozum)}</p>`:''}</div>`:inc&&!an?'<p class="small">Cevap anahtarı yükleniyor…</p>':''}
@@ -2340,9 +2346,9 @@ function cizimKur(){const c=S.coz,cv=$('czTuval');if(!cv)return;const kap=$('czS
   cv.onpointerup=cv.onpointercancel=()=>{son=null;yol=null;kopya=null}}
 
 // ---------- Soru bankası (çıkmış sorular): öğretmen ekler, çalışmalara kopyalanır ----------
-function bankaSayfa(){const fd=S.bankDers||'turkce',L=(S.dBank||[]).filter(b=>b.ders===fd).sort((a,b)=>String(a.konu).localeCompare(String(b.konu),'tr')),konular=[...new Set([...(S.dBank||[]).filter(b=>b.ders===fd).map(b=>b.konu),...S.den.flatMap(d=>(d.konular||[]).filter(k=>k.ders===fd).map(k=>k.konu))])].sort((a,b)=>a.localeCompare(b,'tr'));
-  return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Soru bankası · çıkmış sorular</h2><span class="row" style="gap:6px;flex-wrap:wrap">${DERS.map(d=>`<button type="button" data-bank-ders="${d.k}" class="${d.k===fd?'secili-sekme':''}">${esc(d.ad)} <span class="small">${(S.dBank||[]).filter(b=>b.ders===d.k).length}</span></button>`).join('')}</span></div>
-    <p class="small">LGS, MEB örnek soruları ve bursluluk sınavında (İOKBS) çıkmış soruları burada toplarız. Kazanım çalışması hazırlanırken konuya uyan sorular buradan otomatik seçilir. Soruyu metin olarak yazabilir ya da PDF'ten ekran görüntüsünü alıp (Windows'ta Win+Shift+S) görsel alanına yapıştırabilirsin.</p></section>
+function bankaSayfa(){mebBankYukle();const fd=S.bankDers||'turkce',L=tumBanka().filter(b=>b.ders===fd).sort((a,b)=>String(a.konu).localeCompare(String(b.konu),'tr')),konular=[...new Set([...(S.dBank||[]).filter(b=>b.ders===fd).map(b=>b.konu),...S.den.flatMap(d=>(d.konular||[]).filter(k=>k.ders===fd).map(k=>k.konu))])].sort((a,b)=>a.localeCompare(b,'tr'));
+  return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Soru bankası · çıkmış sorular</h2><span class="row" style="gap:6px;flex-wrap:wrap">${DERS.map(d=>`<button type="button" data-bank-ders="${d.k}" class="${d.k===fd?'secili-sekme':''}">${esc(d.ad)} <span class="small">${tumBanka().filter(b=>b.ders===d.k).length}</span></button>`).join('')}</span></div>
+    <p class="small">MEB'in 2025 ve 2026 LGS kitapçıklarındaki 180 soru, konu ve cevaplarıyla burada hazır; öğrenci bu soruları MEB'in kendi kitapçığında açıp cevabını sitede işaretler. Kendi bulduğun soruları da aşağıdan ekleyebilirsin. Kazanım çalışması hazırlanırken konuya uyan sorular buradan otomatik seçilir. Soruyu metin olarak yazabilir ya da PDF'ten ekran görüntüsünü alıp (Windows'ta Win+Shift+S) görsel alanına yapıştırabilirsin.</p></section>
    <section class="card"><h2 style="margin-top:0">Soru ekle</h2><form id="bankForm" class="bank-form">
     <div class="row" style="gap:8px;flex-wrap:wrap"><label>Ders<select id="bDers">${DERS.map(d=>`<option value="${d.k}"${d.k===fd?' selected':''}>${esc(d.ad)}</option>`).join('')}</select></label><label>Sınıf<select id="bSinif">${[5,6,7,8].map(s=>`<option${s===8?' selected':''}>${s}</option>`).join('')}</select></label>
      <label style="flex:1;min-width:200px">Konu<input id="bKonu" list="bKonuL" required maxlength="150" placeholder="Ör. Söz sanatları"><datalist id="bKonuL">${konular.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></label>
@@ -2354,7 +2360,7 @@ function bankaSayfa(){const fd=S.bankDers||'turkce',L=(S.dBank||[]).filter(b=>b.
     <label>Kısa çözüm (isteğe bağlı)<textarea id="bCozum" rows="2"></textarea></label>
     <div class="row" style="gap:10px"><button type="submit" class="btn-teal">Bankaya ekle</button><span class="small" id="bDurum" role="status"></span></div></form></section>
    <section class="card"><h2 style="margin-top:0">${esc(dersAdi(fd))} soruları <span class="small">(${L.length})</span></h2>
-    ${L.length?`<div class="bank-liste">${L.map(b=>`<div class="bank-k"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${esc(b.konu)}</b> <span class="small">· ${esc(b.kaynak||'')} · ${b.sinif||''}. sınıf · Cevap ${esc(b.dogru)}</span></span><button type="button" class="baglanti" data-bank-sil="${esc(b.id)}">Sil</button></div>${b.gorsel?`<img src="${esc(b.gorsel)}" alt="">`:''}${b.metin?`<div class="small">${etMetin(String(b.metin).slice(0,300))}${String(b.metin).length>300?'…':''}</div>`:''}</div>`).join('')}</div>`:'<p class="small">Bu derste henüz soru yok.</p>'}</section>`}
+    ${L.length?`<div class="bank-liste">${L.map(b=>`<div class="bank-k"><div class="row" style="justify-content:space-between;gap:8px"><span><b>${esc(b.konu)}</b> <span class="small">· ${esc(b.kaynak||'')} · ${b.sinif||''}. sınıf · Cevap ${esc(b.dogru)}</span></span>${b.meb?`<span class="row" style="gap:8px"><span class="tag">MEB</span><a class="small" href="${mebLink(b)}" target="_blank" rel="noopener">Kitapçıkta gör ↗</a></span>`:`<button type="button" class="baglanti" data-bank-sil="${esc(b.id)}">Sil</button>`}</div>${b.kazanim?`<span class="small">${esc(b.kazanim)}</span>`:''}${b.gorsel?`<img src="${esc(b.gorsel)}" alt="">`:''}${b.metin?`<div class="small">${etMetin(String(b.metin).slice(0,300))}${String(b.metin).length>300?'…':''}</div>`:''}</div>`).join('')}</div>`:'<p class="small">Bu derste henüz soru yok.</p>'}</section>`}
 async function gorselKucult(dosya){const url=URL.createObjectURL(dosya);try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
   let w=Math.min(1000,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth);const cv=document.createElement('canvas');let q=.8,out='';
   for(let n=0;n<6;n++){cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);out=cv.toDataURL('image/webp',q);if(out.length<260000)break;q-=.12;if(q<.45){w=Math.round(w*.8);h=Math.round(h*.8);q=.7}}

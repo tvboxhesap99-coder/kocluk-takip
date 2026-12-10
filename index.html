@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210204538">
+<meta name="surum" content="20261210210621">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -724,6 +724,41 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 @keyframes rzKonfeti{to{top:110%;transform:rotate(calc(var(--r) + 540deg)) translateX(30px)}}
 @media(prefers-reduced-motion:reduce){.rz-k-kutu,.rz-k-m .madalya,.konfeti,.madalya .parilti{animation:none!important}.konfeti{display:none}}
 @media(max-width:700px){.rz-vitrin li{grid-template-columns:30px minmax(0,1fr) 40px}.rz-vitrin .rz-mini,.rz-vitrin .rz-say{display:none}.rz-serit .rz-mini{display:none}.rz-sayac>div{min-width:60px}}
+/* ===== 80+ net kulübü ===== */
+.n80-yol{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.n80-adim{display:grid;justify-items:center;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;min-width:110px;background:var(--bg);opacity:.55;filter:grayscale(1)}
+.n80-adim.kaz{opacity:1;filter:none;border-color:#e0ac22;background:color-mix(in srgb,#ffd23f 10%,var(--bg))}
+.n80-adim b{font-size:13.5px}.n80-adim small{color:var(--mute)}.n80-ok{color:var(--mute);font-style:normal;font-size:22px}
+.n80-ik{height:58px;display:grid;place-items:center}.n80-ik svg{max-height:56px;width:auto}
+.n80-kutlama{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:rgba(8,15,28,.62);backdrop-filter:blur(3px);animation:rzBg .3s ease both}
+.n80-kutlama.sov{background:rgba(5,10,24,.78)}
+.n80-kutlama.kapan{opacity:0;transition:opacity .25s}
+.n80-kutu{position:relative;z-index:2;overflow:hidden;width:min(440px,100%);background:var(--paper);border-radius:24px;padding:26px 24px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:rzKutu .5s cubic-bezier(.2,.9,.3,1.2) both}
+.n80-kutlama.sov .n80-kutu{background:rgba(13,27,46,.55);color:#fff;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px)}
+.n80-kutlama.sov .small{color:#d5deea}
+.n80-sahne{height:190px;display:grid;place-items:center}
+.n80-baslik{margin:6px 0 2px;font-size:24px;font-weight:900;letter-spacing:-.01em}
+.n80-net{margin:0 0 6px;color:var(--mute)}.n80-net b{font-size:20px;color:#b7791f}.n80-kutlama.sov .n80-net{color:#d5deea}.n80-kutlama.sov .n80-net b{color:#ffd23f}
+.n80-tuval{position:fixed;inset:0;width:100vw;height:100vh;z-index:96;pointer-events:none}
+.n80-kutlama.sov .n80-kutu{z-index:97}
+.n80-yildiz .n80-govde{transform-origin:60px 58px;animation:n80Yildiz 1.1s .1s cubic-bezier(.2,.9,.3,1.3) both,n80Nabiz 2s 1.3s ease-in-out infinite}
+.n80-yildiz .n80-isin{transform-origin:60px 60px;animation:n80Don 8s linear infinite,n80Gir .6s .5s both}
+.n80-madalya .n80-kurdele{animation:n80Dus .7s .1s cubic-bezier(.2,.9,.3,1.2) both}
+.n80-madalya .n80-sallan{transform-origin:60px 40px;animation:n80Dus .8s .25s cubic-bezier(.2,.9,.3,1.2) both,n80Sallan 2.4s 1.1s ease-in-out infinite}
+.n80-kupa{animation:n80Yuksel 1s .1s cubic-bezier(.2,.9,.3,1.2) both}
+.n80-parilti{animation:rzParla 2.2s 1s ease-in-out infinite}
+.n80-pirilti{transform-box:fill-box;transform-origin:center;animation:n80Pir 1.6s ease-in-out infinite}.n80-pirilti.p1{animation-delay:.4s}.n80-pirilti.p2{animation-delay:.8s}.n80-pirilti.p3{animation-delay:1.2s}
+.n80-sov{animation:n80Patla 1.2s ease-out infinite}
+@keyframes n80Yildiz{0%{opacity:0;transform:scale(.1) rotate(-300deg)}70%{transform:scale(1.2) rotate(10deg)}100%{opacity:1;transform:none}}
+@keyframes n80Nabiz{50%{transform:scale(1.07)}}
+@keyframes n80Don{to{transform:rotate(360deg)}}
+@keyframes n80Gir{from{opacity:0}}
+@keyframes n80Dus{from{opacity:0;transform:translateY(-120px)}}
+@keyframes n80Sallan{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes n80Yuksel{0%{opacity:0;transform:translateY(80px) scale(.6)}70%{transform:translateY(-8px) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes n80Pir{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes n80Patla{0%{transform:scale(.4);opacity:0}40%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.n80-svg *,.n80-svg{animation:none!important}}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -1392,6 +1427,7 @@ function rozetSayfa(o){
   const vit=vitrinListesi(o);
   return `<section class="card rz-ust"><div><h2 style="margin:0 0 4px">Rozetler</h2><p class="small" style="margin:0">${ben?'Deneme, düzenli çalışma ve konu başarılarınla rozet kazanırsın. Her rozetin Bronz, Gümüş ve Altın seviyesi var.':'Deneme, düzenli çalışma ve konu başarılarıyla kazanılan rozetler. Her rozetin Bronz, Gümüş ve Altın seviyesi var.'}</p></div>
    <div class="rz-sayac"><div><b>${puan}</b><small>rozet puanı</small></div><div><span class="rz-nokta s3"></span><b>${say[3]}</b><small>Altın</small></div><div><span class="rz-nokta s2"></span><b>${say[2]}</b><small>Gümüş</small></div><div><span class="rz-nokta s1"></span><b>${say[1]}</b><small>Bronz</small></div></div></section>
+  ${n80Kart(o)}
   ${(og.length||ogrt)?`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Öğretmen rozetleri</h2></div>
    ${og.length?`<div class="rz-ogrt">${og.map(x=>{const t=OGRT_ROZET[x.tur]||OGRT_ROZET.ozel;return `<div class="rz-kart">${madalya(t.ikon,+x.sev||1,62)}<div class="rz-bilgi"><b>${esc(x.baslik||t.ad)}</b><span class="rz-sev s${+x.sev||1}">${SEV_AD[+x.sev||1]}</span>${x.not?`<p>${esc(x.not)}</p>`:''}<small>${trTarih(x.tarih)}</small>${ogrt?` <button type="button" class="baglanti" data-rz-sil="${esc(x.id)}">Kaldır</button>`:''}</div></div>`}).join('')}</div>`:'<p class="small">Henüz öğretmen rozeti yok.</p>'}
    ${ogrt?`<form id="rzForm" class="rz-form"><select id="rzTur">${Object.entries(OGRT_ROZET).map(([k,v])=>`<option value="${k}">${v.ad}</option>`).join('')}</select><input id="rzBaslik" placeholder="Rozet adı (Özel rozet için)" maxlength="40" hidden><select id="rzSev"><option value="1">Bronz</option><option value="2">Gümüş</option><option value="3" selected>Altın</option></select><input id="rzNot" placeholder="Kısa not (isteğe bağlı), örn. Kasım ayının en çok soru çözeni" maxlength="140"><button class="btn-teal">Rozet ver</button><span class="small" id="rzDurum"></span></form>`:''}</section>`:''}
@@ -1411,7 +1447,7 @@ function vitrinEsitle(){if(S.rol!=='ogretmen'||!fs||!S.yuklendi)return;clearTime
   const ids=new Set((S.dOgr||[]).filter(o=>!o.silindi).map(o=>o.id));for(const v of S.dVit||[])if(!ids.has(v.id))try{await fs.doc('vitrin/'+v.id).delete()}catch(x){}
 },2500)}
 // yeni rozet kutlaması (öğrenci ve veli)
-function rozetKutla(){if(!S.kullanici||!salt()||!S.yuklendi||document.querySelector('.rz-kutlama'))return;
+function rozetKutla(){if(!S.kullanici||!salt()||!S.yuklendi||document.querySelector('.rz-kutlama,.n80-kutlama'))return;
   const k='kocluk_rozet_'+S.kullanici.uid;let gordu=null;try{const v=localStorage.getItem(k);if(v)gordu=new Set(JSON.parse(v))}catch(x){}
   const tum=S.ogr.flatMap(o=>kazanilanlar(o).map(x=>({...x,ogrAd:o.ad})));if(!tum.length)return;
   if(!gordu){gordu=new Set(tum.slice(0,-3).map(x=>x.anahtar))}
@@ -1429,6 +1465,57 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='rzForm')return;e.
   const tur=$('rzTur').value,baslik=tur==='ozel'?$('rzBaslik').value.trim():'';if(tur==='ozel'&&baslik.length<2)return durumYaz('rzDurum','Özel rozete bir ad yazın.');
   try{await fs.collection('rozetler').add({ogrenci:o.id,tur,baslik,sev:+$('rzSev').value,not:$('rzNot').value.trim(),tarih:bugun,olusturma:firebase.firestore.FieldValue.serverTimestamp()});durumYaz('rzDurum','Rozet verildi.')}catch(x){durumYaz('rzDurum',hataMetni(x))}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-rz-sil]');if(!b||S.rol!=='ogretmen')return;if(!confirm('Bu rozet kaldırılsın mı?'))return;try{await fs.doc('rozetler/'+b.dataset.rzSil).delete()}catch(x){alert(hataMetni(x))}});
+
+// ---------- 80+ NET KULÜBÜ: 1. kez yıldız, 2. madalya, 3. kupa, 4 ve sonrası havai fişek ----------
+const N80_ESIK=80;
+const N80_ODUL=[{k:'yildiz',ad:'Yıldız',metin:'İlk kez 80 net barajını geçtin!'},{k:'madalya',ad:'Madalya',metin:'80 netin üstüne ikinci kez çıktın!'},{k:'kupa',ad:'Kupa',metin:'Üçüncü kez 80+ net! Kupa senin!'},{k:'sov',ad:'Havai fişek',metin:'Yine 80+ net! Bu artık bir alışkanlık!'}];
+function n80Listesi(o){let say=0;return denemeler(o).map(d=>({d,n:denTopNet(d)})).filter(x=>x.n>=N80_ESIK-1e-9).map(x=>{say++;return{deneme:x.d,net:x.n,sira:say,odul:N80_ODUL[Math.min(say,4)-1]}})}
+function n80Svg(k,boyut){const b=boyut||150;
+  if(k==='yildiz')return `<svg class="n80-svg n80-yildiz" viewBox="0 0 120 120" width="${b}" height="${b}"><defs><radialGradient id="n80y" cx=".4" cy=".35"><stop offset="0" stop-color="#fff6c2"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#e0a100"/></radialGradient></defs><g class="n80-isin">${Array.from({length:12},(_,i)=>`<rect x="58" y="2" width="4" height="18" rx="2" fill="#ffd23f" opacity=".7" transform="rotate(${i*30} 60 60)"/>`).join('')}</g><path class="n80-govde" d="M60 18l12.4 25.1 27.7 4-20 19.5 4.7 27.6L60 81.2 35.2 94.2l4.7-27.6-20-19.5 27.7-4z" fill="url(#n80y)" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><path d="M47 50l8-2" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>`;
+  if(k==='madalya')return `<svg class="n80-svg n80-madalya" viewBox="0 0 120 150" width="${b}" height="${Math.round(b*1.25)}"><g class="n80-kurdele"><path d="M38 0h18l14 52H52z" fill="#1b9f8e"/><path d="M82 0H64L50 52h18z" fill="#e76f51"/></g><g class="n80-sallan"><circle cx="60" cy="95" r="40" fill="#e0ac22" stroke="#9c6f00" stroke-width="4"/><circle cx="60" cy="95" r="31" fill="none" stroke="#fff3b0" stroke-width="2" stroke-dasharray="3 4"/><text x="60" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,Arial" font-weight="900" font-size="34" fill="#7a5200">80</text><path class="n80-parilti" d="M34 80a30 30 0 0116-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`;
+  if(k==='kupa')return `<svg class="n80-svg n80-kupa" viewBox="0 0 140 150" width="${b}" height="${Math.round(b*150/140)}"><defs><linearGradient id="n80k" x1="0" x2="1"><stop offset="0" stop-color="#c58b00"/><stop offset=".45" stop-color="#ffe27a"/><stop offset="1" stop-color="#c58b00"/></linearGradient></defs><path d="M34 22h72v26a36 36 0 01-72 0z" fill="url(#n80k)" stroke="#8a6400" stroke-width="3"/><path d="M34 30H16a20 20 0 0024 28M106 30h18a20 20 0 01-24 28" fill="none" stroke="#c58b00" stroke-width="7" stroke-linecap="round"/><path d="M62 84h16v22H62z" fill="#c58b00"/><rect x="42" y="106" width="56" height="12" rx="3" fill="#8a6400"/><rect x="34" y="118" width="72" height="16" rx="4" fill="#5b4300"/><text x="70" y="131" text-anchor="middle" font-family="system-ui,Segoe UI,Arial" font-weight="800" font-size="11" fill="#ffe27a">80+ NET</text><path class="n80-parilti" d="M46 30v22" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>${Array.from({length:4},(_,i)=>`<path class="n80-pirilti p${i}" d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2z" fill="#fff" transform="translate(${[24,118,30,112][i]} ${[14,16,70,74][i]})"/>`).join('')}</svg>`;
+  return `<svg class="n80-svg n80-sov" viewBox="0 0 120 120" width="${b}" height="${b}">${Array.from({length:16},(_,i)=>`<line x1="60" y1="60" x2="60" y2="10" stroke="${['#ffd23f','#1b9f8e','#e76f51','#5eead4'][i%4]}" stroke-width="5" stroke-linecap="round" transform="rotate(${i*22.5} 60 60)"/>`).join('')}<circle cx="60" cy="60" r="14" fill="#fff6c2"/></svg>`;
+}
+// tam ekran havai fişek + konfeti
+function havaiFisek(sure){const c=document.createElement('canvas');c.className='n80-tuval';document.body.appendChild(c);const x=c.getContext('2d');let W,H;const boyut=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};boyut();addEventListener('resize',boyut);
+  const R=['#ffd23f','#ff6b6b','#5eead4','#1b9f8e','#f4a261','#a78bfa','#ffffff'],P=[],K=[];const d=devicePixelRatio;
+  for(let i=0;i<160;i++)K.push({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*2*d,vy:(2+Math.random()*3)*d,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:(6+Math.random()*6)*d,h:(10+Math.random()*8)*d,c:R[i%R.length]});
+  const patlat=()=>{const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),renk=R[Math.floor(Math.random()*6)],n=70;for(let i=0;i<n;i++){const a=i/n*6.283,h=(2+Math.random()*4.5)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}};
+  const fuzeler=[];const firlat=()=>fuzeler.push({x:W*(.15+Math.random()*.7),y:H,vy:-(9+Math.random()*4)*d,hedef:H*(.15+Math.random()*.35)});
+  const bas=performance.now();let son=0;
+  (function kare(t){const gec=t-bas;x.clearRect(0,0,W,H);
+    if(gec<sure-1200&&t-son>380){son=t;Math.random()<.5?firlat():patlat()}
+    for(const f of fuzeler){f.y+=f.vy;x.fillStyle='#fff6c2';x.beginPath();x.arc(f.x,f.y,3*d,0,6.3);x.fill();if(f.y<=f.hedef){f.bitti=1;const cx=f.x,cy=f.y,renk=R[Math.floor(Math.random()*6)];for(let i=0;i<80;i++){const a=i/80*6.283,h=(2+Math.random()*5)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}}}
+    for(let i=fuzeler.length-1;i>=0;i--)if(fuzeler[i].bitti)fuzeler.splice(i,1);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.06*d;p.o-=.012;x.globalAlpha=Math.max(0,p.o);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4*d,0,6.3);x.fill()}
+    for(let i=P.length-1;i>=0;i--)if(P[i].o<=0)P.splice(i,1);
+    x.globalAlpha=1;for(const k of K){k.x+=k.vx;k.y+=k.vy;k.r+=k.vr;if(k.y>H&&gec<sure-1500){k.y=-20;k.x=Math.random()*W}x.save();x.translate(k.x,k.y);x.rotate(k.r);x.fillStyle=k.c;x.fillRect(-k.w/2,-k.h/2,k.w,k.h*Math.abs(Math.cos(k.r*2)));x.restore()}
+    if(gec<sure)requestAnimationFrame(kare);else{removeEventListener('resize',boyut);c.remove()}})(bas);
+}
+function n80Goster(kayit,ogrAd,bitince){const od=kayit.odul,sov=od.k==='sov';
+  const d=document.createElement('div');d.className='n80-kutlama'+(sov?' sov':'');
+  d.innerHTML=`<div class="n80-kutu" role="dialog" aria-modal="true" aria-label="80 net kutlaması">${sov?'':Array.from({length:30},(_,i)=>`<i class="konfeti" style="--x:${Math.round(Math.random()*100)}%;--g:${(Math.random()*.9).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${['#f4a261','#1b9f8e','#ffd76a','#5eead4','#e76f51'][i%5]}"></i>`).join('')}
+   <div class="n80-sahne">${n80Svg(od.k,sov?140:150)}</div>
+   <p class="n80-baslik">${sov?`${kayit.sira}. kez 80+ net!`:od.ad+' kazandın!'.replace('kazandın',S.rol==='veli'?'kazanıldı':'kazandın')}</p>
+   <p class="n80-net"><b>${f1(kayit.net)}</b> net · ${esc(kayit.deneme.ad||'Deneme')}${ogrAd?` · ${esc(ogrAd)}`:''}</p>
+   <p class="small">${S.rol==='veli'?od.metin.replace('geçtin','geçti').replace('çıktın','çıktı').replace('senin','onun').replace('Bu artık bir alışkanlık!','Harika bir istikrar!'):od.metin}</p>
+   <button type="button" class="lp-ana" data-n80-kapat>${S.rol==='veli'?'Teşekkürler':'Süper!'}</button></div>`;
+  document.body.appendChild(d);if(sov)havaiFisek(6500);
+  const kapat=()=>{d.classList.add('kapan');setTimeout(()=>{d.remove();bitince&&bitince()},250)};
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-n80-kapat]'))kapat()});
+}
+// öğrenci/veli girişinde görülmemiş 80+ başarıları sırayla kutla
+function n80Kutla(){if(!S.kullanici||!S.yuklendi||document.querySelector('.n80-kutlama,.rz-kutlama'))return false;if(!salt())return false;
+  const k='kocluk_n80_'+S.kullanici.uid;let gordu=new Set();try{gordu=new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(x){}
+  const cok=S.ogr.length>1,yeni=S.ogr.flatMap(o=>n80Listesi(o).map(r=>({...r,ogrAd:cok?String(o.ad).split(' ')[0]:''}))).filter(r=>!gordu.has(r.deneme.id));
+  if(!yeni.length)return false;const r=yeni[yeni.length-1];
+  for(const y of yeni)gordu.add(y.deneme.id);try{localStorage.setItem(k,JSON.stringify([...gordu].slice(-300)))}catch(x){}
+  n80Goster(r,r.ogrAd,()=>setTimeout(rozetKutla,300));return true;
+}
+function n80Kart(o){const L=n80Listesi(o),say=L.length;const adim=N80_ODUL.map((x,i)=>{const kaz=say>i;return `<div class="n80-adim${kaz?' kaz':''}"><span class="n80-ik">${n80Svg(x.k,54)}</span><b>${i<3?(i+1)+'. kez':'4. kez ve sonrası'}</b><small>${x.ad}</small></div>`}).join('<i class="n80-ok">›</i>');
+  return `<section class="card n80-kart"><div class="row" style="justify-content:space-between"><h2 style="margin:0">80+ Net Kulübü</h2><span class="small">${say?`${say} kez 80 ve üstü net · en yüksek ${f1(Math.max(...L.map(x=>x.net)))}`:'Henüz 80 nete ulaşılmadı'}</span></div><p class="small">Bir denemede toplam net 80 ve üstü olunca: ilk seferde yıldız, ikincide madalya, üçüncüde kupa; dördüncü ve sonrasında ekranda havai fişekler patlar.</p><div class="n80-yol">${adim}</div>${S.rol==='ogretmen'?`<div class="row" style="gap:8px;margin-top:12px"><span class="small">Kutlamaları önizle:</span>${N80_ODUL.map((x,i)=>`<button type="button" data-n80-onizle="${i}">${x.ad}</button>`).join('')}</div>`:''}</section>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n80-onizle]');if(!b)return;const i=+b.dataset.n80Onizle,o=ogrenci();n80Goster({odul:N80_ODUL[i],sira:i+1,net:84.33,deneme:{ad:'Önizleme'}},o?String(o.ad).split(' ')[0]:'')});
 
 const SEKME={ozet,karne,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:koclukPlan,rozetler:rozetSayfa};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
@@ -1470,7 +1557,7 @@ function ciz(){
   p.innerHTML=ust+(SEKME[h]||ozet)(o);
   if(h==='gelisim')grafikCiz();
   canlandir(p);
-  try{vitrinEsitle();setTimeout(rozetKutla,600)}catch(x){}
+  try{vitrinEsitle();setTimeout(()=>{if(!n80Kutla())rozetKutla()},600)}catch(x){}
   const w=$('waBtn');if(w){const vm=veliMetni(o);w.hidden=!vm||h==='ogrenciler'||salt();if(vm)w.href='https://wa.me/?text='+encodeURIComponent(vm)}
 }
 const ro=new ResizeObserver(()=>grafikCiz());ro.observe(document.body);
@@ -1833,6 +1920,7 @@ function bildirimler(){const L=[];if(!S.kullanici)return L;
     for(const o of S.ogr){const on=cok?esc(String(o.ad).split(' ')[0])+': ':'';
       for(const d of denemeler(o))L.push({id:'dn_'+d.id,metin:`${on}Yeni deneme karnesi: <b>${esc(d.ad||'Deneme')}</b> · ${trTarih(d.tarih)}`,zaman:tarihMs(d.tarih),git:'#sinav',ogr:o.id,den:d.id});
       for(const x of S.dSoru.filter(y=>y.ogrenci===o.id))L.push({id:'pl_'+x.id+'_'+(x.guncelleme||''),metin:`${on}Haftalık plan güncellendi (${trTarih(x.hafta).slice(0,5)} haftası)`,zaman:tarihMs(x.guncelleme||x.hafta),git:'#plan',ogr:o.id,hafta:x.hafta});
+      for(const r of n80Listesi(o))L.push({id:'n80_'+r.deneme.id,metin:`${on}<b>${f1(r.net)} net!</b> 80+ Net Kulübü: ${r.odul.ad}`,zaman:tarihMs(r.deneme.tarih)+2,git:'#rozetler',ogr:o.id});
       for(const x of kazanilanlar(o))L.push({id:'rz_'+x.anahtar,metin:`${on}Yeni rozet: <b>${esc(x.ad)}</b> (${SEV_AD[x.sev]})`,zaman:tarihMs(x.tarih)+1,git:'#rozetler',ogr:o.id});
       for(const x of S.dNot.filter(y=>y.ogrenci===o.id&&y.metin))L.push({id:'nt_'+x.id+'_'+(x.tarih||'')+'_'+x.metin.length,metin:`${on}Yeni koç notu (${trTarih(x.hafta).slice(0,5)} haftası)`,zaman:tarihMs(x.tarih||x.hafta),git:'#plan',ogr:o.id,hafta:x.hafta});
     }}

@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210213251">
+<meta name="surum" content="20261210213557">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -769,7 +769,9 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 @keyframes n80TacP{0%,85%,100%{filter:none}92%{filter:drop-shadow(0 0 5px #ffd23f) brightness(1.15)}}
 #baslik{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}
 /* aynı sayfa yeniden çizildiğinde grafikler baştan oynamasın */
-#sayfa.durgun :is(svg:not(.madalya):not(.n80-svg),svg:not(.madalya):not(.n80-svg) *,.track .fill,.gbar>i,.fbar i,.dist>i,.kpi,.kpi .v,.kbox,.nt,.nt-v,.card,.bar,.rz-ilerle i){animation:none!important;transition:none!important}
+#sayfa.durgun :is(.card,.bar,.rz-ilerle i,.k-kpis>.kpi){animation:none!important}
+.sabit,.sabit *{animation:none!important}
+.sabit .sutun.zirve,.sutun.zirve.sabit{animation:gAltin 2.4s ease-in-out infinite!important}
 .n80-kutu>*:not(.konfeti),.rz-k-kutu>*:not(.konfeti){position:relative;z-index:1}
 .n80-sahne{overflow:visible}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
@@ -1565,15 +1567,18 @@ function sayiSay(el,gecikme=0,sure=1100){
   const son=tn.nodeValue,kayit={tn,son};SAYANLAR.add(kayit);yaz(0);const t0=performance.now()+gecikme;
   (function adim(t){if(!tn.isConnected||!SAYANLAR.has(kayit)){SAYANLAR.delete(kayit);return}const k=Math.min(1,Math.max(0,(t-t0)/sure));if(k>=1){tn.nodeValue=son;SAYANLAR.delete(kayit);return}yaz(hedef*(1-Math.pow(1-k,3)));requestAnimationFrame(adim)})(performance.now());
 }
-function canlandir(kok){
+function canlandir(kok,durgun){
   if(!HAREKET()||document.body.classList.contains('pdfmod'))return;
+  const gor=S.canGorulen||(S.canGorulen=new Set());
   for(const pl of kok.querySelectorAll('svg polyline')){pl.setAttribute('pathLength','1');pl.classList.add('ciz')}
   const basla=el=>{el.classList.remove('bekle');const say=el.matches('.kpi .v,.nt-v')?[el]:el.querySelectorAll('text.say');
     for(const t of say)sayiSay(t,t.matches('.sutun-et')?(+getComputedStyle(t).getPropertyValue('--i')||0)*120+150:150)};
-  const hedefler=[...kok.querySelectorAll('svg:not(.gy-sahne svg),.kpi .v,.nt-v,.track .fill,.gbar>i,.fbar i,.dist>i,.kpi,.kbox,.nt')];
-  if(!('IntersectionObserver' in window)){hedefler.forEach(basla);return}
-  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);basla(e.target)}},{threshold:.25});
-  for(const el of hedefler){el.classList.add('bekle');io.observe(el)}
+  const hedefler=[...kok.querySelectorAll('svg:not(.gy-sahne svg):not(.madalya):not(.n80-svg):not(.zl-svg),.kpi .v,.nt-v,.track .fill,.gbar>i,.fbar i,.dist>i,.kpi,.kbox,.nt')];
+  // daha önce ekranda dolmuş olanlar yerinde kalır; henüz görülmeyenler ekrana gelince dolar
+  const bekleyen=[];hedefler.forEach((el,i)=>{if(durgun&&gor.has(i)){el.classList.add('sabit');return}el.dataset.ci=i;bekleyen.push(el)});
+  if(!('IntersectionObserver' in window)){bekleyen.forEach(el=>{gor.add(+el.dataset.ci);basla(el)});return}
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);gor.add(+e.target.dataset.ci);basla(e.target)}},{threshold:.25});
+  for(const el of bekleyen){el.classList.add('bekle');io.observe(el)}
 }
 addEventListener('beforeprint',()=>{for(const k of SAYANLAR)k.tn.nodeValue=k.son;SAYANLAR.clear();for(const el of document.querySelectorAll('.ciz,.bekle'))el.classList.remove('ciz','bekle')});
 function ciz(){
@@ -1589,11 +1594,11 @@ function ciz(){
   if(!S.yuklendi){p.innerHTML=ust+'<div class="empty">Defter açılıyor…</div>';return}
   if(h==='hesaplar'&&S.rol==='ogretmen'){p.innerHTML=ust+hesaplarSayfa();return}
   if(h==='ogrenciler'||!o){p.innerHTML=ust+(o?'':'<div class="note">İlk öğrenciyi ekle ya da deneme sonucunu sohbete gönder; öğrenciyi ben oluştururum.</div>')+ogrenciler();return}
-  const canAnahtar=h+'|'+o.id,durgun=S.sonCanlanan===canAnahtar;S.sonCanlanan=canAnahtar;
+  const canAnahtar=h+'|'+o.id,durgun=S.sonCanlanan===canAnahtar;if(!durgun){S.sonCanlanan=canAnahtar;S.canGorulen=new Set()}
   p.classList.toggle('durgun',durgun);
   p.innerHTML=ust+(SEKME[h]||ozet)(o);
   if(h==='gelisim')grafikCiz();
-  if(!durgun)canlandir(p);
+  canlandir(p,durgun);
   try{vitrinEsitle();setTimeout(()=>{if(!n80Kutla())rozetKutla()},600)}catch(x){}
   const w=$('waBtn');if(w){const vm=veliMetni(o);w.hidden=!vm||h==='ogrenciler'||salt();if(vm)w.href='https://wa.me/?text='+encodeURIComponent(vm)}
 }

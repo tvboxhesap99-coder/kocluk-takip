@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261211005618">
+<meta name="surum" content="20261211005901">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2348,7 +2348,7 @@ function cizimKur(){const c=S.coz,cv=$('czTuval');if(!cv)return;const kap=$('czS
 // ---------- Soru bankası (çıkmış sorular): öğretmen ekler, çalışmalara kopyalanır ----------
 function bankaSayfa(){mebBankYukle();const fd=S.bankDers||'turkce',L=tumBanka().filter(b=>b.ders===fd&&(!S.bankSinif||+b.sinif===+S.bankSinif)).sort((a,b)=>(a.sinif-b.sinif)||String(a.konu).localeCompare(String(b.konu),'tr')),konular=[...new Set([...(S.dBank||[]).filter(b=>b.ders===fd).map(b=>b.konu),...S.den.flatMap(d=>(d.konular||[]).filter(k=>k.ders===fd).map(k=>k.konu))])].sort((a,b)=>a.localeCompare(b,'tr'));
   return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Soru bankası · çıkmış sorular</h2><span class="row" style="gap:6px;flex-wrap:wrap">${DERS.map(d=>`<button type="button" data-bank-ders="${d.k}" class="${d.k===fd?'secili-sekme':''}">${esc(d.ad)} <span class="small">${tumBanka().filter(b=>b.ders===d.k).length}</span></button>`).join('')}</span></div>
-    <p class="small">MEB'in 2025 ve 2026 LGS kitapçıklarındaki 180 soru ile 5, 6 ve 7. sınıf bursluluk (İOKBS) kitapçıklarındaki 480 soru, konu ve cevaplarıyla burada hazır; öğrenci bu soruları MEB'in kendi kitapçığında açıp cevabını sitede işaretler. Kendi bulduğun soruları da aşağıdan ekleyebilirsin. Kazanım çalışması hazırlanırken konuya uyan sorular buradan otomatik seçilir. Soruyu metin olarak yazabilir ya da PDF'ten ekran görüntüsünü alıp (Windows'ta Win+Shift+S) görsel alanına yapıştırabilirsin.</p></section>
+    <p class="small">MEB'in toplam 705 sorusu (2025-2026 LGS, LGS örnek soruları ve 5, 6, 7. sınıf bursluluk sınavı) konu ve cevaplarıyla burada hazır; öğrenci bu soruları MEB'in kendi kitapçığında açıp cevabını sitede işaretler. Kendi bulduğun soruları da aşağıdan ekleyebilirsin. Kazanım çalışması hazırlanırken konuya uyan sorular buradan otomatik seçilir. Soruyu metin olarak yazabilir ya da PDF'ten ekran görüntüsünü alıp (Windows'ta Win+Shift+S) görsel alanına yapıştırabilirsin.</p></section>
    <section class="card"><h2 style="margin-top:0">Soru ekle</h2><form id="bankForm" class="bank-form">
     <div class="row" style="gap:8px;flex-wrap:wrap"><label>Ders<select id="bDers">${DERS.map(d=>`<option value="${d.k}"${d.k===fd?' selected':''}>${esc(d.ad)}</option>`).join('')}</select></label><label>Sınıf<select id="bSinif">${[5,6,7,8].map(s=>`<option${s===8?' selected':''}>${s}</option>`).join('')}</select></label>
      <label style="flex:1;min-width:200px">Konu<input id="bKonu" list="bKonuL" required maxlength="150" placeholder="Ör. Söz sanatları"><datalist id="bKonuL">${konular.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></label>

@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210213557">
+<meta name="surum" content="20261210213902">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -774,6 +774,39 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 .sabit .sutun.zirve,.sutun.zirve.sabit{animation:gAltin 2.4s ease-in-out infinite!important}
 .n80-kutu>*:not(.konfeti),.rz-k-kutu>*:not(.konfeti){position:relative;z-index:1}
 .n80-sahne{overflow:visible}
+/* ===== tanıtım: biz kimiz, farkımız, neden biz, SSS, soru sor ===== */
+.lp-biz,.lp-neden,.lp-sss{padding:clamp(52px,8vh,90px) 0;background:var(--paper);border-top:1px solid var(--line)}
+.lp-fark,.lp-sor{padding:clamp(52px,8vh,90px) 0;background:var(--bg);border-top:1px solid var(--line)}
+.lp-metin{color:var(--mute);font-size:16.5px;line-height:1.7;margin:0 0 14px;max-width:44em}
+.lp-biz-izgara{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lp-biz-kartlar{display:grid;gap:12px}.lp-biz-kartlar>div{display:grid;gap:2px;padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);border-left:4px solid #1b9f8e}
+.lp-biz-kartlar b{font-size:13px;color:#178a7b;text-transform:uppercase;letter-spacing:.05em}.lp-biz-kartlar span{font-size:16px;font-weight:600}
+.lp-fark-kartlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lp-fark-kart{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:10px;align-content:start;box-shadow:0 10px 30px rgba(15,27,51,.06);transition:transform .25s,box-shadow .25s}
+.lp-fark-kart:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,27,51,.12)}
+.lp-fark-kart h3{margin:4px 0 0;font-size:19px}.lp-fark-kart p{margin:0;color:var(--mute);font-size:15px;line-height:1.6}
+.lp-fark-kart ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}.lp-fark-kart li{font-size:14.5px;font-weight:600;padding-left:24px;position:relative}
+.lp-fark-kart li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:#1b9f8e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.lp-neden-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.lp-neden-liste li{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+.lp-no{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#1b9f8e,#178a7b)}
+.lp-neden-liste b{font-size:16.5px}.lp-neden-liste p{margin:4px 0 0;color:var(--mute);font-size:14.5px;line-height:1.55}
+.lp-dar{max-width:860px}
+.lp-sss-liste{display:grid;gap:10px}
+.lp-sss-liste details{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.lp-sss-liste summary{cursor:pointer;list-style:none;padding:16px 50px 16px 18px;font-weight:700;font-size:16px;position:relative}
+.lp-sss-liste summary::-webkit-details-marker{display:none}
+.lp-sss-liste summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#1b9f8e 14%,transparent);color:#178a7b;font-size:20px;transition:transform .25s}
+.lp-sss-liste details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.lp-sss-liste details p{margin:0;padding:0 18px 18px;color:var(--mute);line-height:1.65;animation:lpGec .3s ease both}
+.lp-sor-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:8px;padding:22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.lp-sor-form label{display:grid;gap:6px;font-weight:600;font-size:14.5px}.lp-sor-form .tam{grid-column:1/-1}
+.lp-sor-form input,.lp-sor-form select,.lp-sor-form textarea{width:100%;font:inherit}
+.lp-tuzak{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.lp-sor-tamam{display:grid;gap:4px;padding:22px;border-radius:18px;background:color-mix(in srgb,#1b9f8e 10%,var(--paper));border:1px solid color-mix(in srgb,#1b9f8e 40%,transparent)}.lp-sor-tamam b{font-size:18px;color:#178a7b}
+.sr-liste{display:grid;gap:10px;margin-top:10px}.sr-kart{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}.sr-kart.yeni{border-left:4px solid #e76f51}.sr-kart p{margin:8px 0;white-space:pre-wrap;line-height:1.55}
+@media(max-width:900px){.lp-biz-izgara,.lp-fark-kartlar{grid-template-columns:1fr}.lp-sor-form{grid-template-columns:1fr}}
+@media(max-width:1100px){.lp-nav{gap:16px}.lp-nav a{font-size:14px}}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -837,7 +870,7 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
   <div class="row chips" id="dersChips" role="group" aria-label="Takip edilecek dersler"></div>
 </div></header>
 <nav class="tabs scroll" id="tabs">
-  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Mehmet Burak ARI</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Birleştirilmiş karne</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Frekans analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
+  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Mehmet Burak ARI</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Birleştirilmiş karne</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Frekans analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
 </nav>
 <main class="band"><div class="wrap" id="sayfa"><div class="empty">Defter açılıyor…</div></div></main>
 <a id="waBtn" target="_blank" rel="noopener" hidden><b>Veliye WhatsApp'tan gönder</b><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg></i></a>
@@ -1582,6 +1615,7 @@ function canlandir(kok,durgun){
 }
 addEventListener('beforeprint',()=>{for(const k of SAYANLAR)k.tn.nodeValue=k.son;SAYANLAR.clear();for(const el of document.querySelectorAll('.ciz,.bekle'))el.classList.remove('ciz','bekle')});
 function ciz(){
+  {const r=$('soruRozet');if(r){const y=(S.dSor||[]).filter(x=>x.durum==='yeni').length;r.hidden=!y;r.textContent=y}}
   cizBaslik();try{istekPanelCiz();sohbetGorunum();zilCiz()}catch(x){}
   document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');document.body.classList.toggle('cok-cocuk',S.rol==='veli'&&S.ogr.length>1);
   if(!S.kullanici){const ilk=!S.girisCizildi;$('sayfa').innerHTML=girisEkrani();const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
@@ -1593,6 +1627,7 @@ function ciz(){
   let ust=S.hata?`<div class="note">${esc(S.hata)}</div>`:'';
   if(!S.yuklendi){p.innerHTML=ust+'<div class="empty">Defter açılıyor…</div>';return}
   if(h==='hesaplar'&&S.rol==='ogretmen'){p.innerHTML=ust+hesaplarSayfa();return}
+  if(h==='sorular'&&S.rol==='ogretmen'){p.innerHTML=ust+sorularSayfa();return}
   if(h==='ogrenciler'||!o){p.innerHTML=ust+(o?'':'<div class="note">İlk öğrenciyi ekle ya da deneme sonucunu sohbete gönder; öğrenciyi ben oluştururum.</div>')+ogrenciler();return}
   const canAnahtar=h+'|'+o.id,durgun=S.sonCanlanan===canAnahtar;if(!durgun){S.sonCanlanan=canAnahtar;S.canGorulen=new Set()}
   p.classList.toggle('durgun',durgun);
@@ -1674,6 +1709,26 @@ const LP_OZELLIK=[
  ['<svg viewBox="0 0 24 24"><path d="M4 20l6-14 4 8 2-3 4 9z"/><path d="M10 6V2l4 1.5L10 5"/></svg>','Hedef takibi','Hedef okul ve hedef net girilir; her denemeden sonra hedefe ne kadar kaldığı görünür.'],
  ['<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M9 9h.01M15 9h.01M9 13c1.6 1.4 4.4 1.4 6 0"/></svg>','Yapay zekâ asistanı','Öğrenci ve veli sonuçlarla ilgili sorularını sorar; asistan kendi verilerine bakarak cevaplar.'],
  ['<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>','Telefonda da rahat','Bütün sayfalar telefona uyumlu; raporlar PDF olarak kaydedilip yazdırılabilir.']];
+const LP_FARK=[
+ ['<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14.5l2 2 4-4"/></svg>','Kişiye özel koçluk ve haftalık plan','Hazır şablon yok. Her öğrencinin deneme sonuçlarına göre haftalık soru hedefleri hazırlanır; öğrenci çözdüklerini girer, plan her hafta yeniden ayarlanır.',['Deneme sonucuna göre öncelik sırası','Haftalık soru hedefi ve takip','Koç notuyla birebir yönlendirme']],
+ ['<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3M8.5 11h5M11 8.5v5"/></svg>','Konu konu eksik analizi','Her denemeden sonra hangi konunun eksik olduğu ve hatanın bilgi eksiğinden mi dikkatten mi kaynaklandığı belirlenir. Eksik konular planın önüne alınır; Türkçede konu anlatımı ve kademeli testlerle desteklenir.',['Konu haritası ve öncelik listesi','Düzeldi mi? takibi','Tekrar günleri: 3 gün, 1 hafta, 1 ay']],
+ ['<svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="15" r="3"/><path d="M2.5 20c.6-2.4 2.4-3.8 4.5-3.8M21.5 20c-.6-2.4-2.4-3.8-4.5-3.8"/></svg>','Öğrenci, veli ve koç aynı panelde','Veli sonuçları beklemek zorunda kalmaz; çocuğunun karnesini, gelişimini ve haftalık planını kendi hesabından her an görür. Herkes yalnızca kendine açılan bilgiyi görür.',['Ayrı öğrenci ve veli girişi','Veli raporu ve bildirimler','Telefondan rahat kullanım']]];
+const LP_NEDEN=[
+ ['Her deneme bir yol haritasına dönüşür','Sonuç belgesi çekmecede kalmaz; ders ve konu analizine, oradan da haftalık plana dönüşür.'],
+ ['Düzenli takip, düzenli alışkanlık','Haftalık hedefler ve öğrencinin kendi girdiği çözüm sayıları, çalışmayı bir alışkanlığa çevirir.'],
+ ['Veli sürecin içinde olur','Veli, gelişimi ve eksikleri anlaşılır bir dille görür; evde nasıl destek olacağını bilir.'],
+ ['Motivasyon hiç düşmez','Rozetler, 80+ Net Kulübü ve sınıf vitrini öğrenciyi her denemede biraz daha ileri taşır.'],
+ ['Bilgiler güvende','Her öğrenci yalnızca kendi verisini görür; hesaplar öğretmen onayıyla açılır.']];
+const LP_SSS=[
+ ['Koçluk Takip nedir?','Ortaokul öğrencileri için bir öğrenci koçluğu platformudur. Deneme sonuçları ders ve konu bazında incelenir, öğrenciye özel haftalık çalışma planı hazırlanır ve gelişim öğrenci, veli ve koç tarafından birlikte takip edilir.'],
+ ['Hangi sınıflarla çalışıyorsunuz?','5, 6 ve 7. sınıf öğrencileriyle ve LGS\'ye hazırlanan 8. sınıf öğrencileriyle çalışıyoruz.'],
+ ['Nasıl kayıt olabilirim?','Sağ üstteki "Giriş yap" düğmesine basın, Öğrenci ya da Veli sekmesini seçip "Kayıt ol" bağlantısından başvurunuzu yapın. Hesabınız öğretmen onayından sonra açılır.'],
+ ['Deneme sonuçları sisteme nasıl giriliyor?','Öğrenci deneme sonuç belgesini koçuna iletir; sonuçlar ders ve konu ayrıntısıyla sisteme işlenir. Karne, analiz ve plan kendiliğinden güncellenir.'],
+ ['Veli neleri görebilir?','Veli; çocuğunun sınav karnesini, birleştirilmiş karnesini, ilerleme raporunu, haftalık koçluk planını ve rozetlerini görebilir. Koç notları paylaşıldığında veliye de açılır.'],
+ ['Hangi derslerde destek veriliyor?','Deneme analizi ve haftalık plan bütün dersleri kapsar. Türkçe dersinde ayrıca eksik konulara özel konu anlatımı ve test paketleri hazırlanır.'],
+ ['Ücret ve görüşme bilgisi alabilir miyim?','Ücret ve görüşme için aşağıdaki "Bize soru sor" formundan bize yazın; en kısa sürede dönüş yapılır.'],
+ ['Bilgilerim güvende mi?','Evet. Her öğrenci yalnızca kendi bilgilerini, her veli yalnızca kendi çocuğunun bilgilerini görür. Hesaplar öğretmen onayıyla açılır.'],
+ ['Şifremi unuttum, ne yapmalıyım?','Öğretmeninize haber verin; şifreniz kısa sürede sıfırlanır.']];
 function lpDetay(i){const r=LP_RAPOR[i]||LP_RAPOR[0];return `<h3>${r[1]}</h3><p>${r[3]}</p><div class="lp-cerceve"><div class="lp-cubuk"><i></i><i></i><i></i></div><div class="lp-ekran"><img src="img/rapor-${r[0]}.webp?v=1" alt="${r[1]} örneği" loading="lazy"></div></div>`}
 function girisEkrani(){
   if(S.kurulumEksik)return `<div class="giris"><div class="giris-kutu"><div class="giris-logo">K</div><h1>Koçluk Takip</h1><p class="small">Site henüz Firebase'e bağlanmadı. Kurulum bitince burada giriş ekranı açılır.</p></div></div>`;
@@ -1682,7 +1737,7 @@ function girisEkrani(){
   const sag=(GT!=='ogretmen'&&S.girisMod==='kayit')?kayitFormu(GT):null;
   return `<div class="giris lp${S.girisAcik?' modal-acik':''}">
 <header class="lp-bar"><a class="lp-logo" href="#" data-lp-ust aria-label="Koçluk Takip"><span data-zl="sabitYazi"></span></a>
-<nav class="lp-nav"><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#ozellikler" data-lp-git="ozellikler">Özellikler</a></nav>
+<nav class="lp-nav"><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a></nav>
 <div class="lp-sag"><button type="button" class="tema-dug lp-tema" data-tema-dug title="Koyu / açık mod"></button><button type="button" class="lp-giris" data-giris-ac>Giriş yap</button></div></header>
 <section class="lp-hero vitrin"><i class="vt-isik v1"></i><i class="vt-isik v2"></i>
 <div class="vt-ust"><span class="vt-rozet"><i></i>5, 6, 7. sınıf ve LGS öğrencileri için</span>
@@ -1693,11 +1748,29 @@ function girisEkrani(){
  <figure class="vt-f f-tarayici"><div class="vt-tarayici"><div class="vt-cubuk"><i></i><i></i><i></i><span>kocluktakip.com.tr</span></div><div class="vt-ekran"><img src="img/vitrin-panel.webp?v=2" alt=""></div></div><figcaption class="vt-balon"><i class="yesil"></i>Öğretmen paneli</figcaption></figure>
  <figure class="vt-f f-telefon"><div class="vt-telefon"><div class="vt-centik"></div><div class="vt-tel-ekran"><img src="img/vitrin-telefon.webp?v=2" alt=""></div></div><figcaption class="vt-balon"><i></i>Hedefe 17,67 net kaldı</figcaption></figure>
 </div></section>
+<section class="lp-biz" id="biz"><div class="lp-ic lp-biz-izgara"><div class="lp-gor"><p class="lp-ust-yazi">Biz kimiz?</p><h2 class="lp-h2">Sınıfın içinden gelen bir koçluk anlayışı</h2>
+<p class="lp-metin">Koçluk Takip, her gün öğrencilerle aynı sınıfta çalışan deneyimli bir öğretmenin kurduğu bir öğrenci koçluğu platformudur. 5, 6 ve 7. sınıf öğrencilerine ve LGS'ye hazırlanan 8. sınıflara birebir koçluk yapıyoruz.</p>
+<p class="lp-metin">Amacımız yalnızca net artırmak değil; öğrencinin kendi eksiğini görmesini, planlı çalışmayı alışkanlık hâline getirmesini ve hedefine adım adım yaklaşmasını sağlamak.</p></div>
+<div class="lp-biz-kartlar lp-gor"><div><b>Kimlerle?</b><span>5, 6, 7. sınıf ve LGS öğrencileri</span></div><div><b>Nasıl?</b><span>Deneme analizi, haftalık plan, birebir takip</span></div><div><b>Kiminle?</b><span>Öğrenci, veli ve koç birlikte</span></div></div></div></section>
+<section class="lp-fark" id="fark"><div class="lp-ic"><p class="lp-ust-yazi">Güçlü yönlerimiz</p><h2 class="lp-h2">Bizi diğerlerinden ayıran üç şey</h2>
+<div class="lp-fark-kartlar">${LP_FARK.map(x=>`<div class="lp-fark-kart lp-gor"><span class="lp-ikon">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><ul>${x[3].map(m=>`<li>${m}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
 <section class="lp-rap" id="raporlar"><div class="lp-ic"><p class="lp-ust-yazi">Raporlar</p><h2 class="lp-h2">Her deneme, okunması kolay bir rapora dönüşür</h2>
 <div class="lp-rap-izgara lp-gor"><div class="lp-liste" role="tablist">${LP_RAPOR.map((r,i)=>`<button type="button" role="tab" data-lp-rapor="${i}" aria-selected="${i===(S.lpRapor||0)}"><b>${r[1]}</b><small>${r[2]}</small></button>`).join('')}</div>
 <div class="lp-detay" id="lpDetay">${lpDetay(S.lpRapor||0)}</div></div></div></section>
+<section class="lp-neden" id="neden"><div class="lp-ic"><p class="lp-ust-yazi">Neden biz?</p><h2 class="lp-h2">Neden bizi tercih etmelisiniz?</h2>
+<ol class="lp-neden-liste">${LP_NEDEN.map((x,i)=>`<li class="lp-gor"><span class="lp-no">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p></div></li>`).join('')}</ol></div></section>
 <section class="lp-ozellik" id="ozellikler"><div class="lp-ic"><p class="lp-ust-yazi">Özellikler</p><h2 class="lp-h2">Öğretmen, öğrenci ve veli aynı yerde</h2><div class="lp-kartlar">${LP_OZELLIK.map(x=>`<div class="lp-kart lp-gor"><span class="lp-ikon">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div>
 <div class="lp-son"><b>Hesabın var mı?</b><button type="button" class="lp-ana" data-giris-ac>Giriş yap <span aria-hidden="true">→</span></button></div></div></section>
+<section class="lp-sss" id="sss"><div class="lp-ic lp-dar"><p class="lp-ust-yazi">SSS</p><h2 class="lp-h2">Sıkça sorulan sorular</h2>
+<div class="lp-sss-liste">${LP_SSS.map(x=>`<details class="lp-gor"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div></section>
+<section class="lp-sor" id="sor"><div class="lp-ic lp-dar"><p class="lp-ust-yazi">Bize soru sor</p><h2 class="lp-h2">Aklınıza takılan bir şey mi var?</h2><p class="lp-metin">Sorunuzu yazın, size en kısa sürede dönüş yapalım. Hızlı bir cevap için sağ alttaki asistana da sorabilirsiniz.</p>
+${S.lpSoruTamam?`<div class="lp-sor-tamam"><b>Sorunuz bize ulaştı.</b><span>Teşekkürler! En kısa sürede yazdığınız iletişim bilgisinden size dönüş yapılacak.</span></div>`:`<form id="lpSorForm" class="lp-sor-form" autocomplete="on">
+<label>Adınız soyadınız<input id="lsAd" required maxlength="60" autocomplete="name"></label>
+<label>Kimsiniz?<select id="lsRol"><option value="veli">Veliyim</option><option value="ogrenci">Öğrenciyim</option><option value="diger">Diğer</option></select></label>
+<label class="tam">Telefon ya da e-posta <span class="small">(size dönebilmemiz için)</span><input id="lsIletisim" required maxlength="80" autocomplete="tel"></label>
+<label class="tam">Sorunuz<textarea id="lsSoru" required maxlength="1000" rows="4"></textarea></label>
+<input id="lsWeb" class="lp-tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="tam row" style="gap:12px"><button class="lp-ana">Gönder</button><span class="small" id="lsDurum"></span></div></form>`}</div></section>
 <footer class="lp-alt">Koçluk Takip · Öğrenci koçluğu platformu</footer>
 <div class="giris-modal" data-giris-kapat><div class="giris-sag" role="dialog" aria-modal="true" aria-label="Giriş"><button type="button" class="gm-kapat" data-giris-kapat aria-label="Kapat">×</button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${Object.keys(GTAD).map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
@@ -1951,10 +2024,28 @@ document.addEventListener('keyup',e=>{if(!kisitli())return;if(e.key==='PrintScre
       if(m&&m[1]!==benim()){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)return;location.reload()}}catch(x){}}
   addEventListener('load',()=>setTimeout(bak,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,5*60000)})();
 
+// ---------- Ziyaretçi soruları ("Bize soru sor") ----------
+document.addEventListener('submit',async e=>{if(e.target.id!=='lpSorForm')return;e.preventDefault();
+  if($('lsWeb').value)return;const son=+(localStorage.getItem('kocluk_soru_son')||0);if(Date.now()-son<60000)return durumYaz('lsDurum','Az önce bir soru gönderdiniz; lütfen biraz bekleyin.');
+  const v={ad:$('lsAd').value.trim(),rol:$('lsRol').value,iletisim:$('lsIletisim').value.trim(),soru:$('lsSoru').value.trim(),durum:'yeni',olusturma:firebase.firestore.FieldValue.serverTimestamp()};
+  if(v.ad.length<2||v.iletisim.length<5||v.soru.length<5)return durumYaz('lsDurum','Lütfen bütün alanları doldurun.');
+  const b=e.target.querySelector('button');b.disabled=true;durumYaz('lsDurum','Gönderiliyor…');
+  try{await fs.collection('sorular').add(v);try{localStorage.setItem('kocluk_soru_son',String(Date.now()))}catch(x){}S.lpSoruTamam=true;const s=$('sor');if(s){const y=scrollY;ciz();scrollTo(0,y)}}
+  catch(x){b.disabled=false;durumYaz('lsDurum','Gönderilemedi. Biraz sonra tekrar deneyin.')}});
+function sorularSayfa(){const L=(S.dSor||[]).slice().sort((a,b)=>(msOf(b.olusturma)||0)-(msOf(a.olusturma)||0));
+  const rolAd={veli:'Veli',ogrenci:'Öğrenci',diger:'Diğer'};
+  return `<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Gelen sorular</h2><span class="small">Giriş sayfasındaki "Bize soru sor" formundan gelenler</span></div>
+  ${L.length?`<div class="sr-liste">${L.map(x=>`<div class="sr-kart ${x.durum==='yeni'?'yeni':''}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(x.ad)} <span class="small">· ${rolAd[x.rol]||'Diğer'}</span></b><span class="small">${msOf(x.olusturma)?new Date(msOf(x.olusturma)).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}</span></div>
+   <p>${esc(x.soru)}</p><div class="row" style="justify-content:space-between;gap:8px"><span class="small">İletişim: <b>${esc(x.iletisim)}</b>${/^[+0-9 ()-]{10,}$/.test(x.iletisim)?` · <a href="https://wa.me/${esc(x.iletisim.replace(/\D/g,'').replace(/^0/,'90'))}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>`:''}</span>
+   <span class="row" style="gap:6px">${x.durum==='yeni'?`<button type="button" data-sr-cevap="${esc(x.id)}">Cevaplandı</button>`:'<span class="tag t-ok">Cevaplandı</span>'}<button type="button" class="baglanti" data-sr-sil="${esc(x.id)}">Sil</button></span></div></div>`).join('')}</div>`:'<p class="small">Henüz soru gelmedi.</p>'}</section>`}
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-sr-cevap]'),s=e.target.closest('[data-sr-sil]');if(S.rol!=='ogretmen'||(!c&&!s))return;
+  try{if(c)await fs.doc('sorular/'+c.dataset.srCevap).update({durum:'cevaplandi'});else if(confirm('Bu soru silinsin mi?'))await fs.doc('sorular/'+s.dataset.srSil).delete()}catch(x){alert(hataMetni(x))}});
+
 // ---------- Bildirim zili (veriden türetilir; okunanlar tarayıcıda tutulur) ----------
 const tarihMs=t=>t?(msOf(t)||+new Date(String(t)+'T12:00:00')||0):0;
 function bildirimler(){const L=[];if(!S.kullanici)return L;
   if(S.rol==='ogretmen'){
+    for(const q of (S.dSor||[]).filter(x=>x.durum==='yeni'))L.push({id:'soru_'+q.id,metin:`Yeni soru: <b>${esc(q.ad)}</b> · ${esc(String(q.soru).slice(0,60))}${String(q.soru).length>60?'…':''}`,zaman:msOf(q.olusturma)||Date.now(),git:'#sorular'});
     for(const k of bekleyenler())L.push({id:'kayit_'+k.id,metin:`Yeni kayıt isteği: <b>${esc(k.ad)}</b> (${k.rol==='veli'?'veli':'öğrenci'})`,zaman:msOf(k.olusturma)||Date.now(),git:'#hesaplar'});
     for(const g of (S.dGir||[])){const o=S.ogr.find(x=>x.id===g.ogrenci);if(!o)continue;const z=msOf(g.guncelleme);L.push({id:'sg_'+g.id+'_'+z,metin:`<b>${esc(o.ad)}</b> çözdüğü soruları girdi (${trTarih(g.hafta).slice(0,5)} haftası)`,zaman:z,git:'#plan',ogr:o.id,hafta:g.hafta})}
   }else{
@@ -1993,7 +2084,7 @@ function baglan(){
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
     const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;ciz()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
-    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');return}
+    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');return}
     fs.doc('kullanicilar/'+u.uid).get().then(d=>{const k=d.exists?d.data():null;S.benimKul=k;
       if(k&&k.durum!=='onayli'){clearTimeout(zam);const veli=k.rol==='veli';S.bekTur=null;S.girisTur=k.rol;S.girisMesaj=k.durum==='reddedildi'?(veli?'Kayıt isteğiniz onaylanmadı. Öğretmenle görüşebilirsiniz.':'Kayıt isteğin onaylanmadı. Öğretmeninle görüşebilirsin.'):(veli?'Hesabınız henüz onaylanmadı. Öğretmen onayladığında giriş yapabilirsiniz.':'Hesabın henüz onaylanmadı. Öğretmenin onayladığında giriş yapabileceksin.');auth.signOut();return}
       ogrDinle()}).catch(()=>ogrDinle());

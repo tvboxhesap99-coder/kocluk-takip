@@ -25,6 +25,11 @@ export default {
     try { govde = await istek.json(); } catch { return yanit({ hata: 'Geçersiz istek.' }, 400, koken); }
     try {
       if (yol === '/sohbet') return yanit(await sohbet(istek, env, govde), 200, koken);
+      if (yol === '/test-uret') {
+        const kim = await kimlik(istek, env);
+        if (!kim || kim.email !== env.OGRETMEN_EPOSTA) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        return yanit(await testUret(env, govde), 200, koken);
+      }
       if (yol === '/yonetim') {
         const kim = await kimlik(istek, env);
         if (!kim || kim.email !== env.OGRETMEN_EPOSTA) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
@@ -136,7 +141,7 @@ async function sohbet(istek, env, g) {
     .filter(m => m.parts[0].text);
   if (!mesajlar.length || mesajlar[mesajlar.length - 1].role !== 'user') return { cevap: 'Bir şey yazmadın gibi görünüyor.' };
 
-  const ortak = `Sen "Koçluk Takip" sitesinin yardımcı asistanısın. Site, Türkçe öğretmeni ve eğitim koçu Mehmet Burak ARI'nın 5, 6 ve 7. sınıf öğrencileri ile LGS'ye hazırlanan 8. sınıf öğrencileri için kurduğu bir öğrenci koçluğu platformudur. Amacı öğrenciye hedef belirlemek, haftalık çalışma planı ve soru hedefleriyle düzenli çalışma alışkanlığı kazandırmak, eksik konuları belirleyip kapatmak ve gelişimi öğrenci, veli ve koçla birlikte takip etmektir. Deneme karneleri, konu analizleri, ilerleme grafikleri ve veli raporları bu koçluk sürecinin araçlarıdır.
+  const ortak = `Sen "Koçluk Takip" sitesinin yardımcı asistanısın. Site, deneyimli bir öğretmen ve eğitim koçunun 5, 6 ve 7. sınıf öğrencileri ile LGS'ye hazırlanan 8. sınıf öğrencileri için kurduğu bir öğrenci koçluğu platformudur. Amacı öğrenciye hedef belirlemek, haftalık çalışma planı ve soru hedefleriyle düzenli çalışma alışkanlığı kazandırmak, eksik konuları belirleyip kapatmak ve gelişimi öğrenci, veli ve koçla birlikte takip etmektir. Deneme karneleri, konu analizleri, ilerleme grafikleri ve veli raporları bu koçluk sürecinin araçlarıdır.
 - Siteyi tanıtırken her zaman "öğrenci koçluğu platformu" de; "deneme takip paneli" ya da "deneme takip sitesi" deme. Tanıtımda önce koçluğu (hedef, plan, düzenli takip, kişiye özel yönlendirme) anlat, raporları bunun parçası olarak say.
 Kurallar:
 - Her zaman Türkçe, sade ve sıcak yaz; kısa tut (en fazla 6-8 cümle ya da kısa bir liste).
@@ -194,4 +199,63 @@ Kurallar:
   console.log('gemini', Date.now() - bas, 'ms', denenen.join(' | '));
   if (!sonuc) return { cevap: 'Yapay zekâ şu an çok yoğun. Birkaç dakika sonra tekrar dener misin?', hata: sonHata, denenen };
   return { cevap: sonuc.metin, model: sonuc.m, sure: Date.now() - bas };
+}
+
+// ---- Kazanım çalışması: yapay zekâ ile 10 soruluk test üretimi + bağımsız kontrol ----
+const DERS_AD = { turkce: 'Türkçe', matematik: 'Matematik', fen: 'Fen Bilimleri', sosyal: 'Sosyal Bilgiler', inkilap: 'T.C. İnkılap Tarihi ve Atatürkçülük', din: 'Din Kültürü ve Ahlak Bilgisi', ingilizce: 'İngilizce' };
+const SEVIYE = {
+  kolay: 'kolay düzeyde: temel kavram ve bilgiyi ölçen, kısa ve açık sorular',
+  orta: 'orta düzeyde: bilgiyi uygulamayı ve yorumlamayı gerektiren, LGS tarzı sorular',
+  zor: 'zor düzeyde: üst düzey düşünme gerektiren LGS yeni nesil sorular (kısa bir metin, tablo ya da günlük hayattan bir durum üzerinden yorum ve çıkarım); çeldiriciler güçlü olsun'
+};
+async function geminiJson(env, sistem, metin, sema, { dusun = true, sure = 55000, sicaklik = 0.7 } = {}) {
+  const liste = await modelListesi(env);
+  let son = '';
+  for (const m of liste.slice(0, 4)) {
+    const ac = new AbortController(), zam = setTimeout(() => ac.abort(), sure);
+    try {
+      const gc = { temperature: sicaklik, maxOutputTokens: 12000, responseMimeType: 'application/json', responseSchema: sema };
+      if (!dusun && !dusunmeHata.has(m)) gc.thinkingConfig = { thinkingBudget: 0 };
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_KEY}`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, signal: ac.signal,
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sistem }] }, contents: [{ role: 'user', parts: [{ text: metin }] }], generationConfig: gc })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { son = `${m}: ${(j.error && j.error.message) || r.status}`; if (r.status === 400 && gc.thinkingConfig) dusunmeHata.add(m); continue; }
+      const t = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('');
+      return { veri: JSON.parse(t), model: m };
+    } catch (e) { son = `${m}: ${e.message || e}`; }
+    finally { clearTimeout(zam); }
+  }
+  throw new Error('Yapay zekâ şu an cevap vermedi. ' + son);
+}
+async function testUret(env, g) {
+  const ders = DERS_AD[g.ders] || 'Türkçe', sinif = Math.min(8, Math.max(5, +g.sinif || 7));
+  const seviye = SEVIYE[g.seviye] ? g.seviye : 'orta', adet = Math.min(12, Math.max(1, +g.adet || 10));
+  const konu = String(g.konu || '').slice(0, 160).trim();
+  if (!konu) throw new Error('Konu boş.');
+  const sistem = `Sen MEB öğretim programına hâkim, LGS tarzı soru yazan deneyimli bir ${ders} öğretmenisin. Soruların dili TDK yazım ve noktalama kurallarına uygun, sade ve ortaokul öğrencisinin anlayacağı açıklıktadır.`;
+  const metin = `${sinif}. sınıf öğrencisi için "${konu}" konusunda ${adet} adet ${SEVIYE[seviye]} çoktan seçmeli soru yaz.
+Kurallar:
+- Her sorunun 4 şıkkı (A, B, C, D) ve yalnızca bir doğru cevabı olsun. Şıkların başına harf yazma.
+- Doğru cevaplar A, B, C ve D arasında dengeli dağılsın.
+- Sorular ${sinif}. sınıf öğretim programının bu konusundaki kazanımların dışına taşmasın; birbirini tekrar etmesin.
+- Resim, şekil ya da görsel gerektiren soru yazma. Tablo gerekiyorsa satırları ayrı satırlara, sütunları " | " ile ayırarak düz metin olarak yaz.
+- Matematik ifadelerini düz metinle yaz (3/4, x², √2, 2·5 gibi).
+- "cozum" alanında doğru cevabın neden doğru olduğunu 1-3 cümleyle, öğrencinin anlayacağı dille açıkla.
+${g.ek ? '- Öğretmenin notu: ' + String(g.ek).slice(0, 400) : ''}`;
+  const sema = { type: 'OBJECT', properties: { sorular: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+    metin: { type: 'STRING' }, siklar: { type: 'ARRAY', items: { type: 'STRING' } }, dogru: { type: 'STRING', enum: ['A', 'B', 'C', 'D'] }, cozum: { type: 'STRING' } }, required: ['metin', 'siklar', 'dogru', 'cozum'] } } }, required: ['sorular'] };
+  const { veri, model } = await geminiJson(env, sistem, metin, sema, { dusun: true });
+  const sorular = (veri.sorular || []).filter(q => q && q.metin && Array.isArray(q.siklar) && q.siklar.length >= 4)
+    .slice(0, adet).map(q => ({ metin: String(q.metin).trim(), siklar: q.siklar.slice(0, 4).map(s => String(s).replace(/^\s*[A-D][).]\s*/, '').trim()), dogru: q.dogru, cozum: String(q.cozum || '').trim() }));
+  if (!sorular.length) throw new Error('Soru üretilemedi.');
+  // Bağımsız kontrol: başka bir çağrı soruları cevap anahtarını görmeden çözer; uyuşmayanlar işaretlenir.
+  try {
+    const k = await geminiJson(env, `Sen dikkatli bir ${ders} öğretmenisin. Soruları çöz ve her biri için doğru şıkkın harfini ver.`,
+      sorular.map((q, i) => `${i + 1}) ${q.metin}\n${q.siklar.map((s, j) => 'ABCD'[j] + ') ' + s).join('\n')}`).join('\n\n'),
+      { type: 'OBJECT', properties: { cevaplar: { type: 'ARRAY', items: { type: 'STRING', enum: ['A', 'B', 'C', 'D'] } } }, required: ['cevaplar'] }, { dusun: true, sicaklik: 0 });
+    (k.veri.cevaplar || []).forEach((c, i) => { if (sorular[i] && c !== sorular[i].dogru) { sorular[i].uyari = true; sorular[i].kontrolCevap = c; } });
+  } catch {}
+  return { sorular, model };
 }

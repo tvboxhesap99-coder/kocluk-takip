@@ -79,6 +79,44 @@ service cloud.firestore {
         && request.resource.data.iletisim is string && request.resource.data.iletisim.size() >= 5 && request.resource.data.iletisim.size() <= 80
         && request.resource.data.soru is string && request.resource.data.soru.size() >= 5 && request.resource.data.soru.size() <= 1000;
     }
+    // Kazanım çalışmaları: öğretmen hazırlar; onaylanınca öğrenci ve velisi görür. Öğrenci (veli değil) yalnızca kendi
+    // ilerlemesini yazar ve bitirdiği testin cevaplarını değiştiremez.
+    function veliMi(ogr) {
+      return request.auth.uid in get(/databases/$(database)/documents/ogrenciler/$(ogr)).data.get('veliler', []);
+    }
+    function sabitKaldi(s) {
+      return !(s in resource.data.get('ilerleme', {}))
+        || !('bitti' in resource.data.ilerleme[s])
+        || request.resource.data.ilerleme.get(s, null) == resource.data.ilerleme[s];
+    }
+    match /etutler/{id} {
+      allow read: if ogretmen() || (resource.data.durum == 'onayli' && kendiOgrencisi(resource.data.ogrenci));
+      allow create, delete: if ogretmen();
+      allow update: if ogretmen() || (
+        resource.data.durum == 'onayli' && kendiOgrencisi(resource.data.ogrenci) && !veliMi(resource.data.ogrenci)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ilerleme'])
+        && request.resource.data.ilerleme is map && request.resource.data.ilerleme.keys().hasOnly(['cikmis', 'kolay', 'orta', 'zor'])
+        && sabitKaldi('cikmis') && sabitKaldi('kolay') && sabitKaldi('orta') && sabitKaldi('zor'));
+    }
+    // Testlerin cevap anahtarı: öğrenci ve velisi ancak o test bittikten sonra okuyabilir
+    match /etutAnahtar/{id} {
+      allow write: if ogretmen();
+      allow read: if ogretmen() || (kendiOgrencisi(resource.data.ogrenci)
+        && get(/databases/$(database)/documents/etutler/$(resource.data.etut)).data.get('ilerleme', {}).get(resource.data.seviye, {}).get('bitti', null) != null);
+    }
+    // Çıkmış soru bankası yalnızca öğretmende; sorular çalışmalara kopyalanarak öğrenciye ulaşır
+    match /soruBankasi/{id} {
+      allow read, write: if ogretmen();
+    }
+    // Konu anlatımı istekleri: öğrenci kendi adına ister, öğretmen yönetir
+    match /fasikulTalep/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow update, delete: if ogretmen();
+      allow create: if ogretmen() || (kendiOgrencisi(request.resource.data.ogrenci) && !veliMi(request.resource.data.ogrenci)
+        && request.resource.data.keys().hasOnly(['ogrenci', 'ders', 'konu', 'etut', 'durum', 'olusturma'])
+        && request.resource.data.durum == 'yeni'
+        && request.resource.data.konu is string && request.resource.data.konu.size() <= 160);
+    }
     match /{kol}/{id} {
       allow read: if kol in ['denemeler', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));

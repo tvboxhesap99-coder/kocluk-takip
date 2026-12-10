@@ -56,6 +56,18 @@ service cloud.firestore {
         || (resource.data.get('veliPaylas', false) == true
           && request.auth.uid in get(/databases/$(database)/documents/ogrenciler/$(resource.data.ogrenci)).data.get('veliler', []))));
     }
+    // Rozetler: öğretmenin verdiği rozetler; öğrencinin kendisi ve velisi görür
+    match /rozetler/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow write: if ogretmen();
+    }
+    // Sınıf vitrini: yalnızca kısaltılmış ad ve rozet sayıları; aynı gruptaki (şube ya da sınıf) onaylı öğrenci ve veliler görür
+    match /vitrin/{id} {
+      allow write: if ogretmen();
+      allow read: if ogretmen() || (request.auth != null
+        && get(/databases/$(database)/documents/kullanicilar/$(request.auth.uid)).data.get('durum', '') == 'onayli'
+        && resource.data.grup == get(/databases/$(database)/documents/ogrenciler/$(get(/databases/$(database)/documents/kullanicilar/$(request.auth.uid)).data.ogrenci)).data.get('grup', ''));
+    }
     match /{kol}/{id} {
       allow read: if kol in ['denemeler', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));

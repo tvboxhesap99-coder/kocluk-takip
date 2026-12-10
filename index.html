@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210211946">
+<meta name="surum" content="20261210212332">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -768,6 +768,8 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 .n80-tac-mini{display:block;width:52px;height:52px}.n80-tac-mini svg{width:100%;height:100%}
 @keyframes n80TacP{0%,85%,100%{filter:none}92%{filter:drop-shadow(0 0 5px #ffd23f) brightness(1.15)}}
 #baslik{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}
+/* aynı sayfa yeniden çizildiğinde grafikler baştan oynamasın */
+#sayfa.durgun :is(svg:not(.madalya):not(.n80-svg),svg:not(.madalya):not(.n80-svg) *,.track .fill,.gbar>i,.fbar i,.dist>i,.kpi,.kpi .v,.kbox,.nt,.nt-v,.card,.bar,.rz-ilerle i){animation:none!important;transition:none!important}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -1457,16 +1459,17 @@ function vitrinEsitle(){if(S.rol!=='ogretmen'||!fs||!S.yuklendi)return;clearTime
 },2500)}
 // yeni rozet kutlaması (öğrenci ve veli)
 function rozetKutla(){if(!S.kullanici||!salt()||!S.yuklendi||document.querySelector('.rz-kutlama,.n80-kutlama'))return;
-  const k='kocluk_rozet_'+S.kullanici.uid;let gordu=null;try{const v=localStorage.getItem(k);if(v)gordu=new Set(JSON.parse(v))}catch(x){}
+  let gordu=kutlamaGorulen('rozet');
   const tum=S.ogr.flatMap(o=>kazanilanlar(o).map(x=>({...x,ogrAd:o.ad})));if(!tum.length)return;
-  if(!gordu){gordu=new Set(tum.slice(0,-3).map(x=>x.anahtar))}
-  const yeni=tum.filter(x=>!gordu.has(x.anahtar));if(!yeni.length){try{localStorage.setItem(k,JSON.stringify([...gordu]))}catch(x){}return}
+  if(!gordu){gordu=new Set(tum.slice(0,-3).map(x=>x.anahtar));kutlamaKaydet('rozet',gordu,[...gordu])}
+  const yeni=tum.filter(x=>!gordu.has(x.anahtar));if(!yeni.length)return;
   const enIyi={};for(const x of yeni){const k=x.ogr+'|'+x.ad;if(!enIyi[k]||x.sev>enIyi[k].sev)enIyi[k]=x}const tekil=Object.values(enIyi),goster=tekil.slice(-3),cok=S.ogr.length>1,veli=S.rol==='veli';
   const d=document.createElement('div');d.className='rz-kutlama';d.innerHTML=`<div class="rz-k-kutu" role="dialog" aria-modal="true" aria-label="Yeni rozet">${Array.from({length:24},(_,i)=>`<i class="konfeti" style="--x:${Math.round(Math.random()*100)}%;--g:${(Math.random()*.8).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${['#f4a261','#1b9f8e','#ffd76a','#5eead4','#e76f51'][i%5]}"></i>`).join('')}
    <p class="rz-k-ust">${tekil.length>1?tekil.length+' yeni rozet!':'Yeni rozet!'}</p><div class="rz-k-madalyalar">${goster.map(x=>`<div class="rz-k-m">${madalya(x.ikon,x.sev,goster.length>1?92:132)}<b>${esc(x.ad)}</b><span class="rz-sev s${x.sev}">${SEV_AD[x.sev]}</span>${cok?`<small>${esc(String(x.ogrAd).split(' ')[0])}</small>`:''}</div>`).join('')}</div>
    <p class="small">${veli?'Çocuğunuz yeni bir başarı rozeti kazandı.':'Tebrikler! Böyle devam et.'}</p><div class="row" style="justify-content:center;gap:10px"><a href="#rozetler" class="lp-ana" data-rz-kapat style="text-decoration:none;display:inline-flex;align-items:center">Rozetlere bak</a><button type="button" data-rz-kapat>Kapat</button></div></div>`;
   document.body.appendChild(d);
-  const kapat=()=>{for(const x of yeni)gordu.add(x.anahtar);try{localStorage.setItem(k,JSON.stringify([...gordu].slice(-800)))}catch(x){}d.classList.add('kapan');setTimeout(()=>d.remove(),250)};
+  for(const x of yeni)gordu.add(x.anahtar);kutlamaKaydet('rozet',gordu,yeni.map(x=>x.anahtar));
+  const kapat=()=>{d.classList.add('kapan');setTimeout(()=>d.remove(),250)};
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-rz-kapat]'))kapat()});
 }
 document.addEventListener('change',e=>{if(e.target.id==='rzTur'){const b=$('rzBaslik');if(b)b.hidden=e.target.value!=='ozel'}});
@@ -1475,6 +1478,14 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='rzForm')return;e.
   try{await fs.collection('rozetler').add({ogrenci:o.id,tur,baslik,sev:+$('rzSev').value,not:$('rzNot').value.trim(),tarih:bugun,olusturma:firebase.firestore.FieldValue.serverTimestamp()});durumYaz('rzDurum','Rozet verildi.')}catch(x){durumYaz('rzDurum',hataMetni(x))}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-rz-sil]');if(!b||S.rol!=='ogretmen')return;if(!confirm('Bu rozet kaldırılsın mı?'))return;try{await fs.doc('rozetler/'+b.dataset.rzSil).delete()}catch(x){alert(hataMetni(x))}});
 
+
+// kutlamalar bir kez görülür: tarayıcıda ve hesapta saklanır (başka cihazda da tekrar oynamaz)
+function kutlamaGorulen(tur){let s=[];try{s=JSON.parse(localStorage.getItem('kocluk_'+tur+'_'+S.kullanici.uid)||'null')}catch(x){}
+  const hesap=((S.benimKul&&S.benimKul.kutlama)||[]).filter(k=>k.startsWith(tur+':')).map(k=>k.slice(tur.length+1));
+  if(s==null&&!hesap.length)return null;return new Set([...(s||[]),...hesap])}
+function kutlamaKaydet(tur,set,yeniler){try{localStorage.setItem('kocluk_'+tur+'_'+S.kullanici.uid,JSON.stringify([...set].slice(-800)))}catch(x){}
+  if(yeniler&&yeniler.length&&fs){const L=yeniler.map(k=>tur+':'+k);S.benimKul=S.benimKul||{};S.benimKul.kutlama=[...new Set([...(S.benimKul.kutlama||[]),...L])];
+    fs.doc('kullanicilar/'+S.kullanici.uid).update({kutlama:firebase.firestore.FieldValue.arrayUnion(...L)}).catch(()=>{})}}
 // ---------- 80+ NET KULÜBÜ: 1. kez yıldız, 2. madalya, 3. kupa, 4 ve sonrası havai fişek ----------
 const N80_ESIK=80;
 const N80_ODUL=[{k:'yildiz',ad:'Yıldız',metin:'İlk kez 80 net barajını geçtin!'},{k:'madalya',ad:'Madalya',metin:'80 netin üstüne ikinci kez çıktın!'},{k:'kupa',ad:'Kupa',metin:'Üçüncü kez 80+ net! Kupa senin!'},{k:'sov',ad:'Kral tacı',metin:'Yine 80+ net! Bu artık bir alışkanlık!'}];
@@ -1516,10 +1527,10 @@ function n80Goster(kayit,ogrAd,bitince){const od=kayit.odul,sov=od.k==='sov';
 }
 // öğrenci/veli girişinde görülmemiş 80+ başarıları sırayla kutla
 function n80Kutla(){if(!S.kullanici||!S.yuklendi||document.querySelector('.n80-kutlama,.rz-kutlama'))return false;if(!salt())return false;
-  const k='kocluk_n80_'+S.kullanici.uid;let gordu=new Set();try{gordu=new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(x){}
+  const gordu=kutlamaGorulen('n80')||new Set();
   const cok=S.ogr.length>1,yeni=S.ogr.flatMap(o=>n80Listesi(o).map(r=>({...r,ogrAd:cok?String(o.ad).split(' ')[0]:''}))).filter(r=>!gordu.has(r.deneme.id));
   if(!yeni.length)return false;const r=yeni[yeni.length-1];
-  for(const y of yeni)gordu.add(y.deneme.id);try{localStorage.setItem(k,JSON.stringify([...gordu].slice(-300)))}catch(x){}
+  for(const y of yeni)gordu.add(y.deneme.id);kutlamaKaydet('n80',gordu,yeni.map(y=>y.deneme.id));
   n80Goster(r,r.ogrAd,()=>setTimeout(rozetKutla,300));return true;
 }
 function n80Kart(o){const L=n80Listesi(o),say=L.length;const adim=N80_ODUL.map((x,i)=>{const kaz=say>i;return `<div class="n80-adim${kaz?' kaz':''}"><span class="n80-ik">${i<3?n80Svg(x.k,54):`<span class="n80-tac-mini">${N80_MINI.tac}</span>`}</span><b>${i<3?(i+1)+'. kez':'4. kez ve sonrası'}</b><small>${i<3?x.ad:'Her seferde bir kral tacı + havai fişek'}</small></div>`}).join('<i class="n80-ok">›</i>');
@@ -1576,9 +1587,11 @@ function ciz(){
   if(!S.yuklendi){p.innerHTML=ust+'<div class="empty">Defter açılıyor…</div>';return}
   if(h==='hesaplar'&&S.rol==='ogretmen'){p.innerHTML=ust+hesaplarSayfa();return}
   if(h==='ogrenciler'||!o){p.innerHTML=ust+(o?'':'<div class="note">İlk öğrenciyi ekle ya da deneme sonucunu sohbete gönder; öğrenciyi ben oluştururum.</div>')+ogrenciler();return}
+  const canAnahtar=h+'|'+o.id,durgun=S.sonCanlanan===canAnahtar;S.sonCanlanan=canAnahtar;
+  p.classList.toggle('durgun',durgun);
   p.innerHTML=ust+(SEKME[h]||ozet)(o);
   if(h==='gelisim')grafikCiz();
-  canlandir(p);
+  if(!durgun)canlandir(p);
   try{vitrinEsitle();setTimeout(()=>{if(!n80Kutla())rozetKutla()},600)}catch(x){}
   const w=$('waBtn');if(w){const vm=veliMetni(o);w.hidden=!vm||h==='ogrenciler'||salt();if(vm)w.href='https://wa.me/?text='+encodeURIComponent(vm)}
 }

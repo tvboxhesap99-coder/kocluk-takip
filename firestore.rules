@@ -29,7 +29,8 @@ service cloud.firestore {
       ));
       // Kişi kendi kaydında yalnızca çevrimiçi bilgisini değiştirebilir; onayı yalnızca öğretmen verir
       allow update: if ogretmen() || (request.auth != null && request.auth.uid == uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cevrimici', 'sonGorulme']));
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cevrimici', 'sonGorulme', 'kutlama'])
+        && (!('kutlama' in request.resource.data) || (request.resource.data.kutlama is list && request.resource.data.kutlama.size() <= 1000)));
     }
     // Öğrencinin kendi girdiği çözülen/doğru soru sayıları (veli yazamaz)
     match /soruGiris/{id} {

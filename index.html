@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210210621">
+<meta name="surum" content="20261210211946">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -759,6 +759,15 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 @keyframes n80Pir{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes n80Patla{0%{transform:scale(.4);opacity:0}40%{opacity:1}100%{transform:scale(1.15);opacity:0}}
 @media(prefers-reduced-motion:reduce){.n80-svg *,.n80-svg{animation:none!important}}
+.n80-isaret{display:inline-flex;align-items:center;gap:2px;margin-left:8px;vertical-align:middle}
+.n80-i{display:inline-grid;width:20px;height:20px}.n80-i svg{width:100%;height:100%}
+.n80-isaret.b .n80-i{width:28px;height:28px}.n80-isaret.b{gap:3px;margin-left:10px}
+.n80-i.tac{animation:n80TacP 3s ease-in-out infinite}.n80-i.tac:nth-child(odd){animation-delay:.6s}
+.n80-fazla{font-size:12px;font-weight:800;color:#a87400;margin-left:2px}
+.n80-tac-sahne{width:150px;height:150px;animation:n80Yuksel 1s .1s cubic-bezier(.2,.9,.3,1.2) both;filter:drop-shadow(0 0 24px rgba(255,200,31,.6))}.n80-tac-sahne svg{width:100%;height:100%;animation:n80Nabiz 1.8s 1.2s ease-in-out infinite}
+.n80-tac-mini{display:block;width:52px;height:52px}.n80-tac-mini svg{width:100%;height:100%}
+@keyframes n80TacP{0%,85%,100%{filter:none}92%{filter:drop-shadow(0 0 5px #ffd23f) brightness(1.15)}}
+#baslik{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -907,7 +916,7 @@ function cizBaslik(){
   const o=ogrenci(),sel=$('ogrSec');
   const gr={};for(const x of S.ogr)(gr[x.sube||'Diğer']=gr[x.sube||'Diğer']||[]).push(x);
   sel.innerHTML=S.ogr.length?Object.entries(gr).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(x=>`<option value="${esc(x.id)}"${o&&x.id===o.id?' selected':''}>${esc(x.ad)}${x.no?' ('+esc(x.no)+')':''}</option>`).join('')}</optgroup>`).join(''):'<option>Öğrenci yok</option>';
-  $('baslik').textContent=o?o.ad:'Koçluk Takip Defteri';
+  $('baslik').innerHTML=o?esc(o.ad)+n80Isaret(n80Say(o),true):'Koçluk Takip Defteri';
   if(o){const dn=denemeler(o);$('altbaslik').textContent=`${o.sube||((o.sinif||7)+'. sınıf')}${o.no?' · no '+o.no:''} · ${dn.length} deneme işlendi${dn.length?' · son: '+trTarih(dn[dn.length-1].tarih):''}${o.hedef?' · hedef: '+o.hedef:''}`;}
   if(o&&S.rol==='ogretmen'){const hs=hesapListesi().filter(h=>h.ogrenci===o.id||(o.erisenler||[]).includes(h.uid)).filter(h=>h.rol!=='veli');if(hs.length){const h=hs[0];$('altbaslik').insertAdjacentHTML('beforeend',` · <span class="cn-bas">${durumNokta(h)}${esc(sonGorulmeMetni(h))}</span>`)}}
   const ders=secDers(o);
@@ -1056,7 +1065,7 @@ function veli(o){
 }
 
 function ogrenciler(){
-  return `<div class="grid2"><section class="card"><h2>Öğrenciler</h2>${S.ogr.length?`<ul class="plain">${S.ogr.map(x=>`<li><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a> <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}${(x.veliKullanicilar||[]).map(v=>`<span class="tag t-gray" title="Velinin giriş adı">veli: ${esc(v)}</span>`).join('')}<button data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span></li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}</section>
+  return `<div class="grid2"><section class="card"><h2>Öğrenciler</h2>${S.ogr.length?`<ul class="plain">${S.ogr.map(x=>`<li><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a>${n80Isaret(n80Say(x))} <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}${(x.veliKullanicilar||[]).map(v=>`<span class="tag t-gray" title="Velinin giriş adı">veli: ${esc(v)}</span>`).join('')}<button data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span></li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}</section>
   <section class="card"><h2>Öğrenci ekle</h2><form id="ogrForm" class="stackgap"><input id="fAd" required placeholder="Ad Soyad" aria-label="Ad Soyad" style="width:100%"><div class="row"><select id="fSinif" aria-label="Sınıf" style="width:auto">${[5,6,7,8].map(s=>`<option value="${s}"${s===7?' selected':''}>${s}. sınıf${s===8?' (LGS)':''}</option>`).join('')}</select><input id="fHedef" placeholder="Hedef (isteğe bağlı)" aria-label="Hedef" style="flex:1"></div><button type="submit" class="btn-teal">Ekle ve panelini aç</button><p class="small">Eklenen öğrencinin paneli hemen açılır. Türkçe seçili gelir; diğer dersleri üstteki düğmelerden açarsın. Bir öğrencinin adına dokununca paneli açılır.</p></form><p class="small" id="silOnay"></p></section>
   <section class="card"><h2>Giriş hesabı ver</h2><form id="hesapForm" class="stackgap"><div class="row" role="radiogroup" aria-label="Hesap kimin için"><label class="row" style="gap:6px"><input type="radio" name="hTur" value="ogrenci" checked style="min-height:auto"> Öğrenci</label><label class="row" style="gap:6px"><input type="radio" name="hTur" value="veli" style="min-height:auto"> Veli</label></div><select id="hOgr" aria-label="Öğrenci" style="width:100%">${S.ogr.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}${x.kullanici?' · hesabı var: '+esc(x.kullanici):''}</option>`).join('')}</select><div class="row"><input id="hKad" required placeholder="Kullanıcı adı (ör. taha / taha.veli)" aria-label="Kullanıcı adı" autocomplete="off" style="flex:1"><input id="hSifre" required minlength="6" placeholder="Şifre (en az 6)" aria-label="Şifre" autocomplete="new-password" style="flex:1"></div><button type="submit" class="btn-teal">Hesabı oluştur</button><p class="small" id="hesapDurum">Öğrenci ve veli yalnızca o öğrencinin sonuçlarını görür, hiçbir şeyi değiştiremez. Veli ayrıca veli raporunu görür. Bir öğrenciye birden fazla veli hesabı açabilirsiniz. Şifreyi bir yere not edin.</p></form></section>
   <section class="card"><h2>Eski verileri içe aktar</h2><p class="small">Claude'un verdiği <b>veri.json</b> dosyasını seçin. Aynı kayıtlar varsa üzerine yazılır, başka bir şey silinmez.</p><input type="file" id="iceAktar" accept=".json,application/json"><p class="small" id="iceDurum"></p></section></div>`;
@@ -1412,7 +1421,7 @@ function madalya(ikon,sev,boyut){const id='m'+Math.random().toString(36).slice(2
 const kisaAd=ad=>{const p=String(ad||'').trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).map(x=>x[0].toLocaleUpperCase('tr')+'.').join(' '):p[0]||''};
 const ogrGrup=o=>o.sube||((o.sinif||7)+'. sınıf');
 function vitrinVerisi(o){const K=kazanilanlar(o),say=[0,0,0,0];for(const x of K)say[x.sev]++;
-  return{ogrenci:o.id,ad:kisaAd(o.ad),grup:ogrGrup(o),puan:K.reduce((s,x)=>s+x.sev,0),bronz:say[1],gumus:say[2],altin:say[3],son:K.slice(-4).reverse().map(x=>({ad:x.ad,ikon:x.ikon,sev:x.sev}))}}
+  return{ogrenci:o.id,ad:kisaAd(o.ad),grup:ogrGrup(o),n80:n80Say(o),puan:K.reduce((s,x)=>s+x.sev,0),bronz:say[1],gumus:say[2],altin:say[3],son:K.slice(-4).reverse().map(x=>({ad:x.ad,ikon:x.ikon,sev:x.sev}))}}
 function vitrinListesi(o){const g=ogrGrup(o);
   const L=S.rol==='ogretmen'?S.ogr.filter(x=>ogrGrup(x)===g).map(vitrinVerisi):(S.dVit||[]).filter(x=>x.grup===g);
   return L.sort((a,b)=>b.puan-a.puan||b.altin-a.altin||a.ad.localeCompare(b.ad,'tr'))}
@@ -1433,7 +1442,7 @@ function rozetSayfa(o){
    ${ogrt?`<form id="rzForm" class="rz-form"><select id="rzTur">${Object.entries(OGRT_ROZET).map(([k,v])=>`<option value="${k}">${v.ad}</option>`).join('')}</select><input id="rzBaslik" placeholder="Rozet adı (Özel rozet için)" maxlength="40" hidden><select id="rzSev"><option value="1">Bronz</option><option value="2">Gümüş</option><option value="3" selected>Altın</option></select><input id="rzNot" placeholder="Kısa not (isteğe bağlı), örn. Kasım ayının en çok soru çözeni" maxlength="140"><button class="btn-teal">Rozet ver</button><span class="small" id="rzDurum"></span></form>`:''}</section>`:''}
   ${gruplar.map(g=>`<section class="card"><h2>${g}</h2><div class="rz-izgara">${R.filter(r=>r.grup===g).map(kart).join('')}</div></section>`).join('')}
   <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Sınıf vitrini · ${esc(ogrGrup(o))}</h2><span class="small">Sıralama rozet puanına göre: Altın 3, Gümüş 2, Bronz 1</span></div>
-   ${vit.length?`<ol class="rz-vitrin">${vit.map((v,i)=>`<li class="${v.ogrenci===o.id?'ben':''}"><span class="rz-sira">${i+1}</span><span class="rz-ad">${esc(v.ad)}${v.ogrenci===o.id?' <small>(sen)</small>'.replace('(sen)',ben?'(sen)':'(seçili)'):''}</span><span class="rz-mini">${(v.son||[]).map(x=>madalya(x.ikon,x.sev,26)).join('')}</span><span class="rz-say"><span class="rz-nokta s3"></span>${v.altin}<span class="rz-nokta s2"></span>${v.gumus}<span class="rz-nokta s1"></span>${v.bronz}</span><b class="rz-puan">${v.puan}</b></li>`).join('')}</ol>`:`<p class="small">${S.rol==='ogretmen'?'Bu grupta öğrenci yok.':'Vitrin hazırlanıyor; öğretmenin paneli açtığında güncellenir.'}</p>`}
+   ${vit.length?`<ol class="rz-vitrin">${vit.map((v,i)=>`<li class="${v.ogrenci===o.id?'ben':''}"><span class="rz-sira">${i+1}</span><span class="rz-ad">${esc(v.ad)}${n80Isaret(v.n80)}${v.ogrenci===o.id?' <small>(sen)</small>'.replace('(sen)',ben?'(sen)':'(seçili)'):''}</span><span class="rz-mini">${(v.son||[]).map(x=>madalya(x.ikon,x.sev,26)).join('')}</span><span class="rz-say"><span class="rz-nokta s3"></span>${v.altin}<span class="rz-nokta s2"></span>${v.gumus}<span class="rz-nokta s1"></span>${v.bronz}</span><b class="rz-puan">${v.puan}</b></li>`).join('')}</ol>`:`<p class="small">${S.rol==='ogretmen'?'Bu grupta öğrenci yok.':'Vitrin hazırlanıyor; öğretmenin paneli açtığında güncellenir.'}</p>`}
    ${ogrt?'<p class="small" style="margin:10px 0 0">Öğrenciler vitrinde yalnızca ad ve soyadın baş harfini, rozet sayılarını görür; netler görünmez. Vitrin şubeye göre, şube girilmemişse sınıfa göre gruplanır.</p>':''}</section>`;
 }
 function rozetSerit(o){const K=kazanilanlar(o);if(!K.length)return '';const son=K.slice(-6).reverse();
@@ -1443,7 +1452,7 @@ let vitrinZam=null;
 function vitrinEsitle(){if(S.rol!=='ogretmen'||!fs||!S.yuklendi)return;clearTimeout(vitrinZam);vitrinZam=setTimeout(async()=>{
   for(const o of S.dOgr||[]){if(o.silindi)continue;const v=vitrinVerisi(o),eski=(S.dVit||[]).find(x=>x.id===o.id);
     try{if(o.grup!==v.grup)await fs.doc('ogrenciler/'+o.id).update({grup:v.grup});
-      const k=x=>JSON.stringify([x.ad,x.grup,x.puan,x.bronz,x.gumus,x.altin,x.son]);if(!eski||k(eski)!==k(v))await fs.doc('vitrin/'+o.id).set({...v,guncelleme:firebase.firestore.FieldValue.serverTimestamp()})}catch(x){}}
+      const k=x=>JSON.stringify([x.ad,x.grup,x.n80||0,x.puan,x.bronz,x.gumus,x.altin,x.son]);if(!eski||k(eski)!==k(v))await fs.doc('vitrin/'+o.id).set({...v,guncelleme:firebase.firestore.FieldValue.serverTimestamp()})}catch(x){}}
   const ids=new Set((S.dOgr||[]).filter(o=>!o.silindi).map(o=>o.id));for(const v of S.dVit||[])if(!ids.has(v.id))try{await fs.doc('vitrin/'+v.id).delete()}catch(x){}
 },2500)}
 // yeni rozet kutlaması (öğrenci ve veli)
@@ -1468,7 +1477,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-rz-s
 
 // ---------- 80+ NET KULÜBÜ: 1. kez yıldız, 2. madalya, 3. kupa, 4 ve sonrası havai fişek ----------
 const N80_ESIK=80;
-const N80_ODUL=[{k:'yildiz',ad:'Yıldız',metin:'İlk kez 80 net barajını geçtin!'},{k:'madalya',ad:'Madalya',metin:'80 netin üstüne ikinci kez çıktın!'},{k:'kupa',ad:'Kupa',metin:'Üçüncü kez 80+ net! Kupa senin!'},{k:'sov',ad:'Havai fişek',metin:'Yine 80+ net! Bu artık bir alışkanlık!'}];
+const N80_ODUL=[{k:'yildiz',ad:'Yıldız',metin:'İlk kez 80 net barajını geçtin!'},{k:'madalya',ad:'Madalya',metin:'80 netin üstüne ikinci kez çıktın!'},{k:'kupa',ad:'Kupa',metin:'Üçüncü kez 80+ net! Kupa senin!'},{k:'sov',ad:'Kral tacı',metin:'Yine 80+ net! Bu artık bir alışkanlık!'}];
 function n80Listesi(o){let say=0;return denemeler(o).map(d=>({d,n:denTopNet(d)})).filter(x=>x.n>=N80_ESIK-1e-9).map(x=>{say++;return{deneme:x.d,net:x.n,sira:say,odul:N80_ODUL[Math.min(say,4)-1]}})}
 function n80Svg(k,boyut){const b=boyut||150;
   if(k==='yildiz')return `<svg class="n80-svg n80-yildiz" viewBox="0 0 120 120" width="${b}" height="${b}"><defs><radialGradient id="n80y" cx=".4" cy=".35"><stop offset="0" stop-color="#fff6c2"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#e0a100"/></radialGradient></defs><g class="n80-isin">${Array.from({length:12},(_,i)=>`<rect x="58" y="2" width="4" height="18" rx="2" fill="#ffd23f" opacity=".7" transform="rotate(${i*30} 60 60)"/>`).join('')}</g><path class="n80-govde" d="M60 18l12.4 25.1 27.7 4-20 19.5 4.7 27.6L60 81.2 35.2 94.2l4.7-27.6-20-19.5 27.7-4z" fill="url(#n80y)" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><path d="M47 50l8-2" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>`;
@@ -1482,8 +1491,8 @@ function havaiFisek(sure){const c=document.createElement('canvas');c.className='
   for(let i=0;i<160;i++)K.push({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*2*d,vy:(2+Math.random()*3)*d,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:(6+Math.random()*6)*d,h:(10+Math.random()*8)*d,c:R[i%R.length]});
   const patlat=()=>{const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),renk=R[Math.floor(Math.random()*6)],n=70;for(let i=0;i<n;i++){const a=i/n*6.283,h=(2+Math.random()*4.5)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}};
   const fuzeler=[];const firlat=()=>fuzeler.push({x:W*(.15+Math.random()*.7),y:H,vy:-(9+Math.random()*4)*d,hedef:H*(.15+Math.random()*.35)});
-  const bas=performance.now();let son=0;
-  (function kare(t){const gec=t-bas;x.clearRect(0,0,W,H);
+  const bas=performance.now();let son=0,dur=false;
+  (function kare(t){if(dur){removeEventListener('resize',boyut);c.remove();return}const gec=t-bas;x.clearRect(0,0,W,H);
     if(gec<sure-1200&&t-son>380){son=t;Math.random()<.5?firlat():patlat()}
     for(const f of fuzeler){f.y+=f.vy;x.fillStyle='#fff6c2';x.beginPath();x.arc(f.x,f.y,3*d,0,6.3);x.fill();if(f.y<=f.hedef){f.bitti=1;const cx=f.x,cy=f.y,renk=R[Math.floor(Math.random()*6)];for(let i=0;i<80;i++){const a=i/80*6.283,h=(2+Math.random()*5)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}}}
     for(let i=fuzeler.length-1;i>=0;i--)if(fuzeler[i].bitti)fuzeler.splice(i,1);
@@ -1491,17 +1500,18 @@ function havaiFisek(sure){const c=document.createElement('canvas');c.className='
     for(let i=P.length-1;i>=0;i--)if(P[i].o<=0)P.splice(i,1);
     x.globalAlpha=1;for(const k of K){k.x+=k.vx;k.y+=k.vy;k.r+=k.vr;if(k.y>H&&gec<sure-1500){k.y=-20;k.x=Math.random()*W}x.save();x.translate(k.x,k.y);x.rotate(k.r);x.fillStyle=k.c;x.fillRect(-k.w/2,-k.h/2,k.w,k.h*Math.abs(Math.cos(k.r*2)));x.restore()}
     if(gec<sure)requestAnimationFrame(kare);else{removeEventListener('resize',boyut);c.remove()}})(bas);
+  return()=>{dur=true};
 }
 function n80Goster(kayit,ogrAd,bitince){const od=kayit.odul,sov=od.k==='sov';
   const d=document.createElement('div');d.className='n80-kutlama'+(sov?' sov':'');
   d.innerHTML=`<div class="n80-kutu" role="dialog" aria-modal="true" aria-label="80 net kutlaması">${sov?'':Array.from({length:30},(_,i)=>`<i class="konfeti" style="--x:${Math.round(Math.random()*100)}%;--g:${(Math.random()*.9).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${['#f4a261','#1b9f8e','#ffd76a','#5eead4','#e76f51'][i%5]}"></i>`).join('')}
-   <div class="n80-sahne">${n80Svg(od.k,sov?140:150)}</div>
+   <div class="n80-sahne">${sov?`<div class="n80-tac-sahne">${N80_MINI.tac}</div>`:n80Svg(od.k,150)}</div>
    <p class="n80-baslik">${sov?`${kayit.sira}. kez 80+ net!`:od.ad+' kazandın!'.replace('kazandın',S.rol==='veli'?'kazanıldı':'kazandın')}</p>
    <p class="n80-net"><b>${f1(kayit.net)}</b> net · ${esc(kayit.deneme.ad||'Deneme')}${ogrAd?` · ${esc(ogrAd)}`:''}</p>
-   <p class="small">${S.rol==='veli'?od.metin.replace('geçtin','geçti').replace('çıktın','çıktı').replace('senin','onun').replace('Bu artık bir alışkanlık!','Harika bir istikrar!'):od.metin}</p>
+   ${sov?`<p class="small" style="margin:0 0 4px">İsminin yanına bir kral tacı daha eklendi.</p>`:''}<p class="small">${S.rol==='veli'?od.metin.replace('geçtin','geçti').replace('çıktın','çıktı').replace('senin','onun').replace('Bu artık bir alışkanlık!','Harika bir istikrar!'):od.metin}</p>
    <button type="button" class="lp-ana" data-n80-kapat>${S.rol==='veli'?'Teşekkürler':'Süper!'}</button></div>`;
-  document.body.appendChild(d);if(sov)havaiFisek(6500);
-  const kapat=()=>{d.classList.add('kapan');setTimeout(()=>{d.remove();bitince&&bitince()},250)};
+  document.body.appendChild(d);const fisekDur=sov?havaiFisek(6500):null;
+  const kapat=()=>{if(fisekDur)setTimeout(fisekDur,300);d.classList.add('kapan');setTimeout(()=>{d.remove();bitince&&bitince()},250)};
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-n80-kapat]'))kapat()});
 }
 // öğrenci/veli girişinde görülmemiş 80+ başarıları sırayla kutla
@@ -1512,10 +1522,22 @@ function n80Kutla(){if(!S.kullanici||!S.yuklendi||document.querySelector('.n80-k
   for(const y of yeni)gordu.add(y.deneme.id);try{localStorage.setItem(k,JSON.stringify([...gordu].slice(-300)))}catch(x){}
   n80Goster(r,r.ogrAd,()=>setTimeout(rozetKutla,300));return true;
 }
-function n80Kart(o){const L=n80Listesi(o),say=L.length;const adim=N80_ODUL.map((x,i)=>{const kaz=say>i;return `<div class="n80-adim${kaz?' kaz':''}"><span class="n80-ik">${n80Svg(x.k,54)}</span><b>${i<3?(i+1)+'. kez':'4. kez ve sonrası'}</b><small>${x.ad}</small></div>`}).join('<i class="n80-ok">›</i>');
-  return `<section class="card n80-kart"><div class="row" style="justify-content:space-between"><h2 style="margin:0">80+ Net Kulübü</h2><span class="small">${say?`${say} kez 80 ve üstü net · en yüksek ${f1(Math.max(...L.map(x=>x.net)))}`:'Henüz 80 nete ulaşılmadı'}</span></div><p class="small">Bir denemede toplam net 80 ve üstü olunca: ilk seferde yıldız, ikincide madalya, üçüncüde kupa; dördüncü ve sonrasında ekranda havai fişekler patlar.</p><div class="n80-yol">${adim}</div>${S.rol==='ogretmen'?`<div class="row" style="gap:8px;margin-top:12px"><span class="small">Kutlamaları önizle:</span>${N80_ODUL.map((x,i)=>`<button type="button" data-n80-onizle="${i}">${x.ad}</button>`).join('')}</div>`:''}</section>`;
+function n80Kart(o){const L=n80Listesi(o),say=L.length;const adim=N80_ODUL.map((x,i)=>{const kaz=say>i;return `<div class="n80-adim${kaz?' kaz':''}"><span class="n80-ik">${i<3?n80Svg(x.k,54):`<span class="n80-tac-mini">${N80_MINI.tac}</span>`}</span><b>${i<3?(i+1)+'. kez':'4. kez ve sonrası'}</b><small>${i<3?x.ad:'Her seferde bir kral tacı + havai fişek'}</small></div>`}).join('<i class="n80-ok">›</i>');
+  return `<section class="card n80-kart"><div class="row" style="justify-content:space-between"><h2 style="margin:0">80+ Net Kulübü</h2><span class="small">${say?`${say} kez 80 ve üstü net · en yüksek ${f1(Math.max(...L.map(x=>x.net)))}`:'Henüz 80 nete ulaşılmadı'}</span></div><p class="small">Bir denemede toplam net 80 ve üstü olunca: ilk seferde yıldız, ikincide madalya, üçüncüde kupa kazanılır; dördüncü ve sonraki her seferde ismin yanına bir kral tacı eklenir ve ekranda havai fişekler patlar. Kazanılanlar ismin yanında sürekli görünür; kutlama animasyonu başarıdan sonraki ilk girişte bir kez oynar.</p><div class="n80-yol">${adim}</div>${S.rol==='ogretmen'?`<div class="row" style="gap:8px;margin-top:12px"><span class="small">Kutlamaları önizle:</span>${N80_ODUL.map((x,i)=>`<button type="button" data-n80-onizle="${i}">${x.ad}</button>`).join('')}</div>`:''}</section>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n80-onizle]');if(!b)return;const i=+b.dataset.n80Onizle,o=ogrenci();n80Goster({odul:N80_ODUL[i],sira:i+1,net:84.33,deneme:{ad:'Önizleme'}},o?String(o.ad).split(' ')[0]:'')});
+
+// isim yanındaki 80+ ödülleri: 1 yıldız, 2 madalya, 3 kupa, sonraki her 80+ için bir kral tacı
+const N80_MINI={
+ yildiz:'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 16.8l-5.6 2.9 1.1-6.2-4.6-4.4 6.3-.9z" fill="#ffc81f" stroke="#c98a00" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+ madalya:'<svg viewBox="0 0 24 24"><path d="M7 1h4l3 9h-4z" fill="#1b9f8e"/><path d="M17 1h-4l-3 9h4z" fill="#e76f51"/><circle cx="12" cy="15.5" r="7" fill="#e0ac22" stroke="#9c6f00" stroke-width="1.3"/><text x="12" y="18.6" text-anchor="middle" font-size="8" font-weight="900" font-family="system-ui,Arial" fill="#7a5200">80</text></svg>',
+ kupa:'<svg viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 01-12 0z" fill="#f2c230" stroke="#9c6f00" stroke-width="1.2"/><path d="M6 5H3a3.5 3.5 0 004 5M18 5h3a3.5 3.5 0 01-4 5" fill="none" stroke="#c58b00" stroke-width="1.6"/><path d="M11 14h2v4h-2z" fill="#c58b00"/><rect x="7" y="18" width="10" height="4" rx="1" fill="#8a6400"/></svg>',
+ tac:'<svg viewBox="0 0 24 24"><path d="M3 18L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 11z" fill="#ffc81f" stroke="#a87400" stroke-width="1.3" stroke-linejoin="round"/><rect x="3" y="18.5" width="18" height="3" rx="1" fill="#e0a100"/><circle cx="12" cy="13" r="1.6" fill="#e63946"/><circle cx="7" cy="14.5" r="1.2" fill="#1b9f8e"/><circle cx="17" cy="14.5" r="1.2" fill="#1b9f8e"/></svg>'};
+function n80Isaret(say,buyuk){say=+say||0;if(!say)return '';const L=[];
+  if(say>=1)L.push(['yildiz','80+ net · 1. kez: Yıldız']);if(say>=2)L.push(['madalya','80+ net · 2. kez: Madalya']);if(say>=3)L.push(['kupa','80+ net · 3. kez: Kupa']);
+  const tac=Math.max(0,say-3),gTac=Math.min(tac,5);for(let i=0;i<gTac;i++)L.push(['tac',`80+ net · ${4+i}. kez: Kral tacı`]);
+  return `<span class="n80-isaret${buyuk?' b':''}" title="${say} kez 80 ve üstü net">${L.map(([k,t])=>`<span class="n80-i ${k}" title="${t}">${N80_MINI[k]}</span>`).join('')}${tac>5?`<span class="n80-fazla">×${tac}</span>`:''}</span>`}
+const n80Say=o=>n80Listesi(o).length;
 
 const SEKME={ozet,karne,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:koclukPlan,rozetler:rozetSayfa};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------

@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210212332">
+<meta name="surum" content="20261210213251">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -739,8 +739,8 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 .n80-sahne{height:190px;display:grid;place-items:center}
 .n80-baslik{margin:6px 0 2px;font-size:24px;font-weight:900;letter-spacing:-.01em}
 .n80-net{margin:0 0 6px;color:var(--mute)}.n80-net b{font-size:20px;color:#b7791f}.n80-kutlama.sov .n80-net{color:#d5deea}.n80-kutlama.sov .n80-net b{color:#ffd23f}
-.n80-tuval{position:fixed;inset:0;width:100vw;height:100vh;z-index:96;pointer-events:none}
-.n80-kutlama.sov .n80-kutu{z-index:97}
+.n80-tuval{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.n80-kutlama.sov .n80-kutu{z-index:2}
 .n80-yildiz .n80-govde{transform-origin:60px 58px;animation:n80Yildiz 1.1s .1s cubic-bezier(.2,.9,.3,1.3) both,n80Nabiz 2s 1.3s ease-in-out infinite}
 .n80-yildiz .n80-isin{transform-origin:60px 60px;animation:n80Don 8s linear infinite,n80Gir .6s .5s both}
 .n80-madalya .n80-kurdele{animation:n80Dus .7s .1s cubic-bezier(.2,.9,.3,1.2) both}
@@ -770,6 +770,8 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 #baslik{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}
 /* aynı sayfa yeniden çizildiğinde grafikler baştan oynamasın */
 #sayfa.durgun :is(svg:not(.madalya):not(.n80-svg),svg:not(.madalya):not(.n80-svg) *,.track .fill,.gbar>i,.fbar i,.dist>i,.kpi,.kpi .v,.kbox,.nt,.nt-v,.card,.bar,.rz-ilerle i){animation:none!important;transition:none!important}
+.n80-kutu>*:not(.konfeti),.rz-k-kutu>*:not(.konfeti){position:relative;z-index:1}
+.n80-sahne{overflow:visible}
 /* ===== hedef kartı, koç notu paylaşımı, zil ===== */
 .hedef-kart{margin-bottom:16px;border-top:3px solid #b7791f!important}
 .hedef-kart.bos{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top-color:var(--line2)!important}
@@ -1497,17 +1499,17 @@ function n80Svg(k,boyut){const b=boyut||150;
   return `<svg class="n80-svg n80-sov" viewBox="0 0 120 120" width="${b}" height="${b}">${Array.from({length:16},(_,i)=>`<line x1="60" y1="60" x2="60" y2="10" stroke="${['#ffd23f','#1b9f8e','#e76f51','#5eead4'][i%4]}" stroke-width="5" stroke-linecap="round" transform="rotate(${i*22.5} 60 60)"/>`).join('')}<circle cx="60" cy="60" r="14" fill="#fff6c2"/></svg>`;
 }
 // tam ekran havai fişek + konfeti
-function havaiFisek(sure){const c=document.createElement('canvas');c.className='n80-tuval';document.body.appendChild(c);const x=c.getContext('2d');let W,H;const boyut=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};boyut();addEventListener('resize',boyut);
+function havaiFisek(sure,kap){const c=document.createElement('canvas');c.className='n80-tuval';(kap||document.body).insertBefore(c,(kap||document.body).firstChild);const x=c.getContext('2d');let W,H;const boyut=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};boyut();addEventListener('resize',boyut);
   const R=['#ffd23f','#ff6b6b','#5eead4','#1b9f8e','#f4a261','#a78bfa','#ffffff'],P=[],K=[];const d=devicePixelRatio;
   for(let i=0;i<160;i++)K.push({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*2*d,vy:(2+Math.random()*3)*d,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:(6+Math.random()*6)*d,h:(10+Math.random()*8)*d,c:R[i%R.length]});
-  const patlat=()=>{const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),renk=R[Math.floor(Math.random()*6)],n=70;for(let i=0;i<n;i++){const a=i/n*6.283,h=(2+Math.random()*4.5)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}};
+  const patlat=()=>{const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),renk=R[Math.floor(Math.random()*6)],n=110;for(let i=0;i<n;i++){const a=i/n*6.283,h=(2.5+Math.random()*6)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}};
   const fuzeler=[];const firlat=()=>fuzeler.push({x:W*(.15+Math.random()*.7),y:H,vy:-(9+Math.random()*4)*d,hedef:H*(.15+Math.random()*.35)});
   const bas=performance.now();let son=0,dur=false;
   (function kare(t){if(dur){removeEventListener('resize',boyut);c.remove();return}const gec=t-bas;x.clearRect(0,0,W,H);
-    if(gec<sure-1200&&t-son>380){son=t;Math.random()<.5?firlat():patlat()}
-    for(const f of fuzeler){f.y+=f.vy;x.fillStyle='#fff6c2';x.beginPath();x.arc(f.x,f.y,3*d,0,6.3);x.fill();if(f.y<=f.hedef){f.bitti=1;const cx=f.x,cy=f.y,renk=R[Math.floor(Math.random()*6)];for(let i=0;i<80;i++){const a=i/80*6.283,h=(2+Math.random()*5)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}}}
+    if(gec<sure-1200&&t-son>260){son=t;firlat();patlat();if(Math.random()<.4)firlat()}
+    for(const f of fuzeler){f.y+=f.vy;x.fillStyle='#fff6c2';x.beginPath();x.arc(f.x,f.y,3.2*d,0,6.3);x.fill();x.globalAlpha=.35;x.fillRect(f.x-1.2*d,f.y,2.4*d,26*d);x.globalAlpha=1;if(f.y<=f.hedef){f.bitti=1;const cx=f.x,cy=f.y,renk=R[Math.floor(Math.random()*6)];for(let i=0;i<120;i++){const a=i/120*6.283+Math.random()*.05,h=(2.5+Math.random()*6)*d;P.push({x:cx,y:cy,vx:Math.cos(a)*h,vy:Math.sin(a)*h,o:1,c:Math.random()<.2?'#fff':renk})}}}
     for(let i=fuzeler.length-1;i>=0;i--)if(fuzeler[i].bitti)fuzeler.splice(i,1);
-    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.06*d;p.o-=.012;x.globalAlpha=Math.max(0,p.o);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4*d,0,6.3);x.fill()}
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.06*d;p.o-=.009;x.globalAlpha=Math.max(0,p.o);x.fillStyle=p.c;x.shadowColor=p.c;x.shadowBlur=8*d;x.beginPath();x.arc(p.x,p.y,3*d,0,6.3);x.fill()}x.shadowBlur=0;
     for(let i=P.length-1;i>=0;i--)if(P[i].o<=0)P.splice(i,1);
     x.globalAlpha=1;for(const k of K){k.x+=k.vx;k.y+=k.vy;k.r+=k.vr;if(k.y>H&&gec<sure-1500){k.y=-20;k.x=Math.random()*W}x.save();x.translate(k.x,k.y);x.rotate(k.r);x.fillStyle=k.c;x.fillRect(-k.w/2,-k.h/2,k.w,k.h*Math.abs(Math.cos(k.r*2)));x.restore()}
     if(gec<sure)requestAnimationFrame(kare);else{removeEventListener('resize',boyut);c.remove()}})(bas);
@@ -1516,12 +1518,12 @@ function havaiFisek(sure){const c=document.createElement('canvas');c.className='
 function n80Goster(kayit,ogrAd,bitince){const od=kayit.odul,sov=od.k==='sov';
   const d=document.createElement('div');d.className='n80-kutlama'+(sov?' sov':'');
   d.innerHTML=`<div class="n80-kutu" role="dialog" aria-modal="true" aria-label="80 net kutlaması">${sov?'':Array.from({length:30},(_,i)=>`<i class="konfeti" style="--x:${Math.round(Math.random()*100)}%;--g:${(Math.random()*.9).toFixed(2)}s;--r:${Math.round(Math.random()*360)}deg;--c:${['#f4a261','#1b9f8e','#ffd76a','#5eead4','#e76f51'][i%5]}"></i>`).join('')}
-   <div class="n80-sahne">${sov?`<div class="n80-tac-sahne">${N80_MINI.tac}</div>`:n80Svg(od.k,150)}</div>
+   <div class="n80-sahne">${sov?`<div class="n80-tac-sahne">${N80_MINI.tac}</div>`:n80Svg(od.k,od.k==='madalya'?122:od.k==='kupa'?140:150)}</div>
    <p class="n80-baslik">${sov?`${kayit.sira}. kez 80+ net!`:od.ad+' kazandın!'.replace('kazandın',S.rol==='veli'?'kazanıldı':'kazandın')}</p>
    <p class="n80-net"><b>${f1(kayit.net)}</b> net · ${esc(kayit.deneme.ad||'Deneme')}${ogrAd?` · ${esc(ogrAd)}`:''}</p>
    ${sov?`<p class="small" style="margin:0 0 4px">İsminin yanına bir kral tacı daha eklendi.</p>`:''}<p class="small">${S.rol==='veli'?od.metin.replace('geçtin','geçti').replace('çıktın','çıktı').replace('senin','onun').replace('Bu artık bir alışkanlık!','Harika bir istikrar!'):od.metin}</p>
    <button type="button" class="lp-ana" data-n80-kapat>${S.rol==='veli'?'Teşekkürler':'Süper!'}</button></div>`;
-  document.body.appendChild(d);const fisekDur=sov?havaiFisek(6500):null;
+  document.body.appendChild(d);const fisekDur=sov?havaiFisek(6500,d):null;
   const kapat=()=>{if(fisekDur)setTimeout(fisekDur,300);d.classList.add('kapan');setTimeout(()=>{d.remove();bitince&&bitince()},250)};
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-n80-kapat]'))kapat()});
 }

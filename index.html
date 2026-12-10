@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261210220543">
+<meta name="surum" content="20261210222055">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -411,9 +411,9 @@ body.ogr-mod nav.tabs .brand small{visibility:hidden}
  @keyframes gCizgi{from{stroke-dashoffset:1}}
  @keyframes gGenis{from{width:0}}
  @keyframes gSol{from{opacity:0}}
- @keyframes gAltin{0%,100%{filter:drop-shadow(0 0 4px rgba(234,179,8,.45))}50%{filter:drop-shadow(0 0 14px rgba(234,179,8,.9))}}
+ @keyframes gAltin{0%,100%{opacity:.25}50%{opacity:.85}}
  svg .sutun{transform-box:fill-box;transform-origin:50% 100%;animation:gYuksel .9s calc(var(--i,0)*.12s + .1s) cubic-bezier(.2,.8,.2,1) both}
- svg .sutun.zirve{animation:gYuksel .9s calc(var(--i,0)*.12s + .1s) cubic-bezier(.2,.8,.2,1) both,gAltin 2.4s calc(var(--i,0)*.12s + 1.1s) ease-in-out infinite}
+ svg .sutun.hale{animation:gYuksel .9s calc(var(--i,0)*.12s + .1s) cubic-bezier(.2,.8,.2,1) both,gAltin 2.4s calc(var(--i,0)*.12s + 1.1s) ease-in-out infinite}
  svg .sutun-et{animation:gBelir .45s calc(var(--i,0)*.12s + .75s) ease both}
  svg .halka-dol{animation:gDol 1.3s .15s cubic-bezier(.2,.8,.2,1) both}
  svg polyline.ciz{stroke-dasharray:1 1;animation:gCizgi 1.4s .2s cubic-bezier(.4,.1,.2,1) both}
@@ -771,7 +771,7 @@ body.bulanik::after{content:"Gizli içerik";position:fixed;inset:0;display:grid;
 /* aynı sayfa yeniden çizildiğinde grafikler baştan oynamasın */
 #sayfa.durgun :is(.card,.bar,.rz-ilerle i,.k-kpis>.kpi){animation:none!important}
 .sabit,.sabit *{animation:none!important}
-.sabit .sutun.zirve,.sutun.zirve.sabit{animation:gAltin 2.4s ease-in-out infinite!important}
+.sabit .sutun.hale,.sutun.hale.sabit{animation:gAltin 2.4s ease-in-out infinite!important}
 .n80-kutu>*:not(.konfeti),.rz-k-kutu>*:not(.konfeti){position:relative;z-index:1}
 .n80-sahne{overflow:visible}
 /* ===== tanıtım: biz kimiz, farkımız, neden biz, SSS, soru sor ===== */
@@ -1263,7 +1263,7 @@ const KISA2={turkce:'Türkçe',matematik:'Matematik',fen:'Fen Bil.',sosyal:'Sosy
 const toplamNet=(d,ders)=>{const r=dersNetleri(d,ders);return{r,soru:r.reduce((s,q)=>s+q.soru,0),D:r.reduce((s,q)=>s+q.d,0),Y:r.reduce((s,q)=>s+q.y,0),B:r.reduce((s,q)=>s+q.b,0),net:r.reduce((s,q)=>s+q.net,0)}};
 const ALTIN_DEFS=`<linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#b7791f"/></linearGradient><linearGradient id="parilti" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 -1;1 1;1 1" keyTimes="0;.6;1" dur="3s" begin="1.5s" repeatCount="indefinite"/></linearGradient>`;
 const zirveBul=T=>T.length>1?T.reduce((m,t,i)=>t.net>T[m].net?i:m,0):-1;
-const sutunCiz=(i,z,x,yy,w,h,fill,extra='')=>z?`<rect class="sutun zirve" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="url(#altin)"/><rect class="sutun parilti" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="url(#parilti)"/>`:`<rect class="sutun" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="${fill}"${extra}/>`;
+const sutunCiz=(i,z,x,yy,w,h,fill,extra='')=>z?`<rect class="sutun hale" style="--i:${i}" x="${x-4}" y="${yy-4}" width="${w+8}" height="${h+4}" rx="9" fill="none" stroke="rgba(234,179,8,.55)" stroke-width="5"/><rect class="sutun zirve" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="url(#altin)"/><rect class="sutun parilti" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="url(#parilti)"/>`:`<rect class="sutun" style="--i:${i}" x="${x}" y="${yy}" width="${w}" height="${h}" rx="6" fill="${fill}"${extra}/>`;
 const halka=(oran,boy=86)=>{const r=boy*.37,C=2*Math.PI*r,c=boy/2;return `<svg width="${boy}" height="${boy}" viewBox="0 0 ${boy} ${boy}" aria-label="%${Math.round(oran*100)}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${boy*.1}"/><circle class="halka-dol" cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#3b7cf6" stroke-width="${boy*.1}" stroke-linecap="round" stroke-dasharray="${C*Math.max(0,oran)} ${C}" transform="rotate(-90 ${c} ${c})"/><text class="say" x="${c}" y="${c+5}" text-anchor="middle" font-size="${boy*.19}" font-weight="800" fill="var(--ink)">%${Math.round(oran*100)}</text></svg>`};
 const kHead=(baslik,alt,sagUst,sagAlt)=>`<div class="k-head"><div class="row" style="gap:14px"><div class="k-logo zl-ikon" data-zl="sabit"></div><div><div class="k-eyebrow">Mehmet Burak ARI · Eğitim Koçluğu</div><div class="k-title">${baslik}</div><div style="font-weight:700;font-size:14px">${alt}</div></div></div><div style="text-align:right"><div style="font-weight:800">${sagUst}</div><div style="font-size:12px;opacity:.9">${sagAlt}</div></div></div>`;
 const kWho=(o,ders,sag='')=>{const ini=String(o.ad||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toLocaleUpperCase('tr');return `<div class="k-who" style="justify-content:space-between"><div class="row" style="gap:12px"><div class="k-av">${esc(ini)}</div><div><div style="font-weight:800;font-size:19px">${esc(o.ad)}</div><div class="row" style="gap:6px">${o.no?`<span class="k-pill">No ${esc(o.no)}</span>`:''}<span class="k-pill">${esc(o.sube||((o.sinif||7)+'. Sınıf'))}</span><span class="k-pill">${ders.map(d=>KISA2[d]||d).join(' · ')}</span></div></div></div>${sag}</div>`};
@@ -1454,7 +1454,7 @@ function kazanilanlar(o){const L=[];
   return L.sort((a,b)=>(a.tarih||'').localeCompare(b.tarih||''));
 }
 function rozetPuan(o){return kazanilanlar(o).reduce((s,x)=>s+x.sev,0)}
-function madalya(ikon,sev,boyut){const id='m'+Math.random().toString(36).slice(2,8),C=[['#cbd5e1','#e2e8f0','#94a3b8'],['#a0612b','#e3a26a','#7a4519'],['#8b96a1','#e8edf1','#66717c'],['#b8860b','#ffd76a','#8a6408']][sev||0];
+function madalya(ikon,sev,boyut){const id='m'+ikon+(sev||0),C=[['#cbd5e1','#e2e8f0','#94a3b8'],['#a0612b','#e3a26a','#7a4519'],['#8b96a1','#e8edf1','#66717c'],['#b8860b','#ffd76a','#8a6408']][sev||0];
   return `<svg class="madalya s${sev||0}" viewBox="0 0 64 72" width="${boyut||64}" height="${Math.round((boyut||64)*1.125)}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[0]}"/></linearGradient></defs>
   <path d="M20 40l-6 30 12-6 6 8 4-30z" fill="${sev?'#1b9f8e':'#cbd5e1'}" opacity=".9"/><path d="M44 40l6 30-12-6-6 8-4-30z" fill="${sev?'#16808f':'#b8c2cf'}" opacity=".9"/>
   <circle cx="32" cy="30" r="24" fill="url(#${id})" stroke="${C[2]}" stroke-width="2.5"/><circle cx="32" cy="30" r="18.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="2 3"/>
@@ -1639,10 +1639,13 @@ function ciz(){
   if(h==='sorular'&&S.rol==='ogretmen'){p.innerHTML=ust+sorularSayfa();return}
   if(h==='ogrenciler'||!o){p.innerHTML=ust+(o?'':'<div class="note">İlk öğrenciyi ekle ya da deneme sonucunu sohbete gönder; öğrenciyi ben oluştururum.</div>')+ogrenciler();return}
   const canAnahtar=h+'|'+o.id,durgun=S.sonCanlanan===canAnahtar;if(!durgun){S.sonCanlanan=canAnahtar;S.canGorulen=new Set()}
-  p.classList.toggle('durgun',durgun);
-  p.innerHTML=ust+(SEKME[h]||ozet)(o);
-  if(h==='gelisim')grafikCiz();
-  canlandir(p,durgun);
+  const yeniHtml=ust+(SEKME[h]||ozet)(o);
+  // içerik değişmediyse sayfaya dokunma: grafikler ve parıltılar kesintisiz sürer
+  if(!(durgun&&p.__html===yeniHtml)){
+    p.classList.toggle('durgun',durgun);p.innerHTML=yeniHtml;p.__html=yeniHtml;
+    if(h==='gelisim')grafikCiz();
+    canlandir(p,durgun);
+  }
   try{vitrinEsitle();setTimeout(()=>{if(!n80Kutla())rozetKutla()},600)}catch(x){}
   const w=$('waBtn');if(w){const vm=veliMetni(o);w.hidden=!vm||h==='ogrenciler'||salt();if(vm)w.href='https://wa.me/?text='+encodeURIComponent(vm)}
 }

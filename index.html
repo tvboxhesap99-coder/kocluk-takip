@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261211005901">
+<meta name="surum" content="20261211064508">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,7 @@ nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--mute);text-decoration:no
 nav.tabs a[aria-current=page]{color:light-dark(#1d4ed8,#9db8ff);border-color:#2563eb}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(15,35,80,.06)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.cal-duzen{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.cal-duzen .plain li{gap:12px}.tablo-kap{overflow-x:auto;max-width:100%}.cal-duzen td button{white-space:nowrap}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .bar:last-child{border:0}
@@ -1145,10 +1146,10 @@ function calisma(o){
   const etki=c=>{const once=[],sonra=[];for(const d of dn)for(const k of (d.konular||[]))if(k.ders===c.ders&&k.konu===c.konu&&+k.soru){(d.tarih<=c.tarih?once:sonra).push(k.d/k.soru)}
     const a=once[once.length-1],b=sonra[0];if(b==null)return '<span class="small">Sonraki deneme bekleniyor</span>';if(a==null)return `<span class="small">Sonra: ${pct(b)}</span>`;
     const f=b-a;return `<span class="tag ${f>=.15?'t-ok':f>0?'t-mid':'t-bad'}">${pct(a)} → ${pct(b)}</span> ${f>=.15?'Düzeldi':f>0?'Biraz düzeldi':'Düzelmedi'}`};
-  return `<div class="grid2"><section class="card"><h2>Verilen çalışmalar</h2>
-  <table class="stack"><thead><tr><th>Konu</th><th>Verildi</th><th>Durum</th><th>Düzeldi mi?</th></tr></thead><tbody>
+  return `<div class="cal-duzen"><section class="card"><h2>Verilen çalışmalar</h2>
+  <div class="tablo-kap"><table class="stack"><thead><tr><th>Konu</th><th>Verildi</th><th>Durum</th><th>Düzeldi mi?</th></tr></thead><tbody>
   ${cl.map(c=>`<tr><td><b>${esc(c.konu)}</b><div class="small">${esc(dersAd(c.ders))}${c.dosya?' · '+esc(c.dosya):''}</div></td><td style="white-space:nowrap">${trTarih(c.tarih)}</td><td><button data-durum="${esc(c.id)}" style="min-height:36px;padding:4px 10px">${c.durum==='tamamlandi'?'✓ Bitirdi':'Çalışıyor'}</button></td><td>${etki(c)}</td></tr>`).join('')}
-  </tbody></table></section>
+  </tbody></table></div></section>
   <section class="card"><h2>Tekrar takvimi</h2><p class="small" style="margin-top:-6px">Unutmasın diye 3 gün, 1 hafta ve 1 ay sonra kısa tekrar.</p>
   <ul class="plain">${yakin.slice(0,12).map(r=>`<li><span><b style="color:${r.t<bugun?'var(--bad)':r.t===bugun?'var(--mid)':'inherit'}">${trTarih(r.t)}</b> · ${esc(r.c.konu)} <span class="small">(${r.g===30?'1 ay':r.g===7?'1 hafta':'3 gün'})</span></span><button data-tekrar="${esc(r.c.id)}" data-ad="${r.ad}" style="min-height:36px;padding:4px 10px">Yapıldı</button></li>`).join('')||'<li class="small">Bekleyen tekrar yok.</li>'}</ul></section></div>`;
 }

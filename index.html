@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261211064508">
+<meta name="surum" content="20261211174407">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -570,6 +570,7 @@ nav.tabs .brand i.zl-ikon{width:44px;height:auto}
  background:radial-gradient(60% 60% at 85% 10%,#173a5c 0%,transparent 70%),radial-gradient(50% 60% at 5% 95%,#123a3a 0%,transparent 70%),#0d1b2e}
 .lp-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(75% 70% at 50% 40%,#000 25%,transparent 100%);pointer-events:none}
 .lp-hero>*{position:relative}
+.lp-film{padding:clamp(40px,7vh,80px) clamp(18px,4vw,56px);background:#0b1628}.lp-film .lp-ic{max-width:1120px;margin:0 auto}.lp-film-bas{text-align:center;margin-bottom:22px}.lp-film .lp-h2{color:#fff}.lp-film .lp-ust-yazi{color:#93c5fd}
 .vt-isik{position:absolute!important;border-radius:50%;filter:blur(80px);pointer-events:none}
 .vt-isik.v1{width:420px;height:420px;background:#1b9f8e;opacity:.22;right:-120px;top:15%}
 .vt-isik.v2{width:360px;height:360px;background:#f4a261;opacity:.13;left:-120px;bottom:-60px}
@@ -955,7 +956,7 @@ body.coz-acik{overflow:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="ayar.js?v=4"></script>
-<script src="zirve-logo.js?v=2"></script>
+<script src="zirve-logo.js?v=2"></script><script src="karne-film.js?v=1" defer></script>
 <script>
 /* data-zl taşıyan kutulara zirve logosunu yerleştir */
 (function(){
@@ -1839,6 +1840,7 @@ function girisEkrani(){
  <figure class="vt-f f-tarayici"><div class="vt-tarayici"><div class="vt-cubuk"><i></i><i></i><i></i><span>kocluktakip.com.tr</span></div><div class="vt-ekran"><img src="img/vitrin-panel.webp?v=2" alt=""></div></div><figcaption class="vt-balon"><i class="yesil"></i>Öğretmen paneli</figcaption></figure>
  <figure class="vt-f f-telefon"><div class="vt-telefon"><div class="vt-centik"></div><div class="vt-tel-ekran"><img src="img/vitrin-telefon.webp?v=2" alt=""></div></div><figcaption class="vt-balon"><i></i>Hedefe 17,67 net kaldı</figcaption></figure>
 </div></section>
+<section class="lp-film"><div class="lp-ic"><div class="lp-gor lp-film-bas"><p class="lp-ust-yazi">Karnenin hikâyesi</p><h2 class="lp-h2">Her deneme, hedefe atılan bir adım</h2></div><div id="karneFilm"></div></div></section>
 <section class="lp-biz" id="biz"><div class="lp-ic lp-biz-izgara"><div class="lp-gor"><p class="lp-ust-yazi">Biz kimiz?</p><h2 class="lp-h2">Sınıfın içinden gelen bir koçluk anlayışı</h2>
 <p class="lp-metin">Koçluk Takip, her gün öğrencilerle aynı sınıfta çalışan deneyimli bir öğretmenin kurduğu bir öğrenci koçluğu platformudur. 5, 6 ve 7. sınıf öğrencilerine ve LGS'ye hazırlanan 8. sınıflara birebir koçluk yapıyoruz.</p>
 <p class="lp-metin">Amacımız yalnızca net artırmak değil; öğrencinin kendi eksiğini görmesini, planlı çalışmayı alışkanlık hâline getirmesini ve hedefine adım adım yaklaşmasını sağlamak.</p></div>
@@ -2089,6 +2091,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kullanici)girisPencere(false)});
 const lpGozcu='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add('gorundu');(S.lpGordu=S.lpGordu||new Set()).add(x.target.className.replace(/ (izleniyor|gorundu)/g,''));lpGozcu.unobserve(x.target)}},{threshold:.15}):null;
+new MutationObserver(()=>{const kf=document.getElementById('karneFilm');if(kf&&!kf.classList.contains('kf')&&window.karneFilmi)karneFilmi(kf)}).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').forEach(el=>{el.classList.add('izleniyor');if(S.lpGordu&&S.lpGordu.has(el.className.replace(/ izleniyor/,'')))el.classList.add('gorundu');else if(lpGozcu)lpGozcu.observe(el);else el.classList.add('gorundu')});
   if(S.kullanici)document.documentElement.style.overflow=''}).observe(document.documentElement,{childList:true,subtree:true});
 

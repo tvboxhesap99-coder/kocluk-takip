@@ -105,6 +105,18 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/etutler/$(resource.data.etut)).data.get('ilerleme', {}).get(resource.data.seviye, {}).get('bitti', null) != null);
     }
     // Çıkmış soru bankası yalnızca öğretmende; sorular çalışmalara kopyalanarak öğrenciye ulaşır
+    // Sınıf denemeleri: listeler ve ham sonuçlar yalnızca öğretmende
+    match /sinifListe/{id} {
+      allow read, write: if ogretmen();
+    }
+    match /sinifDeneme/{id} {
+      allow read, write: if ogretmen();
+    }
+    // Herkese açık sonuç sayfası: yalnızca kod, sınıf ve cevaplar
+    match /duyurular/{id} {
+      allow read: if ogretmen() || resource.data.yayinda == true;
+      allow write: if ogretmen();
+    }
     match /soruBankasi/{id} {
       allow read, write: if ogretmen();
     }

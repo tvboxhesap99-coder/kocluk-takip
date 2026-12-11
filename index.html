@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="surum" content="20261211203159">
+<meta name="surum" content="20261211225031">
 <title>Koçluk Takip Defteri</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,7 @@ nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--mute);text-decoration:no
 nav.tabs a[aria-current=page]{color:light-dark(#1d4ed8,#9db8ff);border-color:#2563eb}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(15,35,80,.06)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.sd-sinif{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}.sd-sinif textarea,.sd-giris textarea{width:100%;font-family:ui-monospace,Consolas,monospace;margin-top:6px}.sd-giris{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}.etiket-yesil{background:#dcfce7;color:#166534;border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px}
 .cal-duzen{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.cal-duzen .plain li{gap:12px}.tablo-kap{overflow-x:auto;max-width:100%}.cal-duzen td button{white-space:nowrap}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -947,7 +948,7 @@ body.coz-acik{overflow:hidden}
   <div class="row chips" id="dersChips" role="group" aria-label="Takip edilecek dersler"></div>
 </div></header>
 <nav class="tabs scroll" id="tabs">
-  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Öğrenci Koçluğu</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Gelişim dosyası</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Çeldirici analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#etutler"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Kazanım çalışmaları<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#banka" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Soru bankası</a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
+  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Öğrenci Koçluğu</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Gelişim dosyası</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Çeldirici analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#etutler"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Kazanım çalışmaları<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#banka" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Soru bankası</a><a href="#sinifsonuc" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sınıf denemeleri</a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
 </nav>
 <main class="band"><div class="wrap" id="sayfa"><div class="empty">Defter açılıyor…</div></div><footer class="telif wrap">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</footer></main>
 <a id="waBtn" target="_blank" rel="noopener" hidden><b>Veliye WhatsApp'tan gönder</b><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg></i></a>
@@ -1713,6 +1714,7 @@ function ciz(){
   if(['banka','sorular','hesaplar'].includes(h)&&$('waBtn'))$('waBtn').hidden=true;
   if(h==='hesaplar'&&S.rol==='ogretmen'){p.innerHTML=ust+hesaplarSayfa();return}
   if(h==='sorular'&&S.rol==='ogretmen'){p.innerHTML=ust+sorularSayfa();return}
+  if(h==='sinifsonuc'&&S.rol==='ogretmen'){const a=document.activeElement;if(p.contains(a)&&a.hasAttribute('data-korun')){S.bekCiz=true;return}if($('waBtn'))$('waBtn').hidden=true;p.innerHTML=ust+sinifSonucSayfa();return}
   if(h==='banka'&&S.rol==='ogretmen'){const a=document.activeElement;if(p.contains(a)&&a.matches('input,textarea,select'))return;p.innerHTML=ust+bankaSayfa();return}
   if(h==='ogrenciler'||!o){p.innerHTML=ust+(o?'':'<div class="note">İlk öğrenciyi ekle ya da deneme sonucunu sohbete gönder; öğrenciyi ben oluştururum.</div>')+ogrenciler();return}
   const canAnahtar=h+'|'+o.id,durgun=S.sonCanlanan===canAnahtar;if(!durgun){S.sonCanlanan=canAnahtar;S.canGorulen=new Set()}
@@ -1829,7 +1831,7 @@ function girisEkrani(){
   const sag=(GT!=='ogretmen'&&S.girisMod==='kayit')?kayitFormu(GT):null;
   return `<div class="giris lp${S.girisAcik?' modal-acik':''}">
 <header class="lp-bar"><a class="lp-logo" href="#" data-lp-ust aria-label="Koçluk Takip"><span data-zl="sabitYazi"></span></a>
-<nav class="lp-nav"><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a></nav>
+<nav class="lp-nav"><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a><a href="sonuclar.html">Sınıf sonuçları</a></nav>
 <div class="lp-sag"><button type="button" class="tema-dug lp-tema" data-tema-dug title="Koyu / açık mod"></button><button type="button" class="lp-giris" data-giris-ac>Giriş yap</button></div></header>
 <section class="lp-hero vitrin"><i class="vt-isik v1"></i><i class="vt-isik v2"></i>
 <div class="vt-ust"><span class="vt-rozet"><i></i>5, 6, 7. sınıf ve LGS öğrencileri için</span>
@@ -2383,6 +2385,90 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='bankForm')return;
   const v={ders:$('bDers').value,sinif:+$('bSinif').value,konu:$('bKonu').value.trim(),kaynak:$('bKaynak').value.trim(),kazanim:$('bKazanim').value.trim(),metin,gorsel:g,siklar:[0,1,2,3].map(j=>$('bSik'+j).value.trim()),dogru,cozum:$('bCozum').value.trim(),olusturma:firebase.firestore.FieldValue.serverTimestamp()};
   try{await fs.collection('soruBankasi').add(v);S.bankDers=v.ders;S.bankGorsel=null;const k=v.konu,ky=v.kaynak.replace(/\d+\. soru$/,'');e.target.reset();$('bDers').value=v.ders;$('bSinif').value=v.sinif;$('bKonu').value=k;$('bKaynak').value=ky;$('bOnizle').hidden=true;$('bGorselSil').hidden=true;$('bDurum').textContent='Eklendi.';$('bMetin').focus()}catch(x){$('bDurum').textContent=hataMetni(x)}});
 
+// ---------- Sınıf denemeleri: okul sınıflarının haftalık denemeleri, kodla herkese açık sonuç sayfası ----------
+const SD_HARF='ACDEFHJKMNPRTUVWXY34679';
+function sdKodUret(var_){let k;do{k=Array.from({length:5},()=>SD_HARF[Math.floor(Math.random()*SD_HARF.length)]).join('')}while(var_.has(k));var_.add(k);return k}
+function sdTumKodlar(){return new Set((S.dSL||[]).flatMap(s=>(s.ogrenciler||[]).map(o=>o.kod)))}
+const sdSiniflar=()=>[...(S.dSL||[])].sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr',{numeric:true}));
+function sdSatirCoz(metin,soru){const L=[],hata=[];
+  for(const ham of String(metin||'').split(/\r?\n/)){const t=ham.trim();if(!t)continue;
+    const m=t.match(/^(\d{1,6})[\s;,\t:]+(.+)$/);if(!m){hata.push(t);continue}
+    const r=m[2].trim(),dy=r.match(/^(\d{1,3})[\s;,\t]+(\d{1,3})$/);
+    if(dy){L.push({no:m[1],d:+dy[1],y:+dy[2]});continue}
+    const c=r.toUpperCase().replace(/\s+/g,'').replace(/[^ABCDE\-.*]/g,'');if(!c){hata.push(t);continue}
+    L.push({no:m[1],c:c.replace(/[.*]/g,'-').padEnd(soru||c.length,'-').slice(0,soru||c.length)})}
+  return {L,hata}}
+function sdPuan(satir,A,soru){if(satir.c!=null&&A){let d=0,y=0;for(let i=0;i<A.length;i++){const c=satir.c[i]||'-';if(c==='-')continue;c===A[i]?d++:y++}return{d,y,b:Math.max(0,soru-d-y)}}
+  const d=+satir.d||0,y=+satir.y||0;return{d,y,b:Math.max(0,soru-d-y)}}
+function sdSonuclar(den){const A=String(den.anahtar||'').toUpperCase(),soru=+den.soru||A.length,out=[],eksik=[];
+  for(const s of sdSiniflar()){const ogr=new Map((s.ogrenciler||[]).map(o=>[String(+o.no),o]));
+    for(const r of ((den.satirlar||{})[s.id]||[])){const o=ogr.get(String(+r.no));if(!o){eksik.push(s.ad+' · '+r.no);continue}
+      const p=sdPuan(r,A,soru);out.push({sinif:s.ad,sid:s.id,no:o.no,ad:o.ad,kod:o.kod,c:r.c,...p,net:Math.round((p.d-p.y/3)*100)/100})}}
+  return{L:out.sort((a,b)=>b.net-a.net),eksik}}
+function sinifSonucSayfa(){const SL=sdSiniflar(),DL=[...(S.dSD||[])].sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih))),sec=DL.find(d=>d.id===S.sdSec)||null;
+  
+  const sinifKart=SL.map(s=>{const L=[...(s.ogrenciler||[])].sort((a,b)=>+a.no-+b.no);
+    if(S.slDuz===s.id)return `<div class="sd-sinif"><div class="row" style="justify-content:space-between"><b>${esc(s.ad)}</b></div>
+      <label class="small">Her satıra okul numarası ve ad soyad (ör. <code>12 Ayşe Yılmaz</code>). Excel'den iki sütunu kopyalayıp yapıştırabilirsin. Var olan öğrencilerin kodu değişmez.<textarea id="slMetin" data-korun rows="10">${esc(L.map(o=>o.no+' '+o.ad).join('\n'))}</textarea></label>
+      <div class="row" style="gap:8px"><button type="button" class="primary" data-sl-kaydet="${s.id}">Listeyi kaydet</button><button type="button" data-sl-iptal>Vazgeç</button></div></div>`;
+    return `<div class="sd-sinif"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b>${esc(s.ad)}</b> <span class="small">${L.length} öğrenci</span></span>
+      <span class="row" style="gap:6px;flex-wrap:wrap"><button type="button" data-sl-duz="${s.id}">Listeyi düzenle</button>${L.length?`<button type="button" data-sl-yazdir="${s.id}">Kod kâğıtlarını yazdır</button>`:''}<button type="button" class="baglanti" data-sl-sil="${s.id}">Sil</button></span></div>
+      ${L.length?`<details><summary class="small">Kodları göster</summary><div class="tablo-kap"><table><thead><tr><th>No</th><th>Ad Soyad</th><th>Kod</th></tr></thead><tbody>${L.map(o=>`<tr><td>${esc(o.no)}</td><td>${esc(o.ad)}</td><td><code>${esc(o.kod)}</code></td></tr>`).join('')}</tbody></table></div></details>`:'<p class="small">Henüz öğrenci yok. "Listeyi düzenle" ile ekle.</p>'}</div>`}).join('');
+  let detay='';
+  if(sec){const soru=+sec.soru||0,{L,eksik}=sdSonuclar(sec);
+    detay=`<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">${esc(sec.ad)} <span class="small">${trTarih(sec.tarih)} · ${soru} soru</span></h2>
+      <span class="row" style="gap:6px;flex-wrap:wrap">${sec.yayinda?`<span class="etiket-yesil">Yayında</span><button type="button" class="primary" data-sd-yayinla="${sec.id}">Yayını güncelle</button><button type="button" data-sd-kaldir="${sec.id}">Yayından kaldır</button>`:`<button type="button" class="primary" data-sd-yayinla="${sec.id}">Sonuçları yayınla</button>`}<button type="button" class="baglanti" data-sd-sil="${sec.id}">Denemeyi sil</button></span></div>
+      <p class="small">Cevap anahtarı: <code>${esc(sec.anahtar||'—')}</code></p>
+      <p class="small">Her sınıfın kutusuna, her satıra okul numarası ve öğrencinin cevaplarını yaz: <code>12 ABCDABDC-A…</code> (boş bıraktığı soru için <code>-</code>, aradaki boşluklar dikkate alınmaz). Cevaplar elinde yoksa doğru ve yanlış sayısı da olur: <code>12 15 3</code>. Optik okuyucudan kopyalayıp yapıştırabilirsin.</p>
+      <div class="sd-giris">${SL.map(s=>`<label><b>${esc(s.ad)}</b> <span class="small">${((sec.satirlar||{})[s.id]||[]).length} öğrenci girildi</span><textarea data-korun data-sd-metin="${s.id}" rows="7" spellcheck="false">${esc(((sec.satirlar||{})[s.id]||[]).map(r=>r.no+' '+(r.c!=null?r.c:r.d+' '+r.y)).join('\n'))}</textarea></label>`).join('')||'<p class="small">Önce yukarıdan sınıf ekle.</p>'}</div>
+      ${SL.length?`<button type="button" class="primary" data-sd-kaydet="${sec.id}">Sonuçları kaydet</button>`:''}
+      ${eksik.length?`<p class="note">Listede bulunmayan numaralar yayına girmez: ${esc(eksik.join(', '))}</p>`:''}
+      ${L.length?`<h3>Önizleme (yalnızca sen görürsün; sitede ad yerine kod görünür)</h3><div class="tablo-kap"><table><thead><tr><th>Sıra</th><th>Sınıf</th><th>No</th><th>Ad Soyad</th><th>Kod</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody>${L.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.sinif)}</td><td>${esc(r.no)}</td><td>${esc(r.ad)}</td><td><code>${esc(r.kod)}</code></td><td>${r.d}</td><td>${r.y}</td><td>${r.b}</td><td><b>${f1(r.net)}</b></td></tr>`).join('')}</tbody></table></div>`:''}</section>`}
+  return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Sınıf denemeleri</h2><a class="baglanti" href="sonuclar.html" target="_blank" rel="noopener">Herkese açık sonuç sayfası ↗</a></div>
+    <p class="small">Okuldaki sınıflarının haftalık denemelerini buraya gir. Herkese açık sayfada isim ve numara görünmez: her öğrenci yalnızca kendisine verdiğin 5 karakterlik kodla kendi sonucunu bulur. Sayfada cevap anahtarı, sınıf ortalamaları, haftanın şampiyon sınıfı ve kodla ilk üç yer alır. Sayfa adresi: <code>kocluktakip.com.tr/sonuclar.html</code></p></section>
+   <section class="card"><h2 style="margin-top:0">Sınıflar ve öğrenci kodları</h2>${sinifKart}
+    <div class="row" style="gap:8px;margin-top:10px"><input id="slYeni" data-korun maxlength="20" placeholder="Ör. 7/A" style="max-width:160px"><button type="button" data-sl-ekle>Sınıf ekle</button></div></section>
+   <section class="card"><h2 style="margin-top:0">Denemeler</h2>
+    ${DL.length?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">${DL.map(d=>`<button type="button" data-sd-sec="${d.id}" class="${sec&&d.id===sec.id?'secili-sekme':''}">${esc(d.ad)} <span class="small">${trTarih(d.tarih).slice(0,5)}${d.yayinda?' · yayında':''}</span></button>`).join('')}</div>`:''}
+    <details${DL.length?'':' open'}><summary><b>Yeni deneme ekle</b></summary><form id="sdForm" class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px">
+     <label style="flex:1;min-width:180px">Deneme adı<input id="sdAd" data-korun required maxlength="80" placeholder="Ör. Türkçe Deneme 5"></label>
+     <label>Tarih<input id="sdTarih" data-korun type="date" required value="${bugun}"></label>
+     <label>Soru sayısı<input id="sdSoru" data-korun type="number" min="1" max="120" value="20" required style="width:90px"></label>
+     <label style="flex:1 1 100%">Cevap anahtarı<input id="sdAnahtar" data-korun maxlength="140" placeholder="Ör. BCADDABCCADBACDBBCAD" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em"></label>
+     <button class="primary">Denemeyi oluştur</button></form></details></section>${detay}`}
+function sdKodYazdir(s){const L=[...(s.ogrenciler||[])].sort((a,b)=>+a.no-+b.no),w=window.open('','_blank');if(!w){alert('Yazdırma penceresi açılamadı. Tarayıcının açılır pencere iznini kontrol et.');return}
+  w.document.write(`<!doctype html><html lang="tr"><meta charset="utf-8"><title>${esc(s.ad)} · Sonuç kodları</title><style>body{font:14px Inter,Arial,sans-serif;margin:12mm}h1{font-size:16px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.k{border:1px dashed #999;padding:10px 12px;break-inside:avoid}.k b{display:block;font:800 22px Consolas,monospace;letter-spacing:.12em;margin:4px 0}.k small{color:#555;font-size:11px}</style><h1>${esc(s.ad)} · Sınıf sonuçları kodları (keserek dağıtın)</h1><div class="g">${L.map(o=>`<div class="k">${esc(o.no)} · ${esc(o.ad)}<b>${esc(o.kod)}</b><small>Deneme sonucunu bu kodla bul: kocluktakip.com.tr/sonuclar.html · Kodunu kimseyle paylaşma.</small></div>`).join('')}</div><script>print()<\/script></html>`);w.document.close()}
+document.addEventListener('submit',e=>{if(e.target.id!=='sdForm'||S.rol!=='ogretmen')return;e.preventDefault();
+  const ad=$('sdAd').value.trim(),tarih=$('sdTarih').value,soru=+$('sdSoru').value,anahtar=$('sdAnahtar').value.toUpperCase().replace(/[^ABCDE]/g,'');
+  if(anahtar&&anahtar.length!==soru){alert(`Cevap anahtarında ${anahtar.length} cevap var, soru sayısı ${soru}. Kontrol edip yeniden dene.`);return}
+  const ref=fs.collection('sinifDeneme').doc();S.sdSec=ref.id;yaz(db=>ref.set({ad,tarih,soru,anahtar,satirlar:{},yayinda:false,olusturma:firebase.firestore.FieldValue.serverTimestamp()}))});
+document.addEventListener('click',async e=>{if(S.rol!=='ogretmen')return;const b=e.target.closest('[data-sl-ekle],[data-sl-duz],[data-sl-iptal],[data-sl-kaydet],[data-sl-sil],[data-sl-yazdir],[data-sd-sec],[data-sd-kaydet],[data-sd-yayinla],[data-sd-kaldir],[data-sd-sil]');if(!b)return;const d=b.dataset;
+  if('slEkle' in d){const ad=$('slYeni').value.trim();if(!ad)return;if(sdSiniflar().some(s=>s.ad.toLocaleLowerCase('tr')===ad.toLocaleLowerCase('tr'))){alert('Bu sınıf zaten var.');return}const ref=fs.collection('sinifListe').doc();S.slDuz=ref.id;$('slYeni').value='';await yaz(db=>ref.set({ad,ogrenciler:[]}));return}
+  if(d.slDuz){S.slDuz=d.slDuz;ciz();setTimeout(()=>{const t=$('slMetin');if(t)t.focus()},50);return}
+  if('slIptal' in d){S.slDuz=null;S.bekCiz=false;ciz();return}
+  if(d.slKaydet){const s=(S.dSL||[]).find(x=>x.id===d.slKaydet);if(!s)return;const eski=new Map((s.ogrenciler||[]).map(o=>[String(+o.no),o])),kodlar=sdTumKodlar(),yeni=[],hatali=[],gor=new Set();
+    for(const ham of $('slMetin').value.split(/\r?\n/)){const t=ham.trim();if(!t)continue;const m=t.match(/^(\d{1,6})[\s;,\t.\-]+(.+)$/);if(!m){hatali.push(t);continue}const no=String(+m[1]);if(gor.has(no)){hatali.push(t+' (numara tekrar ediyor)');continue}gor.add(no);
+      const o=eski.get(no);yeni.push({no,ad:m[2].trim().slice(0,80),kod:o?o.kod:sdKodUret(kodlar)})}
+    if(hatali.length&&!confirm('Şu satırlar okunamadı ve atlanacak:\n'+hatali.slice(0,8).join('\n')+'\n\nKalanlar kaydedilsin mi?'))return;
+    S.slDuz=null;S.bekCiz=false;await yaz(db=>db.doc('sinifListe/'+s.id).update({ogrenciler:yeni}));return}
+  if(d.slSil){const s=(S.dSL||[]).find(x=>x.id===d.slSil);if(!s||!confirm(`${s.ad} sınıfı ve öğrenci kodları silinsin mi? Bu sınıfın yayındaki sonuçları bir sonraki güncellemede sayfadan çıkar.`))return;await yaz(db=>db.doc('sinifListe/'+s.id).delete());return}
+  if(d.slYazdir){const s=(S.dSL||[]).find(x=>x.id===d.slYazdir);if(s)sdKodYazdir(s);return}
+  if(d.sdSec){S.sdSec=d.sdSec;S.bekCiz=false;ciz();return}
+  const den=(S.dSD||[]).find(x=>x.id===(d.sdKaydet||d.sdYayinla||d.sdKaldir||d.sdSil));if(!den)return;
+  if(d.sdKaydet){const sat={},sorun=[];for(const t of document.querySelectorAll('[data-sd-metin]')){const {L,hata}=sdSatirCoz(t.value,+den.soru);sat[t.dataset.sdMetin]=L;hata.forEach(h=>sorun.push(h))}
+    if(sorun.length&&!confirm('Şu satırlar okunamadı ve atlanacak:\n'+sorun.slice(0,8).join('\n')+'\n\nKalanlar kaydedilsin mi?'))return;
+    S.bekCiz=false;await yaz(db=>db.doc('sinifDeneme/'+den.id).update({satirlar:sat}));if(den.yayinda)await sdYayinla(den.id,true);return}
+  if(d.sdYayinla){await sdYayinla(den.id);return}
+  if(d.sdKaldir){if(!confirm('Bu denemenin sonuçları herkese açık sayfadan kaldırılsın mı?'))return;await yaz(async db=>{await db.doc('duyurular/'+den.id).delete();await db.doc('sinifDeneme/'+den.id).update({yayinda:false})});return}
+  if(d.sdSil){if(!confirm(`"${den.ad}" ve girilen tüm sonuçları silinsin mi? Yayındaysa sayfadan da kalkar.`))return;await yaz(async db=>{await db.doc('duyurular/'+den.id).delete();await db.doc('sinifDeneme/'+den.id).delete()});if(S.sdSec===den.id)S.sdSec=null;ciz()}
+});
+async function sdYayinla(id,sessiz){const den=(S.dSD||[]).find(x=>x.id===id);if(!den)return;const {L}=sdSonuclar(den);
+  if(!L.length){alert('Yayınlanacak sonuç yok. Önce sınıfların sonuçlarını girip kaydet.');return}
+  if(!sessiz&&!confirm(`${L.length} öğrencinin sonucu herkese açık sayfada kodlarla yayınlanacak (isim ve numara görünmez). Devam edilsin mi?`))return;
+  // herkese açık belgeye yalnızca kod, sınıf ve cevaplar gider
+  const liste=L.map(r=>r.c!=null?{kod:r.kod,sinif:r.sinif,c:r.c}:{kod:r.kod,sinif:r.sinif,d:r.d,y:r.y});
+  await yaz(async db=>{await db.doc('duyurular/'+id).set({ad:den.ad,tarih:den.tarih,soru:+den.soru,anahtar:den.anahtar||'',liste,yayinda:true,guncel:firebase.firestore.FieldValue.serverTimestamp()});await db.doc('sinifDeneme/'+id).update({yayinda:true})})}
+
 // ---------- Bildirim zili (veriden türetilir; okunanlar tarayıcıda tutulur) ----------
 const tarihMs=t=>t?(msOf(t)||+new Date(String(t)+'T12:00:00')||0):0;
 function bildirimler(){const L=[];if(!S.kullanici)return L;
@@ -2422,14 +2508,14 @@ function baglan(){
   try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
-    for(const [,k] of KOL)S[k]=[];S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
+    for(const [,k] of KOL)S[k]=[];S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
     S.authHazir=true;S.kullanici=u||null;S.hata=null;S.db=null;
     if(!u){S.rol=null;S.yuklendi=true;ciz();return}
     S.rol=u.email===ePosta(AY.ogretmen||'burak')?'ogretmen':'ogrenci';
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
     const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;ciz()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
-    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');return}
+    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('sinifListe'),'dSL');dinle(fs.collection('sinifDeneme'),'dSD');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');return}
     fs.doc('kullanicilar/'+u.uid).get().then(d=>{const k=d.exists?d.data():null;S.benimKul=k;
       if(k&&k.durum!=='onayli'){clearTimeout(zam);const veli=k.rol==='veli';S.bekTur=null;S.girisTur=k.rol;S.girisMesaj=k.durum==='reddedildi'?(veli?'Kayıt isteğiniz onaylanmadı. Öğretmenle görüşebilirsiniz.':'Kayıt isteğin onaylanmadı. Öğretmeninle görüşebilirsin.'):(veli?'Hesabınız henüz onaylanmadı. Öğretmen onayladığında giriş yapabilirsiniz.':'Hesabın henüz onaylanmadı. Öğretmenin onayladığında giriş yapabileceksin.');auth.signOut();return}
       ogrDinle()}).catch(()=>ogrDinle());

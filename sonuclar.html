@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sınıf Sonuçları · Koçluk Takip</title>
+<meta name="description" content="Haftalık Türkçe denemelerinin cevap anahtarları, sınıf ortalamaları ve kodla sonuç sorgulama.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#1b2430;--mute:#6b7686;--line:#e3e8f0;--teal:#0d9488;--teal2:#14b8a6;--navy:#0f1b33;--gold:#eab308;--red:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}
+a{color:var(--teal)}
+.bar{background:var(--navy);color:#fff}
+.bar .ic{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800}
+.logo .zl-svg{width:52px;height:auto}.logo>span{display:flex;align-items:center;gap:8px}.zl-yazi{display:grid;line-height:1;font-weight:800;letter-spacing:-.02em;font-size:16px}
+.bar .sag{margin-left:auto;display:flex;gap:10px}
+.bar .sag a{color:#c9d6e6;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:9px}
+.bar .sag a.ana{background:var(--teal);color:#fff}
+.ust{background:linear-gradient(160deg,var(--navy),#123a4a);color:#fff;padding:34px 0 70px}
+.ust h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+.ust p{margin:0;color:#c9d6e6;max-width:640px}
+.ic{max-width:1080px;margin:0 auto;padding:0 20px}
+.denemeler{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.denemeler button{font:inherit;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer}
+.denemeler button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+main{margin-top:-46px;padding-bottom:50px}
+.kart{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px rgba(15,27,51,.06);margin-bottom:18px}
+.kart h2{margin:0 0 4px;font-size:19px}
+.kart .alt{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+.ornek{background:#fff7e0;border:1px solid #f3d27a;color:#7a5200;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em}
+.kpi span{color:var(--mute);font-size:13px}
+.iki{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px}.iki>*{min-width:0}
+.sinif{display:grid;grid-template-columns:64px 1fr 70px;align-items:center;gap:10px;margin:10px 0}
+.sinif .ad{font-weight:700}
+.sinif .yol{height:14px;background:#eef2f7;border-radius:8px;overflow:hidden}
+.sinif .yol i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.sinif.birinci .yol i{background:linear-gradient(90deg,#d99a06,var(--gold))}
+.sinif .n{text-align:right;font-weight:700}
+.sinif small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.sampiyon{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff8dc,#fff);border:1px solid #f1d58a;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.sampiyon .kupa{font-size:34px;line-height:1}
+.sampiyon b{font-size:18px}
+.podyum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.podyum div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.podyum .s{font-size:12px;color:var(--mute);font-weight:600}
+.podyum .k{font:800 20px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;margin:6px 0 2px}
+.podyum .net{font-weight:700;color:var(--teal)}
+.podyum div:first-child{border-color:#f1d58a;background:#fffbea}
+.ara{display:flex;gap:10px;flex-wrap:wrap}
+.ara input{flex:1;min-width:180px;font:700 20px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
+.ara input:focus{outline:none;border-color:var(--teal)}
+.ara button{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:0 22px;cursor:pointer}
+.sonuc{margin-top:14px}
+.sonuc .hata{color:var(--red)}
+.sn-ust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sn-ust div{background:#f6f9fc;border-radius:12px;padding:12px}
+.sn-ust b{display:block;font-size:22px}
+.sn-ust span{font-size:12.5px;color:var(--mute)}
+.cevaplar{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.cevaplar div{border:1px solid var(--line);border-radius:9px;text-align:center;padding:5px 0;font-size:12px;color:var(--mute)}
+.cevaplar div b{display:block;font-size:16px;color:var(--ink)}
+.cevaplar .d{background:#e8f7f1;border-color:#a7e3cb}
+.cevaplar .y{background:#fdecec;border-color:#f3b4b4}
+.cevaplar .bo{background:#f3f4f6}
+.cevaplar .y small{color:var(--red);font-weight:700}
+.oran{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.oran div{text-align:center;font-size:12px;color:var(--mute)}
+.oran .c{height:64px;background:#eef2f7;border-radius:8px;position:relative;overflow:hidden}
+.oran .c i{position:absolute;left:0;right:0;bottom:0;background:var(--teal2)}
+.oran .c i.dusuk{background:#f59e0b}
+.oran b{display:block;color:var(--ink)}
+details summary{cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+td.k{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.06em}
+td.r,th.r{text-align:right}
+.tablo{overflow-x:auto}
+.not{color:var(--mute);font-size:13px}
+.bos{text-align:center;color:var(--mute);padding:40px 0}
+footer{color:var(--mute);font-size:13px;padding:10px 0 30px}
+@media(max-width:820px){.cevaplar,.oran{grid-template-columns:repeat(5,1fr)}.kpi,.sn-ust{grid-template-columns:repeat(2,1fr)}.iki{grid-template-columns:minmax(0,1fr)}.podyum .k{font-size:16px;letter-spacing:.04em}.podyum div{padding:10px 6px}.kpi div:first-child b{font-size:20px}.bar .sag a:not(.ana){display:none}}
+@media print{.bar,.ara,.denemeler{display:none}.ust{background:none;color:#000}main{margin-top:0}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="ic"><a class="logo" href="./" aria-label="Koçluk Takip ana sayfa"><span id="logo"></span></a><nav class="sag"><a href="./#raporlar">Raporlar</a><a href="./#sss">SSS</a><a class="ana" href="./">Giriş yap</a></nav></div></header>
+<section class="ust"><div class="ic"><h1>Sınıf Sonuçları</h1><p>Haftalık Türkçe denemelerinin cevap anahtarı, sınıf ortalamaları ve haftanın şampiyonları. Listede isim yer almaz: her öğrenci kendi sonucunu yalnızca kendisine verilen kodla bulur.</p><div class="denemeler" id="denemeler"></div></div></section>
+<main><div class="ic" id="icerik"><div class="kart bos">Sonuçlar yükleniyor…</div></div></main>
+<footer><div class="ic">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</div></footer>
+
+<script src="ayar.js"></script>
+<script src="zirve-logo.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const f2=x=>(Math.round(x*100)/100).toLocaleString('tr-TR',{maximumFractionDigits:2});
+const trTarih=t=>{if(!t)return'';const [y,m,d]=t.split('-');return `${d}.${m}.${y}`};
+try{if(window.zirveLogo)zirveLogo($('logo'),{oran:1,hareket:false})}catch(e){}
+
+// Gerçek sonuç yayınlanana kadar gösterilen örnek (tamamen hayali kodlar)
+function ornek(){
+  const anahtar='BCADDABCCADBACDBBCAD',S=anahtar.length,h='ABCD';let t=7;const r=()=>(t=(t*9301+49297)%233280)/233280;
+  const kodHarf='ACDEFHJKMNPRTUVWXY34679',kod=()=>Array.from({length:5},()=>kodHarf[Math.floor(r()*kodHarf.length)]).join('');
+  const zor=[0,-.1,.05,.2,0,-.05,.3,.1,0,.35,-.1,.05,.15,0,.25,-.05,.4,0,.1,-.1],liste=[];
+  for(const [sinif,n,guc] of [['7/A',31,.70],['7/B',29,.64],['7/C',32,.67]])for(let i=0;i<n;i++){
+    const g=Math.min(.97,Math.max(.25,guc+(r()-.5)*.55));let c='';
+    for(let q=0;q<S;q++){const x=r()+zor[q];c+=x<g?anahtar[q]:x<g+.06?' ':h[(h.indexOf(anahtar[q])+1+Math.floor(r()*3))%4]}
+    liste.push({kod:kod(),sinif,c})}
+  return hesapla({id:'ornek',ad:'Örnek Deneme',tarih:'2026-12-07',soru:S,anahtar,liste,ornek:true});
+}
+// d/y/b/net ve sınıf istatistikleri (yayın verisinde yoksa burada hesaplanır)
+function hesapla(x){
+  const A=(x.anahtar||'').toUpperCase();
+  for(const o of x.liste){if(o.c!=null&&A){let d=0,y=0;for(let i=0;i<A.length;i++){const c=(o.c[i]||' ').toUpperCase();if(c===' '||c==='-'||c==='.')continue;c===A[i]?d++:y++}o.d=d;o.y=y}
+    o.b=Math.max(0,(x.soru||A.length)-o.d-o.y);o.net=Math.round((o.d-o.y/3)*100)/100}
+  x.liste.sort((a,b)=>b.net-a.net||b.d-a.d);
+  const gr={};x.liste.forEach(o=>(gr[o.sinif]=gr[o.sinif]||[]).push(o));
+  x.siniflar=Object.keys(gr).sort((a,b)=>a.localeCompare(b,'tr')).map(ad=>{const L=gr[ad];return{ad,katilim:L.length,ort:L.reduce((s,o)=>s+o.net,0)/L.length,enYuksek:Math.max(...L.map(o=>o.net))}});
+  if(A&&x.liste.some(o=>o.c!=null)){const L=x.liste.filter(o=>o.c!=null);x.oran=[...A].map((a,i)=>L.filter(o=>(o.c[i]||'').toUpperCase()===a).length/L.length)}
+  return x;
+}
+
+let D=[],sec=null;
+function denemeCiz(){
+  $('denemeler').innerHTML=D.length>1?D.map(x=>`<button type="button" data-d="${esc(x.id)}" aria-pressed="${x.id===sec}">${esc(x.ad)} · ${trTarih(x.tarih).slice(0,5)}</button>`).join(''):'';
+  const x=D.find(y=>y.id===sec);if(!x){$('icerik').innerHTML='<div class="kart bos">Henüz yayınlanmış sonuç yok.</div>';return}
+  const top=x.liste.length,ort=x.liste.reduce((s,o)=>s+o.net,0)/(top||1),siralı=[...x.siniflar].sort((a,b)=>b.ort-a.ort),max=Math.max(1,...x.siniflar.map(s=>s.ort)),S=x.soru||(x.anahtar||'').length;
+  $('icerik').innerHTML=`
+  ${x.ornek?'<div class="ornek"><b>Örnek görünüm.</b> Bu sayfadaki kodlar ve sonuçlar hayalidir. Gerçek deneme sonuçları yayınlandığında burada yer alacak.</div>':''}
+  <div class="kpi"><div><b>${esc(x.ad)}</b><span>${trTarih(x.tarih)} · ${S} soru</span></div><div><b>${top}</b><span>Katılan öğrenci</span></div><div><b>${f2(ort)}</b><span>Genel ortalama net</span></div><div><b>${f2(x.liste[0]?x.liste[0].net:0)}</b><span>En yüksek net</span></div></div>
+  <div style="height:18px"></div>
+  <section class="kart"><h2>Sonucunu bul</h2><p class="alt">Sana verilen 5 karakterlik kodu yaz. Sonucun yalnızca bu kodla görünür.</p>
+   <form class="ara" id="araForm"><input id="kod" maxlength="5" autocomplete="off" spellcheck="false" placeholder="K4M9P" aria-label="Öğrenci kodu"><button>Göster</button></form><div class="sonuc" id="sonuc"></div></section>
+  <div class="iki">
+   <section class="kart"><h2>Haftanın şampiyon sınıfı</h2><p class="alt">Sınıfların ortalama netleri</p>
+    ${siralı[0]?`<div class="sampiyon"><span class="kupa">🏆</span><div><b>${esc(siralı[0].ad)}</b><div class="not">${f2(siralı[0].ort)} net ortalama ile bu haftanın birincisi</div></div></div>`:''}
+    ${siralı.map((s,i)=>`<div class="sinif${i===0?' birinci':''}"><span class="ad">${esc(s.ad)}<small>${s.katilim} öğrenci</small></span><span class="yol"><i style="width:${(s.ort/max*100).toFixed(1)}%"></i></span><span class="n">${f2(s.ort)}<small>en yüksek ${f2(s.enYuksek)}</small></span></div>`).join('')}</section>
+   <section class="kart"><h2>Haftanın ilk üçü</h2><p class="alt">Kodla gösterilir, isim paylaşılmaz.</p>
+    <div class="podyum">${x.liste.slice(0,3).map((o,i)=>`<div><span class="s">${['🥇 1.','🥈 2.','🥉 3.'][i]} · ${esc(o.sinif)}</span><div class="k">${esc(o.kod)}</div><span class="net">${f2(o.net)} net</span></div>`).join('')}</div></section>
+  </div>
+  ${x.anahtar?`<section class="kart"><h2>Cevap anahtarı</h2><div class="cevaplar">${[...x.anahtar.toUpperCase()].map((a,i)=>`<div>${i+1}<b>${esc(a)}</b></div>`).join('')}</div></section>`:''}
+  ${x.oran?`<section class="kart"><h2>Soru soru doğru oranı</h2><p class="alt">Tüm sınıflarda soruyu doğru yapanların yüzdesi. Turuncu sütunlar en çok zorlanılan sorular.</p><div class="oran">${x.oran.map((p,i)=>`<div><div class="c"><i class="${p<.5?'dusuk':''}" style="height:${(p*100).toFixed(0)}%"></i></div><b>%${Math.round(p*100)}</b>${i+1}. soru</div>`).join('')}</div></section>`:''}
+  <section class="kart"><details><summary>Tüm sonuçlar (${top} öğrenci)</summary><div class="tablo"><table><thead><tr><th>Sıra</th><th>Kod</th><th>Sınıf</th><th class="r">D</th><th class="r">Y</th><th class="r">B</th><th class="r">Net</th></tr></thead><tbody>${x.liste.map((o,i)=>`<tr><td>${i+1}</td><td class="k">${esc(o.kod)}</td><td>${esc(o.sinif)}</td><td class="r">${o.d}</td><td class="r">${o.y}</td><td class="r">${o.b}</td><td class="r"><b>${f2(o.net)}</b></td></tr>`).join('')}</tbody></table></div></details>
+   <p class="not">Net, doğru sayısından yanlışın üçte biri çıkarılarak hesaplanır.</p></section>`;
+}
+function kodGoster(){
+  const x=D.find(y=>y.id===sec),k=$('kod').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),el=$('sonuc');if(!x||!el)return;
+  if(!k){el.innerHTML='';return}
+  const i=x.liste.findIndex(o=>o.kod===k);if(i<0){el.innerHTML='<p class="hata">Bu kodla bir sonuç bulunamadı. Kodu kontrol edip yeniden dene.</p>';return}
+  const o=x.liste[i],sL=x.liste.filter(y=>y.sinif===o.sinif),si=sL.indexOf(o),sn=x.siniflar.find(s=>s.ad===o.sinif),fark=o.net-sn.ort,A=(x.anahtar||'').toUpperCase();
+  el.innerHTML=`<div class="sn-ust"><div><b>${f2(o.net)}</b><span>Net (${o.d} D · ${o.y} Y · ${o.b} B)</span></div><div><b>${si+1}/${sL.length}</b><span>${esc(o.sinif)} sınıf sırası</span></div><div><b>${i+1}/${x.liste.length}</b><span>Genel sıra</span></div><div><b style="color:${fark>=0?'var(--teal)':'var(--red)'}">${fark>=0?'+':''}${f2(fark)}</b><span>Sınıf ortalamasına göre</span></div></div>
+   ${o.c!=null&&A?`<div class="cevaplar">${[...A].map((a,q)=>{const c=(o.c[q]||' ').toUpperCase(),bos=c===' '||c==='-'||c==='.';return `<div class="${bos?'bo':c===a?'d':'y'}">${q+1}<b>${bos?'–':esc(c)}</b>${!bos&&c!==a?`<small>Doğru: ${a}</small>`:''}</div>`}).join('')}</div>`:''}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sec=b.dataset.d;try{history.replaceState(null,'','#'+sec)}catch(x){}denemeCiz()}});
+document.addEventListener('submit',e=>{if(e.target.id==='araForm'){e.preventDefault();kodGoster()}});
+document.addEventListener('input',e=>{if(e.target.id==='kod'&&e.target.value.trim().length===5)kodGoster()});
+
+function goster(L){D=L;const h=location.hash.slice(1);sec=D.some(x=>x.id===h)?h:(D[0]&&D[0].id);denemeCiz()}
+try{
+  const A=window.KOCLUK_AYAR||{};firebase.initializeApp(A.firebase);
+  firebase.firestore().collection('duyurular').where('yayinda','==',true).get().then(s=>{
+    const L=s.docs.map(d=>hesapla({...d.data(),id:d.id,liste:(d.data().liste||[]).map(o=>({...o}))})).sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih)));
+    goster(L.length?L:[ornek()]);
+  }).catch(()=>goster([ornek()]));
+}catch(e){goster([ornek()])}
+})();
+</script>
+</body>
+</html>

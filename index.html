@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261213010500">
+<meta name="surum" content="20261213011000">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1257,75 +1257,45 @@ const lpGozcu='IntersectionObserver' in window?new IntersectionObserver(es=>{for
 new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').forEach(el=>{el.classList.add('izleniyor');if(S.lpGordu&&S.lpGordu.has(el.className.replace(/ izleniyor/,'')))el.classList.add('gorundu');else if(lpGozcu)lpGozcu.observe(el);else el.classList.add('gorundu')});
   if(S.kullanici)document.documentElement.style.overflow=''}).observe(document.documentElement,{childList:true,subtree:true});
 
-// #sor bölümü: yukarıdan kabloyla inen, bölüme gelince yanan ve fare imlecini izleyen ampul
+// #sor bölümü: sayfa kaydırmaya (scroll) göre kabloyla inip çıkan, bölüme tam gelince yanan ampul
 (function(){
   const azalt=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let aktif=false,fareIcinde=false,curK=16,hedK=16,curA=0,hedA=0,raf=0;
-  function sinirlar(sor){
-    const genis=innerWidth>=1120,orta=innerWidth>600;
-    const ampulBoy=genis?87:orta?69:57;
-    const bolumYuk=sor?sor.offsetHeight:680;
-    const maxK=Math.max(140,bolumYuk-ampulBoy-24);
-    return genis
-      ?{kapali:16,varsayilan:96,min:18,max:maxK,ampulBoy}
-      :orta
-      ?{kapali:12,varsayilan:58,min:14,max:maxK,ampulBoy}
-      :{kapali:10,varsayilan:38,min:12,max:Math.min(110,maxK),ampulBoy};
+  let yanik=false,curK=10,hedK=10,raf=0;
+  function sinirlar(){
+    return innerWidth>=1120?{min:10,max:130}:innerWidth>600?{min:8,max:86}:{min:6,max:54};
   }
   function calistir(){
     if(raf)return;
     raf=requestAnimationFrame(function adim(){
       const amp=$('lpAmpul');
       if(!amp){raf=0;return}
-      curK+=(hedK-curK)*.14;curA+=(hedA-curA)*.14;
+      curK+=(hedK-curK)*.18;
       amp.style.setProperty('--kablo',curK.toFixed(1)+'px');
-      amp.style.setProperty('--salinim',curA.toFixed(2)+'deg');
-      if(Math.abs(hedK-curK)>.25||Math.abs(hedA-curA)>.05)raf=requestAnimationFrame(adim);
-      else{curK=hedK;curA=hedA;amp.style.setProperty('--kablo',curK.toFixed(1)+'px');amp.style.setProperty('--salinim',curA.toFixed(2)+'deg');raf=0}
+      if(Math.abs(hedK-curK)>.25)raf=requestAnimationFrame(adim);
+      else{curK=hedK;amp.style.setProperty('--kablo',curK.toFixed(1)+'px');raf=0}
     });
   }
-  function konumKontrol(){
+  function guncelle(){
     const sor=$('sor'),amp=$('lpAmpul');
     if(!sor||!amp)return;
     const r=sor.getBoundingClientRect(),vh=innerHeight||800;
-    const gorunen=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
-    const oran=r.height>0?gorunen/Math.min(r.height,vh):0;
-    const tamGeldi=oran>=.42||(r.top<=vh*.52&&r.bottom>=vh*.35);
-    if(tamGeldi!==aktif){
-      aktif=tamGeldi;
-      amp.classList.toggle('yanik',aktif);
-      const s=sinirlar(sor);
-      if(azalt()){curK=hedK=aktif?s.varsayilan:s.kapali;curA=hedA=0;amp.style.setProperty('--kablo',curK+'px');amp.style.setProperty('--salinim','0deg');return}
-      if(!aktif){fareIcinde=false;hedK=s.kapali;hedA=0;calistir()}
-      else if(!fareIcinde){hedK=s.varsayilan;hedA=0;calistir()}
-    }
+    const s=sinirlar();
+    // #sor ekranın altından girdiğinde 0, bölüme tam gelindiğinde / en alta inildiğinde 1
+    const basla=vh*.92,bitis=Math.max(80,vh-r.height+40);
+    const maxScroll=Math.max(0,document.documentElement.scrollHeight-vh);
+    const enAltta=maxScroll>0&&scrollY>=maxScroll-24;
+    let p=enAltta?1:(basla-r.top)/Math.max(120,basla-bitis);
+    p=Math.max(0,Math.min(1,p));
+    hedK=s.min+p*(s.max-s.min);
+    const yeniYanik=yanik?p>=.72:p>=.84;
+    if(yeniYanik!==yanik){yanik=yeniYanik;amp.classList.toggle('yanik',yanik)}
+    if(azalt()){curK=hedK;amp.style.setProperty('--kablo',curK.toFixed(1)+'px');return}
+    calistir();
   }
-  document.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch'||azalt())return;
-    const sor=$('sor'),amp=$('lpAmpul');
-    if(!sor||!amp)return;
-    const r=sor.getBoundingClientRect();
-    const icinde=e.clientY>=r.top-40&&e.clientY<=r.bottom+140;
-    if(icinde&&(aktif||r.top<innerHeight*.75)){
-      if(!aktif){aktif=true;amp.classList.add('yanik')}
-      fareIcinde=true;
-      const s=sinirlar(sor);
-      const hedef=(e.clientY-r.top)-s.ampulBoy*.55;
-      hedK=Math.max(s.min,Math.min(s.max,hedef));
-      const ax=amp.getBoundingClientRect();
-      const dx=Math.max(-1,Math.min(1,(e.clientX-(ax.left+ax.width/2))/380));
-      hedA=-dx*4.5;
-      calistir();
-    }else if(fareIcinde){
-      fareIcinde=false;
-      const s=sinirlar(sor);
-      hedK=aktif?s.varsayilan:s.kapali;hedA=0;calistir();
-    }
-  },{passive:true});
-  addEventListener('scroll',konumKontrol,{passive:true});
-  addEventListener('resize',konumKontrol,{passive:true});
-  new MutationObserver(()=>{const amp=$('lpAmpul');if(amp&&!amp.__bagli){amp.__bagli=1;aktif=false;konumKontrol()}}).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',konumKontrol);
+  addEventListener('scroll',guncelle,{passive:true});
+  addEventListener('resize',guncelle,{passive:true});
+  new MutationObserver(()=>{const amp=$('lpAmpul');if(amp&&!amp.__bagli){amp.__bagli=1;yanik=false;guncelle()}}).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',guncelle);
 })();
 
 // öğrenci ve veli: sağ tık, kopyalama, sürükleme ve Ctrl+P / Ctrl+S kapalı

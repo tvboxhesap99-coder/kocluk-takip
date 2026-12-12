@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261213010000">
+<meta name="surum" content="20261213010500">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1261,13 +1261,23 @@ new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').f
 (function(){
   const azalt=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let aktif=false,fareIcinde=false,curK=16,hedK=16,curA=0,hedA=0,raf=0;
-  function sinirlar(){return innerWidth>=1120?{kapali:16,varsayilan:82,min:20,max:250}:innerWidth>600?{kapali:12,varsayilan:48,min:14,max:100}:{kapali:10,varsayilan:34,min:12,max:62}}
+  function sinirlar(sor){
+    const genis=innerWidth>=1120,orta=innerWidth>600;
+    const ampulBoy=genis?87:orta?69:57;
+    const bolumYuk=sor?sor.offsetHeight:680;
+    const maxK=Math.max(140,bolumYuk-ampulBoy-24);
+    return genis
+      ?{kapali:16,varsayilan:96,min:18,max:maxK,ampulBoy}
+      :orta
+      ?{kapali:12,varsayilan:58,min:14,max:maxK,ampulBoy}
+      :{kapali:10,varsayilan:38,min:12,max:Math.min(110,maxK),ampulBoy};
+  }
   function calistir(){
     if(raf)return;
     raf=requestAnimationFrame(function adim(){
       const amp=$('lpAmpul');
       if(!amp){raf=0;return}
-      curK+=(hedK-curK)*.12;curA+=(hedA-curA)*.14;
+      curK+=(hedK-curK)*.14;curA+=(hedA-curA)*.14;
       amp.style.setProperty('--kablo',curK.toFixed(1)+'px');
       amp.style.setProperty('--salinim',curA.toFixed(2)+'deg');
       if(Math.abs(hedK-curK)>.25||Math.abs(hedA-curA)>.05)raf=requestAnimationFrame(adim);
@@ -1284,7 +1294,7 @@ new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').f
     if(tamGeldi!==aktif){
       aktif=tamGeldi;
       amp.classList.toggle('yanik',aktif);
-      const s=sinirlar();
+      const s=sinirlar(sor);
       if(azalt()){curK=hedK=aktif?s.varsayilan:s.kapali;curA=hedA=0;amp.style.setProperty('--kablo',curK+'px');amp.style.setProperty('--salinim','0deg');return}
       if(!aktif){fareIcinde=false;hedK=s.kapali;hedA=0;calistir()}
       else if(!fareIcinde){hedK=s.varsayilan;hedA=0;calistir()}
@@ -1295,20 +1305,20 @@ new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').f
     const sor=$('sor'),amp=$('lpAmpul');
     if(!sor||!amp)return;
     const r=sor.getBoundingClientRect();
-    const icinde=e.clientY>=r.top-40&&e.clientY<=r.bottom+40;
+    const icinde=e.clientY>=r.top-40&&e.clientY<=r.bottom+140;
     if(icinde&&(aktif||r.top<innerHeight*.75)){
       if(!aktif){aktif=true;amp.classList.add('yanik')}
       fareIcinde=true;
-      const s=sinirlar();
-      const t=Math.max(0,Math.min(1,(e.clientY-r.top)/(r.height||1)));
-      hedK=s.min+t*(s.max-s.min);
+      const s=sinirlar(sor);
+      const hedef=(e.clientY-r.top)-s.ampulBoy*.55;
+      hedK=Math.max(s.min,Math.min(s.max,hedef));
       const ax=amp.getBoundingClientRect();
       const dx=Math.max(-1,Math.min(1,(e.clientX-(ax.left+ax.width/2))/380));
       hedA=-dx*4.5;
       calistir();
     }else if(fareIcinde){
       fareIcinde=false;
-      const s=sinirlar();
+      const s=sinirlar(sor);
       hedK=aktif?s.varsayilan:s.kapali;hedA=0;calistir();
     }
   },{passive:true});

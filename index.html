@@ -993,6 +993,29 @@ body.coz-acik{overflow:hidden}
 /* Soru formu: kutu kenarlıkları aynı olsun */
 .lp-sor-form textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);color:var(--ink);resize:vertical;min-height:110px}
 .lp-sor-form textarea:focus-visible{outline:2px solid #0f766e;outline-offset:1px}
+/* Gerçek öğrenci örneği */
+.lp-kanit{padding:clamp(40px,7vh,72px) 0;background:var(--bg)}
+.lk-kart{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.5vw,40px);box-shadow:0 18px 50px rgba(15,27,51,.08)}
+.lk-kart h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;border:0;padding:0}
+.lk-alt{color:var(--mute);font-size:15.5px;line-height:1.6;margin:0 0 20px}
+.lk-sayilar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lk-sayilar>div{border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;background:var(--bg)}
+.lk-sayilar b{display:block;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em;color:light-dark(#0f766e,#5eead4)}
+.lk-sayilar>div:last-child b{color:#c76a14;font-size:clamp(18px,1.8vw,22px);white-space:nowrap}
+.lk-sayilar span{display:block;font-size:13.5px;font-weight:600;margin-top:4px;line-height:1.35}
+.lk-sayilar small{font-weight:500;color:var(--mute);font-size:12.5px}
+.lk-grafik{margin:0}.lk-grafik svg{width:100%;height:auto;display:block;overflow:visible}
+.lk-grafik .c1{fill:none;stroke:light-dark(#0f766e,#5eead4);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.lk-grafik .c2{fill:none;stroke:#f4a261;stroke-width:2.5;stroke-dasharray:6 5;stroke-linejoin:round}
+.lk-grafik .n1{fill:light-dark(#0f766e,#5eead4)}.lk-grafik .n2{fill:#f4a261}
+.lk-grafik .son1{fill:light-dark(#0f766e,#5eead4);stroke:var(--paper);stroke-width:3}
+.lk-grafik .son2{fill:#f4a261;stroke:var(--paper);stroke-width:3}
+.lk-grafik .dip{fill:none;stroke:#c76a14;stroke-width:2}
+.lk-grafik figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;color:var(--mute)}
+.lk-grafik figcaption span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle;background:light-dark(#0f766e,#5eead4)}
+.lk-grafik figcaption .a2::before{background:repeating-linear-gradient(90deg,#f4a261 0 6px,transparent 6px 10px)}
+.lk-grafik figcaption .a3::before{width:10px;height:10px;border-radius:50%;border:2px solid #c76a14;background:none}
+@media(max-width:900px){.lk-kart{grid-template-columns:minmax(0,1fr)}.lk-sayilar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lk-sayilar>div:last-child{grid-column:1/-1}}
 /* Durağan ilk ekran */
 .lp-oturum-yuk{display:none}html.kt-oturum .lp-statik{display:none}html.kt-oturum .lp-oturum-yuk{display:block}
 /* Zirve patikası */
@@ -1983,11 +2006,11 @@ function girisEkrani(){
 <section class="lp-fark" id="fark"><div class="lp-ic"><p class="lp-ust-yazi">Güçlü yönlerimiz</p><h2 class="lp-h2">Bizi diğerlerinden ayıran üç şey</h2>
 <div class="lp-fark-kartlar">${LP_FARK.map(x=>`<div class="lp-fark-kart lp-gor"><span class="lp-ikon">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><ul>${x[3].map(m=>`<li>${m}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
 <section class="lp-rap" id="raporlar"><div class="lp-ic"><p class="lp-ust-yazi">Raporlar</p><h2 class="lp-h2">Her deneme, okunması kolay bir rapora dönüşür</h2>
-<div class="lp-rap-izgara lp-gor"><div class="lp-liste" role="tablist">${LP_RAPOR.map((r,i)=>`<button type="button" role="tab" data-lp-rapor="${i}" aria-selected="${i===(S.lpRapor||0)}"><b>${r[1]}</b><small>${r[2]}</small></button>`).join('')}</div>
-<div class="lp-detay" id="lpDetay">${lpDetay(S.lpRapor||0)}</div></div></div></section>
+<div class="lp-rap-izgara lp-gor"><div class="lp-liste" role="tablist">${LP_RAPOR.map((r,i)=>`<button type="button" role="tab" data-lp-rapor="${i}" aria-selected="${i===lpRapSec()}"><b>${r[1]}</b><small>${r[2]}</small></button>`).join('')}</div>
+<div class="lp-detay" id="lpDetay">${lpDetay(lpRapSec())}</div></div></div></section>
 <section class="lp-neden" id="neden"><div class="lp-ic"><p class="lp-ust-yazi">Neden biz?</p><h2 class="lp-h2">Neden bizi tercih etmelisiniz?</h2>
 <ol class="lp-neden-liste">${LP_NEDEN.map((x,i)=>`<li class="lp-gor"><span class="lp-no">${i+1}</span><div><b>${x[0]}</b><p>${x[1]}</p></div></li>`).join('')}</ol></div></section>
-<section class="lp-ozellik" id="ozellikler"><div class="lp-ic"><p class="lp-ust-yazi">Özellikler</p><h2 class="lp-h2">Öğretmen, öğrenci ve veli aynı yerde</h2><div class="lp-kartlar">${LP_OZELLIK.map(x=>`<div class="lp-kart lp-gor"><span class="lp-ikon">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div>
+<section class="lp-kanit" aria-labelledby="kanitBaslik"><div class="lp-ic"><div class="lk-kart lp-gor"><div class="lk-sol"><p class="lp-ust-yazi">Gerçek bir öğrencimiz · isim paylaşılmaz</p><h2 id="kanitBaslik">11 denemelik yolculuk, en yüksek net son denemede</h2><p class="lk-alt">7. sınıf koçluk öğrencimizin Ekim–Aralık 2026 deneme sonuçları, panelde göründüğü gibi. Netler düz bir çizgide artmadı; inişli çıkışlı bir yolun sonunda zirveye en yakın nokta son deneme oldu.</p><div class="lk-sayilar"><div><b>76</b><span>son deneme neti<br><small>90 soruda, 11 denemenin en yükseği</small></span></div><div><b>+6,67</b><span>ilk denemeye göre<br><small>69,33 → 76 net</small></span></div><div><b>8,33 → 17,33</b><span>Türkçe neti<br><small>en düşük denemeden son denemeye</small></span></div></div></div><figure class="lk-grafik"><svg viewBox="0 0 560 170" role="img" aria-label="11 denemede toplam net 61 ile 76 arasında; son denemede 76 net ile en yüksek değer. Türkçe neti en düşük 8,33'ten son denemede 17,33'e çıktı."><path d="M18.0 75.2 L70.4 119.8 L122.8 93.0 L175.2 89.4 L227.6 75.2 L280.0 119.8 L332.4 89.4 L384.8 98.4 L437.2 89.4 L489.6 93.0 L542.0 39.4" class="c1"/><path d="M18.0 50.8 L70.4 89.5 L122.8 89.5 L175.2 65.6 L227.6 122.3 L280.0 77.6 L332.4 77.6 L384.8 65.6 L437.2 77.6 L489.6 101.3 L542.0 41.9" class="c2"/><circle cx="18.0" cy="75.2" r="3.2" class="n1"/><circle cx="70.4" cy="119.8" r="3.2" class="n1"/><circle cx="122.8" cy="93.0" r="3.2" class="n1"/><circle cx="175.2" cy="89.4" r="3.2" class="n1"/><circle cx="227.6" cy="75.2" r="3.2" class="n1"/><circle cx="280.0" cy="119.8" r="3.2" class="n1"/><circle cx="332.4" cy="89.4" r="3.2" class="n1"/><circle cx="384.8" cy="98.4" r="3.2" class="n1"/><circle cx="437.2" cy="89.4" r="3.2" class="n1"/><circle cx="489.6" cy="93.0" r="3.2" class="n1"/><circle cx="18.0" cy="50.8" r="3" class="n2"/><circle cx="70.4" cy="89.5" r="3" class="n2"/><circle cx="122.8" cy="89.5" r="3" class="n2"/><circle cx="175.2" cy="65.6" r="3" class="n2"/><circle cx="227.6" cy="122.3" r="3" class="n2"/><circle cx="280.0" cy="77.6" r="3" class="n2"/><circle cx="332.4" cy="77.6" r="3" class="n2"/><circle cx="384.8" cy="65.6" r="3" class="n2"/><circle cx="437.2" cy="77.6" r="3" class="n2"/><circle cx="489.6" cy="101.3" r="3" class="n2"/><circle cx="542.0" cy="39.4" r="6" class="son1"/><circle cx="542.0" cy="41.9" r="5.5" class="son2"/><circle cx="227.6" cy="122.3" r="4.5" class="dip"/></svg><figcaption><span class="a1">Toplam net (90 soru)</span><span class="a2">Türkçe net (20 soru)</span><span class="a3">En düşük Türkçe</span></figcaption></figure></div></div></section><section class="lp-ozellik" id="ozellikler"><div class="lp-ic"><p class="lp-ust-yazi">Özellikler</p><h2 class="lp-h2">Öğretmen, öğrenci ve veli aynı yerde</h2><div class="lp-kartlar">${LP_OZELLIK.map(x=>`<div class="lp-kart lp-gor"><span class="lp-ikon">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div>
 <div class="lp-son"><b>Hesabın var mı?</b><button type="button" class="lp-ana" data-giris-ac>Giriş yap <span aria-hidden="true">→</span></button></div></div></section>
 <section class="lp-sss" id="sss"><div class="lp-ic lp-dar"><p class="lp-ust-yazi">SSS</p><h2 class="lp-h2">Sıkça sorulan sorular</h2>
 <div class="lp-sss-liste">${LP_SSS.map(x=>`<details class="lp-gor"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div></section>
@@ -2722,6 +2745,7 @@ document.addEventListener('change',async e=>{
   e.target.value='';
 });
 // ---------- Zirve patikası: bölümler arasında kaydırdıkça dolan yol ----------
+function lpRapSec(){return S.lpRapor!=null?S.lpRapor:(innerWidth<=900?Math.max(0,LP_RAPOR.findIndex(r=>r[0]==='sinav')):0)}
 const LP_DURAK=['biz','fark','raporlar','neden','ozellikler','sss','sor'];
 const LP_BAYRAK='<svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 4h11l-2.5 3.5L17 11H6z" fill="currentColor"/></svg>';
 let lpYolVeri=null;

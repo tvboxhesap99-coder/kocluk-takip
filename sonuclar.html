@@ -114,6 +114,14 @@ td.r,th.r{text-align:right}
 .not{color:var(--mute);font-size:13px}
 .bos{text-align:center;color:var(--mute);padding:40px 0}
 footer{color:var(--mute);font-size:13px;padding:10px 0 30px}
+.nasil{padding:8px 0 48px}.nasil .ic>h2{font-size:clamp(22px,3vw,28px);margin:0 0 18px;letter-spacing:-.02em}
+.adim{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:a}
+.adim li{counter-increment:a;background:var(--kart,#fff);border:1px solid var(--line,#e4e7ec);border-radius:14px;padding:18px 18px 18px 64px;position:relative}
+.adim li::before{content:counter(a);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+.adim b{display:block;font-size:16px;margin-bottom:6px}.adim span{color:var(--mute);font-size:14.5px;line-height:1.55}
+.hesap{background:var(--kart,#fff);border:1px solid var(--line,#e4e7ec);border-left:4px solid #f4a261;border-radius:14px;padding:18px 20px}
+.hesap h3{margin:0 0 8px;font-size:16px}.hesap p{margin:0 0 8px;color:var(--mute);font-size:14.5px;line-height:1.6}.hesap p:last-child{margin:0}.hesap p b{color:var(--ink)}
+@media(max-width:820px){.adim{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.cevaplar,.oran{grid-template-columns:repeat(5,1fr)}.kpi,.sn-ust{grid-template-columns:repeat(2,1fr)}.iki{grid-template-columns:minmax(0,1fr)}.podyum .k{font-size:16px;letter-spacing:.04em}.podyum div{padding:10px 6px}.kpi div:first-child b{font-size:20px}.bar nav.bol{display:none}.menu-dug{display:inline-flex}.mmenu{top:69px}.iskelet .dort{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:821px){.mmenu{display:none!important}}
 @media print{.bar,.ara,.denemeler{display:none}.ust{background:none;color:#000}main{margin-top:0}}
@@ -125,6 +133,16 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 30px}
 <nav class="mmenu" id="mmenu" aria-label="Menü" hidden><a href="./#biz">Biz kimiz?</a><a href="./#fark">Farkımız</a><a href="./#raporlar">Raporlar</a><a href="./#sss">SSS</a><a href="./#sor">Soru sor</a><a href="sonuclar.html" aria-current="page">Sınıf sonuçları</a></nav>
 <section class="ust"><div class="ic"><h1>Sınıf Sonuçları</h1><p>Haftalık Türkçe denemelerinin cevap anahtarı, sınıf ortalamaları ve haftanın şampiyonları. Listede isim yer almaz: her öğrenci kendi sonucunu yalnızca kendisine verilen kodla bulur.</p><div class="denemeler" id="denemeler"></div></div></section>
 <main><div class="ic" id="icerik" tabindex="-1"><div class="iskelet" aria-label="Sonuçlar yükleniyor" role="status"><div class="dort"><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div></div><div class="s b"></div><div class="s b"></div></div></div></main>
+<section class="nasil" aria-labelledby="nasilBaslik"><div class="ic">
+<h2 id="nasilBaslik">Bu sayfa nasıl çalışır?</h2>
+<ol class="adim">
+<li><b>Her hafta deneme</b><span>Sınıflarımızda her hafta bir Türkçe denemesi yapılır. Cevap anahtarı ve sonuçlar aynı hafta bu sayfada yayımlanır.</span></li>
+<li><b>Kodunu öğretmeninden al</b><span>Her öğrenciye 5 karakterlik kişisel bir kod verilir. Listelerde isim yer almaz; kodunu yalnızca sen ve ailen bilirsin. Kodunu unuttuysan öğretmenine sor.</span></li>
+<li><b>Sonucunu bul</b><span>Kodunu yukarıdaki kutuya yazınca doğru, yanlış ve boş sayın, netin ve sınıf içindeki sıran görünür.</span></li>
+</ol>
+<div class="hesap"><h3>Net nasıl hesaplanır?</h3><p>LGS'de olduğu gibi her 3 yanlış 1 doğruyu götürür: <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru neti etkilemez. Örneğin 16 doğru, 3 yanlış yapan öğrencinin neti 15'tir.</p>
+<p>"Haftanın şampiyon sınıfı" sınıfların net ortalamasına göre belirlenir. Sınava girmeyen öğrenci ortalamaya katılmaz.</p></div>
+</div></section>
 <footer><div class="ic">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</div></footer>
 
 <script src="ayar.js"></script>
@@ -181,7 +199,7 @@ function denemeCiz(){
     <div class="podyum">${x.liste.slice(0,3).map((o,i)=>`<div><span class="s">${['🥇 1.','🥈 2.','🥉 3.'][i]} · ${esc(o.sinif)}</span><div class="k">${esc(o.kod)}</div><span class="net">${f2(o.net)} net</span></div>`).join('')}</div></section>
   </div>
   ${x.anahtar?`<section class="kart"><h2>Cevap anahtarı</h2><div class="cevaplar">${[...x.anahtar.toUpperCase()].map((a,i)=>`<div>${i+1}<b>${esc(a)}</b></div>`).join('')}</div></section>`:''}
-  ${x.oran?`<section class="kart"><h2>Soru soru doğru oranı</h2><p class="alt">Tüm sınıflarda soruyu doğru yapanların yüzdesi. Turuncu sütunlar en çok zorlanılan sorular.</p><div class="oran">${x.oran.map((p,i)=>`<div><div class="c"><i class="${p<.5?'dusuk':''}" style="height:${(p*100).toFixed(0)}%"></i></div><b>%${Math.round(p*100)}</b>${i+1}. soru</div>`).join('')}</div></section>`:''}
+  ${x.oran?`<section class="kart"><h2>Soru soru doğru oranı</h2><p class="alt">Tüm sınıflarda soruyu doğru yapanların yüzdesi. Yeşil sütun: öğrencilerin en az yarısı doğru yaptı. Turuncu sütun: yarıdan azı doğru yaptı, yani en çok zorlanılan sorular.</p><div class="oran">${x.oran.map((p,i)=>`<div><div class="c"><i class="${p<.5?'dusuk':''}" style="height:${(p*100).toFixed(0)}%"></i></div><b>%${Math.round(p*100)}</b>${i+1}. soru</div>`).join('')}</div></section>`:''}
   <section class="kart"><details><summary>Tüm sonuçlar (${top} öğrenci)</summary><div class="tablo"><table><thead><tr><th>Sıra</th><th>Kod</th><th>Sınıf</th><th class="r">D</th><th class="r">Y</th><th class="r">B</th><th class="r">Net</th></tr></thead><tbody>${x.liste.map((o,i)=>`<tr><td>${i+1}</td><td class="k">${esc(o.kod)}</td><td>${esc(o.sinif)}</td><td class="r">${o.d}</td><td class="r">${o.y}</td><td class="r">${o.b}</td><td class="r"><b>${f2(o.net)}</b></td></tr>`).join('')}</tbody></table></div></details>
    <p class="not">Net, doğru sayısından yanlışın üçte biri çıkarılarak hesaplanır.</p></section>`;
 }

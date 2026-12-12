@@ -2,7 +2,7 @@
 <html lang="tr" data-tema="kurumsal" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
+<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="surum" content="20261211225031">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
@@ -23,6 +23,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Koçluk Takip","url":"https://kocluktakip.com.tr/","logo":"https://kocluktakip.com.tr/favicon.svg","description":"5, 6, 7. sınıf ve LGS öğrencileri için öğrenci koçluğu platformu"},{"@type":"WebSite","name":"Koçluk Takip","url":"https://kocluktakip.com.tr/","inLanguage":"tr"}]}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" href="img/vitrin-telefon.webp?v=3" fetchpriority="high" media="(max-width:900px)">
+<link rel="preload" as="image" href="img/vitrin-panel.webp?v=3" fetchpriority="high" media="(min-width:901px)">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -991,6 +993,37 @@ body.coz-acik{overflow:hidden}
 /* Soru formu: kutu kenarlıkları aynı olsun */
 .lp-sor-form textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);color:var(--ink);resize:vertical;min-height:110px}
 .lp-sor-form textarea:focus-visible{outline:2px solid #0f766e;outline-offset:1px}
+/* Durağan ilk ekran */
+.lp-oturum-yuk{display:none}html.kt-oturum .lp-statik{display:none}html.kt-oturum .lp-oturum-yuk{display:block}
+/* Zirve patikası */
+.giris.lp{position:relative}
+.lp-yol{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.lp-yol svg{display:block;overflow:visible}
+.lp-yol .iz{fill:none;stroke:light-dark(#c3ccd8,#3a4a5e);stroke-width:2.5;stroke-dasharray:1 9;stroke-linecap:round}
+.lp-yol .dolu{fill:none;stroke:light-dark(#0f766e,#5eead4);stroke-width:3;stroke-dasharray:10 7;stroke-linecap:round}
+.lp-yol .yd circle{fill:var(--paper,#fff);stroke:light-dark(#c3ccd8,#3a4a5e);stroke-width:2;transition:fill .35s ease,stroke .35s ease}
+.lp-yol .yd text{font:700 12px Inter,system-ui,sans-serif;fill:light-dark(#64748b,#94a3b8);transition:fill .35s ease}
+.lp-yol .yd.ulasti circle{fill:light-dark(#0f766e,#14b8a6);stroke:light-dark(#0f766e,#14b8a6)}
+.lp-yol .yd.ulasti text{fill:#fff}
+.lp-yol .yd.zirve circle{stroke:#f4a261}
+.lp-yol .yd.zirve svg{color:#f4a261}
+.lp-yol .yd.zirve.ulasti circle{fill:#f4a261;stroke:#f4a261}.lp-yol .yd.zirve.ulasti svg{color:#fff}
+.kamp{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:50%;border:1.5px solid currentColor;font-size:11.5px;font-weight:800;letter-spacing:0;vertical-align:-5px;transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.kamp.ulasti{background:light-dark(#0f766e,#14b8a6);border-color:light-dark(#0f766e,#14b8a6);color:#fff}
+.kamp.zirve{color:#d9822b}.kamp.zirve.ulasti{background:#f4a261;border-color:#f4a261;color:#fff}
+@media(prefers-reduced-motion:reduce){.lp-yol .yd circle,.lp-yol .yd text,.kamp{transition:none}}
+/* Telefonda rapor önizlemesi: telefon çerçevesi */
+.lp-tel{display:none}
+@media(max-width:900px){
+ .lp-cerceve{display:none}
+ .lp-tel{display:block;width:min(290px,80vw);margin:6px auto 0;border:9px solid #0d1b2e;border-radius:34px;background:#0d1b2e;box-shadow:0 24px 50px rgba(15,27,51,.25)}
+ .lp-tel-ekran{border-radius:25px;overflow:hidden;background:#fff;aspect-ratio:9/17}
+ .lp-tel-ekran img{display:block;width:100%;height:auto;animation:lpTelKay 16s 1.2s ease-in-out infinite}
+}
+@keyframes lpTelKay{0%,12%{transform:translateY(0)}45%,60%{transform:translateY(-27%)}92%,100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.lp-tel-ekran img{animation:none}}
+/* Telefonda ana görsel beklemeden gelsin */
+@media(max-width:900px){.f-telefon{animation-delay:.1s!important;animation-duration:.6s!important}}
 /* Asistan düğmesi alt bilgiyi kapatmasın */
 .lp-alt{padding-right:max(clamp(18px,4vw,56px),190px)!important}@media(max-width:900px){.lp-alt{padding-right:clamp(18px,4vw,56px)!important;padding-bottom:86px!important}}
 /* Telif yazısı tek kez görünsün */
@@ -1026,7 +1059,33 @@ body.girissiz main>.telif{display:none}
 <nav class="tabs scroll" id="tabs">
   <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Öğrenci Koçluğu</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Gelişim dosyası</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Çeldirici analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#etutler"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Kazanım çalışmaları<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#banka" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Soru bankası</a><a href="#sinifsonuc" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sınıf denemeleri</a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
 </nav>
-<main class="band"><div class="wrap" id="sayfa"><div class="empty">Defter açılıyor…</div></div><footer class="telif wrap">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</footer></main>
+<main class="band"><div class="wrap" id="sayfa"><!-- İlk açılışta hemen görünsün diye girisEkrani() çıktısının üst kısmının durağan kopyası; o şablon değişirse bunu da güncelle --><div class="giris lp lp-statik"><a class="lp-atla" href="#icerik" data-lp-git="icerik">İçeriğe geç</a>
+<header class="lp-bar"><a class="lp-logo" href="#" data-lp-ust="" aria-label="Koçluk Takip, sayfa başına dön"><span data-zl="sabitYazi" class="zl">
+<svg viewBox="60 118 530 372" class="zl-svg" role="img" aria-label="Koçluk Takip">
+  <defs><clipPath id="zl2-ufuk"><rect x="0" y="0" width="700" height="474"></rect></clipPath></defs>
+  <g clip-path="url(#zl2-ufuk)"><g class="zl-gunes" transform="translate(0,0.0)" style="opacity: 1;">
+    <circle cx="388" cy="240" r="48" fill="#f4a261"></circle>
+    <g stroke="#f4a261" stroke-width="9" stroke-linecap="round"><path d="M388 174v-22"></path><path d="M435 193l15-15"></path><path d="M341 193l-15-15"></path><path d="M454 240h22"></path><path d="M435 287l15 15"></path></g>
+  </g></g>
+  <path fill="#1e262c" d="M110.0 469.5C110.0 469.1 145.2 417.0 183.4 360.9L202.1 333.4L217.8 337.7C226.4 340.1 233.7 341.7 234.1 341.3C234.5 340.8 240.0 330.4 246.3 318.0L257.8 295.5L267.6 290.5L277.5 285.5L297.0 258.8C307.7 244.1 316.7 232.1 317.0 232.1C317.3 232.1 324.1 241.8 332.3 253.8C340.4 265.7 348.7 278.0 350.8 281.0L354.6 286.5L363.3 290.7L372.1 295.0L381.6 314.7C386.9 325.6 392.8 338.0 394.7 342.2L398.3 350.0L400.9 348.0C402.3 347.0 411.1 339.6 420.5 331.6C429.9 323.6 437.8 317.0 438.1 317.0C438.4 317.0 439.6 318.7 440.8 320.8C441.9 322.8 451.0 337.5 460.9 353.5L479.0 382.4L489.7 388.0L500.4 393.5L520.2 431.0C531.1 451.6 540.0 468.8 540.0 469.2C540.0 469.7 443.2 470.0 325.0 470.0C206.8 470.0 110.0 469.8 110.0 469.5Z"></path>
+  <path fill="#1b9f8e" d="M126.6 468.8C127.1 468.1 133.5 458.5 141.0 447.5C148.5 436.5 166.2 410.3 180.4 389.2C194.5 368.2 206.5 351.2 207.0 351.5C207.4 351.8 209.9 355.4 212.5 359.6L217.3 367.2L214.0 380.4C212.2 387.6 210.4 395.1 209.9 397.0L209.1 400.5L211.3 397.9C212.5 396.4 219.0 388.4 225.8 380.0L238.1 364.9L252.9 335.2L267.8 305.5L276.5 301.5L285.2 297.6L300.3 277.3C308.6 266.2 315.5 257.2 315.7 257.4C316.0 257.6 307.8 303.2 306.6 308.5C306.3 309.6 303.0 314.8 299.3 320.0C283.8 341.7 282.9 343.0 284.7 342.2C285.7 341.8 291.2 339.1 296.9 336.2C302.6 333.3 307.4 331.1 307.6 331.3C309.5 333.1 320.0 353.6 319.6 354.6C319.3 355.3 310.9 368.1 301.0 383.0C291.0 398.0 283.0 410.3 283.2 410.5C283.5 410.9 289.2 407.6 305.5 397.5C311.6 393.8 318.7 389.4 321.4 387.8L326.3 384.9L327.5 386.2C328.2 386.9 333.4 395.1 339.0 404.5C344.7 413.9 352.2 426.1 355.8 431.8C359.3 437.5 362.0 442.4 361.7 442.6C361.5 442.9 351.3 438.1 339.1 432.0C326.9 426.0 316.4 421.0 315.7 421.0C315.1 421.1 303.0 432.1 289.0 445.5L263.5 469.9L249.2 470.0L235.0 470.0L235.0 459.9L235.0 449.8L240.4 436.1C251.2 409.1 257.0 393.8 257.0 392.7C256.9 392.0 256.0 392.6 254.9 394.0C253.7 395.4 246.8 403.3 239.5 411.6L226.2 426.6L215.0 430.1L203.9 433.5L190.2 451.8L176.5 470.0L151.2 470.0C131.2 470.0 126.0 469.7 126.6 468.8Z M451.1 435.7C444.4 426.0 405.0 367.4 403.7 365.3C403.2 364.5 408.3 359.5 419.2 350.1L435.5 336.1L436.0 354.5L436.5 373.0L444.2 380.8C448.5 385.0 452.0 389.0 452.0 389.7C452.0 390.3 450.7 393.9 449.0 397.7L446.1 404.7L452.0 424.6C455.2 435.5 457.8 444.6 457.6 444.7C457.5 444.9 454.5 440.8 451.1 435.7Z M370.0 365.0C363.6 356.4 360.5 353.3 356.4 350.9C353.4 349.3 350.8 347.4 350.4 346.9C349.7 345.8 343.0 311.6 343.4 311.2C343.6 311.1 347.0 316.1 350.9 322.4C354.8 328.7 360.2 336.0 362.9 338.7L367.7 343.5L373.4 359.4C376.5 368.1 378.9 375.4 378.7 375.6C378.5 375.8 374.6 371.0 370.0 365.0Z"></path>
+  <path class="zl-yol" d="M232 470 C292 452 228 424 280 398 S304 352 284 326 S312 282 315 240" fill="none" stroke="#ef5b5b" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"></path>
+  <line x1="316" y1="236" x2="316" y2="140" stroke="#1e262c" stroke-width="6" stroke-linecap="round"></line>
+  <path class="zl-bayrak" d="M319 142 L366 156 L319 170 Z" fill="#ef5b5b" transform="translate(0,0.0)"></path>
+  <path d="M64 474 H578" stroke="#1e262c" stroke-width="10" stroke-linecap="butt"></path>
+</svg><span class="zl-yazi"><b>Koçluk</b> <b>Takip</b></span></span></a>
+<nav class="lp-nav" aria-label="Sayfa bölümleri"><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a><a href="sonuclar.html">Sınıf sonuçları</a></nav>
+<div class="lp-sag"><button type="button" class="tema-dug lp-tema" data-tema-dug="" title="Koyu / açık mod" aria-label="Koyu / açık mod"></button><button type="button" class="lp-giris" data-giris-ac="">Giriş yap</button><button type="button" class="lp-menu-dug" data-lp-menu="" aria-expanded="false" aria-controls="lpMenu" aria-label="Menüyü aç"><span></span><span></span><span></span></button></div></header>
+<nav class="lp-menu" id="lpMenu" aria-label="Menü" hidden=""><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a><a href="sonuclar.html">Sınıf sonuçları</a></nav>
+<section class="lp-hero vitrin" id="icerik" tabindex="-1"><i class="vt-isik v1"></i><i class="vt-isik v2"></i>
+<div class="vt-ust"><span class="vt-rozet"><i></i>5, 6, 7. sınıf ve LGS öğrencileri için</span>
+<h1 class="lp-baslik"><span>Doğru plan,</span> <span>düzenli takip ve</span> <span class="vt-r1">özel koçluk</span> <span>ile hedefe</span> <span class="vt-r2">adım adım.</span></h1>
+<div class="lp-dug"><button type="button" class="lp-ana" data-giris-ac="">Giriş yap <span aria-hidden="true">→</span></button><a class="lp-ikinci" href="#raporlar" data-lp-git="raporlar">Raporları incele</a></div></div>
+<div class="vt-sahne" aria-hidden="true">
+ <figure class="vt-f f-karne"><div class="vt-karne"><div class="vt-kaydir"><img src="img/vitrin-karne.webp?v=3" alt="" width="480" height="1464" loading="lazy" decoding="async"></div></div><figcaption class="vt-balon"><b>+2,67 net</b> son denemede</figcaption></figure>
+ <figure class="vt-f f-tarayici"><div class="vt-tarayici"><div class="vt-cubuk"><i></i><i></i><i></i><span>kocluktakip.com.tr</span></div><div class="vt-ekran"><img src="img/vitrin-panel.webp?v=3" alt="" width="774" height="484" decoding="async"></div></div><figcaption class="vt-balon"><i class="yesil"></i>Öğretmen paneli</figcaption></figure>
+ <figure class="vt-f f-telefon"><div class="vt-telefon"><div class="vt-centik"></div><div class="vt-tel-ekran"><img src="img/vitrin-telefon.webp?v=3" alt="" width="300" height="1200" fetchpriority="high"></div></div><figcaption class="vt-balon"><i></i>Hedefe 17,67 net kaldı</figcaption></figure>
+</div></section></div><div class="empty lp-oturum-yuk">Defter açılıyor…</div></div><footer class="telif wrap">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</footer></main>
 <a id="waBtn" target="_blank" rel="noopener" hidden><b>Veliye WhatsApp'tan gönder</b><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg></i></a>
 
 <script src="ayar.js?v=4"></script>
@@ -1776,7 +1835,7 @@ function ciz(){
   {const r=$('soruRozet');if(r){const y=(S.dSor||[]).filter(x=>x.durum==='yeni').length;r.hidden=!y;r.textContent=y}}
   cizBaslik();try{istekPanelCiz();sohbetGorunum();zilCiz()}catch(x){}
   document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');document.body.classList.toggle('cok-cocuk',S.rol==='veli'&&S.ogr.length>1);
-  if(!S.kullanici){const ilk=!S.girisCizildi;$('sayfa').innerHTML=girisEkrani();const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
+  if(!S.kullanici){const ilk=!S.girisCizildi;const statikVar=!!document.querySelector('.lp-statik');$('sayfa').innerHTML=girisEkrani();if(statikVar){const gg=document.querySelector('.giris.lp');if(gg)gg.classList.add('sakin')}requestAnimationFrame(()=>{try{lpYol()}catch(e){}});const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
   let h=(location.hash||'#ozet').slice(1);if(salt()&&!(S.rol==='veli'?VELI_SEKME:OGR_SEKME).includes(h))h='ozet';
   const izinli=salt()?(S.rol==='veli'?VELI_SEKME:OGR_SEKME):null;
   for(const a of $('tabs').querySelectorAll('a')){a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false');if(a.getAttribute('href')&&a.getAttribute('href').startsWith('#'))a.hidden=!!izinli&&!izinli.includes(a.getAttribute('href').slice(1))}
@@ -1896,7 +1955,7 @@ const LP_SSS=[
  ['Ücret ve görüşme bilgisi alabilir miyim?','Ücret ve görüşme için aşağıdaki "Bize soru sor" formundan bize yazın; en kısa sürede dönüş yapılır.'],
  ['Bilgilerim güvende mi?','Evet. Her öğrenci yalnızca kendi bilgilerini, her veli yalnızca kendi çocuğunun bilgilerini görür. Hesaplar öğretmen onayıyla açılır.'],
  ['Şifremi unuttum, ne yapmalıyım?','Öğretmeninize haber verin; şifreniz kısa sürede sıfırlanır.']];
-function lpDetay(i){const r=LP_RAPOR[i]||LP_RAPOR[0];return `<h3>${r[1]}</h3><p>${r[3]}</p><div class="lp-cerceve"><div class="lp-cubuk"><i></i><i></i><i></i></div><div class="lp-ekran"><img src="img/rapor-${r[0]}.webp?v=2" width="960" height="${({plan:1229,gelisim:962,veli:1268})[r[0]]||1500}" alt="${r[1]} örneği" loading="lazy"></div></div>`}
+function lpDetay(i){const r=LP_RAPOR[i]||LP_RAPOR[0];return `<h3>${r[1]}</h3><p>${r[3]}</p><div class="lp-cerceve"><div class="lp-cubuk"><i></i><i></i><i></i></div><div class="lp-ekran"><img src="img/rapor-${r[0]}.webp?v=2" width="960" height="${({plan:1229,gelisim:962,veli:1268})[r[0]]||1500}" alt="${r[1]} örneği" loading="lazy"></div></div><div class="lp-tel"><div class="lp-tel-ekran"><img src="img/rapor-${r[0]}-tel.webp?v=1" width="600" height="1560" alt="${r[1]} telefonda" loading="lazy" decoding="async"></div></div>`}
 function girisEkrani(){
   if(S.kurulumEksik)return `<div class="giris"><div class="giris-kutu"><div class="giris-logo">K</div><h2>Koçluk Takip</h2><p class="small">Site henüz Firebase'e bağlanmadı. Kurulum bitince burada giriş ekranı açılır.</p></div></div>`;
   if(!S.authHazir&&!S.onIzleme)return '<div class="empty">Açılıyor…</div>';
@@ -2662,6 +2721,41 @@ document.addEventListener('change',async e=>{
   catch(x){durumYaz('iceDurum','Aktarılamadı: '+hataMetni(x))}
   e.target.value='';
 });
+// ---------- Zirve patikası: bölümler arasında kaydırdıkça dolan yol ----------
+const LP_DURAK=['biz','fark','raporlar','neden','ozellikler','sss','sor'];
+const LP_BAYRAK='<svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 4h11l-2.5 3.5L17 11H6z" fill="currentColor"/></svg>';
+let lpYolVeri=null;
+function lpYol(){
+  const g=document.querySelector('.giris.lp');if(!g){lpYolVeri=null;return}
+  const els=LP_DURAK.map(i=>document.getElementById(i)).filter(Boolean);if(!els.length)return;
+  els.forEach((s,i)=>{const e=s.querySelector('.lp-ust-yazi');if(e&&!e.querySelector('.kamp')){const z=i===els.length-1;e.insertAdjacentHTML('afterbegin',`<span class="kamp${z?' zirve':''}" aria-hidden="true">${z?LP_BAYRAK:i+1}</span>`)}});
+  const ic=els[0].querySelector('.lp-ic');const sol=ic?ic.getBoundingClientRect().left:0;
+  let y=g.querySelector('.lp-yol');
+  const gTop=g.getBoundingClientRect().top+scrollY;
+  const nok=els.map(s=>{const e=s.querySelector('.lp-ust-yazi')||s;const r=e.getBoundingClientRect();return r.top+scrollY-gTop+r.height/2});
+  lpYolVeri={g,gTop,nok,els};
+  if(sol<96||innerWidth<=900){if(y)y.remove();lpYolGuncelle();return}
+  const xa=Math.round(sol*.32),xb=Math.round(sol*.64),X=i=>i%2?xa:xb;
+  const bas=Math.max(0,nok[0]-150),son=nok[nok.length-1];
+  let d=`M${X(0)} ${bas} L${X(0)} ${nok[0]}`;
+  for(let i=1;i<nok.length;i++){const dy=nok[i]-nok[i-1];d+=` C${X(i-1)} ${nok[i-1]+dy*.55} ${X(i)} ${nok[i]-dy*.55} ${X(i)} ${nok[i]}`}
+  const W=Math.ceil(sol),H=Math.ceil(son+40);
+  const isaret=nok.map((v,i)=>{const z=i===nok.length-1;return `<g class="yd${z?' zirve':''}" data-y="${Math.round(v)}" transform="translate(${X(i)} ${Math.round(v)})">${z?`<circle r="15"/><g transform="translate(-7 -8)">${LP_BAYRAK.replace('width="13" height="13"','width="15" height="15"')}</g>`:`<circle r="12"/><text y="4.5" text-anchor="middle">${i+1}</text>`}</g>`}).join('');
+  const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><clipPath id="lpYolKes"><rect x="0" y="0" width="${W}" height="0"/></clipPath></defs><path class="iz" d="${d}"/><path class="dolu" d="${d}" clip-path="url(#lpYolKes)"/>${isaret}</svg>`;
+  if(!y){y=document.createElement('div');y.className='lp-yol';y.setAttribute('aria-hidden','true');g.appendChild(y)}
+  y.style.width=W+'px';y.style.height=H+'px';y.innerHTML=svg;lpYolGuncelle();
+}
+function lpYolGuncelle(){
+  const v=lpYolVeri;if(!v||!v.g.isConnected)return;
+  const hedef=scrollY+innerHeight*.6-v.gTop;
+  const r=v.g.querySelector('#lpYolKes rect');if(r)r.setAttribute('height',Math.max(0,hedef));
+  v.g.querySelectorAll('.lp-yol .yd').forEach(e=>e.classList.toggle('ulasti',+e.dataset.y<=hedef));
+  v.els.forEach((s,i)=>{const k=s.querySelector('.kamp');if(k)k.classList.toggle('ulasti',v.nok[i]<=hedef)});
+}
+{let bek=false;addEventListener('scroll',()=>{if(bek)return;bek=true;requestAnimationFrame(()=>{bek=false;lpYolGuncelle()})},{passive:true});
+ let zz=null;addEventListener('resize',()=>{clearTimeout(zz);zz=setTimeout(()=>{try{lpYol()}catch(e){}},150)});
+ if('ResizeObserver' in window){let son=0;new ResizeObserver(()=>{const g=document.querySelector('.giris.lp');if(!g)return;const hh=g.offsetHeight;if(Math.abs(hh-son)>40){son=hh;clearTimeout(zz);zz=setTimeout(()=>{try{lpYol()}catch(e){}},150)}}).observe(document.getElementById('sayfa'))}}
+
 (function(){let oturum=false;try{oturum=localStorage.getItem('kt_oturum')==='1'}catch(e){}
   if(!oturum){S.onIzleme=true;S.lpOnCizim=true;ciz();const b=(location.hash||'').slice(1);if(b&&/^(biz|fark|raporlar|sss|sor|neden|ozellikler)$/.test(b))requestAnimationFrame(()=>{const el=document.getElementById(b);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70})})}
   const ust=()=>document.body.classList.toggle('lp-ust',scrollY<300);ust();addEventListener('scroll',ust,{passive:true});

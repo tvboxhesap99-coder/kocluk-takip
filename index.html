@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261213011000">
+<meta name="surum" content="20261213011500">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261213c">
+<link rel="stylesheet" href="stil.css?v=20261213d">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1257,44 +1257,62 @@ const lpGozcu='IntersectionObserver' in window?new IntersectionObserver(es=>{for
 new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').forEach(el=>{el.classList.add('izleniyor');if(S.lpGordu&&S.lpGordu.has(el.className.replace(/ izleniyor/,'')))el.classList.add('gorundu');else if(lpGozcu)lpGozcu.observe(el);else el.classList.add('gorundu')});
   if(S.kullanici)document.documentElement.style.overflow=''}).observe(document.documentElement,{childList:true,subtree:true});
 
-// #sor bölümü: sayfa kaydırmaya (scroll) göre kabloyla inip çıkan, bölüme tam gelince yanan ampul
+// #sor bölümü: sayfa kaydırmaya göre görünen üst kenardan doğal yükseklikte sarkan, aşağı indikçe parlaklığı artan, yukarı çıkınca sönen ampul
 (function(){
   const azalt=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let yanik=false,curK=10,hedK=10,raf=0;
-  function sinirlar(){
-    return innerWidth>=1120?{min:10,max:130}:innerWidth>600?{min:8,max:86}:{min:6,max:54};
+  let curK=10,hedK=10,curP=0,hedP=0,raf=0;
+  function sinirlar(sor){
+    const genis=innerWidth>=1120,orta=innerWidth>600;
+    const ampulBoy=genis?87:orta?69:57;
+    const bolumYuk=sor?sor.offsetHeight:700;
+    const maxK=Math.max(120,bolumYuk-ampulBoy-28);
+    return genis
+      ?{min:10,asili:105,maxK}
+      :orta
+      ?{min:8,asili:72,maxK}
+      :{min:6,asili:44,maxK:Math.min(140,maxK)};
+  }
+  function uygula(amp){
+    amp.style.setProperty('--kablo',curK.toFixed(1)+'px');
+    amp.style.setProperty('--parlak',curP.toFixed(3));
+    amp.classList.toggle('yanik',curP>.12);
   }
   function calistir(){
     if(raf)return;
     raf=requestAnimationFrame(function adim(){
       const amp=$('lpAmpul');
       if(!amp){raf=0;return}
-      curK+=(hedK-curK)*.18;
-      amp.style.setProperty('--kablo',curK.toFixed(1)+'px');
-      if(Math.abs(hedK-curK)>.25)raf=requestAnimationFrame(adim);
-      else{curK=hedK;amp.style.setProperty('--kablo',curK.toFixed(1)+'px');raf=0}
+      curK+=(hedK-curK)*.22;
+      curP+=(hedP-curP)*.18;
+      uygula(amp);
+      if(Math.abs(hedK-curK)>.25||Math.abs(hedP-curP)>.006)raf=requestAnimationFrame(adim);
+      else{curK=hedK;curP=hedP;uygula(amp);raf=0}
     });
   }
   function guncelle(){
     const sor=$('sor'),amp=$('lpAmpul');
     if(!sor||!amp)return;
     const r=sor.getBoundingClientRect(),vh=innerHeight||800;
-    const s=sinirlar();
-    // #sor ekranın altından girdiğinde 0, bölüme tam gelindiğinde / en alta inildiğinde 1
-    const basla=vh*.92,bitis=Math.max(80,vh-r.height+40);
-    const maxScroll=Math.max(0,document.documentElement.scrollHeight-vh);
-    const enAltta=maxScroll>0&&scrollY>=maxScroll-24;
-    let p=enAltta?1:(basla-r.top)/Math.max(120,basla-bitis);
+    const bar=document.querySelector('.lp-bar'),barH=bar?bar.getBoundingClientRect().height:68;
+    const s=sinirlar(sor);
+    const maxScroll=Math.max(1,document.documentElement.scrollHeight-vh);
+    // #sor ekrana alttan girdiğinde 0, sayfanın en altına inildiğinde 1
+    const baslaTop=vh*.92;
+    const sonTop=r.top-(maxScroll-scrollY);
+    const aralik=Math.max(160,baslaTop-sonTop);
+    let p=scrollY>=maxScroll-8?1:(baslaTop-r.top)/aralik;
     p=Math.max(0,Math.min(1,p));
-    hedK=s.min+p*(s.max-s.min);
-    const yeniYanik=yanik?p>=.72:p>=.84;
-    if(yeniYanik!==yanik){yanik=yeniYanik;amp.classList.toggle('yanik',yanik)}
-    if(azalt()){curK=hedK;amp.style.setProperty('--kablo',curK.toFixed(1)+'px');return}
+    // #sor üstü sabit menünün üstüne taşsa bile görünen tavan çizgisinden doğal yükseklikte sark
+    const tavanKayma=Math.max(0,barH-r.top);
+    hedK=Math.min(s.maxK,tavanKayma+s.min+p*(s.asili-s.min));
+    // Yukarıda tamamen sönük (0), aşağı doğru indikçe kademeli parlayıp en altta tam yanar (1)
+    hedP=p<=.08?0:Math.pow((p-.08)/.92,1.15);
+    if(azalt()){curK=hedK;curP=hedP;uygula(amp);return}
     calistir();
   }
   addEventListener('scroll',guncelle,{passive:true});
   addEventListener('resize',guncelle,{passive:true});
-  new MutationObserver(()=>{const amp=$('lpAmpul');if(amp&&!amp.__bagli){amp.__bagli=1;yanik=false;guncelle()}}).observe(document.documentElement,{childList:true,subtree:true});
+  new MutationObserver(()=>{const amp=$('lpAmpul');if(amp&&!amp.__bagli){amp.__bagli=1;guncelle()}}).observe(document.documentElement,{childList:true,subtree:true});
   document.addEventListener('DOMContentLoaded',guncelle);
 })();
 

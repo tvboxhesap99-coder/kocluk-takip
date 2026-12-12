@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261213011500">
+<meta name="surum" content="20261213012500">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261213d">
+<link rel="stylesheet" href="stil.css?v=20261213e">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -259,25 +259,82 @@ function gelisim(o){
   const dn=denemeler(o);
   if(dn.length<2)return `<div class="card empty">Gelişim çizgisi için en az 2 deneme gerekir. Şu an ${dn.length} deneme var.</div>`;
   const ders=secDers(o);
-  return `<section class="card"><h2>Deneme deneme gelişim</h2><p class="small" style="margin-top:-6px">Her dersin net yüzdesi (net ÷ soru sayısı). Denemelerde soru sayısı değişse de karşılaştırılabilir.</p>
-  <div class="fig" id="grafik"><svg id="svg" role="img" aria-label="Derslere göre net yüzdesi grafiği"></svg></div>
-  <div class="legend">${ders.map(k=>`<span><span class="dot" style="background:${dersRenk(k)}"></span>${esc(dersAd(k))}</span>`).join('')}</div></section>
-  <section class="card" style="margin-top:16px"><h2>Tüm denemeler</h2><div class="scroll"><table><thead><tr><th>Tarih</th><th>Deneme</th>${ders.map(k=>`<th style="text-align:right">${esc(dersAd(k))}</th>`).join('')}<th></th></tr></thead><tbody>
+  const mod=S.gelMod==='kart'?'kart':'tek';
+  const sec=(S.gelDers&&((S.gelDers==='genel'||S.gelDers==='tumu')||ders.includes(S.gelDers)))?S.gelDers:'genel';
+  const sg=x=>(x>=0?'+':'')+f1(x);
+  const seri=k=>dn.map((d,i)=>{
+    if(k==='genel'){const r=dersNetleri(d,ders),s=r.reduce((a,q)=>a+q.soru,0),nt=r.reduce((a,q)=>a+q.net,0);return s?{i,d,v:Math.max(0,Math.min(1,nt/s)),net:nt,soru:s}:null}
+    const r=d.dersler&&d.dersler[k];return r&&r.soru?{i,d,v:Math.max(0,Math.min(1,net(r.d,r.y)/r.soru)),net:net(r.d,r.y),soru:+r.soru}:null;
+  }).filter(Boolean);
+  let ozet='';
+  if(mod==='tek'&&sec!=='tumu'){
+    const pts=seri(sec);
+    if(pts.length){
+      const ilk=pts[0],son=pts[pts.length-1],ort=pts.reduce((s,p)=>s+p.v,0)/pts.length,fark=(son.v-ilk.v)*100;
+      const renk=sec==='genel'?'#0f766e':dersRenk(sec);
+      ozet=`<div class="gl-ozet"><span><span class="dot" style="background:${renk}"></span><b>${sec==='genel'?'Genel Ortalama':esc(dersAd(sec))}</b></span><span>Son: <b>%${Math.round(son.v*100)}</b> (${f1(son.net)}/${son.soru} net)</span><span>Ortalama: <b>%${Math.round(ort*100)}</b></span><span class="dpill ${fark>=0?'dp-ok':'dp-bad'}">${fark>=0?'▲':'▼'} ${fark>=0?'+':''}${Math.round(fark)}%</span></div>`;
+    }
+  }
+  const kartlar=mod==='kart'?`<div class="gl-kartlar">${ders.map(k=>{
+    const pts=seri(k);if(!pts.length)return '';
+    const ilk=pts[0],son=pts[pts.length-1],fark=Math.round((son.v-ilk.v)*100),c=dersRenk(k);
+    const W=300,H=92,L=26,R=10,Tp=14,B=20,x=i=>L+(dn.length<2?0:i*(W-L-R)/(dn.length-1)),y=v=>Tp+(1-v)*(H-Tp-B);
+    const xy=pts.map(p=>[x(p.i),y(p.v)]);
+    const alan=xy.length>1?`<path d="M${xy[0][0]},${y(0)} L${xy.map(q=>q.join(',')).join(' L')} L${xy[xy.length-1][0]},${y(0)} Z" fill="${c}" opacity=".13"/>`:'';
+    const cizgi=`<polyline fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" points="${xy.map(q=>q.join(',')).join(' ')}"/>`;
+    const noktalar=pts.map((p,idx)=>`<circle cx="${xy[idx][0]}" cy="${xy[idx][1]}" r="3.4" fill="var(--paper)" stroke="${c}" stroke-width="2"/>`).join('');
+    const sonEt=`<text x="${xy[xy.length-1][0]}" y="${Math.max(11,xy[xy.length-1][1]-7)}" text-anchor="end" font-size="10.5" font-weight="800" fill="${c}">%${Math.round(son.v*100)}</text>`;
+    const eksen=[0,.5,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===0?'':'3 3'}"/><text x="${L-4}" y="${y(v)+3}" text-anchor="end" font-size="9.5" fill="var(--mute)">${v*100}%</text>`).join('');
+    const tarihler=`<text x="${x(pts[0].i)}" y="${H-4}" text-anchor="start" font-size="9.5" fill="var(--mute)">${esc(trTarih(ilk.d.tarih).slice(0,5))}</text><text x="${x(son.i)}" y="${H-4}" text-anchor="end" font-size="9.5" fill="var(--mute)">${esc(trTarih(son.d.tarih).slice(0,5))}</text>`;
+    return `<div class="gl-kart"><div class="gl-kart-ust"><span class="gl-kart-ad"><span class="dot" style="background:${c}"></span>${esc(dersAd(k))}</span><span class="dpill ${fark>=0?'dp-ok':'dp-bad'}">${fark>=0?'▲ +':'▼ '}${fark}%</span></div><div class="gl-kart-alt"><span>Son: <b>${f1(son.net)}</b>/${son.soru} net</span><span>İlk: %${Math.round(ilk.v*100)} → Son: %${Math.round(son.v*100)}</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(dersAd(k))} gelişim grafiği">${eksen}${alan}${cizgi}${noktalar}${sonEt}${tarihler}</svg></div>`;
+  }).join('')}</div>`:'';
+  const mobilDenemeler=`<div class="m-tel">${dn.slice().reverse().map(d=>{
+    const rList=ders.map(k=>{const r=d.dersler&&d.dersler[k];return{k,r}});
+    const topN=rList.reduce((s,x)=>s+(x.r?net(x.r.d,x.r.y):0),0),topS=rList.reduce((s,x)=>s+(x.r?+x.r.soru:0),0);
+    return `<div class="mk-kart"><div class="mk-ust"><div><div class="mk-ad">${esc(d.ad||'Deneme')}</div><div class="small">${trTarih(d.tarih)}</div></div><div class="mk-sag"><b>${f1(topN)}</b><span class="small">/${topS}</span>${salt()?'':`<button data-sil-den="${esc(d.id)}" style="min-height:32px;padding:3px 9px;font-size:12px">Sil</button>`}</div></div><div class="mk-dersler">${rList.map(x=>`<div class="mk-ders"><span>${esc(KISA2[x.k]||x.k)}</span><b>${x.r?f1(net(x.r.d,x.r.y))+'<span class="small">/'+x.r.soru+'</span>':'—'}</b></div>`).join('')}</div></div>`;
+  }).join('')}</div>`;
+  return `<section class="card"><div class="gl-ust"><h2>Deneme deneme gelişim</h2><div class="gl-mod" role="group" aria-label="Grafik görünümü"><button type="button" data-gel-mod="tek" aria-pressed="${mod==='tek'}">Tek Grafik</button><button type="button" data-gel-mod="kart" aria-pressed="${mod==='kart'}">Ders Ders</button></div></div>
+  <p class="small" style="margin:0 0 6px">Her dersin net yüzdesi (net ÷ soru sayısı). ${mod==='tek'?'Karmaşıklığı önlemek için aşağıdan tek bir derse odaklanabilirsiniz.':'Her ders kendi bağımsız grafiğinde gösterilir.'}</p>
+  ${mod==='tek'?`<div class="gl-cipler" role="group" aria-label="Ders seçimi"><button type="button" class="gl-cip" data-gel-ders="genel" aria-pressed="${sec==='genel'}"><span class="dot" style="background:#0f766e"></span>Genel</button>${ders.map(k=>`<button type="button" class="gl-cip" data-gel-ders="${esc(k)}" aria-pressed="${sec===k}"><span class="dot" style="background:${dersRenk(k)}"></span>${esc(KISA2[k]||dersAd(k))}</button>`).join('')}<button type="button" class="gl-cip" data-gel-ders="tumu" aria-pressed="${sec==='tumu'}">Tümü</button></div>${ozet}<div class="fig" id="grafik"><svg id="svg" role="img" aria-label="Derslere göre net yüzdesi grafiği"></svg></div>${sec==='tumu'?`<div class="legend">${ders.map(k=>`<span><span class="dot" style="background:${dersRenk(k)}"></span>${esc(dersAd(k))}</span>`).join('')}</div>`:''}`:kartlar}</section>
+  <section class="card" style="margin-top:16px"><h2>Tüm denemeler</h2><div class="scroll m-masa"><table><thead><tr><th>Tarih</th><th>Deneme</th>${ders.map(k=>`<th style="text-align:right">${esc(dersAd(k))}</th>`).join('')}<th></th></tr></thead><tbody>
   ${dn.slice().reverse().map(d=>`<tr><td style="white-space:nowrap">${trTarih(d.tarih)}</td><td>${esc(d.ad||'')}</td>${ders.map(k=>{const r=d.dersler&&d.dersler[k];return `<td class="n">${r?f1(net(r.d,r.y))+'<span class="small">/'+r.soru+'</span>':'—'}</td>`}).join('')}<td><button data-sil-den="${esc(d.id)}" style="min-height:36px;padding:4px 10px">Sil</button></td></tr>`).join('')}
-  </tbody></table></div></section>`;
+  </tbody></table></div>${mobilDenemeler}</section>`;
 }
 
 function grafikCiz(){
   const s=$('svg');if(!s)return;const o=ogrenci();const dn=denemeler(o),ders=secDers(o);
-  const W=s.clientWidth,H=s.clientHeight,dar=W<520,L=dar?34:44,R=16,T=14,B=dar?28:40;
+  const sec=(S.gelDers&&((S.gelDers==='genel'||S.gelDers==='tumu')||ders.includes(S.gelDers)))?S.gelDers:'genel';
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const dar=W<520,L=dar?36:44,R=18,T=22,B=dar?28:38;
   const x=i=>L+(dn.length<2?0:i*(W-L-R)/(dn.length-1)),y=v=>T+(1-v)*(H-T-B);
   let g='';
-  for(const v of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v*100}%</text>`;
-  dn.forEach((d,i)=>{if(!dar||i%Math.ceil(dn.length/5)===0||i===dn.length-1)g+=`<text x="${x(i)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(trTarih(d.tarih).slice(0,5))}</text>`});
-  for(const k of ders){
-    const p=dn.map((d,i)=>{const r=d.dersler&&d.dersler[k];return r&&r.soru?[x(i),y(Math.max(0,Math.min(1,net(r.d,r.y)/r.soru)))]:null}).filter(Boolean);
-    if(!p.length)continue;
-    g+=`<polyline fill="none" stroke="${dersRenk(k)}" stroke-width="3" stroke-linejoin="round" points="${p.map(q=>q.join(',')).join(' ')}"/>`+p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="var(--paper)" stroke="${dersRenk(k)}" stroke-width="2.5"/>`).join('');
+  for(const v of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===0?'':'3 3'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11.5" fill="var(--mute)">${v*100}%</text>`;
+  dn.forEach((d,i)=>{if(!dar||i%Math.ceil(dn.length/5)===0||i===dn.length-1)g+=`<text x="${x(i)}" y="${H-B+18}" text-anchor="middle" font-size="11.5" fill="var(--mute)">${esc(trTarih(d.tarih).slice(0,5))}</text>`});
+  if(sec==='tumu'){
+    for(const k of ders){
+      const p=dn.map((d,i)=>{const r=d.dersler&&d.dersler[k];return r&&r.soru?[x(i),y(Math.max(0,Math.min(1,net(r.d,r.y)/r.soru)))]:null}).filter(Boolean);
+      if(!p.length)continue;
+      g+=`<polyline fill="none" stroke="${dersRenk(k)}" stroke-width="2.4" stroke-linejoin="round" opacity=".88" points="${p.map(q=>q.join(',')).join(' ')}"/>`+p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.6" fill="var(--paper)" stroke="${dersRenk(k)}" stroke-width="2"/>`).join('');
+    }
+  }else{
+    const renk=sec==='genel'?'#0f766e':dersRenk(sec);
+    const pts=dn.map((d,i)=>{
+      if(sec==='genel'){const r=dersNetleri(d,ders),sr=r.reduce((a,q)=>a+q.soru,0),nt=r.reduce((a,q)=>a+q.net,0);return sr?{x:x(i),y:y(Math.max(0,Math.min(1,nt/sr))),v:Math.max(0,Math.min(1,nt/sr)),net:nt}:null}
+      const r=d.dersler&&d.dersler[sec];return r&&r.soru?{x:x(i),y:y(Math.max(0,Math.min(1,net(r.d,r.y)/r.soru))),v:Math.max(0,Math.min(1,net(r.d,r.y)/r.soru)),net:net(r.d,r.y)}:null;
+    }).filter(Boolean);
+    if(pts.length){
+      const ort=pts.reduce((a,p)=>a+p.v,0)/pts.length;
+      g+=`<defs><linearGradient id="glAlan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${renk}" stop-opacity=".22"/><stop offset="1" stop-color="${renk}" stop-opacity="0"/></linearGradient></defs>`;
+      if(pts.length>1)g+=`<path d="M${pts[0].x},${y(0)} L${pts.map(p=>p.x+','+p.y).join(' L')} L${pts[pts.length-1].x},${y(0)} Z" fill="url(#glAlan)"/>`;
+      g+=`<line x1="${L}" x2="${W-R}" y1="${y(ort)}" y2="${y(ort)}" stroke="${renk}" stroke-width="1.4" stroke-dasharray="5 4" opacity=".6"/>`;
+      g+=`<polyline fill="none" stroke="${renk}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p.x+','+p.y).join(' ')}"/>`;
+      const seyrek=dar&&pts.length>6;
+      pts.forEach((p,idx)=>{
+        const goster=!seyrek||idx===0||idx===pts.length-1||idx%2===0;
+        const et=sec==='genel'?'%'+Math.round(p.v*100):f1(p.net);
+        g+=`<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="var(--paper)" stroke="${renk}" stroke-width="2.6"/>${goster?`<text x="${p.x}" y="${Math.max(13,p.y-9)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${et}</text>`:''}`;
+      });
+    }
   }
   s.innerHTML=g;
 }
@@ -418,13 +475,15 @@ function karne(o){
    <div class="dist"><i style="width:${tD/tS*100}%;background:#3f8f1f"></i><i style="width:${tY/tS*100}%;background:#d93025"></i><i style="width:${tB/tS*100}%;background:#cbd5e1"></i></div>
    <div class="row small" style="gap:14px"><span><span class="dot" style="background:#3f8f1f"></span>Doğru %${Math.round(tD/tS*100)} · ${tD}</span><span><span class="dot" style="background:#d93025"></span>Yanlış %${Math.round(tY/tS*100)} · ${tY}</span><span><span class="dot" style="background:#cbd5e1"></span>Boş %${Math.round(tB/tS*100)} · ${tB}</span></div></section>
   </div>
-  <section class="card k-sec"><div class="row" style="justify-content:space-between"><h2>Denemeler</h2><span class="small">Hücrelerde net; renk doğru oranını gösterir</span></div><div class="scroll"><table class="kt"><thead><tr><th>#</th><th>Deneme</th><th>Tarih</th>${DA.map(x=>`<th style="text-align:center">${esc(KISA[x.dk]||x.dk)}</th>`).join('')}<th style="text-align:right">Net</th><th style="text-align:right">Fark</th></tr></thead><tbody>
+  <section class="card k-sec"><div class="row" style="justify-content:space-between"><h2>Denemeler</h2><span class="small">Hücrelerde net; renk doğru oranını gösterir</span></div><div class="scroll m-masa"><table class="kt"><thead><tr><th>#</th><th>Deneme</th><th>Tarih</th>${DA.map(x=>`<th style="text-align:center">${esc(KISA[x.dk]||x.dk)}</th>`).join('')}<th style="text-align:right">Net</th><th style="text-align:right">Fark</th></tr></thead><tbody>
    ${T.map((t,i)=>`<tr${i===n-1?' style="background:light-dark(#f2f7ff,#18233a)"':''}><td>${i+1}</td><td><b>${esc(t.d.ad||'')}</b></td><td style="white-space:nowrap">${trTarih(t.d.tarih)}</td>${DA.map(x=>{const q=t.r.find(r=>r.k===x.dk);return `<td style="text-align:center">${q?`<span class="hc ${hc(q.soru?q.d/q.soru:0)}">${f1(q.net)}</span>`:'—'}</td>`}).join('')}<td class="n"><b>${f1(t.net)}</b></td><td class="n ${i&&t.net-T[i-1].net<0?'down':'up'}">${i?sg(t.net-T[i-1].net):'—'}</td></tr>`).join('')}
    <tr class="top"><td></td><td>Ortalama</td><td></td>${DA.map(x=>`<td style="text-align:center">${f1(x.ortNet)}</td>`).join('')}<td class="n">${f1(ortNet)}</td><td></td></tr></tbody></table></div>
+   <div class="m-tel">${T.map((t,i)=>`<div class="mk-kart${i===n-1?' sec':''}"><div class="mk-ust"><div><div class="mk-ad">#${i+1} · ${esc(t.d.ad||'Deneme')}</div><div class="small">${trTarih(t.d.tarih)}</div></div><div class="mk-sag"><b>${f1(t.net)}</b>${i?`<span class="${t.net-T[i-1].net<0?'down':'up'}">${sg(t.net-T[i-1].net)}</span>`:''}</div></div><div class="mk-dersler">${DA.map(x=>{const q=t.r.find(r=>r.k===x.dk),cls=q?hc(q.soru?q.d/q.soru:0):'';return `<div class="mk-ders ${cls}"><span>${esc(KISA[x.dk]||x.dk)}</span><b>${q?f1(q.net):'—'}</b></div>`}).join('')}</div></div>`).join('')}<div class="mk-kart top"><div class="mk-ust"><div class="mk-ad">Ortalama</div><div class="mk-sag"><b>${f1(ortNet)} net</b></div></div><div class="mk-dersler">${DA.map(x=>`<div class="mk-ders"><span>${esc(KISA[x.dk]||x.dk)}</span><b>${f1(x.ortNet)}</b></div>`).join('')}</div></div></div>
    <div class="row small" style="gap:12px;justify-content:center;margin-top:8px"><span><span class="hc h0">&nbsp;</span> %0–49</span><span><span class="hc h1">&nbsp;</span> %50–69</span><span><span class="hc h2">&nbsp;</span> %70–89</span><span><span class="hc h3">&nbsp;</span> %90–100</span></div></section>
-  <section class="card k-sec"><h2>Ders Analizi</h2><div class="scroll"><table class="kt"><thead><tr><th>Ders</th><th style="text-align:right">Soru</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Net %</th><th>Başarı</th></tr></thead><tbody>
+  <section class="card k-sec"><h2>Ders Analizi</h2><div class="scroll m-masa"><table class="kt"><thead><tr><th>Ders</th><th style="text-align:right">Soru</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Net %</th><th>Başarı</th></tr></thead><tbody>
    ${DA.map(x=>`<tr><td><b>${esc(dersAd(x.dk))}</b></td><td class="n">${x.soru}</td><td class="n">${x.d}</td><td class="n">${x.y}</td><td class="n">${x.b}</td><td class="n"><b>${f1(x.net)}</b></td><td class="n">%${f1(x.netP*100)}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="gbar" style="flex:1"><i style="width:${Math.round(x.bas*100)}%;background:${renk4(x.bas)}"></i></div><span class="dpill ${dp4(x.bas)}">%${f1(x.bas*100)}</span></div></td></tr>`).join('')}
-   <tr class="top"><td>Genel Toplam</td><td class="n">${tS}</td><td class="n">${tD}</td><td class="n">${tY}</td><td class="n">${tB}</td><td class="n">${f1(sum(T,t=>t.net))}</td><td class="n">%${f1(Math.max(0,sum(T,t=>t.net))/tS*100)}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="gbar" style="flex:1"><i style="width:${Math.round(gb*100)}%"></i></div><span class="dpill ${dp(gb)}">%${f1(gb*100)}</span></div></td></tr></tbody></table></div></section>
+   <tr class="top"><td>Genel Toplam</td><td class="n">${tS}</td><td class="n">${tD}</td><td class="n">${tY}</td><td class="n">${tB}</td><td class="n">${f1(sum(T,t=>t.net))}</td><td class="n">%${f1(Math.max(0,sum(T,t=>t.net))/tS*100)}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="gbar" style="flex:1"><i style="width:${Math.round(gb*100)}%"></i></div><span class="dpill ${dp(gb)}">%${f1(gb*100)}</span></div></td></tr></tbody></table></div>
+   <div class="m-tel">${DA.map(x=>`<div class="mk-kart"><div class="mk-ust"><div class="mk-ad">${esc(dersAd(x.dk))}</div><div class="mk-sag"><b>${f1(x.net)} net</b><span class="dpill ${dp4(x.bas)}">%${f1(x.bas*100)}</span></div></div><div class="gbar"><i style="width:${Math.round(x.bas*100)}%;background:${renk4(x.bas)}"></i></div><div class="mk-alt"><span>${x.soru} soru · ${x.d}D ${x.y}Y ${x.b}B</span><span>Net %${f1(x.netP*100)}</span></div></div>`).join('')}<div class="mk-kart top"><div class="mk-ust"><div class="mk-ad">Genel Toplam</div><div class="mk-sag"><b>${f1(sum(T,t=>t.net))} net</b><span class="dpill ${dp(gb)}">%${f1(gb*100)}</span></div></div><div class="gbar"><i style="width:${Math.round(gb*100)}%"></i></div><div class="mk-alt"><span>${tS} soru · ${tD}D ${tY}Y ${tB}B</span><span>Net %${f1(Math.max(0,sum(T,t=>t.net))/tS*100)}</span></div></div></div></section>
   <section class="card k-sec"><div class="row" style="justify-content:space-between"><h2>Sınavlara Göre Net</h2><span class="small"><span class="dot" style="background:#2563eb"></span>Öğrenci neti  — — Ortalama ${f1(ortNet)}</span></div><div class="scroll"><svg class="ksvg" viewBox="0 0 ${BW} ${BH}" style="min-width:${Math.max(520,n*62)}px" role="img" aria-label="Deneme deneme net sütun grafiği">${bg}</svg></div></section>
   <div class="k-grid">
    <section class="card"><h2>Performans Değerlendirmesi</h2><ul class="plain perf">${P.map(p=>`<li><span class="ic ${p[0]}">${p[1]}</span><span>${p[2]}</span></li>`).join('')}</ul></section>
@@ -454,8 +513,9 @@ function konuAnaliz(dnList,ders,baslik='Konu Analizi'){
     g.set(k.konu,gk)}
   if(!D.size)return '';
   const satir=(x,grup)=>{const b=x.soru?x.d/x.soru:0,n=x.d-x.y/3;return `<tr class="${grup?'kg':'ks'}"><td>${grup?`<b>${esc(x.konu)}</b>`:esc(x.ad)}</td><td class="n">${x.soru}</td><td class="n">${x.d}</td><td class="n">${x.y}</td><td class="n">${x.b}</td><td class="n">${f1(n)}</td><td>${cubuk(b)}</td></tr>`};
+  const mSatir=(x,grup)=>{const b=x.soru?x.d/x.soru:0,n=x.d-x.y/3;return `<div class="mk-konu${grup?'':' alt'}"><div class="mk-ust"><div class="mk-ad" style="${grup?'':'font-weight:500;font-size:13.5px'}">${esc(grup?x.konu:x.ad)}</div><span class="dpill ${dp4(b)}">%${f1(b*100)}</span></div><div class="gbar"><i style="width:${Math.round(Math.max(0,b)*100)}%;background:${renk4(b)}"></i></div><div class="mk-alt"><span>${x.soru} soru · ${x.d}D ${x.y}Y ${x.b}B</span><span>Net <b>${f1(n)}</b></span></div></div>`};
   return `<section class="card k-sec ka"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${baslik}</h2></div>${ders.filter(k=>D.has(k)).map(k=>{const g=[...D.get(k).values()].sort((a,b)=>a.d/a.soru-b.d/b.soru);const S2=g.reduce((s,x)=>s+x.soru,0),Dd=g.reduce((s,x)=>s+x.d,0),Yy=g.reduce((s,x)=>s+x.y,0);
-    return `<div class="ka-kart"><div class="ka-h"><b>${esc(dersAd(k))}</b><span class="small">${S2} soru · Net ${f1(Dd-Yy/3)} · <span class="dpill ${dp4(Dd/S2)}">%${f1(Dd/S2*100)}</span></span></div><div class="scroll"><table class="kt"><thead><tr><th>Konu / Kazanım</th><th style="text-align:right">Soru</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Başarı</th></tr></thead><tbody>${g.map(x=>satir(x,true)+[...x.alt.values()].map(a=>satir(a,false)).join('')).join('')}</tbody></table></div></div>`}).join('')}</section>`;
+    return `<div class="ka-kart"><div class="ka-h"><b>${esc(dersAd(k))}</b><span class="small">${S2} soru · Net ${f1(Dd-Yy/3)} · <span class="dpill ${dp4(Dd/S2)}">%${f1(Dd/S2*100)}</span></span></div><div class="scroll m-masa"><table class="kt"><thead><tr><th>Konu / Kazanım</th><th style="text-align:right">Soru</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Başarı</th></tr></thead><tbody>${g.map(x=>satir(x,true)+[...x.alt.values()].map(a=>satir(a,false)).join('')).join('')}</tbody></table></div><div class="m-tel" style="gap:0">${g.map(x=>mSatir(x,true)+[...x.alt.values()].map(a=>mSatir(a,false)).join('')).join('')}</div></div>`}).join('')}</section>`;
 }
 function netTrendi(dnList,ders){
   const son=dnList.slice(-6);if(son.length<2)return '';
@@ -519,12 +579,14 @@ function sinavKarne(o){
    <div class="kpi"><div class="l">${d.sira?'Sıra':'Son 6 deneme ort.'}</div><div class="v">${d.sira?esc(d.sira):f1(ort)}</div><div class="s">${d.sira?'kurum / genel sıra':`bu deneme ${sg(t.net-ort)} net`}</div></div>
    <div class="kpi donut"><div><div class="l">Başarı</div><div class="s">${t.D} doğru / ${t.soru} soru</div></div>${halka(gb)}</div>
   </div>
-  <section class="card k-sec"><h2>Ders Analizi</h2><div class="scroll"><table class="kt"><thead><tr><th>Ders</th><th style="text-align:right">Soru</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Önceki</th><th style="text-align:right">Fark</th><th>Başarı</th></tr></thead><tbody>
+  <section class="card k-sec"><h2>Ders Analizi</h2><div class="scroll m-masa"><table class="kt"><thead><tr><th>Ders</th><th style="text-align:right">Soru</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Önceki</th><th style="text-align:right">Fark</th><th>Başarı</th></tr></thead><tbody>
   ${t.r.map(r=>{const b=r.soru?r.d/r.soru:0,o2=once[r.k],dp=dp4;return `<tr><td><b>${esc(dersAd(r.k))}</b></td><td class="n">${r.soru}</td><td class="n">${r.d}</td><td class="n">${r.y}</td><td class="n">${r.b}</td><td class="n"><b>${f1(r.net)}</b></td><td class="n">${o2?f1(o2.net):'—'}</td><td class="n ${o2&&r.net<o2.net?'down':'up'}">${o2?sg(r.net-o2.net):'—'}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="gbar" style="flex:1"><i style="width:${Math.round(b*100)}%"></i></div><span class="dpill ${dp(b)}">%${f1(b*100)}</span></div></td></tr>`}).join('')}
-  <tr class="top"><td>Genel Toplam</td><td class="n">${t.soru}</td><td class="n">${t.D}</td><td class="n">${t.Y}</td><td class="n">${t.B}</td><td class="n">${f1(t.net)}</td><td class="n">${pt?f1(pt.net):'—'}</td><td class="n">${pt?sg(t.net-pt.net):'—'}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="gbar" style="flex:1"><i style="width:${Math.round(gb*100)}%"></i></div><span class="dpill ${dp(gb)}">%${f1(gb*100)}</span></div></td></tr></tbody></table></div></section>
+  <tr class="top"><td>Genel Toplam</td><td class="n">${t.soru}</td><td class="n">${t.D}</td><td class="n">${t.Y}</td><td class="n">${t.B}</td><td class="n">${f1(t.net)}</td><td class="n">${pt?f1(pt.net):'—'}</td><td class="n">${pt?sg(t.net-pt.net):'—'}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="gbar" style="flex:1"><i style="width:${Math.round(gb*100)}%"></i></div><span class="dpill ${dp(gb)}">%${f1(gb*100)}</span></div></td></tr></tbody></table></div>
+  <div class="m-tel">${t.r.map(r=>{const b=r.soru?r.d/r.soru:0,o2=once[r.k];return `<div class="mk-kart"><div class="mk-ust"><div class="mk-ad">${esc(dersAd(r.k))}</div><div class="mk-sag"><b>${f1(r.net)} net</b>${o2?`<span class="${r.net<o2.net?'down':'up'}">${sg(r.net-o2.net)}</span>`:''}<span class="dpill ${dp4(b)}">%${f1(b*100)}</span></div></div><div class="gbar"><i style="width:${Math.round(b*100)}%;background:${renk4(b)}"></i></div><div class="mk-alt"><span>${r.soru} soru · ${r.d}D ${r.y}Y ${r.b}B</span><span>${o2?'Önceki: '+f1(o2.net):'İlk deneme'}</span></div></div>`}).join('')}<div class="mk-kart top"><div class="mk-ust"><div class="mk-ad">Genel Toplam</div><div class="mk-sag"><b>${f1(t.net)} net</b>${pt?`<span class="${t.net<pt.net?'down':'up'}">${sg(t.net-pt.net)}</span>`:''}<span class="dpill ${dp(gb)}">%${f1(gb*100)}</span></div></div><div class="gbar"><i style="width:${Math.round(gb*100)}%"></i></div><div class="mk-alt"><span>${t.soru} soru · ${t.D}D ${t.Y}Y ${t.B}B</span><span>${pt?'Önceki: '+f1(pt.net):'İlk deneme'}</span></div></div></div></section>
   <section class="card k-sec"><div class="row" style="justify-content:space-between"><h2>Son Sınavlar</h2><span class="small"><span class="dot" style="background:#2563eb"></span>Öğrenci neti  — — Ortalama ${f1(ort)}${hedefSecili(o,ders)?` · <span style="color:#b7791f;font-weight:700">··· Hedef ${f1(hedefSecili(o,ders))}</span>`:''}</span></div>${sutunGrafik(son,ort,'sk',hedefSecili(o,ders))}
-   <div class="scroll"><table class="kt"><thead><tr><th>Sınav</th><th>Tarih</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Fark</th></tr></thead><tbody>
-   ${son.map((x,j)=>`<tr${x.d===d?' class="sec"':''}><td><b>${esc(x.d.ad||'')}</b></td><td>${trTarih(x.d.tarih)}</td><td class="n">${x.D}</td><td class="n">${x.Y}</td><td class="n">${x.B}</td><td class="n"><b>${f1(x.net)}</b></td><td class="n ${j&&x.net<son[j-1].net?'down':'up'}">${j?sg(x.net-son[j-1].net):'—'}</td></tr>`).join('')}</tbody></table></div></section>
+   <div class="scroll m-masa"><table class="kt"><thead><tr><th>Sınav</th><th>Tarih</th><th style="text-align:right">Doğru</th><th style="text-align:right">Yanlış</th><th style="text-align:right">Boş</th><th style="text-align:right">Net</th><th style="text-align:right">Fark</th></tr></thead><tbody>
+   ${son.map((x,j)=>`<tr${x.d===d?' class="sec"':''}><td><b>${esc(x.d.ad||'')}</b></td><td>${trTarih(x.d.tarih)}</td><td class="n">${x.D}</td><td class="n">${x.Y}</td><td class="n">${x.B}</td><td class="n"><b>${f1(x.net)}</b></td><td class="n ${j&&x.net<son[j-1].net?'down':'up'}">${j?sg(x.net-son[j-1].net):'—'}</td></tr>`).join('')}</tbody></table></div>
+   <div class="m-tel">${son.map((x,j)=>`<div class="mk-kart${x.d===d?' sec':''}"><div class="mk-ust"><div><div class="mk-ad">${esc(x.d.ad||'Deneme')}</div><div class="small">${trTarih(x.d.tarih)}</div></div><div class="mk-sag"><b>${f1(x.net)} net</b>${j?`<span class="${x.net<son[j-1].net?'down':'up'}">${sg(x.net-son[j-1].net)}</span>`:''}</div></div><div class="mk-alt"><span>${x.D} Doğru · ${x.Y} Yanlış · ${x.B} Boş</span></div></div>`).join('')}</div></section>
   ${soruAnalizi(d,ders,o)||konuAnaliz([d],ders,'Konu (Kazanım) Analizi')}
   ${netTrendi(dn.slice(0,i+1),ders)}
   <div class="kfoot"><span>Koçluk Takip · Sınav Karnesi · ${esc(o.ad)}</span><span>Net = doğru − yanlış ÷ 3</span></div></div>`;
@@ -1251,6 +1313,8 @@ document.addEventListener('click',e=>{
   const git=e.target.closest('[data-lp-git]');if(git){e.preventDefault();const h=document.getElementById(git.dataset.lpGit);if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});if(git.classList.contains('lp-atla'))h.focus({preventScroll:true})}return}
   if(e.target.closest('[data-lp-ust]')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return}
   const r=e.target.closest('[data-lp-rapor]');if(r){const i=+r.dataset.lpRapor;S.lpRapor=i;document.querySelectorAll('[data-lp-rapor]').forEach(x=>x.setAttribute('aria-selected',String(x===r)));const d=$('lpDetay');if(d){d.innerHTML=lpDetay(i);d.classList.remove('degisti');void d.offsetWidth;d.classList.add('degisti')}if(innerWidth<=900)r.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
+  const gm=e.target.closest('[data-gel-mod]');if(gm){S.gelMod=gm.dataset.gelMod;ciz();return}
+  const gd=e.target.closest('[data-gel-ders]');if(gd){S.gelDers=gd.dataset.gelDers;ciz();return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kullanici)girisPencere(false)});
 const lpGozcu='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add('gorundu');(S.lpGordu=S.lpGordu||new Set()).add(x.target.className.replace(/ (izleniyor|gorundu)/g,''));lpGozcu.unobserve(x.target)}},{threshold:.15}):null;

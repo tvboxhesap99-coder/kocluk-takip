@@ -18,7 +18,7 @@
   let sayac = 0;
   window.zirveLogo = function (kap, ayar = {}) {
     const oran = Math.max(0, Math.min(1, ayar.oran ?? 1)), id = 'zl' + (++sayac);
-    kap.innerHTML = sablon(id) + (ayar.yazi === false ? '' : '<span class="zl-yazi"><b>Koçluk</b><b>Takip</b></span>');
+    kap.innerHTML = sablon(id) + (ayar.yazi === false ? '' : '<span class="zl-yazi"><b>Koçluk</b> <b>Takip</b></span>');
     kap.classList.add('zl');
     const svg = kap.querySelector('svg'), yol = svg.querySelector('.zl-yol'), bay = svg.querySelector('.zl-bayrak'), gun = svg.querySelector('.zl-gunes');
     const ciz = (o, g) => {

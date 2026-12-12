@@ -5,21 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sınıf Sonuçları · Koçluk Takip</title>
 <meta name="description" content="Haftalık Türkçe denemelerinin cevap anahtarları, sınıf ortalamaları ve kodla sonuç sorgulama.">
+<link rel="canonical" href="https://kocluktakip.com.tr/sonuclar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koçluk Takip">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://kocluktakip.com.tr/sonuclar.html">
+<meta property="og:title" content="Sınıf Sonuçları · Koçluk Takip">
+<meta property="og:description" content="Haftalık Türkçe denemelerinin cevap anahtarı, sınıf ortalamaları ve haftanın şampiyonları. Sonucunu sana verilen kodla bul.">
+<meta property="og:image" content="https://kocluktakip.com.tr/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1b2e">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fb;--paper:#fff;--ink:#1b2430;--mute:#6b7686;--line:#e3e8f0;--teal:#0d9488;--teal2:#14b8a6;--navy:#0f1b33;--gold:#eab308;--red:#dc2626}
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#1b2430;--mute:#5b6573;--line:#e3e8f0;--teal:#0f766e;--teal2:#14b8a6;--navy:#0f1b33;--gold:#eab308;--red:#dc2626}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}
 a{color:var(--teal)}
-.bar{background:var(--navy);color:#fff}
-.bar .ic{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.bar{position:sticky;top:0;z-index:30;background:rgba(13,27,46,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+.bar .ic{max-width:none;margin:0;padding:12px clamp(18px,4vw,56px);display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800}
-.logo .zl-svg{width:52px;height:auto}.logo>span{display:flex;align-items:center;gap:8px}.zl-yazi{display:grid;line-height:1;font-weight:800;letter-spacing:-.02em;font-size:16px}
-.bar .sag{margin-left:auto;display:flex;gap:10px}
-.bar .sag a{color:#c9d6e6;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:9px}
-.bar .sag a.ana{background:var(--teal);color:#fff}
+.logo .zl-svg{width:58px;height:auto}.logo .zl-yazi b:last-child{color:#5eead4}.logo{transition:opacity .18s ease}.logo:hover{opacity:.82}.logo>span{display:flex;align-items:center;gap:8px}.zl-yazi{display:grid;line-height:1;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.bar nav.bol{display:flex;gap:26px;margin-left:12px}
+.bar nav.bol a{position:relative;color:#c9d6e6;text-decoration:none;font-weight:600;font-size:15px;padding:6px 0;transition:color .18s ease}
+.bar nav.bol a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#5eead4;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.bar nav.bol a:hover,.bar nav.bol a[aria-current=page]{color:#fff}.bar nav.bol a:hover::after,.bar nav.bol a[aria-current=page]::after{transform:scaleX(1)}
+.bar .sag{margin-left:auto;display:flex;gap:10px;align-items:center}
+.bar .sag a.ana{display:inline-flex;align-items:center;min-height:42px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 20px;box-shadow:0 8px 22px rgba(15,118,110,.35);transition:transform .18s ease,background-color .18s ease}
+.bar .sag a.ana:hover{background:#0b5f58;transform:translateY(-2px)}
+.menu-dug{display:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.menu-dug span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .2s ease,opacity .2s ease}
+.menu-dug[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-dug[aria-expanded=true] span:nth-child(2){opacity:0}.menu-dug[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{position:fixed;left:0;right:0;top:67px;z-index:29;display:grid;background:#0d1b2e;padding:6px clamp(18px,4vw,56px) 14px;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+.mmenu[hidden]{display:none}
+.mmenu a{color:#e6ecf1;text-decoration:none;font-weight:600;font-size:17px;padding:13px 4px;min-height:48px;border-bottom:1px solid rgba(255,255,255,.07)}.mmenu a:last-child{border-bottom:0}
+.mmenu a:hover{color:#5eead4}
+.atla{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:#0d1b2e;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}.atla:focus{top:10px}
+.iskelet{display:grid;gap:18px}.iskelet .s{height:84px;border-radius:14px;background:linear-gradient(90deg,#e9eef5 0%,#f6f8fb 40%,#e9eef5 80%);background-size:300% 100%;animation:isk 1.3s ease-in-out infinite}.iskelet .s.b{height:160px}.iskelet .dort{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@keyframes isk{0%{background-position:100% 0}100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.iskelet .s{animation:none}}
+.ara button{transition:transform .18s ease,background-color .18s ease}.ara button:hover{background:#0b5f58;transform:translateY(-2px)}
 .ust{background:linear-gradient(160deg,var(--navy),#123a4a);color:#fff;padding:34px 0 70px}
 .ust h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
 .ust p{margin:0;color:#c9d6e6;max-width:640px}
@@ -86,14 +114,17 @@ td.r,th.r{text-align:right}
 .not{color:var(--mute);font-size:13px}
 .bos{text-align:center;color:var(--mute);padding:40px 0}
 footer{color:var(--mute);font-size:13px;padding:10px 0 30px}
-@media(max-width:820px){.cevaplar,.oran{grid-template-columns:repeat(5,1fr)}.kpi,.sn-ust{grid-template-columns:repeat(2,1fr)}.iki{grid-template-columns:minmax(0,1fr)}.podyum .k{font-size:16px;letter-spacing:.04em}.podyum div{padding:10px 6px}.kpi div:first-child b{font-size:20px}.bar .sag a:not(.ana){display:none}}
+@media(max-width:820px){.cevaplar,.oran{grid-template-columns:repeat(5,1fr)}.kpi,.sn-ust{grid-template-columns:repeat(2,1fr)}.iki{grid-template-columns:minmax(0,1fr)}.podyum .k{font-size:16px;letter-spacing:.04em}.podyum div{padding:10px 6px}.kpi div:first-child b{font-size:20px}.bar nav.bol{display:none}.menu-dug{display:inline-flex}.mmenu{top:69px}.iskelet .dort{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:821px){.mmenu{display:none!important}}
 @media print{.bar,.ara,.denemeler{display:none}.ust{background:none;color:#000}main{margin-top:0}}
 </style>
 </head>
 <body>
-<header class="bar"><div class="ic"><a class="logo" href="./" aria-label="Koçluk Takip ana sayfa"><span id="logo"></span></a><nav class="sag"><a href="./#raporlar">Raporlar</a><a href="./#sss">SSS</a><a class="ana" href="./">Giriş yap</a></nav></div></header>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="bar"><div class="ic"><a class="logo" href="./" aria-label="Koçluk Takip ana sayfa"><span id="logo"></span></a><nav class="bol" aria-label="Site bölümleri"><a href="./#biz">Biz kimiz?</a><a href="./#fark">Farkımız</a><a href="./#raporlar">Raporlar</a><a href="./#sss">SSS</a><a href="./#sor">Soru sor</a><a href="sonuclar.html" aria-current="page">Sınıf sonuçları</a></nav><div class="sag"><a class="ana" href="./">Giriş yap</a><button type="button" class="menu-dug" id="menuDug" aria-expanded="false" aria-controls="mmenu" aria-label="Menüyü aç"><span></span><span></span><span></span></button></div></div></header>
+<nav class="mmenu" id="mmenu" aria-label="Menü" hidden><a href="./#biz">Biz kimiz?</a><a href="./#fark">Farkımız</a><a href="./#raporlar">Raporlar</a><a href="./#sss">SSS</a><a href="./#sor">Soru sor</a><a href="sonuclar.html" aria-current="page">Sınıf sonuçları</a></nav>
 <section class="ust"><div class="ic"><h1>Sınıf Sonuçları</h1><p>Haftalık Türkçe denemelerinin cevap anahtarı, sınıf ortalamaları ve haftanın şampiyonları. Listede isim yer almaz: her öğrenci kendi sonucunu yalnızca kendisine verilen kodla bulur.</p><div class="denemeler" id="denemeler"></div></div></section>
-<main><div class="ic" id="icerik"><div class="kart bos">Sonuçlar yükleniyor…</div></div></main>
+<main><div class="ic" id="icerik" tabindex="-1"><div class="iskelet" aria-label="Sonuçlar yükleniyor" role="status"><div class="dort"><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div></div><div class="s b"></div><div class="s b"></div></div></div></main>
 <footer><div class="ic">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</div></footer>
 
 <script src="ayar.js"></script>
@@ -162,7 +193,8 @@ function kodGoster(){
   el.innerHTML=`<div class="sn-ust"><div><b>${f2(o.net)}</b><span>Net (${o.d} D · ${o.y} Y · ${o.b} B)</span></div><div><b>${si+1}/${sL.length}</b><span>${esc(o.sinif)} sınıf sırası</span></div><div><b>${i+1}/${x.liste.length}</b><span>Genel sıra</span></div><div><b style="color:${fark>=0?'var(--teal)':'var(--red)'}">${fark>=0?'+':''}${f2(fark)}</b><span>Sınıf ortalamasına göre</span></div></div>
    ${o.c!=null&&A?`<div class="cevaplar">${[...A].map((a,q)=>{const c=(o.c[q]||' ').toUpperCase(),bos=c===' '||c==='-'||c==='.';return `<div class="${bos?'bo':c===a?'d':'y'}">${q+1}<b>${bos?'–':esc(c)}</b>${!bos&&c!==a?`<small>Doğru: ${a}</small>`:''}</div>`}).join('')}</div>`:''}`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sec=b.dataset.d;try{history.replaceState(null,'','#'+sec)}catch(x){}denemeCiz()}});
+document.addEventListener('click',e=>{const m=e.target.closest('#menuDug');if(m){const ac=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',ac);m.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');$('mmenu').hidden=!ac;return}
+  const b=e.target.closest('[data-d]');if(b){sec=b.dataset.d;try{history.replaceState(null,'','#'+sec)}catch(x){}denemeCiz()}});
 document.addEventListener('submit',e=>{if(e.target.id==='araForm'){e.preventDefault();kodGoster()}});
 document.addEventListener('input',e=>{if(e.target.id==='kod'&&e.target.value.trim().length===5)kodGoster()});
 

@@ -4,11 +4,26 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <meta name="surum" content="20261211225031">
-<title>Koçluk Takip Defteri</title>
+<title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
+<meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
+<link rel="canonical" href="https://kocluktakip.com.tr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koçluk Takip">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://kocluktakip.com.tr/">
+<meta property="og:title" content="Koçluk Takip · Doğru plan, düzenli takip, hedefe adım adım">
+<meta property="og:description" content="5, 6, 7. sınıf ve LGS öğrencileri için deneme analizi, haftalık plan ve birebir koçluk. Öğrenci, veli ve koç aynı panelde.">
+<meta property="og:image" content="https://kocluktakip.com.tr/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1b2e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Koçluk Takip","url":"https://kocluktakip.com.tr/","logo":"https://kocluktakip.com.tr/favicon.svg","description":"5, 6, 7. sınıf ve LGS öğrencileri için öğrenci koçluğu platformu"},{"@type":"WebSite","name":"Koçluk Takip","url":"https://kocluktakip.com.tr/","inLanguage":"tr"}]}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sakin, öğretmence; bir iş aracı ama sıcak.
@@ -195,7 +210,7 @@ body.girissiz header.band,body.girissiz nav.tabs,body.girissiz #waBtn{display:no
 body.girissiz main.band{padding:0}body.girissiz .wrap{max-width:none}
 .giris{min-height:100vh;display:grid;place-items:center;padding:24px max(5vw,16px);background:linear-gradient(160deg,#0f1b33 0%,#0f1b33 45%,var(--bg) 45%)}
 .giris-kutu{width:min(400px,100%);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:8px;box-shadow:0 10px 30px rgba(15,27,51,.18)}
-.giris-kutu h1{font-size:28px;margin:4px 0 0}
+.giris-kutu h2{font-size:28px;margin:4px 0 0}
 .giris-kutu label{font-weight:700;font-size:14px;margin-top:6px}
 .giris-kutu input{width:100%}
 .giris-kutu details{margin-top:10px}.giris-kutu summary{cursor:pointer}
@@ -322,7 +337,7 @@ body.ogr-mod nav.tabs .brand small{visibility:hidden}
 [data-tema=kurumsal] .giris-sag{display:grid;place-items:center;padding:40px 24px;background:var(--paper)}
 [data-tema=kurumsal] .giris-kutu{box-shadow:none;border:0;padding:0;width:min(360px,100%);gap:6px;background:transparent}
 [data-tema=kurumsal] .giris-kutu .giris-logo{display:none}
-[data-tema=kurumsal] .giris-kutu h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+[data-tema=kurumsal] .giris-kutu h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
 [data-tema=kurumsal] .giris-kutu label{font-weight:600;font-size:13.5px;margin-top:12px;color:light-dark(#344054,#c3cad5)}
 [data-tema=kurumsal] .giris-kutu input{min-height:44px}
 [data-tema=kurumsal] .giris-kutu button[type=submit]{min-height:46px;margin-top:14px!important}
@@ -515,7 +530,7 @@ body.sohbet-var #sohbet{display:block}
  .gy-etiket span:nth-child(1){animation-delay:.5s}.gy-etiket span:nth-child(2){animation-delay:.56s}.gy-etiket span:nth-child(3){animation-delay:.62s}.gy-etiket span:nth-child(4){animation-delay:.68s}.gy-etiket span:nth-child(5){animation-delay:.74s}.gy-etiket span:nth-child(6){animation-delay:.8s}.gy-etiket span:nth-child(7){animation-delay:.86s}.gy-etiket span:nth-child(8){animation-delay:.92s}}
 .gk-marka{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px;font-weight:800;font-size:19px;color:var(--acc)}
 .gk-marka i{width:56px;height:56px;border-radius:16px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-size:26px;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 30%,transparent)}
-[data-tema=kurumsal] .giris-kutu h1.gk-hos{text-align:center;font-size:24px;line-height:1.25}
+[data-tema=kurumsal] .giris-kutu h2.gk-hos{text-align:center;font-size:24px;line-height:1.25}
 /* zirve logosu */
 .zl{display:inline-flex;align-items:center;gap:12px}
 .zl-svg{width:100%;height:auto;overflow:visible;display:block}
@@ -928,8 +943,68 @@ body.coz-acik{overflow:hidden}
 @media print{#cozucu{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="duzeltmeler-2026-12">
+/* Kontrast: beyaz yazılı yeşil düğmeler ve etiketler */
+.lp-giris,.lp-ana{background:#0f766e!important;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.lp-giris:hover,.lp-ana:hover{background:#0b5f58!important;transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,118,110,.45)}
+.lp-giris:active,.lp-ana:active{transform:translateY(0)}
+.lp-ana span[aria-hidden]{display:inline-block;transition:transform .18s ease}.lp-ana:hover span[aria-hidden]{transform:translateX(4px)}
+.lp-ust-yazi{color:light-dark(#0f766e,#5eead4)}
+.lp-biz-kartlar b,.lp-liste button[aria-selected=true] b{color:light-dark(#0f766e,#5eead4)}
+.lp-logo .zl-yazi b:last-child{color:#5eead4!important}
+/* Üzerine gelince tepki */
+.lp-nav a{position:relative;padding:6px 0;transition:color .18s ease}
+.lp-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#5eead4;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.lp-nav a:hover::after,.lp-nav a:focus-visible::after{transform:scaleX(1)}
+.lp-tema{transition:background-color .18s ease,border-color .18s ease}
+.lp-tema:hover{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.5)!important}
+.lp-logo{transition:opacity .18s ease}.lp-logo:hover{opacity:.82}
+.lp-ikinci{transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+.lp-ikinci:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);transform:translateY(-2px)}
+.lp-liste button{transition:background-color .18s ease,border-color .18s ease}
+.lp-liste button:not([aria-selected=true]):hover{background:var(--paper)!important;border-color:color-mix(in srgb,#0f766e 35%,transparent)!important}
+#sohbetAc{transition:transform .18s ease,box-shadow .18s ease}#sohbetAc:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,24,40,.32)}
+.lp-sss-liste summary{transition:color .18s ease}.lp-sss-liste summary:hover{color:light-dark(#0f766e,#5eead4)}
+/* İçeriğe geç bağlantısı */
+.lp-atla{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:#0d1b2e;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lp-atla:focus{top:10px}
+#icerik:focus{outline:none}
+/* Telefon menüsü */
+.lp-menu-dug{display:none;width:44px;height:44px;min-height:44px;padding:0!important;border-radius:10px!important;border:1px solid rgba(255,255,255,.25)!important;background:transparent!important;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.lp-menu-dug span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .2s ease,opacity .2s ease}
+.lp-menu-dug[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.lp-menu-dug[aria-expanded=true] span:nth-child(2){opacity:0}
+.lp-menu-dug[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.lp-menu{position:fixed;left:0;right:0;top:67px;z-index:29;max-height:calc(100vh - 67px);overflow:auto;display:grid;background:#0d1b2e;border-bottom:1px solid rgba(255,255,255,.08);padding:6px clamp(18px,4vw,56px) 14px;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+.lp-menu[hidden]{display:none}
+.lp-menu a{color:#e6ecf1;text-decoration:none;font-weight:600;font-size:17px;padding:13px 4px;min-height:48px;border-bottom:1px solid rgba(255,255,255,.07)}
+.lp-menu a:last-child{border-bottom:0}
+.lp-menu a:hover,.lp-menu a:focus-visible{color:#5eead4}
+@media(max-width:900px){.lp-menu-dug{display:inline-flex}.lp-menu{top:69px;max-height:calc(100vh - 69px)}}
+@media(min-width:901px){.lp-menu{display:none!important}}
+@media(max-width:420px){.lp-tema{display:none!important}}
+/* Asistan düğmesi giriş bölümündeki etiketleri kapatmasın: sayfanın başında yalnızca simge */
+@media(min-width:901px){body.girissiz.lp-ust #sohbetAc span{display:none}body.girissiz.lp-ust #sohbetAc{padding:12px}}
+/* Telefonda rapor sekmeleri: devamı olduğunu göster */
+@media(max-width:900px){.lp-liste{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:34px!important}}
+/* Soru formu: kutu kenarlıkları aynı olsun */
+.lp-sor-form textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);color:var(--ink);resize:vertical;min-height:110px}
+.lp-sor-form textarea:focus-visible{outline:2px solid #0f766e;outline-offset:1px}
+/* Asistan düğmesi alt bilgiyi kapatmasın */
+.lp-alt{padding-right:max(clamp(18px,4vw,56px),190px)!important}@media(max-width:900px){.lp-alt{padding-right:clamp(18px,4vw,56px)!important;padding-bottom:86px!important}}
+/* Telif yazısı tek kez görünsün */
+body.girissiz main>.telif{display:none}
+/* Giriş penceresindeki başlıklar (h1 yerine h2) */
+.giris-kutu h2{border:0;padding:0;color:inherit}
+/* Seçili rapor sekmesi de üzerine gelince tepki versin */
+.lp-liste button[aria-selected=true]{transition:box-shadow .18s ease,transform .18s ease}.lp-liste button[aria-selected=true]:hover{box-shadow:0 12px 30px rgba(15,27,51,.14);transform:translateX(3px)}
+.lp-sss-liste summary::after{color:light-dark(#0f766e,#5eead4)}
+/* Hareket azaltma açıkken yazılar gizli kalmasın */
+@media(prefers-reduced-motion:reduce){.lp-sss-liste details p{animation:none!important}.lp-gor{opacity:1!important;transform:none!important;transition:none!important}.lp-baslik span,.vt-rozet,.lp-dug,.vt-f{opacity:1!important;transform:none!important;animation:none!important}}
+</style>
 </head>
 <body>
+<script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
 <header class="band"><div class="wrap">
   <div class="row" style="justify-content:space-between">
     <div>
@@ -941,7 +1016,7 @@ body.coz-acik{overflow:hidden}
       <select id="ogrSec" aria-label="Öğrenci seç"></select>
       <button id="yeniOgr" class="btn-teal">+ Yeni öğrenci</button>
       <span class="zil-kap"><button id="zilDug" class="zil-dug" aria-label="Bildirimler" aria-expanded="false" title="Bildirimler"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 003.4 0"/></svg><span class="zil-say" id="zilSay" hidden></span></button><div class="zil-panel" id="zilPanel" hidden></div></span>
-      <button id="temaDug" class="tema-dug" title="Koyu / açık mod"></button>
+      <button id="temaDug" class="tema-dug" title="Koyu / açık mod" aria-label="Koyu / açık mod"></button>
       <button id="cikis" title="Çıkış yap">Çıkış</button>
     </div>
   </div>
@@ -953,9 +1028,6 @@ body.coz-acik{overflow:hidden}
 <main class="band"><div class="wrap" id="sayfa"><div class="empty">Defter açılıyor…</div></div><footer class="telif wrap">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</footer></main>
 <a id="waBtn" target="_blank" rel="noopener" hidden><b>Veliye WhatsApp'tan gönder</b><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg></i></a>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="ayar.js?v=4"></script>
 <script src="zirve-logo.js?v=2"></script>
 <script>
@@ -1823,24 +1895,26 @@ const LP_SSS=[
  ['Ücret ve görüşme bilgisi alabilir miyim?','Ücret ve görüşme için aşağıdaki "Bize soru sor" formundan bize yazın; en kısa sürede dönüş yapılır.'],
  ['Bilgilerim güvende mi?','Evet. Her öğrenci yalnızca kendi bilgilerini, her veli yalnızca kendi çocuğunun bilgilerini görür. Hesaplar öğretmen onayıyla açılır.'],
  ['Şifremi unuttum, ne yapmalıyım?','Öğretmeninize haber verin; şifreniz kısa sürede sıfırlanır.']];
-function lpDetay(i){const r=LP_RAPOR[i]||LP_RAPOR[0];return `<h3>${r[1]}</h3><p>${r[3]}</p><div class="lp-cerceve"><div class="lp-cubuk"><i></i><i></i><i></i></div><div class="lp-ekran"><img src="img/rapor-${r[0]}.webp?v=1" alt="${r[1]} örneği" loading="lazy"></div></div>`}
+function lpDetay(i){const r=LP_RAPOR[i]||LP_RAPOR[0];return `<h3>${r[1]}</h3><p>${r[3]}</p><div class="lp-cerceve"><div class="lp-cubuk"><i></i><i></i><i></i></div><div class="lp-ekran"><img src="img/rapor-${r[0]}.webp?v=2" width="960" height="${({plan:1229,gelisim:962,veli:1268})[r[0]]||1500}" alt="${r[1]} örneği" loading="lazy"></div></div>`}
 function girisEkrani(){
-  if(S.kurulumEksik)return `<div class="giris"><div class="giris-kutu"><div class="giris-logo">K</div><h1>Koçluk Takip</h1><p class="small">Site henüz Firebase'e bağlanmadı. Kurulum bitince burada giriş ekranı açılır.</p></div></div>`;
-  if(!S.authHazir)return '<div class="empty">Açılıyor…</div>';
+  if(S.kurulumEksik)return `<div class="giris"><div class="giris-kutu"><div class="giris-logo">K</div><h2>Koçluk Takip</h2><p class="small">Site henüz Firebase'e bağlanmadı. Kurulum bitince burada giriş ekranı açılır.</p></div></div>`;
+  if(!S.authHazir&&!S.onIzleme)return '<div class="empty">Açılıyor…</div>';
   const GT=girisTur();
   const sag=(GT!=='ogretmen'&&S.girisMod==='kayit')?kayitFormu(GT):null;
   return `<div class="giris lp${S.girisAcik?' modal-acik':''}">
-<header class="lp-bar"><a class="lp-logo" href="#" data-lp-ust aria-label="Koçluk Takip"><span data-zl="sabitYazi"></span></a>
-<nav class="lp-nav"><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a><a href="sonuclar.html">Sınıf sonuçları</a></nav>
-<div class="lp-sag"><button type="button" class="tema-dug lp-tema" data-tema-dug title="Koyu / açık mod"></button><button type="button" class="lp-giris" data-giris-ac>Giriş yap</button></div></header>
-<section class="lp-hero vitrin"><i class="vt-isik v1"></i><i class="vt-isik v2"></i>
+<a class="lp-atla" href="#icerik" data-lp-git="icerik">İçeriğe geç</a>
+<header class="lp-bar"><a class="lp-logo" href="#" data-lp-ust aria-label="Koçluk Takip, sayfa başına dön"><span data-zl="sabitYazi"></span></a>
+<nav class="lp-nav" aria-label="Sayfa bölümleri"><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a><a href="sonuclar.html">Sınıf sonuçları</a></nav>
+<div class="lp-sag"><button type="button" class="tema-dug lp-tema" data-tema-dug title="Koyu / açık mod" aria-label="Koyu / açık mod"></button><button type="button" class="lp-giris" data-giris-ac>Giriş yap</button><button type="button" class="lp-menu-dug" data-lp-menu aria-expanded="false" aria-controls="lpMenu" aria-label="Menüyü aç"><span></span><span></span><span></span></button></div></header>
+<nav class="lp-menu" id="lpMenu" aria-label="Menü" hidden><a href="#biz" data-lp-git="biz">Biz kimiz?</a><a href="#fark" data-lp-git="fark">Farkımız</a><a href="#raporlar" data-lp-git="raporlar">Raporlar</a><a href="#sss" data-lp-git="sss">SSS</a><a href="#sor" data-lp-git="sor">Soru sor</a><a href="sonuclar.html">Sınıf sonuçları</a></nav>
+<section class="lp-hero vitrin" id="icerik" tabindex="-1"><i class="vt-isik v1"></i><i class="vt-isik v2"></i>
 <div class="vt-ust"><span class="vt-rozet"><i></i>5, 6, 7. sınıf ve LGS öğrencileri için</span>
 <h1 class="lp-baslik"><span>Doğru plan,</span> <span>düzenli takip ve</span> <span class="vt-r1">özel koçluk</span> <span>ile hedefe</span> <span class="vt-r2">adım adım.</span></h1>
 <div class="lp-dug"><button type="button" class="lp-ana" data-giris-ac>Giriş yap <span aria-hidden="true">→</span></button><a class="lp-ikinci" href="#raporlar" data-lp-git="raporlar">Raporları incele</a></div></div>
 <div class="vt-sahne" aria-hidden="true">
- <figure class="vt-f f-karne"><div class="vt-karne"><div class="vt-kaydir"><img src="img/vitrin-karne.webp?v=2" alt=""></div></div><figcaption class="vt-balon"><b>+2,67 net</b> son denemede</figcaption></figure>
- <figure class="vt-f f-tarayici"><div class="vt-tarayici"><div class="vt-cubuk"><i></i><i></i><i></i><span>kocluktakip.com.tr</span></div><div class="vt-ekran"><img src="img/vitrin-panel.webp?v=2" alt=""></div></div><figcaption class="vt-balon"><i class="yesil"></i>Öğretmen paneli</figcaption></figure>
- <figure class="vt-f f-telefon"><div class="vt-telefon"><div class="vt-centik"></div><div class="vt-tel-ekran"><img src="img/vitrin-telefon.webp?v=2" alt=""></div></div><figcaption class="vt-balon"><i></i>Hedefe 17,67 net kaldı</figcaption></figure>
+ <figure class="vt-f f-karne"><div class="vt-karne"><div class="vt-kaydir"><img src="img/vitrin-karne.webp?v=3" alt="" width="480" height="1464" loading="lazy" decoding="async"></div></div><figcaption class="vt-balon"><b>+2,67 net</b> son denemede</figcaption></figure>
+ <figure class="vt-f f-tarayici"><div class="vt-tarayici"><div class="vt-cubuk"><i></i><i></i><i></i><span>kocluktakip.com.tr</span></div><div class="vt-ekran"><img src="img/vitrin-panel.webp?v=3" alt="" width="774" height="484" decoding="async"></div></div><figcaption class="vt-balon"><i class="yesil"></i>Öğretmen paneli</figcaption></figure>
+ <figure class="vt-f f-telefon"><div class="vt-telefon"><div class="vt-centik"></div><div class="vt-tel-ekran"><img src="img/vitrin-telefon.webp?v=3" alt="" width="300" height="1200" fetchpriority="high"></div></div><figcaption class="vt-balon"><i></i>Hedefe 17,67 net kaldı</figcaption></figure>
 </div></section>
 <section class="lp-biz" id="biz"><div class="lp-ic lp-biz-izgara"><div class="lp-gor"><p class="lp-ust-yazi">Biz kimiz?</p><h2 class="lp-h2">Sınıfın içinden gelen bir koçluk anlayışı</h2>
 <p class="lp-metin">Koçluk Takip, her gün öğrencilerle aynı sınıfta çalışan deneyimli bir öğretmenin kurduğu bir öğrenci koçluğu platformudur. 5, 6 ve 7. sınıf öğrencilerine ve LGS'ye hazırlanan 8. sınıflara birebir koçluk yapıyoruz.</p>
@@ -1866,7 +1940,7 @@ ${S.lpSoruTamam?`<div class="lp-sor-tamam"><b>Sorunuz bize ulaştı.</b><span>Te
 <input id="lsWeb" class="lp-tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="tam row" style="gap:12px"><button class="lp-ana">Gönder</button><span class="small" id="lsDurum"></span></div></form>`}</div></section>
 <footer class="lp-alt"><span class="telif-y">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</span><span>Koçluk Takip · Öğrenci koçluğu platformu</span></footer>
-<div class="giris-modal" data-giris-kapat><div class="giris-sag" role="dialog" aria-modal="true" aria-label="Giriş"><button type="button" class="gm-kapat" data-giris-kapat aria-label="Kapat">×</button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h1 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h1><p class="small gk-alt">${GTACIK[GT]}</p>
+<div class="giris-modal" data-giris-kapat><div class="giris-sag" role="dialog" aria-modal="true" aria-label="Giriş"><button type="button" class="gm-kapat" data-giris-kapat aria-label="Kapat">×</button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h2 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h2><p class="small gk-alt">${GTACIK[GT]}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${Object.keys(GTAD).map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
   <label for="gKad">Kullanıcı adı</label><div class="gk-alan"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><input id="gKad" placeholder="Kullanıcı adınız" ${GT==='ogretmen'?'autocomplete="username" name="username"':'autocomplete="off" name="kad-'+GT+'" data-lpignore="true"'} autocapitalize="none" required></div>
   <label for="gSifre">Şifre</label><div class="gk-alan"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><input id="gSifre" type="password" placeholder="••••••••" ${GT==='ogretmen'?'autocomplete="current-password" name="password"':'autocomplete="new-password" name="sifre-'+GT+'"'} required><button type="button" class="gk-goz" data-goz aria-label="Şifreyi göster"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -1882,9 +1956,9 @@ function durumYaz(id,t){const d=$(id);if(d)d.textContent=t}
 // ---------- Kayıt, onay, hesap yönetimi, çevrimiçi durumu, sohbet ----------
 const ogrtKad=()=>kadTemiz(AY.ogretmen||'burak');
 function kayitFormu(GT){
-  if(S.kayitTamam)return `<div class="giris-kutu kayit-tamam"><div class="kt-ik">✓</div><h1>İsteğin alındı</h1><p>${GT==='veli'?'Kayıt isteğiniz öğretmene iletildi. Öğretmen onayladığında <b>'+esc(S.kayitTamam)+'</b> kullanıcı adıyla giriş yapabilirsiniz.':'Kayıt isteğin öğretmenine iletildi. Öğretmenin onayladığında <b>'+esc(S.kayitTamam)+'</b> kullanıcı adıyla giriş yapabilirsin.'}</p><button type="button" class="btn-teal" id="kayitKapat" style="width:100%">Giriş ekranına dön</button></div>`;
+  if(S.kayitTamam)return `<div class="giris-kutu kayit-tamam"><div class="kt-ik">✓</div><h2>İsteğin alındı</h2><p>${GT==='veli'?'Kayıt isteğiniz öğretmene iletildi. Öğretmen onayladığında <b>'+esc(S.kayitTamam)+'</b> kullanıcı adıyla giriş yapabilirsiniz.':'Kayıt isteğin öğretmenine iletildi. Öğretmenin onayladığında <b>'+esc(S.kayitTamam)+'</b> kullanıcı adıyla giriş yapabilirsin.'}</p><button type="button" class="btn-teal" id="kayitKapat" style="width:100%">Giriş ekranına dön</button></div>`;
   const veli=GT==='veli';
-  return `<form class="giris-kutu" id="kayitForm" autocomplete="off"><h1>${veli?'Veli kaydı':'Öğrenci kaydı'}</h1><p class="small" style="margin-top:-4px">${veli?'Bilgilerinizi doldurun. Hesabınız öğretmen onayından sonra açılır.':'Bilgilerini doldur. Hesabın öğretmen onayından sonra açılır.'}</p>
+  return `<form class="giris-kutu" id="kayitForm" autocomplete="off"><h2>${veli?'Veli kaydı':'Öğrenci kaydı'}</h2><p class="small" style="margin-top:-4px">${veli?'Bilgilerinizi doldurun. Hesabınız öğretmen onayından sonra açılır.':'Bilgilerini doldur. Hesabın öğretmen onayından sonra açılır.'}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${['ogrenci','veli'].map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
   <label for="kAd">${veli?'Adınız soyadınız':'Adın soyadın'}</label><input id="kAd" required autocomplete="off" maxlength="60">
   ${veli?`<label for="kOgrAd">Öğrencinin adı soyadı</label><input id="kOgrAd" required autocomplete="off" maxlength="60">`:`<label for="kSinif">Sınıfın <span class="small">(isteğe bağlı, ör. 7/A)</span></label><input id="kSinif" autocomplete="off" maxlength="20">`}
@@ -1982,7 +2056,7 @@ function hesaplarSayfa(){
   ${L.length?`<div class="scroll"><table class="stack h-tablo"><thead><tr><th>Durum</th><th>Ad</th><th>Kullanıcı adı</th><th>Rol</th><th>Öğrenci</th><th>İşlemler</th></tr></thead><tbody>${L.map(satir).join('')}</tbody></table></div>`:'<p class="small">Henüz öğrenci ya da veli hesabı yok. Kayıt istekleri geldikçe burada görünecek.</p>'}</section></div>`;
 }
 document.addEventListener('submit',async e=>{
-  if(e.target.id==='kayitForm'){e.preventDefault();kayitGonder();return}
+  if(e.target.id==='kayitForm'){e.preventDefault();if(!window.firebase||!auth){durumYaz('kayitDurum','Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.');return}kayitGonder();return}
   if(e.target.classList.contains('h-form')){e.preventDefault();const uid=e.target.dataset.uid,v=e.target.querySelector('.h-yeni').value.trim();
     if(v.length<6){S.hesapNot[uid]='Şifre en az 6 karakter olmalı.';ciz();return}
     S.hesapNot[uid]='Kaydediliyor…';ciz();
@@ -2060,7 +2134,7 @@ function sohbetBaglam(){const o=ogrenci();if(!o)return '';const ks=konuIstat(o).
 function sohbetRol(){return !S.kullanici?'misafir':S.rol==='veli'?'veli':S.rol==='ogrenci'?'ogrenci':null}
 const ONERI={misafir:['Bu site ne işe yarıyor?','Nasıl kayıt olurum?'],ogrenci:['Hangi konulara çalışmalıyım?','Son denememi yorumlar mısın?','Bu hafta için plan önerir misin?'],veli:['Çocuğumun durumu nasıl?','Evde nasıl destek olabilirim?','En çok hangi derste zorlanıyor?']};
 const SELAM={misafir:'Merhaba! Ben Koçluk Takip asistanıyım. Site ya da kayıt hakkında sorabilirsin.',ogrenci:'Merhaba! Deneme sonuçlarını biliyorum. Neye çalışacağını, nerede zorlandığını birlikte konuşabiliriz.',veli:'Merhaba! Çocuğunuzun deneme sonuçlarını biliyorum. Durumu ve nasıl destek olabileceğinizi konuşabiliriz.'};
-function sohbetKur(){if($('sohbet'))return;const d=document.createElement('div');d.id='sohbet';d.innerHTML=`<button id="sohbetAc" aria-expanded="false" aria-controls="sohbetPanel"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/></svg><span>Asistana sor</span></button>
+function sohbetKur(){if($('sohbet'))return;const d=document.createElement('div');d.id='sohbet';d.innerHTML=`<button id="sohbetAc" aria-label="Asistana sor" aria-expanded="false" aria-controls="sohbetPanel"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/></svg><span>Asistana sor</span></button>
   <section id="sohbetPanel" hidden aria-label="Koçluk asistanı"><header><div class="sb-av">✦</div><div><b>Koçluk Asistanı</b><small>Yapay zekâ · cevaplar hatalı olabilir</small></div><button id="sohbetKapat" aria-label="Kapat">✕</button></header><div id="sohbetAkis" aria-live="polite"></div><div id="sohbetOneri"></div><form id="sohbetForm"><input id="sohbetGir" placeholder="Bir soru yaz…" autocomplete="off" maxlength="600"><button aria-label="Gönder">➤</button></form></section>`;document.body.appendChild(d)}
 function sohbetGorunum(){const r=sohbetRol(),var_=!!(AY&&AY.sunucu)&&!!r&&(r==='misafir'||S.yuklendi);sohbetKur();document.body.classList.toggle('sohbet-var',var_);
   if(!var_){$('sohbetPanel').hidden=true;$('sohbetAc').setAttribute('aria-expanded','false');return}
@@ -2086,7 +2160,9 @@ function girisPencere(ac){S.girisAcik=ac;const g=document.querySelector('.giris.
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-giris-ac]')){e.preventDefault();girisPencere(true);return}
   const k=e.target.closest('[data-giris-kapat]');if(k&&(e.target===k||k.classList.contains('gm-kapat'))){girisPencere(false);return}
-  const git=e.target.closest('[data-lp-git]');if(git){e.preventDefault();const h=document.getElementById(git.dataset.lpGit);if(h)window.scrollTo({top:h.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});return}
+  const md=e.target.closest('[data-lp-menu]');if(md){const m=$('lpMenu'),ac=md.getAttribute('aria-expanded')!=='true';md.setAttribute('aria-expanded',ac);md.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');if(m)m.hidden=!ac;return}
+  if(e.target.closest('#lpMenu a')){const m=$('lpMenu'),d=document.querySelector('[data-lp-menu]');if(m)m.hidden=true;if(d){d.setAttribute('aria-expanded','false');d.setAttribute('aria-label','Menüyü aç')}}
+  const git=e.target.closest('[data-lp-git]');if(git){e.preventDefault();const h=document.getElementById(git.dataset.lpGit);if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});if(git.classList.contains('lp-atla'))h.focus({preventScroll:true})}return}
   if(e.target.closest('[data-lp-ust]')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return}
   const r=e.target.closest('[data-lp-rapor]');if(r){const i=+r.dataset.lpRapor;S.lpRapor=i;document.querySelectorAll('[data-lp-rapor]').forEach(x=>x.setAttribute('aria-selected',String(x===r)));const d=$('lpDetay');if(d){d.innerHTML=lpDetay(i);d.classList.remove('degisti');void d.offsetWidth;d.classList.add('degisti')}if(innerWidth<=900)r.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
 });
@@ -2119,7 +2195,7 @@ document.addEventListener('keyup',e=>{if(!kisitli())return;if(e.key==='PrintScre
   addEventListener('load',()=>setTimeout(bak,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,5*60000)})();
 
 // ---------- Ziyaretçi soruları ("Bize soru sor") ----------
-document.addEventListener('submit',async e=>{if(e.target.id!=='lpSorForm')return;e.preventDefault();
+document.addEventListener('submit',async e=>{if(e.target.id!=='lpSorForm')return;e.preventDefault();if(!window.firebase||!fs){durumYaz('lsDurum','Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.');return}
   if($('lsWeb').value)return;const son=+(localStorage.getItem('kocluk_soru_son')||0);if(Date.now()-son<60000)return durumYaz('lsDurum','Az önce bir soru gönderdiniz; lütfen biraz bekleyin.');
   const v={ad:$('lsAd').value.trim(),rol:$('lsRol').value,iletisim:$('lsIletisim').value.trim(),soru:$('lsSoru').value.trim(),durum:'yeni',olusturma:firebase.firestore.FieldValue.serverTimestamp()};
   if(v.ad.length<2||v.iletisim.length<5||v.soru.length<5)return durumYaz('lsDurum','Lütfen bütün alanları doldurun.');
@@ -2509,8 +2585,8 @@ function baglan(){
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
     for(const [,k] of KOL)S[k]=[];S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
-    S.authHazir=true;S.kullanici=u||null;S.hata=null;S.db=null;
-    if(!u){S.rol=null;S.yuklendi=true;ciz();return}
+    S.authHazir=true;S.onIzleme=false;S.kullanici=u||null;S.hata=null;S.db=null;try{u?localStorage.setItem('kt_oturum','1'):localStorage.removeItem('kt_oturum')}catch(e){}
+    if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&!S.girisAcik&&document.querySelector('.giris.lp')){S.lpOnCizim=false;return}S.lpOnCizim=false;ciz();return}
     S.rol=u.email===ePosta(AY.ogretmen||'burak')?'ogretmen':'ogrenci';
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
@@ -2549,7 +2625,7 @@ function baglan(){
 }
 
 document.addEventListener('submit',async e=>{
-  if(e.target.id==='girisForm'){e.preventDefault();S.girisMesaj='';
+  if(e.target.id==='girisForm'){e.preventDefault();S.girisMesaj='';if(!auth){durumYaz('girisDurum','Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.');return}
     const tur=girisTur(),ogrt=kadTemiz($('gKad').value)===kadTemiz(AY.ogretmen||'burak');
     if(tur==='ogretmen'&&!ogrt){durumYaz('girisDurum','Bu hesap öğretmen hesabı değil. Öğrenci ya da Veli sekmesinden giriş yapın.');return}
     if(tur!=='ogretmen'&&ogrt){durumYaz('girisDurum','Bu öğretmen hesabı. Öğretmen sekmesinden giriş yapın.');return}
@@ -2585,7 +2661,12 @@ document.addEventListener('change',async e=>{
   catch(x){durumYaz('iceDurum','Aktarılamadı: '+hataMetni(x))}
   e.target.value='';
 });
-baglan();
+(function(){let oturum=false;try{oturum=localStorage.getItem('kt_oturum')==='1'}catch(e){}
+  if(!oturum){S.onIzleme=true;S.lpOnCizim=true;ciz();const b=(location.hash||'').slice(1);if(b&&/^(biz|fark|raporlar|sss|sor|neden|ozellikler)$/.test(b))requestAnimationFrame(()=>{const el=document.getElementById(b);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70})})}
+  const ust=()=>document.body.classList.toggle('lp-ust',scrollY<300);ust();addEventListener('scroll',ust,{passive:true});
+  const L=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let i=0;
+  (function yukle(){if(i>=L.length){baglan();return}const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/'+L[i++];s.onload=yukle;s.onerror=()=>baglan();document.head.appendChild(s)})();
+})();
 
 }
 </script>

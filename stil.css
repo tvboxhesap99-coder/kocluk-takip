@@ -1270,3 +1270,7 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 @media (max-width:600px){.cz-toplam{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sk-kart{border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
 .sk-kod{font:800 34px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--teal)}
+.sk-sayfa{max-width:640px}
+.sk-buyuk{font:800 64px ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--teal);text-align:center;margin:22px 0 18px}
+.sk-btn{font-size:17px;padding:14px 26px}
+@media (max-width:520px){.sk-buyuk{font-size:46px}}

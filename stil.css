@@ -1173,6 +1173,35 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 .mk-konu.alt{padding-left:20px;background:light-dark(#fafcff,#131b2b)}
 @media(max-width:360px){.mk-dersler{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* 9. Polen Asistanı: Kovan butonu + hareketli arı avatarı */
+#sohbetAc{padding:8px 18px 8px 11px;gap:10px;background:linear-gradient(135deg,#0f2544,#16365e);color:#fff;border:1px solid rgba(250,204,21,.38);box-shadow:0 10px 28px rgba(13,27,46,.32)}
+#sohbetAc:hover{filter:none;background:linear-gradient(135deg,#122d52,#0f766e);border-color:rgba(250,204,21,.75);box-shadow:0 14px 32px rgba(15,118,110,.36)}
+#sohbetAc svg{width:auto;height:auto;fill:revert;stroke:revert;stroke-width:revert}
+#sohbetAc svg circle{fill:revert;stroke:revert}
+#sohbetAc .kovan-kap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:36px;flex:none;font-style:normal}
+#sohbetAc .kovan-svg{width:34px;height:34px;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
+#sohbetAc .polen-uc{position:absolute;top:-7px;right:-7px;display:block;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#sohbetAc:hover .polen-uc{transform:translate(3px,-5px) scale(1.1)}
+#sohbetAc .polen-svg{width:24px;height:24px;display:block}
+.sb-av{width:40px;height:40px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.35);flex:none}
+.sb-av .polen-svg{width:34px;height:34px;display:block}
+.polen-govde{transform-origin:center;animation:polenSuzul 2.4s ease-in-out infinite}
+.polen-kanat-sol{transform-origin:20px 18px;animation:polenKanatSol .28s ease-in-out infinite}
+.polen-kanat-sag{transform-origin:28px 18px;animation:polenKanatSag .28s ease-in-out infinite}
+.polen-goz{transform-origin:center 24px;animation:polenKirp 4.2s ease-in-out infinite}
+.polen-anten{transform-origin:24px 16px;animation:polenAnten 1.8s ease-in-out infinite}
+#sohbetAc:hover .polen-kanat-sol,#sohbetAc:hover .polen-kanat-sag,#sohbetPanel.dusunuyor .polen-kanat-sol,#sohbetPanel.dusunuyor .polen-kanat-sag{animation-duration:.12s}
+#sohbetPanel.dusunuyor .polen-govde{animation-duration:.85s}
+@keyframes polenSuzul{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes polenKanatSol{0%,100%{transform:rotate(-10deg) scaleY(1)}50%{transform:rotate(22deg) scaleY(.84)}}
+@keyframes polenKanatSag{0%,100%{transform:rotate(10deg) scaleY(1)}50%{transform:rotate(-22deg) scaleY(.84)}}
+@keyframes polenKirp{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
+@keyframes polenAnten{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+@media(max-width:600px){#sohbetAc{padding:9px 10px}}
+@media(min-width:901px){body.girissiz.lp-ust #sohbetAc{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.polen-govde,.polen-kanat-sol,.polen-kanat-sag,.polen-goz,.polen-anten{animation:none!important}}
+
+
 
 
 

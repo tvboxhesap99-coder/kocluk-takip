@@ -1825,7 +1825,7 @@ function sinifSonucSayfa(){const SL=sdSiniflar(),DL=[...(S.dSD||[])].sort((a,b)=
   let detay='';
   if(sec){const soru=+sec.soru||0,{L,eksik}=sdSonuclar(sec);
     detay=`<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">${esc(sec.ad)} <span class="small">${trTarih(sec.tarih)} · ${soru} soru</span></h2>
-      <span class="row" style="gap:6px;flex-wrap:wrap">${sec.yayinda?`<span class="etiket-yesil">Yayında</span><button type="button" class="primary" data-sd-yayinla="${sec.id}">Yayını güncelle</button><button type="button" data-sd-kaldir="${sec.id}">Yayından kaldır</button>`:`<button type="button" class="primary" data-sd-yayinla="${sec.id}">Sonuçları yayınla</button>`}<button type="button" class="baglanti" data-sd-sil="${sec.id}">Denemeyi sil</button></span></div>
+      <span class="row" style="gap:6px;flex-wrap:wrap">${skYayinda(sec.id)?`<span class="etiket-yesil">Bu haftanın kodunda</span><button type="button" class="primary" data-sd-yayinla="${sec.id}">Yayını güncelle</button><button type="button" data-sd-kaldir="${sec.id}">Yayından kaldır</button>`:`<button type="button" class="primary" data-sd-yayinla="${sec.id}">Sonuçları yayınla</button>`}<button type="button" class="baglanti" data-sd-sil="${sec.id}">Denemeyi sil</button></span></div>
       <p class="small">Cevap anahtarı: <code>${esc(sec.anahtar||'—')}</code></p>
       <p class="small">Her sınıfın kutusuna, her satıra okul numarası ve öğrencinin cevaplarını yaz: <code>12 ABCDABDC-A…</code> (boş bıraktığı soru için <code>-</code>, aradaki boşluklar dikkate alınmaz). Cevaplar elinde yoksa doğru ve yanlış sayısı da olur: <code>12 15 3</code>. Optik okuyucudan kopyalayıp yapıştırabilirsin.</p>
       <div class="sd-giris">${SL.map(s=>`<label><b>${esc(s.ad)}</b> <span class="small">${((sec.satirlar||{})[s.id]||[]).length} öğrenci girildi</span><textarea data-korun data-sd-metin="${s.id}" rows="7" spellcheck="false">${esc(((sec.satirlar||{})[s.id]||[]).map(r=>r.no+' '+(r.c!=null?r.c:r.d+' '+r.y)).join('\n'))}</textarea></label>`).join('')||'<p class="small">Önce yukarıdan sınıf ekle.</p>'}</div>
@@ -1833,11 +1833,11 @@ function sinifSonucSayfa(){const SL=sdSiniflar(),DL=[...(S.dSD||[])].sort((a,b)=
       ${eksik.length?`<p class="note">Listede bulunmayan numaralar yayına girmez: ${esc(eksik.join(', '))}</p>`:''}
       ${L.length?`<h3>Önizleme (yalnızca sen görürsün; sitede ad yerine kod görünür)</h3><div class="tablo-kap"><table><thead><tr><th>Sıra</th><th>Sınıf</th><th>No</th><th>Ad Soyad</th><th>Kod</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody>${L.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.sinif)}</td><td>${esc(r.no)}</td><td>${esc(r.ad)}</td><td><code>${esc(r.kod)}</code></td><td>${r.d}</td><td>${r.y}</td><td>${r.b}</td><td><b>${f1(r.net)}</b></td></tr>`).join('')}</tbody></table></div>`:''}</section>`}
   return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Sınıf denemeleri</h2><a class="baglanti" href="sonuclar.html" target="_blank" rel="noopener">Herkese açık sonuç sayfası ↗</a></div>
-    <p class="small">Okuldaki sınıflarının haftalık denemelerini buraya gir. Herkese açık sayfada isim ve numara görünmez: her öğrenci yalnızca kendisine verdiğin 5 karakterlik kodla kendi sonucunu bulur. Sayfada cevap anahtarı, sınıf ortalamaları, haftanın şampiyon sınıfı ve kodla ilk üç yer alır. Sayfa adresi: <code>kocluktakip.com.tr/sonuclar.html</code></p></section>
+    <p class="small">Okuldaki sınıflarının haftalık denemelerini buraya gir. Herkese açık sayfada isim ve numara görünmez: her öğrenci yalnızca kendisine verdiğin 5 karakterlik kodla kendi sonucunu bulur. Sayfada cevap anahtarı, sınıf ortalamaları, haftanın şampiyon sınıfı ve kodla ilk üç yer alır. Sayfa adresi: <code>kocluktakip.com.tr/sonuclar.html</code>. Sayfaya yalnızca bu haftanın 6 haneli koduyla girilir.</p></section>${skKart()}
    <section class="card"><h2 style="margin-top:0">Sınıflar ve öğrenci kodları</h2>${sinifKart}
     <div class="row" style="gap:8px;margin-top:10px"><input id="slYeni" data-korun maxlength="20" placeholder="Ör. 7/A" style="max-width:160px"><button type="button" data-sl-ekle>Sınıf ekle</button></div></section>
    <section class="card"><h2 style="margin-top:0">Denemeler</h2>
-    ${DL.length?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">${DL.map(d=>`<button type="button" data-sd-sec="${d.id}" class="${sec&&d.id===sec.id?'secili-sekme':''}">${esc(d.ad)} <span class="small">${trTarih(d.tarih).slice(0,5)}${d.yayinda?' · yayında':''}</span></button>`).join('')}</div>`:''}
+    ${DL.length?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">${DL.map(d=>`<button type="button" data-sd-sec="${d.id}" class="${sec&&d.id===sec.id?'secili-sekme':''}">${esc(d.ad)} <span class="small">${trTarih(d.tarih).slice(0,5)}${skYayinda(d.id)?' · yayında':''}</span></button>`).join('')}</div>`:''}
     <details${DL.length?'':' open'}><summary><b>Yeni deneme ekle</b></summary><form id="sdForm" class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px">
      <label style="flex:1;min-width:180px">Deneme adı<input id="sdAd" data-korun required maxlength="80" placeholder="Ör. Türkçe Deneme 5"></label>
      <label>Tarih<input id="sdTarih" data-korun type="date" required value="${bugun}"></label>
@@ -1865,17 +1865,49 @@ document.addEventListener('click',async e=>{if(S.rol!=='ogretmen')return;const b
   const den=(S.dSD||[]).find(x=>x.id===(d.sdKaydet||d.sdYayinla||d.sdKaldir||d.sdSil));if(!den)return;
   if(d.sdKaydet){const sat={},sorun=[];for(const t of document.querySelectorAll('[data-sd-metin]')){const {L,hata}=sdSatirCoz(t.value,+den.soru);sat[t.dataset.sdMetin]=L;hata.forEach(h=>sorun.push(h))}
     if(sorun.length&&!confirm('Şu satırlar okunamadı ve atlanacak:\n'+sorun.slice(0,8).join('\n')+'\n\nKalanlar kaydedilsin mi?'))return;
-    S.bekCiz=false;await yaz(db=>db.doc('sinifDeneme/'+den.id).update({satirlar:sat}));if(den.yayinda)await sdYayinla(den.id,true);return}
+    S.bekCiz=false;await yaz(db=>db.doc('sinifDeneme/'+den.id).update({satirlar:sat}));if(skYayinda(den.id))await sdYayinla(den.id,true);return}
   if(d.sdYayinla){await sdYayinla(den.id);return}
-  if(d.sdKaldir){if(!confirm('Bu denemenin sonuçları herkese açık sayfadan kaldırılsın mı?'))return;await yaz(async db=>{await db.doc('duyurular/'+den.id).delete();await db.doc('sinifDeneme/'+den.id).update({yayinda:false})});return}
-  if(d.sdSil){if(!confirm(`"${den.ad}" ve girilen tüm sonuçları silinsin mi? Yayındaysa sayfadan da kalkar.`))return;await yaz(async db=>{await db.doc('duyurular/'+den.id).delete();await db.doc('sinifDeneme/'+den.id).delete()});if(S.sdSec===den.id)S.sdSec=null;ciz()}
+  if(d.sdKaldir){if(!confirm('Bu denemenin sonuçları herkese açık sayfadan kaldırılsın mı?'))return;await yaz(async db=>{await skGuncelle(den.id,null);await db.doc('duyurular/'+den.id).delete();await db.doc('sinifDeneme/'+den.id).update({yayinda:false})});return}
+  if(d.sdSil){if(!confirm(`"${den.ad}" ve girilen tüm sonuçları silinsin mi? Yayındaysa sayfadan da kalkar.`))return;await yaz(async db=>{await skGuncelle(den.id,null);await db.doc('duyurular/'+den.id).delete();await db.doc('sinifDeneme/'+den.id).delete()});if(S.sdSec===den.id)S.sdSec=null;ciz()}
 });
+
+// ---------- Sınıf Sonuçları haftalık giriş kodu (6 haneli; Pazartesi kendiliğinden yenilenir) ----------
+// Sonuçlar sonucKod/{KOD} belgesinde durur; kodu bilmeyen belgeyi okuyamaz. Kod değişince eski belge silinir.
+const skAyar=()=>S.skAyar||null;
+const skYayinda=id=>!!(S.skDoc&&(S.skDoc.denemeler||[]).some(d=>d.id===id));
+function skUret(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String(100000+a[0]%900000)}
+function skKayit(id,den,liste){return{id,ad:den.ad,tarih:den.tarih,soru:+den.soru,anahtar:den.anahtar||'',liste}}
+async function skYenile(elle){const FVk=firebase.firestore.FieldValue,eski=skAyar()&&skAyar().kod,hafta=czBuHafta();let den=[];
+  if(elle&&eski){const sn=await fs.doc('sonucKod/'+eski).get();if(sn.exists)den=sn.data().denemeler||[]}
+  else{const sn=await fs.collection('duyurular').get();den=sn.docs.map(d=>({...d.data(),id:d.id})).filter(d=>d.yayinda&&String(d.tarih||'')>=hafta).map(d=>skKayit(d.id,d,d.liste||[]))}
+  let kod=skUret();if(kod===eski)kod=skUret();
+  await fs.doc('sonucKod/'+kod).set({hafta,denemeler:den,guncel:FVk.serverTimestamp()});
+  await fs.doc('sonucKodAyar/aktif').set({kod,hafta,olusma:FVk.serverTimestamp()});
+  if(eski)await fs.doc('sonucKod/'+eski).delete().catch(()=>{});}
+async function skGuncelle(id,kayit){if(!skAyar())await skYenile(false);const ref=fs.doc('sonucKod/'+skAyar().kod);
+  await fs.runTransaction(async t=>{const sn=await t.get(ref);const L=(sn.exists&&sn.data().denemeler||[]).filter(d=>d.id!==id);if(kayit)L.push(kayit);L.sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih)));
+    t.set(ref,{hafta:(sn.exists&&sn.data().hafta)||czBuHafta(),denemeler:L,guncel:firebase.firestore.FieldValue.serverTimestamp()})})}
+function skDinle(){if(S.skDinlendi)return;S.skDinlendi=true;let kodDinle=null;
+  fs.doc('sonucKodAyar/aktif').onSnapshot(sn=>{S.skAyar=sn.exists?sn.data():null;
+    if(!S.skKontrol){S.skKontrol=true;if(!S.skAyar||S.skAyar.hafta!==czBuHafta()){skYenile(false).catch(e=>{S.hata='Sonuç kodu yenilenemedi: '+e.message;ciz()});return}}
+    if(kodDinle)kodDinle();kodDinle=S.skAyar?fs.doc('sonucKod/'+S.skAyar.kod).onSnapshot(d=>{S.skDoc=d.exists?d.data():null;if(location.hash.slice(1)==='sinifsonuc'||document.getElementById('skKart'))ciz()},()=>{}):null;ciz()},e=>{});}
+function skKart(){const a=skAyar();if(!a)return `<section class="card" id="skKart"><h2 style="margin-top:0">Haftanın sonuç kodu</h2><p class="small">Kod hazırlanıyor…</p></section>`;
+  const L=(S.skDoc&&S.skDoc.denemeler)||[],k=a.kod.slice(0,3)+' '+a.kod.slice(3);
+  return `<section class="card sk-kart" id="skKart"><div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2 style="margin:0 0 4px">Haftanın sonuç kodu</h2><div class="sk-kod">${k}</div>
+    <p class="small" style="margin:6px 0 0">${trTarih(a.hafta)} haftası için geçerli. Pazartesi paneli ilk açtığında yeni kod üretilir, bu kod çalışmaz olur.</p></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="primary" data-sk-kopyala>Grup mesajını kopyala</button><button type="button" data-sk-yeni>Yeni kod üret</button></div></div>
+    <p class="small" style="margin-bottom:0">Bu kodla açılan denemeler: ${L.length?L.map(d=>`<b>${esc(d.ad)}</b>`).join(', '):'henüz yok. Bu hafta yayınladığın deneme buraya eklenir.'}</p><span class="small" id="skDurum"></span></section>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sk-kopyala],[data-sk-yeni]');if(!b||S.rol!=='ogretmen')return;const a=skAyar();
+  if(b.dataset.skKopyala!=null&&a){const m=`Bu haftanın deneme sonuçları yayında.\nkocluktakip.com.tr/sonuclar.html?kod=${a.kod}\nSınıf kodu: ${a.kod}\nKendi sonucunu görmek için sana verilen 5 karakterlik kişisel kodunu gir.`;
+    try{await navigator.clipboard.writeText(m);durumYaz('skDurum','Mesaj kopyalandı. Sınıf grubuna yapıştırabilirsin.')}catch(x){prompt('Mesajı kopyala:',m)}return}
+  if(b.dataset.skYeni!=null){if(!confirm('Yeni kod üretilsin mi? Eski kod hemen çalışmaz olur; bu haftanın sonuçları yeni koda taşınır. Yeni kodu sınıf grubunda tekrar paylaşman gerekir.'))return;b.disabled=true;
+    try{await skYenile(true)}catch(x){alert(hataMetni(x))}finally{b.disabled=false}return}});
 async function sdYayinla(id,sessiz){const den=(S.dSD||[]).find(x=>x.id===id);if(!den)return;const {L}=sdSonuclar(den);
   if(!L.length){alert('Yayınlanacak sonuç yok. Önce sınıfların sonuçlarını girip kaydet.');return}
   if(!sessiz&&!confirm(`${L.length} öğrencinin sonucu herkese açık sayfada kodlarla yayınlanacak (isim ve numara görünmez). Devam edilsin mi?`))return;
   // herkese açık belgeye yalnızca kod, sınıf ve cevaplar gider
   const liste=L.map(r=>r.c!=null?{kod:r.kod,sinif:r.sinif,c:r.c}:{kod:r.kod,sinif:r.sinif,d:r.d,y:r.y});
-  await yaz(async db=>{await db.doc('duyurular/'+id).set({ad:den.ad,tarih:den.tarih,soru:+den.soru,anahtar:den.anahtar||'',liste,yayinda:true,guncel:firebase.firestore.FieldValue.serverTimestamp()});await db.doc('sinifDeneme/'+id).update({yayinda:true})})}
+  await yaz(async db=>{await db.doc('duyurular/'+id).set({ad:den.ad,tarih:den.tarih,soru:+den.soru,anahtar:den.anahtar||'',liste,yayinda:true,guncel:firebase.firestore.FieldValue.serverTimestamp()});await db.doc('sinifDeneme/'+id).update({yayinda:true});await skGuncelle(id,skKayit(id,den,liste))})}
 
 // ---------- Bildirim zili (veriden türetilir; okunanlar tarayıcıda tutulur) ----------
 const tarihMs=t=>t?(msOf(t)||+new Date(String(t)+'T12:00:00')||0):0;
@@ -1916,14 +1948,14 @@ function baglan(){
   try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
-    for(const [,k] of KOL)S[k]=[];S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
+    for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
     S.authHazir=true;S.onIzleme=false;S.kullanici=u||null;S.hata=null;S.db=null;try{u?localStorage.setItem('kt_oturum','1'):localStorage.removeItem('kt_oturum')}catch(e){}
     if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&!S.girisAcik&&document.querySelector('.giris.lp')){S.lpOnCizim=false;sohbetGorunum();return}S.lpOnCizim=false;ciz();return}
     S.rol=u.email===ePosta(AY.ogretmen||'burak')?'ogretmen':'ogrenci';
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
     const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;ciz()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
-    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('sinifListe'),'dSL');dinle(fs.collection('sinifDeneme'),'dSD');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');return}
+    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('sinifListe'),'dSL');dinle(fs.collection('sinifDeneme'),'dSD');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');skDinle();return}
     fs.doc('kullanicilar/'+u.uid).get().then(d=>{const k=d.exists?d.data():null;S.benimKul=k;
       if(k&&k.durum!=='onayli'){clearTimeout(zam);const veli=k.rol==='veli';S.bekTur=null;S.girisTur=k.rol;S.girisMesaj=k.durum==='reddedildi'?(veli?'Kayıt isteğiniz onaylanmadı. Öğretmenle görüşebilirsiniz.':'Kayıt isteğin onaylanmadı. Öğretmeninle görüşebilirsin.'):(veli?'Hesabınız henüz onaylanmadı. Öğretmen onayladığında giriş yapabilirsiniz.':'Hesabın henüz onaylanmadı. Öğretmenin onayladığında giriş yapabileceksin.');auth.signOut();return}
       ogrDinle()}).catch(()=>ogrDinle());

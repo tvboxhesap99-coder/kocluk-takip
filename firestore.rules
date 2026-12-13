@@ -112,10 +112,17 @@ service cloud.firestore {
     match /sinifDeneme/{id} {
       allow read, write: if ogretmen();
     }
-    // Herkese açık sonuç sayfası: yalnızca kod, sınıf ve cevaplar
+    // Eski yayın arşivi: artık yalnızca öğretmen okur
     match /duyurular/{id} {
-      allow read: if ogretmen() || resource.data.yayinda == true;
-      allow write: if ogretmen();
+      allow read, write: if ogretmen();
+    }
+    // Sınıf Sonuçları: belge kimliği haftalık 6 haneli koddur. Kodu bilen tek belgeyi okuyabilir, liste alınamaz.
+    match /sonucKod/{kod} {
+      allow get: if kod.matches('^[0-9]{6}$');
+      allow list, write: if ogretmen();
+    }
+    match /sonucKodAyar/{id} {
+      allow read, write: if ogretmen();
     }
     match /soruBankasi/{id} {
       allow read, write: if ogretmen();

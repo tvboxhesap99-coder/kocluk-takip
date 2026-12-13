@@ -89,6 +89,8 @@ main{margin-top:-46px;padding-bottom:50px}
 .ara input{flex:1;min-width:180px;font:700 20px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
 .ara input:focus{outline:none;border-color:var(--teal)}
 .ara button{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:0 22px;cursor:pointer}
+.ara button{min-height:50px}
+@media (max-width:520px){.ara button{flex:1 1 100%}}
 .sonuc{margin-top:14px}
 .sonuc .hata{color:var(--red)}
 .sn-ust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -123,7 +125,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
 footer nav a{color:var(--mute);text-decoration:none}
 footer nav a:hover{color:var(--ink);text-decoration:underline}
 .nasil{padding:8px 0 48px}.nasil .ic>h2{font-size:clamp(22px,3vw,28px);margin:0 0 18px;letter-spacing:-.02em}
-.adim{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:a}
+.adim{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:a}
 .adim li{counter-increment:a;background:var(--kart,#fff);border:1px solid var(--line,#e4e7ec);border-radius:14px;padding:18px 18px 18px 64px;position:relative}
 .adim li::before{content:counter(a);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
 .adim b{display:block;font-size:16px;margin-bottom:6px}.adim span{color:var(--mute);font-size:14.5px;line-height:1.55}
@@ -148,7 +150,8 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 <h2 id="nasilBaslik">Bu sayfa nasıl çalışır?</h2>
 <ol class="adim">
 <li><b>Her hafta deneme</b><span>Sınıflarımızda her hafta bir Türkçe denemesi yapılır. Cevap anahtarı ve sonuçlar aynı hafta bu sayfada yayımlanır.</span></li>
-<li><b>Kodunu öğretmeninden al</b><span>Her öğrenciye 5 karakterlik kişisel bir kod verilir. Listelerde isim yer almaz; kodunu yalnızca sen ve ailen bilirsin. Kodunu unuttuysan öğretmenine sor.</span></li>
+<li><b>Sınıf kodunu gir</b><span>Sayfa, öğretmenin sınıf grubunda paylaştığı 6 haneli kodla açılır. Bu kod her hafta değişir, eski kod çalışmaz.</span></li>
+<li><b>Kişisel kodunu kullan</b><span>Her öğrenciye 5 karakterlik kişisel bir kod verilir. Listelerde isim yer almaz; kodunu yalnızca sen ve ailen bilirsin. Kodunu unuttuysan öğretmenine sor.</span></li>
 <li><b>Sonucunu bul</b><span>Kodunu yukarıdaki kutuya yazınca doğru, yanlış ve boş sayın, netin ve sınıf içindeki sıran görünür.</span></li>
 </ol>
 <div class="hesap"><h3>Net nasıl hesaplanır?</h3><p>LGS'de olduğu gibi her 3 yanlış 1 doğruyu götürür: <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru neti etkilemez. Örneğin 16 doğru, 3 yanlış yapan öğrencinin neti 15'tir.</p>
@@ -191,13 +194,25 @@ function hesapla(x){
   return x;
 }
 
-let D=[],sec=null;
+let D=[],sec=null,girisHata='';
+// Sonuçlar yalnızca sınıf grubunda paylaşılan 6 haneli haftalık kodla açılır
+function kodKart(){return `<section class="kart giris-kod"><h2>Sınıf kodunu gir</h2><p class="alt">Sonuçları görmek için öğretmeninin sınıf grubunda paylaştığı 6 haneli kodu yaz. Kod her hafta değişir.</p>
+  <form class="ara" id="sinifForm"><input id="sinifKod" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" placeholder="482 915" aria-label="6 haneli sınıf kodu"${girisHata?' aria-invalid="true" aria-describedby="kodHata"':''}><button>Sonuçları aç</button></form>${girisHata?`<p class="hata" id="kodHata" role="alert">${esc(girisHata)}</p>`:''}</section>`}
+async function kodAc(k,sessiz){k=String(k||'').replace(/\D/g,'');
+  const hata=m=>{try{sessionStorage.removeItem('sinifKod')}catch(e){}girisHata=sessiz?'':m;goster([ornek()])};
+  if(k.length!==6)return hata('Kod 6 rakamdan oluşur.');
+  try{const d=await firebase.firestore().doc('sonucKod/'+k).get();
+    if(!d.exists)return hata('Bu kod geçersiz ya da süresi dolmuş. Sınıf grubundaki bu haftanın kodunu kontrol et.');
+    const L=(d.data().denemeler||[]).map(x=>hesapla({...x,liste:(x.liste||[]).map(o=>({...o}))})).sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih)));
+    if(!L.length)return hata('Kod doğru, ancak bu hafta için henüz sonuç yayınlanmadı.');
+    girisHata='';try{sessionStorage.setItem('sinifKod',k)}catch(e){}goster(L);const i=$('kod');if(i)i.focus()}
+  catch(e){girisHata='Bağlantı kurulamadı. Biraz sonra yeniden dene.';goster([ornek()])}}
 function denemeCiz(){
   $('denemeler').innerHTML=D.length>1?D.map(x=>`<button type="button" data-d="${esc(x.id)}" aria-pressed="${x.id===sec}">${esc(x.ad)} · ${trTarih(x.tarih).slice(0,5)}</button>`).join(''):'';
   const x=D.find(y=>y.id===sec);if(!x){$('icerik').innerHTML='<div class="kart bos">Henüz yayınlanmış sonuç yok.</div>';return}
   const top=x.liste.length,ort=x.liste.reduce((s,o)=>s+o.net,0)/(top||1),siralı=[...x.siniflar].sort((a,b)=>b.ort-a.ort),max=Math.max(1,...x.siniflar.map(s=>s.ort)),S=x.soru||(x.anahtar||'').length;
-  $('icerik').innerHTML=`
-  ${x.ornek?'<div class="ornek"><b>Örnek görünüm.</b> Bu sayfadaki kodlar ve sonuçlar hayalidir. Gerçek deneme sonuçları yayınlandığında burada yer alacak.</div>':''}
+  $('icerik').innerHTML=`${x.ornek?kodKart():''}
+  ${x.ornek?'<div class="ornek"><b>Örnek görünüm.</b> Aşağıdaki kodlar ve sonuçlar hayalidir. Gerçek sonuçlar sınıf kodunu girince açılır.</div>':''}
   <div class="kpi"><div><b>${esc(x.ad)}</b><span>${trTarih(x.tarih)} · ${S} soru</span></div><div><b>${top}</b><span>Katılan öğrenci</span></div><div><b>${f2(ort)}</b><span>Genel ortalama net</span></div><div><b>${f2(x.liste[0]?x.liste[0].net:0)}</b><span>En yüksek net</span></div></div>
   <div style="height:18px"></div>
   <section class="kart"><h2>Sonucunu bul</h2><p class="alt">Sana verilen 5 karakterlik kodu yaz. Sonucun yalnızca bu kodla görünür.</p>
@@ -224,16 +239,14 @@ function kodGoster(){
 }
 document.addEventListener('click',e=>{const m=e.target.closest('#menuDug');if(m){const ac=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',ac);m.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');$('mmenu').hidden=!ac;return}
   const b=e.target.closest('[data-d]');if(b){sec=b.dataset.d;try{history.replaceState(null,'','#'+sec)}catch(x){}denemeCiz()}});
-document.addEventListener('submit',e=>{if(e.target.id==='araForm'){e.preventDefault();kodGoster()}});
+document.addEventListener('submit',e=>{if(e.target.id==='araForm'){e.preventDefault();kodGoster()}if(e.target.id==='sinifForm'){e.preventDefault();kodAc($('sinifKod').value)}});
 document.addEventListener('input',e=>{if(e.target.id==='kod'&&e.target.value.trim().length===5)kodGoster()});
 
 function goster(L){D=L;const h=location.hash.slice(1);sec=D.some(x=>x.id===h)?h:(D[0]&&D[0].id);denemeCiz()}
 try{
   const A=window.KOCLUK_AYAR||{};firebase.initializeApp(A.firebase);
-  firebase.firestore().collection('duyurular').where('yayinda','==',true).get().then(s=>{
-    const L=s.docs.map(d=>hesapla({...d.data(),id:d.id,liste:(d.data().liste||[]).map(o=>({...o}))})).sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih)));
-    goster(L.length?L:[ornek()]);
-  }).catch(()=>goster([ornek()]));
+  const q=new URLSearchParams(location.search),uk=q.get('kod');let sk=null;try{sk=sessionStorage.getItem('sinifKod')}catch(e){}
+  if(uk){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}kodAc(uk)}else if(sk)kodAc(sk,true);else goster([ornek()]);
 }catch(e){goster([ornek()])}
 })();
 </script>

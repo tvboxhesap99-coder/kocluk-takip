@@ -1268,3 +1268,5 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 .cz-toplam b{font-size:24px;line-height:1.1}
 .cz-toplam span{font-size:13px;color:var(--mute)}
 @media (max-width:600px){.cz-toplam{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sk-kart{border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
+.sk-kod{font:800 34px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--teal)}

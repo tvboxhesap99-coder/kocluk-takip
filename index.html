@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261213i">
+<link rel="stylesheet" href="stil.css?v=20261213j">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1010,6 +1010,8 @@ function czDurum(o,h,g,simdi){
   if(simdi<czGirisSon(h,g))return{k:'acik',ad:'Girilmedi',cls:'t-gray'};
   return{k:'girilmedi',ad:'Girilmedi',cls:'t-bad'};
 }
+function czToplam(o,h){const t={soru:0,par:0,sy:0,dk:0,kel:0,kelGun:0,gun:0};for(let g=0;g<7;g++){const d=czGunDoc(o,h,g);if(!d||!d.onay||d.onay.durum!=='onayli')continue;const pr=d.program||czGunProg(o,h,g),gi=d.giris||{};t.gun++;
+  pr.e.forEach((x,i)=>{const v=(gi.e||{})[i]||{};if(v.d&&!czDeneme(x.a)&&+v.s>0)t.soru+=+v.s});const p=gi.p||{};if(p.v&&+p.s>0)t.par+=+p.s;const k=gi.kt||{};if(k.v){if(+k.sy>0)t.sy+=+k.sy;if(+k.dk>0)t.dk+=+k.dk}if(pr.k&&gi.k){t.kel+=+pr.k;t.kelGun++}}return t}
 function czOzet(o,h){let plan=0,yap=0,bek=0;for(let g=0;g<7;g++){const pr=czGunProg(o,h,g),d=czGunDoc(o,h,g);plan+=pr.e.length;
   if(d){const s=pr.e.reduce((t,_,i)=>t+czDeger((d.giris&&d.giris.e&&d.giris.e[i]||{}).d),0);if(d.onay&&d.onay.durum==='onayli')yap+=s;else bek+=s}}
   const oran=plan?yap/plan:0;return{plan,yap,bek,oran,etiket:!plan?'':oran>=16/18?'Harika':oran>=13/18?'İyi':'Programı koçunla konuşalım'}}
@@ -1022,15 +1024,14 @@ function czGirisForm(o,h,g,d,pr){
   const p=gi.p||{},k=gi.kt||{};
   return `${sat}<div class="cz-sabit">
    ${pr.p?`<label class="cz-cb"><input type="checkbox" data-czf="p.v" data-g="${g}" data-korun${p.v?' checked':''}> Paragraf</label><label class="cz-sayi">Soru <input type="number" min="0" max="200" inputmode="numeric" data-czf="p.s" data-g="${g}" data-korun value="${p.s??''}"></label>`:''}
-   ${pr.k?`<label class="cz-cb"><input type="checkbox" data-czf="k" data-g="${g}" data-korun${gi.k?' checked':''}> İngilizce kelime (${pr.k})</label>`:''}
-   ${pr.kt?`<label class="cz-cb"><input type="checkbox" data-czf="kt.v" data-g="${g}" data-korun${k.v?' checked':''}> Kitap okuma</label><label class="cz-sayi">Dakika <input type="number" min="0" max="600" inputmode="numeric" data-czf="kt.dk" data-g="${g}" data-korun value="${k.dk??''}"></label>`:''}
-  </div><label class="cz-zor">Bugün zorlandığım konu <input type="text" maxlength="80" data-czf="z" data-g="${g}" data-korun value="${esc(gi.z||'')}" placeholder="Zorlanmadıysan boş bırak"></label>
+   ${pr.kt?`<label class="cz-cb"><input type="checkbox" data-czf="kt.v" data-g="${g}" data-korun${k.v?' checked':''}> Kitap okuma</label><label class="cz-sayi">Sayfa <input type="number" min="0" max="1000" inputmode="numeric" data-czf="kt.sy" data-g="${g}" data-korun value="${k.sy??''}"></label><label class="cz-sayi">Dakika <input type="number" min="0" max="600" inputmode="numeric" data-czf="kt.dk" data-g="${g}" data-korun value="${k.dk??''}"></label>`:''}
+  </div>${pr.k?`<label class="cz-kelime"><input type="checkbox" data-czf="k" data-g="${g}" data-korun${gi.k?' checked':''}> <span>Bugün <b>${pr.k} İngilizce kelime</b> ${g===6?'tekrarını':'çalışmasını'} yaptım</span></label>`:''}<label class="cz-zor">Bugün zorlandığım konu <input type="text" maxlength="80" data-czf="z" data-g="${g}" data-korun value="${esc(gi.z||'')}" placeholder="Zorlanmadıysan boş bırak"></label>
   <div class="row" style="margin-top:10px;gap:10px"><button class="btn-teal" data-cz-kaydet="${g}">Kaydet</button><span class="small" id="czDurum${g}">${t?'Kaydedilmemiş değişiklik var.':''}</span></div>`;
 }
 function czGirisOku(gi,pr){
   const e=(gi&&gi.e)||{},sat=pr.e.map((x,i)=>{const v=e[i]||{},net=czDeneme(x.a);return `<div class="cz-et"><div class="cz-ad">${esc(x.a)}</div><div class="cz-oku"><span class="tag ${v.d==='tam'?'t-ok':v.d==='yarim'?'t-mid':'t-gray'}">${v.d==='tam'?'Yaptı':v.d==='yarim'?'Yarım':'Yapmadı'}</span>${v.s!=null&&v.s!==''?`<span class="small">${net?'Net':'Soru'}: <b>${esc(v.s)}</b></span>`:''}</div></div>`}).join('');
   const p=(gi&&gi.p)||{},k=(gi&&gi.kt)||{},ek=[];
-  if(pr.p)ek.push(`Paragraf: <b>${p.v?(p.s!=null&&p.s!==''?esc(p.s)+' soru':'✓'):'—'}</b>`);if(pr.k)ek.push(`Kelime: <b>${gi&&gi.k?'✓':'—'}</b>`);if(pr.kt)ek.push(`Kitap: <b>${k.v?(k.dk!=null&&k.dk!==''?esc(k.dk)+' dk':'✓'):'—'}</b>`);
+  if(pr.p)ek.push(`Paragraf: <b>${p.v?(p.s!=null&&p.s!==''?esc(p.s)+' soru':'✓'):'—'}</b>`);if(pr.k)ek.push(`İngilizce ${pr.k} kelime: <b>${gi&&gi.k?'✓ yaptı':'yapmadı'}</b>`);if(pr.kt)ek.push(`Kitap: <b>${k.v?([k.sy!=null&&k.sy!==''?esc(k.sy)+' sayfa':'',k.dk!=null&&k.dk!==''?esc(k.dk)+' dk':''].filter(Boolean).join(', ')||'✓'):'—'}</b>`);
   return sat+(ek.length?`<div class="small cz-ekler">${ek.join(' · ')}</div>`:'')+(gi&&gi.z?`<div class="small">Zorlandığı konu: <b>${esc(gi.z)}</b></div>`:'');
 }
 function cizelgeSayfa(o){
@@ -1038,7 +1039,7 @@ function cizelgeSayfa(o){
   const nav=`<div class="row" style="gap:6px"><button data-czh="-7" aria-label="Önceki hafta">◀</button><button data-czh="0">Bu hafta</button><button data-czh="7" aria-label="Sonraki hafta"${h>=bu&&rol!=='ogretmen'?' disabled':''}>▶</button></div>`;
   const ust=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Günlük Çizelge · ${trTarih(h)} – ${trTarih(gunEkle(h,6))}</h2>${nav}</div>
    <p class="small">${rol==='ogrenci'?'Her akşam yatmadan önce 2 dakikanı ayır. Bir günü ertesi gün öğlen 12.00\'ye kadar girebilir ve düzeltebilirsin. Velin onaylayınca o gün kilitlenir.':rol==='veli'?'Öğrencinin girdiği günleri kontrol edip onaylayın. Pazar 23.59\'a kadar onaylanmayan günler yapılmadı sayılır. Yanlış gördüğünüz günü not yazarak düzeltmeye gönderebilirsiniz.':'Öğrenci her günü ertesi gün 12.00\'ye kadar girer, veli Pazar 23.59\'a kadar onaylar. Onaylanmayan günleri sen de onaylayabilirsin.'}</p>
-   ${oz.plan?`<div class="cz-ozet"><div><b>${czSay(oz.yap)}</b><span>/ ${oz.plan} etüt onaylı</span></div>${oz.bek?`<div><b>${czSay(oz.bek)}</b><span>onay bekliyor</span></div>`:''}<div>${simdi>=czHaftaSon(h)?`<span class="tag ${oz.oran>=16/18?'t-ok':oz.oran>=13/18?'t-teal':'t-mid'}">Hafta sonucu: ${oz.etiket}</span>`:'<span class="small">Hafta sürüyor · 16–18 harika, 13–15 iyi</span>'}</div></div><div class="track"><div class="fill" style="width:${Math.round(oz.oran*100)}%;background:var(--teal)"></div></div>`:''}
+   ${oz.plan?`<div class="cz-ozet"><div><b>${czSay(oz.yap)}</b><span>/ ${oz.plan} etüt onaylı</span></div>${oz.bek?`<div><b>${czSay(oz.bek)}</b><span>onay bekliyor</span></div>`:''}<div>${simdi>=czHaftaSon(h)?`<span class="tag ${oz.oran>=16/18?'t-ok':oz.oran>=13/18?'t-teal':'t-mid'}">Hafta sonucu: ${oz.etiket}</span>`:'<span class="small">Hafta sürüyor · 16–18 harika, 13–15 iyi</span>'}</div></div><div class="track"><div class="fill" style="width:${Math.round(oz.oran*100)}%;background:var(--teal)"></div></div>${(()=>{const t=czToplam(o,h);return `<div class="cz-toplam"><div><b>${t.soru}</b><span>etüt sorusu</span></div><div><b>${t.par}</b><span>paragraf sorusu</span></div><div><b>${t.sy}</b><span>kitap sayfası${t.dk?` · ${t.dk} dk`:''}</span></div><div><b>${t.kelGun}/7</b><span>gün İngilizce kelime${t.kel?` · ${t.kel} kelime`:''}</span></div></div><p class="small" style="margin:6px 0 0">Bu haftanın toplamları; yalnızca veli ya da koç onaylı günler sayılır.</p>`})()}`:''}
    ${rol==='veli'&&h===bu?(()=>{const bek=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor');return bek.length?`<div class="row" style="margin-top:12px;gap:10px"><button class="btn-teal" id="czTopluOnay">Girilen ${bek.length} günün hepsini onayla</button></div>`:''})():''}
   </section>`;
   if(!prog)return ust+`<div class="card empty">${rol==='ogretmen'?'Bu öğrencinin henüz programı yok. Aşağıdan haftalık programı gir.':'Koçun bu hafta için programı henüz girmedi.'}</div>`+(rol==='ogretmen'?czProgEditor(o,h,null):'');
@@ -1081,7 +1082,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-czh]
   if(b.dataset.czgit){S.czHafta=b.dataset.czgit;ciz();return}
   if(b.dataset.czKaydet!=null&&S.rol==='ogrenci'){const g=+b.dataset.czKaydet,key=h+'_'+g,d=czGunDoc(o,h,g),pr=czGunProg(o,h,g);const gi=(S.czTaslak||{})[key]||(d&&d.giris)||{};
     const temiz={e:{}};for(const i in (gi.e||{})){if(+i>=pr.e.length)continue;const x=gi.e[i]||{};const s=x.s==null||x.s===''?null:Math.max(0,+x.s);temiz.e[i]={d:x.d==='tam'||x.d==='yarim'?x.d:null,s:isFinite(s)?s:null}}
-    if(pr.p)temiz.p={v:!!(gi.p&&gi.p.v),s:gi.p&&gi.p.s!=null&&gi.p.s!==''?Math.max(0,+gi.p.s):null};if(pr.k)temiz.k=!!gi.k;if(pr.kt)temiz.kt={v:!!(gi.kt&&gi.kt.v),dk:gi.kt&&gi.kt.dk!=null&&gi.kt.dk!==''?Math.max(0,+gi.kt.dk):null};temiz.z=String(gi.z||'').slice(0,80);
+    if(pr.p)temiz.p={v:!!(gi.p&&gi.p.v),s:gi.p&&gi.p.s!=null&&gi.p.s!==''?Math.max(0,+gi.p.s):null};if(pr.k)temiz.k=!!gi.k;if(pr.kt){const sa=x=>gi.kt&&gi.kt[x]!=null&&gi.kt[x]!==''&&isFinite(+gi.kt[x])?Math.max(0,+gi.kt[x]):null;temiz.kt={v:!!(gi.kt&&gi.kt.v),dk:sa('dk'),sy:sa('sy')}}temiz.z=String(gi.z||'').slice(0,80);
     const veri={ogrenci:o.id,hafta:h,gun:g,giris:temiz,program:pr,guncelleme:FVz.serverTimestamp()};    b.disabled=true;durumYaz('czDurum'+g,'Kaydediliyor…');
     try{await fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+g).set(veri);if(S.czTaslak)delete S.czTaslak[key];durumYaz('czDurum'+g,'Kaydedildi. Velin onaylayacak.');}catch(x){durumYaz('czDurum'+g,'Kaydedilemedi: '+(x.code==='permission-denied'?'bu günün giriş süresi dolmuş olabilir.':x.message))}finally{b.disabled=false}return}
   const onayYaz=async(g,durum,not)=>{const kim=S.rol==='ogretmen'?'ogretmen':'veli';const on={durum,kim,zaman:FVz.serverTimestamp()};if(not)on.not=String(not).slice(0,300);await fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+g).update({onay:on})};

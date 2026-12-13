@@ -1257,3 +1257,10 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 .cz-pg{display:grid;gap:6px}
 .cz-pg textarea{width:100%;font:inherit;font-size:14px}
 .cz-uyari a{font-weight:700}
+.cz-kelime{display:flex;align-items:center;gap:10px;margin:8px 0 10px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--teal) 35%,transparent);border-radius:8px;background:color-mix(in srgb,var(--teal) 7%,transparent);font-size:15px;cursor:pointer}
+.cz-kelime input{width:24px;height:24px;flex:none}
+.cz-toplam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.cz-toplam>div{border:1px solid var(--line,#e5e7eb);border-radius:8px;padding:10px 12px;display:grid;gap:2px}
+.cz-toplam b{font-size:24px;line-height:1.1}
+.cz-toplam span{font-size:13px;color:var(--mute)}
+@media (max-width:600px){.cz-toplam{grid-template-columns:repeat(2,minmax(0,1fr))}}

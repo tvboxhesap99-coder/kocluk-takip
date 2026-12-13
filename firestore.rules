@@ -129,6 +129,48 @@ service cloud.firestore {
         && request.resource.data.durum == 'yeni'
         && request.resource.data.konu is string && request.resource.data.konu.size() <= 160);
     }
+    // Günlük çizelge: öğrenci her günü ertesi gün 12.00'ye (Türkiye) kadar girer; veli Pazar 23.59'a kadar onaylar ya da düzeltmeye gönderir.
+    // Onaylanan gün kilitlenir. Düzeltmeye gönderilen günü öğrenci hafta sonuna kadar düzeltebilir. Öğretmen her şeyi yapabilir.
+    function czHafta(h) {
+      return timestamp.date(int(h[0:4]), int(h[5:7]), int(h[8:10])) - duration.value(3, 'h');
+    }
+    function czGecerli(d) {
+      return d.hafta is string && d.hafta.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && d.gun is int && d.gun >= 0 && d.gun <= 6;
+    }
+    match /cizelgeHafta/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow write: if ogretmen();
+    }
+    match /cizelgeGun/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow delete: if ogretmen();
+      allow create, update: if ogretmen() || (
+        // öğrenci girişi
+        kendiOgrencisi(request.resource.data.ogrenci) && !veliMi(request.resource.data.ogrenci)
+        && czGecerli(request.resource.data)
+        && id == request.resource.data.ogrenci + '_' + request.resource.data.hafta + '_' + string(request.resource.data.gun)
+        && request.resource.data.keys().hasOnly(['ogrenci', 'hafta', 'gun', 'giris', 'program', 'guncelleme', 'onay'])
+        && !('onay' in request.resource.data)
+        && request.resource.data.giris is map && request.resource.data.giris.keys().hasOnly(['e', 'p', 'k', 'kt', 'z'])
+        && request.time >= czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24, 'h')
+        && (resource == null
+          ? (request.time < czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24 + 36, 'h'))
+          : (resource.data.ogrenci == request.resource.data.ogrenci && resource.data.hafta == request.resource.data.hafta
+             && resource.data.gun == request.resource.data.gun
+             && resource.data.get('onay', {}).get('durum', '') != 'onayli'
+             && (request.time < czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24 + 36, 'h')
+                 || (resource.data.get('onay', {}).get('durum', '') == 'duzelt'
+                     && request.time < czHafta(request.resource.data.hafta) + duration.value(168, 'h'))))))
+      || (
+        // veli onayı
+        resource != null && kendiOgrencisi(resource.data.ogrenci) && veliMi(resource.data.ogrenci)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['onay'])
+        && request.resource.data.onay is map && request.resource.data.onay.keys().hasOnly(['durum', 'kim', 'zaman', 'not'])
+        && request.resource.data.onay.durum in ['onayli', 'duzelt'] && request.resource.data.onay.kim == 'veli'
+        && request.resource.data.onay.get('not', '').size() <= 300
+        && resource.data.get('onay', {}).get('durum', '') != 'onayli'
+        && request.time < czHafta(resource.data.hafta) + duration.value(168, 'h'));
+    }
     match /{kol}/{id} {
       allow read: if kol in ['denemeler', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));

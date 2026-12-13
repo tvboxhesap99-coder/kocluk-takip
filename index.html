@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261213h">
+<link rel="stylesheet" href="stil.css?v=20261213i">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -53,7 +53,7 @@
   <div class="row chips" id="dersChips" role="group" aria-label="Takip edilecek dersler"></div>
 </div></header>
 <nav class="tabs scroll" id="tabs">
-  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Öğrenci Koçluğu</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Gelişim dosyası</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Çeldirici analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#etutler"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Kazanım çalışmaları<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#banka" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Soru bankası</a><a href="#sinifsonuc" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sınıf denemeleri</a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
+  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Öğrenci Koçluğu</small></span></div><span class="grp">Genel</span><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Sınav karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Gelişim dosyası</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#gelisim"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>İlerleme raporu</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Çeldirici analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı</a><a href="#cizelge"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14.5 8.5H17M14.5 14.5H17"/></svg>Günlük çizelge<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#etutler"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Kazanım çalışmaları<span class="yeni">YENİ</span></a><a href="#calisma"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>Çalışmalar ve tekrar</a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#banka" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Soru bankası</a><a href="#sinifsonuc" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sınıf denemeleri</a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
 </nav>
 <main class="band"><div class="wrap" id="sayfa"><!-- İlk açılışta hemen görünsün diye girisEkrani() çıktısının üst kısmının durağan kopyası; o şablon değişirse bunu da güncelle --><div class="giris lp lp-statik"><a class="lp-atla" href="#icerik" data-lp-git="icerik">İçeriğe geç</a>
 <header class="lp-bar"><a class="lp-logo" href="#" data-lp-ust="" aria-label="Koçluk Takip, sayfa başına dön"><span data-zl="sabitYazi" class="zl">
@@ -661,7 +661,7 @@ function koclukPlan(o){
 }
 function planOku(){const m={};for(const tr of document.querySelectorAll('#planTablo tbody tr[data-key]')){const x={};for(const i of tr.querySelectorAll('input.pin'))x[i.dataset.f]=i.value===''?null:+i.value;m[tr.dataset.key]=x}return m}
 // Öğrencinin ve velinin görebileceği sayfalar (Burak ile birlikte karar verildi, Aralık 2026)
-const OGR_SEKME=['ozet','sinav','karne','plan','etutler','rozetler'];const VELI_SEKME=['ozet','sinav','karne','gelisim','plan','etutler','rozetler'];
+const OGR_SEKME=['ozet','cizelge','sinav','karne','plan','etutler','rozetler'];const VELI_SEKME=['ozet','cizelge','sinav','karne','gelisim','plan','etutler','rozetler'];
 const salt=()=>S.rol==='ogrenci'||S.rol==='veli';
 
 // ---------- ROZETLER: deneme, düzenli çalışma, konu ustalığı ve öğretmen rozetleri ----------
@@ -878,7 +878,7 @@ function n80Isaret(say,buyuk){say=+say||0;if(!say)return '';const L=[];
   return `<span class="n80-isaret${buyuk?' b':''}" title="${say} kez 80 ve üstü net">${L.map(([k,t])=>`<span class="n80-i ${k}" title="${t}">${N80_MINI[k]}</span>`).join('')}${tac>5?`<span class="n80-fazla">×${tac}</span>`:''}</span>`}
 const n80Say=o=>n80Listesi(o).length;
 
-const SEKME={ozet,karne,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:koclukPlan,rozetler:rozetSayfa,etutler:etutSayfa};
+const SEKME={ozet,karne,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:koclukPlan,cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutSayfa};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
 const HAREKET=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAYANLAR=new Set();
@@ -926,6 +926,7 @@ function ciz(){
   const canAnahtar=h+'|'+o.id,durgun=S.sonCanlanan===canAnahtar;if(!durgun){S.sonCanlanan=canAnahtar;S.canGorulen=new Set()}
   {const a=document.activeElement;if(durgun&&p.contains(a)&&a.hasAttribute('data-korun')){S.bekCiz=true;return}}
   try{etAnahtarYukle()}catch(x){}
+  if(h!=='cizelge')try{ust+=czVeliUyari(o)}catch(x){}
   const yeniHtml=ust+(SEKME[h]||ozet)(o);
   // içerik değişmediyse sayfaya dokunma: grafikler ve parıltılar kesintisiz sürer
   if(!(durgun&&p.__html===yeniHtml)){
@@ -981,7 +982,125 @@ const AY=window.KOCLUK_AYAR||{};
 const ALAN=AY.alan||'kocluk-takip.app';
 const kadTemiz=k=>String(k||'').trim().toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9._-]/g,'');
 const ePosta=k=>kadTemiz(k)+'@'+ALAN;
-const KOL=[['ogrenciler','dOgr'],['denemeler','dDen'],['calismalar','dCal'],['soruTakip','dSoru'],['notlar','dNot'],['soruGiris','dGir'],['rozetler','dRoz']];
+// ---------- GÜNLÜK ÇİZELGE: öğrenci her gün girer, veli Pazar'a kadar onaylar (Burak ile kararlaştırıldı, Aralık 2026) ----------
+// Kurallar: öğrenci bir günü ertesi gün 12.00'ye kadar girer/düzeltir; veli onaylayınca gün kilitlenir; veli "düzelt" derse öğrenci Pazar sonuna kadar düzeltebilir;
+// Pazar 23.59'a kadar onaylanmayan gün yapılmadı sayılır; öğretmen istediği zaman onaylayabilir. Saatler Türkiye saatidir.
+// Taha'nın kâğıt çizelgesinden alınan ilk program (koç düzenleyebilir)
+const CZ_ORNEK=[['MATEMATİK güncel konu','FEN güncel konu'],['TÜRKÇE güncel konu','MATEMATİK eksik konu: Rasyonel sayılarda sıralama'],['SOSYAL güncel konu','FEN güncel konu'],
+ ['MATEMATİK kursta işlenen konu','TÜRKÇE paket: Üst Düzey Çıkarım, anlatım (Madde 1–4)','İNGİLİZCE güncel ünite'],['MATEMATİK güncel konu','FEN eksik konu: İş ve Enerji','TÜRKÇE güncel konu','İNGİLİZCE eksik konu: Okuma-anlama'],
+ ['DENEME (kursta 08.30–11.30)','TÜRKÇE paket: Madde 5–7 + klasik'],['TÜRKÇE paket: Test 1 + Test 2','HAFTALIK TEKRAR','DENEME ANALİZİ']].map((e,g)=>({e:e.map(a=>({a})),p:true,k:g===6?60:10,kt:true}));
+const CZ_GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const czBugun=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());
+const czBuHafta=()=>haftaBas(czBugun());
+const czT=h=>Date.parse(h+'T00:00:00Z')-3*3600e3; // haftanın Pazartesi 00.00'ı (Türkiye)
+const czGunBas=(h,g)=>czT(h)+g*864e5, czGirisSon=(h,g)=>czT(h)+(g+1)*864e5+12*3600e3, czHaftaSon=h=>czT(h)+7*864e5;
+const czDeneme=a=>/^DENEME(?!\s+ANAL)/i.test(String(a||'').trim());
+function czProgram(o,h){const L=(S.dCzH||[]).filter(x=>x.ogrenci===o.id&&x.hafta<=h&&x.program).sort((a,b)=>a.hafta<b.hafta?1:-1);return L[0]?L[0].program:null}
+function czHaftaDoc(o,h){return (S.dCzH||[]).find(x=>x.ogrenci===o.id&&x.hafta===h)}
+function czGunDoc(o,h,g){return (S.dCzG||[]).find(x=>x.ogrenci===o.id&&x.hafta===h&&x.gun===g)}
+function czGunProg(o,h,g){const d=czGunDoc(o,h,g);if(d&&d.program)return d.program;const p=czProgram(o,h);return p?p[g]||{e:[]}:{e:[]}}
+function czDeger(x){return x==='tam'?1:x==='yarim'?.5:0}
+function czDurum(o,h,g,simdi){
+  const d=czGunDoc(o,h,g),on=d&&d.onay&&d.onay.durum,bitti=simdi>=czHaftaSon(h);
+  if(simdi<czGunBas(h,g))return{k:'gelecek',ad:'Henüz gelmedi',cls:'t-gray'};
+  if(on==='onayli')return{k:'onayli',ad:d.onay.kim==='ogretmen'?'Koç onayladı':'Veli onayladı',cls:'t-ok'};
+  if(bitti)return d?{k:'onaysiz',ad:'Veli onaylamadı · yapılmadı sayıldı',cls:'t-bad'}:{k:'girilmedi',ad:'Girilmedi · yapılmadı sayıldı',cls:'t-bad'};
+  if(on==='duzelt')return{k:'duzelt',ad:'Düzeltme istendi',cls:'t-mid'};
+  if(d)return{k:'bekliyor',ad:'Veli onayı bekliyor',cls:'t-teal'};
+  if(simdi<czGirisSon(h,g))return{k:'acik',ad:'Girilmedi',cls:'t-gray'};
+  return{k:'girilmedi',ad:'Girilmedi',cls:'t-bad'};
+}
+function czOzet(o,h){let plan=0,yap=0,bek=0;for(let g=0;g<7;g++){const pr=czGunProg(o,h,g),d=czGunDoc(o,h,g);plan+=pr.e.length;
+  if(d){const s=pr.e.reduce((t,_,i)=>t+czDeger((d.giris&&d.giris.e&&d.giris.e[i]||{}).d),0);if(d.onay&&d.onay.durum==='onayli')yap+=s;else bek+=s}}
+  const oran=plan?yap/plan:0;return{plan,yap,bek,oran,etiket:!plan?'':oran>=16/18?'Harika':oran>=13/18?'İyi':'Programı koçunla konuşalım'}}
+const czSay=v=>String(Math.round(v*10)/10).replace('.',',');
+function czGirisForm(o,h,g,d,pr){
+  const t=(S.czTaslak||{})[h+'_'+g],gi=t||(d&&d.giris)||{},e=gi.e||{};
+  const sat=pr.e.map((x,i)=>{const v=e[i]||{},net=czDeneme(x.a);return `<div class="cz-et"><div class="cz-ad">${esc(x.a)}</div><div class="cz-gir">
+    <select data-czf="e.${i}.d" data-g="${g}" data-korun aria-label="${esc(x.a)} durumu"><option value=""${!v.d?' selected':''}>Yapmadım</option><option value="yarim"${v.d==='yarim'?' selected':''}>Yarım kaldı</option><option value="tam"${v.d==='tam'?' selected':''}>Yaptım</option></select>
+    <label class="cz-sayi">${net?'Net':'Soru'} <input type="number" min="0" max="${net?100:500}" step="${net?'0.01':'1'}" inputmode="decimal" data-czf="e.${i}.s" data-g="${g}" data-korun value="${v.s??''}"></label></div></div>`}).join('');
+  const p=gi.p||{},k=gi.kt||{};
+  return `${sat}<div class="cz-sabit">
+   ${pr.p?`<label class="cz-cb"><input type="checkbox" data-czf="p.v" data-g="${g}" data-korun${p.v?' checked':''}> Paragraf</label><label class="cz-sayi">Soru <input type="number" min="0" max="200" inputmode="numeric" data-czf="p.s" data-g="${g}" data-korun value="${p.s??''}"></label>`:''}
+   ${pr.k?`<label class="cz-cb"><input type="checkbox" data-czf="k" data-g="${g}" data-korun${gi.k?' checked':''}> İngilizce kelime (${pr.k})</label>`:''}
+   ${pr.kt?`<label class="cz-cb"><input type="checkbox" data-czf="kt.v" data-g="${g}" data-korun${k.v?' checked':''}> Kitap okuma</label><label class="cz-sayi">Dakika <input type="number" min="0" max="600" inputmode="numeric" data-czf="kt.dk" data-g="${g}" data-korun value="${k.dk??''}"></label>`:''}
+  </div><label class="cz-zor">Bugün zorlandığım konu <input type="text" maxlength="80" data-czf="z" data-g="${g}" data-korun value="${esc(gi.z||'')}" placeholder="Zorlanmadıysan boş bırak"></label>
+  <div class="row" style="margin-top:10px;gap:10px"><button class="btn-teal" data-cz-kaydet="${g}">Kaydet</button><span class="small" id="czDurum${g}">${t?'Kaydedilmemiş değişiklik var.':''}</span></div>`;
+}
+function czGirisOku(gi,pr){
+  const e=(gi&&gi.e)||{},sat=pr.e.map((x,i)=>{const v=e[i]||{},net=czDeneme(x.a);return `<div class="cz-et"><div class="cz-ad">${esc(x.a)}</div><div class="cz-oku"><span class="tag ${v.d==='tam'?'t-ok':v.d==='yarim'?'t-mid':'t-gray'}">${v.d==='tam'?'Yaptı':v.d==='yarim'?'Yarım':'Yapmadı'}</span>${v.s!=null&&v.s!==''?`<span class="small">${net?'Net':'Soru'}: <b>${esc(v.s)}</b></span>`:''}</div></div>`}).join('');
+  const p=(gi&&gi.p)||{},k=(gi&&gi.kt)||{},ek=[];
+  if(pr.p)ek.push(`Paragraf: <b>${p.v?(p.s!=null&&p.s!==''?esc(p.s)+' soru':'✓'):'—'}</b>`);if(pr.k)ek.push(`Kelime: <b>${gi&&gi.k?'✓':'—'}</b>`);if(pr.kt)ek.push(`Kitap: <b>${k.v?(k.dk!=null&&k.dk!==''?esc(k.dk)+' dk':'✓'):'—'}</b>`);
+  return sat+(ek.length?`<div class="small cz-ekler">${ek.join(' · ')}</div>`:'')+(gi&&gi.z?`<div class="small">Zorlandığı konu: <b>${esc(gi.z)}</b></div>`:'');
+}
+function cizelgeSayfa(o){
+  const simdi=Date.now(),bu=czBuHafta(),h=S.czHafta||bu,rol=S.rol,hd=czHaftaDoc(o,h),prog=czProgram(o,h),oz=czOzet(o,h);
+  const nav=`<div class="row" style="gap:6px"><button data-czh="-7" aria-label="Önceki hafta">◀</button><button data-czh="0">Bu hafta</button><button data-czh="7" aria-label="Sonraki hafta"${h>=bu&&rol!=='ogretmen'?' disabled':''}>▶</button></div>`;
+  const ust=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Günlük Çizelge · ${trTarih(h)} – ${trTarih(gunEkle(h,6))}</h2>${nav}</div>
+   <p class="small">${rol==='ogrenci'?'Her akşam yatmadan önce 2 dakikanı ayır. Bir günü ertesi gün öğlen 12.00\'ye kadar girebilir ve düzeltebilirsin. Velin onaylayınca o gün kilitlenir.':rol==='veli'?'Öğrencinin girdiği günleri kontrol edip onaylayın. Pazar 23.59\'a kadar onaylanmayan günler yapılmadı sayılır. Yanlış gördüğünüz günü not yazarak düzeltmeye gönderebilirsiniz.':'Öğrenci her günü ertesi gün 12.00\'ye kadar girer, veli Pazar 23.59\'a kadar onaylar. Onaylanmayan günleri sen de onaylayabilirsin.'}</p>
+   ${oz.plan?`<div class="cz-ozet"><div><b>${czSay(oz.yap)}</b><span>/ ${oz.plan} etüt onaylı</span></div>${oz.bek?`<div><b>${czSay(oz.bek)}</b><span>onay bekliyor</span></div>`:''}<div>${simdi>=czHaftaSon(h)?`<span class="tag ${oz.oran>=16/18?'t-ok':oz.oran>=13/18?'t-teal':'t-mid'}">Hafta sonucu: ${oz.etiket}</span>`:'<span class="small">Hafta sürüyor · 16–18 harika, 13–15 iyi</span>'}</div></div><div class="track"><div class="fill" style="width:${Math.round(oz.oran*100)}%;background:var(--teal)"></div></div>`:''}
+   ${rol==='veli'&&h===bu?(()=>{const bek=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor');return bek.length?`<div class="row" style="margin-top:12px;gap:10px"><button class="btn-teal" id="czTopluOnay">Girilen ${bek.length} günün hepsini onayla</button></div>`:''})():''}
+  </section>`;
+  if(!prog)return ust+`<div class="card empty">${rol==='ogretmen'?'Bu öğrencinin henüz programı yok. Aşağıdan haftalık programı gir.':'Koçun bu hafta için programı henüz girmedi.'}</div>`+(rol==='ogretmen'?czProgEditor(o,h,null):'');
+  const kartlar=CZ_GUN.map((ad,g)=>{const d=czGunDoc(o,h,g),pr=czGunProg(o,h,g),du=czDurum(o,h,g,simdi),tarih=gunEkle(h,g);
+    const ogrDuz=rol==='ogrenci'&&(du.k==='acik'||(du.k==='bekliyor'&&simdi<czGirisSon(h,g))||du.k==='duzelt');
+    const yapilan=d?pr.e.reduce((t,_,i)=>t+czDeger((d.giris&&d.giris.e&&d.giris.e[i]||{}).d),0):0;
+    let govde='';
+    if(du.k==='gelecek')govde=`<ul class="cz-plan">${pr.e.map(x=>`<li>${esc(x.a)}</li>`).join('')}</ul>`;
+    else if(ogrDuz)govde=czGirisForm(o,h,g,d,pr);
+    else govde=d?czGirisOku(d.giris,pr):`<ul class="cz-plan">${pr.e.map(x=>`<li>${esc(x.a)}</li>`).join('')}</ul>`;
+    const not=d&&d.onay&&d.onay.durum==='duzelt'&&d.onay.not?`<div class="note small">Veli notu: ${esc(d.onay.not)}</div>`:'';
+    const veliBtn=rol==='veli'&&d&&(du.k==='bekliyor'||du.k==='duzelt')?`<div class="row cz-onay" style="gap:8px;margin-top:10px"><button class="btn-teal" data-cz-onay="${g}">Onayla</button><button data-cz-duzelt="${g}">Düzeltmeye gönder</button></div>`:'';
+    const ogrtBtn=rol==='ogretmen'&&d&&du.k!=='onayli'?`<div class="row" style="gap:8px;margin-top:10px"><button data-cz-onay="${g}">Koç olarak onayla</button></div>`:rol==='ogretmen'&&d&&du.k==='onayli'?`<div class="row" style="margin-top:10px"><button data-cz-geri="${g}">Onayı kaldır</button></div>`:'';
+    return `<section class="card cz-gun${g===((new Date(czBugun()+'T12:00:00').getDay()+6)%7)&&h===bu?' bugun':''}"><div class="cz-bas"><div><b>${ad}</b> <span class="small">${trTarih(tarih).slice(0,5)}</span></div><span class="tag ${du.cls}">${du.ad}</span></div>
+     <div class="small cz-say">${d?`${czSay(yapilan)} / ${pr.e.length} etüt`:`${pr.e.length} etüt`}</div>${not}${govde}${veliBtn}${ogrtBtn}</section>`}).join('');
+  const hedef=hd&&hd.hedefler&&hd.hedefler.length?hd.hedefler:null;
+  const hedefKart=`<section class="card"><h2>Bu haftanın 3 hedefi</h2>${rol==='ogretmen'?`<div class="cz-hedef">${[0,1,2].map(i=>{const x=(hedef||[])[i]||{};return `<label class="row" style="gap:8px"><input type="checkbox" data-czhd-t="${i}"${x.t?' checked':''} aria-label="Hedef ${i+1} tamamlandı"><input type="text" maxlength="120" data-czhd-m="${i}" data-korun value="${esc(x.m||'')}" placeholder="${i+1}. hedef" style="flex:1"></label>`}).join('')}</div><div class="row" style="margin-top:10px;gap:10px"><button class="btn-teal" id="czHedefKaydet">Hedefleri kaydet</button><span class="small" id="czHedefDurum"></span></div>`
+   :hedef?`<ol class="cz-hedefler">${hedef.filter(x=>x.m).map(x=>`<li class="${x.t?'ok':''}">${x.t?'✓ ':''}${esc(x.m)}</li>`).join('')}</ol>`:'<p class="small">Koçun bu haftanın hedeflerini henüz yazmadı.</p>'}</section>`;
+  // son 8 haftanın onaylı etüt oranı
+  const hs=[];for(let i=7;i>=0;i--)hs.push(gunEkle(bu,-7*i));const veri=hs.map(t=>({t,...czOzet(o,t)})).filter(x=>x.plan);
+  const arsiv=veri.length?`<section class="card"><h2>Geçmiş haftalar</h2><div class="cz-arsiv">${veri.map(x=>`<button class="cz-a${x.t===h?' on':''}" data-czgit="${x.t}"><span class="cz-a-bar"><i style="height:${Math.round(x.oran*100)}%"></i></span><b>${czSay(x.yap)}/${x.plan}</b><span class="small">${trTarih(x.t).slice(0,5)}</span></button>`).join('')}</div><p class="small">Sütunlar her haftanın onaylı etüt oranını gösterir. Bir haftaya basınca o hafta açılır.</p></section>`:'';
+  return ust+`<div class="cz-izgara">${kartlar}</div><div class="grid2" style="margin-top:16px">${hedefKart}${arsiv}</div>`+(rol==='ogretmen'?czProgEditor(o,h,prog):'');
+}
+function czProgEditor(o,h,prog){
+  const P=prog||CZ_ORNEK;
+  return `<details class="card" style="margin-top:16px"${prog?'':' open'}><summary><b>Haftalık programı düzenle</b> <span class="small">(${trTarih(h)} haftası ve sonrası)</span></summary>
+  <p class="small">Her satıra bir etüt yaz. Cumartesi denemesi için satırı <b>DENEME</b> ile başlat; öğrenci soru sayısı yerine netini girer. Kaydettiğin program bu haftadan itibaren geçerli olur; öğrencinin daha önce girdiği günler değişmez.</p>
+  <div class="cz-prog">${P.map((d,g)=>`<div class="cz-pg"><b>${CZ_GUN[g]}</b><textarea rows="${Math.max(2,d.e.length+1)}" data-czp="${g}" data-korun placeholder="ör. MATEMATİK güncel konu">${esc(d.e.map(x=>x.a).join('\n'))}</textarea>
+   <label class="cz-cb small"><input type="checkbox" data-czpp="${g}"${d.p?' checked':''}> Paragraf</label><label class="small">Kelime <input type="number" min="0" max="200" data-czpk="${g}" value="${d.k||0}" style="width:70px"></label><label class="cz-cb small"><input type="checkbox" data-czpkt="${g}"${d.kt?' checked':''}> Kitap</label></div>`).join('')}</div>
+  <div class="row" style="margin-top:12px;gap:10px"><button class="btn-teal" id="czProgKaydet">Programı kaydet</button><span class="small" id="czProgDurum"></span></div></details>`;
+}
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-czf]');if(!el)return;const o=ogrenci();if(!o)return;const h=S.czHafta||czBuHafta(),g=+el.dataset.g,key=h+'_'+g;
+  S.czTaslak=S.czTaslak||{};const d=czGunDoc(o,h,g);const t=S.czTaslak[key]||(S.czTaslak[key]=JSON.parse(JSON.stringify((d&&d.giris)||{})));
+  const yol=el.dataset.czf.split('.');let v=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:+el.value):el.value;
+  let c=t;for(let i=0;i<yol.length-1;i++){c=c[yol[i]]=c[yol[i]]||{}}c[yol[yol.length-1]]=v;const s=$('czDurum'+g);if(s)s.textContent='Kaydedilmemiş değişiklik var.'});
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-czf]'))e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-czh],[data-czgit],[data-cz-kaydet],[data-cz-onay],[data-cz-duzelt],[data-cz-geri],#czTopluOnay,#czProgKaydet,#czHedefKaydet');if(!b)return;
+  const o=ogrenci();if(!o)return;const bu=czBuHafta(),h=S.czHafta||bu,FVz=firebase.firestore.FieldValue;
+  if(b.dataset.czh!=null){const v=+b.dataset.czh;S.czHafta=v===0?bu:gunEkle(h,v);if(S.rol!=='ogretmen'&&S.czHafta>bu)S.czHafta=bu;ciz();return}
+  if(b.dataset.czgit){S.czHafta=b.dataset.czgit;ciz();return}
+  if(b.dataset.czKaydet!=null&&S.rol==='ogrenci'){const g=+b.dataset.czKaydet,key=h+'_'+g,d=czGunDoc(o,h,g),pr=czGunProg(o,h,g);const gi=(S.czTaslak||{})[key]||(d&&d.giris)||{};
+    const temiz={e:{}};for(const i in (gi.e||{})){if(+i>=pr.e.length)continue;const x=gi.e[i]||{};const s=x.s==null||x.s===''?null:Math.max(0,+x.s);temiz.e[i]={d:x.d==='tam'||x.d==='yarim'?x.d:null,s:isFinite(s)?s:null}}
+    if(pr.p)temiz.p={v:!!(gi.p&&gi.p.v),s:gi.p&&gi.p.s!=null&&gi.p.s!==''?Math.max(0,+gi.p.s):null};if(pr.k)temiz.k=!!gi.k;if(pr.kt)temiz.kt={v:!!(gi.kt&&gi.kt.v),dk:gi.kt&&gi.kt.dk!=null&&gi.kt.dk!==''?Math.max(0,+gi.kt.dk):null};temiz.z=String(gi.z||'').slice(0,80);
+    const veri={ogrenci:o.id,hafta:h,gun:g,giris:temiz,program:pr,guncelleme:FVz.serverTimestamp()};    b.disabled=true;durumYaz('czDurum'+g,'Kaydediliyor…');
+    try{await fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+g).set(veri);if(S.czTaslak)delete S.czTaslak[key];durumYaz('czDurum'+g,'Kaydedildi. Velin onaylayacak.');}catch(x){durumYaz('czDurum'+g,'Kaydedilemedi: '+(x.code==='permission-denied'?'bu günün giriş süresi dolmuş olabilir.':x.message))}finally{b.disabled=false}return}
+  const onayYaz=async(g,durum,not)=>{const kim=S.rol==='ogretmen'?'ogretmen':'veli';const on={durum,kim,zaman:FVz.serverTimestamp()};if(not)on.not=String(not).slice(0,300);await fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+g).update({onay:on})};
+  if(b.dataset.czOnay!=null&&(S.rol==='veli'||S.rol==='ogretmen')){b.disabled=true;try{await onayYaz(+b.dataset.czOnay,'onayli')}catch(x){alert(hataMetni(x));b.disabled=false}return}
+  if(b.dataset.czDuzelt!=null&&S.rol==='veli'){const not=prompt('Öğrenciye kısa bir not yazın (ne düzeltilmeli?):','');if(not===null)return;b.disabled=true;try{await onayYaz(+b.dataset.czDuzelt,'duzelt',not)}catch(x){alert(hataMetni(x));b.disabled=false}return}
+  if(b.dataset.czGeri!=null&&S.rol==='ogretmen'){if(!confirm('Bu günün onayı kaldırılsın mı?'))return;try{await fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+b.dataset.czGeri).update({onay:FVz.delete()})}catch(x){alert(hataMetni(x))}return}
+  if(b.id==='czTopluOnay'&&S.rol==='veli'){const simdi=Date.now(),L=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor');if(!L.length)return;if(!confirm(L.length+' günün hepsi onaylansın mı?'))return;b.disabled=true;
+    try{const bt=fs.batch();for(const g of L)bt.update(fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+g),{onay:{durum:'onayli',kim:'veli',zaman:FVz.serverTimestamp()}});await bt.commit()}catch(x){alert(hataMetni(x));b.disabled=false}return}
+  if(b.id==='czProgKaydet'&&S.rol==='ogretmen'){const prog=[0,1,2,3,4,5,6].map(g=>{const ta=document.querySelector(`[data-czp="${g}"]`);const e=(ta?ta.value:'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,10).map(a=>({a:a.slice(0,140)}));
+      return{e,p:!!(document.querySelector(`[data-czpp="${g}"]`)||{}).checked,k:Math.max(0,+((document.querySelector(`[data-czpk="${g}"]`)||{}).value||0)),kt:!!(document.querySelector(`[data-czpkt="${g}"]`)||{}).checked}});
+    durumYaz('czProgDurum','Kaydediliyor…');try{await fs.doc('cizelgeHafta/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,program:prog},{merge:true});durumYaz('czProgDurum','Kaydedildi.')}catch(x){durumYaz('czProgDurum','Kaydedilemedi: '+x.message)}return}
+  if(b.id==='czHedefKaydet'&&S.rol==='ogretmen'){const hedefler=[0,1,2].map(i=>({m:String((document.querySelector(`[data-czhd-m="${i}"]`)||{}).value||'').trim().slice(0,120),t:!!(document.querySelector(`[data-czhd-t="${i}"]`)||{}).checked})).filter(x=>x.m);
+    durumYaz('czHedefDurum','Kaydediliyor…');try{await fs.doc('cizelgeHafta/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,hedefler},{merge:true});durumYaz('czHedefDurum','Kaydedildi.')}catch(x){durumYaz('czHedefDurum','Kaydedilemedi: '+x.message)}return}
+});
+// Cumartesi ve Pazar veliye: onay bekleyen gün varsa uyarı
+function czVeliUyari(o){if(S.rol!=='veli'||!o)return '';const gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7;if(gun<5)return '';const h=czBuHafta(),simdi=Date.now();
+  const n=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor').length;return n?`<div class="note cz-uyari">Bu haftanın <b>${n} günü</b> onayınızı bekliyor. Pazar 23.59'a kadar onaylanmayan günler yapılmadı sayılır. <a href="#cizelge">Günlük çizelgeyi aç</a></div>`:''}
+
+const KOL=[['ogrenciler','dOgr'],['denemeler','dDen'],['calismalar','dCal'],['soruTakip','dSoru'],['notlar','dNot'],['soruGiris','dGir'],['rozetler','dRoz'],['cizelgeGun','dCzG'],['cizelgeHafta','dCzH']];
 const HATA={'auth/invalid-credential':'Kullanıcı adı ya da şifre yanlış.','auth/wrong-password':'Kullanıcı adı ya da şifre yanlış.','auth/user-not-found':'Kullanıcı adı ya da şifre yanlış.','auth/invalid-email':'Kullanıcı adında yalnızca harf, rakam, nokta ve tire kullanın.','auth/email-already-in-use':'Bu kullanıcı adı zaten alınmış.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/too-many-requests':'Çok fazla deneme yapıldı; birkaç dakika sonra tekrar deneyin.','auth/network-request-failed':'İnternet bağlantısı yok gibi görünüyor.'};
 const hataMetni=e=>HATA[e&&e.code]||('Bir sorun oldu ('+((e&&e.code)||(e&&e.message)||'bilinmiyor')+').');
 let auth=null,fs=null,dinleyiciler=[];

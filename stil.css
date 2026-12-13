@@ -1220,3 +1220,40 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 
 
 
+/* Günlük çizelge (Aralık 2026) */
+.cz-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+.cz-gun{margin:0;display:flex;flex-direction:column}
+.cz-gun.bugun{outline:2px solid var(--teal);outline-offset:-2px}
+.cz-bas{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cz-say{margin:4px 0 8px}
+.cz-plan{margin:0;padding-left:18px;color:var(--mute,#5b6573);font-size:14px}
+.cz-plan li{margin:3px 0}
+.cz-et{display:grid;gap:6px;padding:9px 0;border-top:1px solid var(--line,#e5e7eb)}
+.cz-et:first-of-type{border-top:0}
+.cz-ad{font-weight:600;font-size:14px;line-height:1.35}
+.cz-gir,.cz-oku{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cz-gir select{min-height:40px;flex:1 1 130px}
+.cz-sayi{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.cz-sayi input{width:76px;min-height:40px}
+.cz-sabit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px dashed var(--line,#e5e7eb);margin-top:4px}
+.cz-cb{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.cz-cb input{width:20px;height:20px}
+.cz-zor{display:grid;gap:4px;font-size:13px}
+.cz-zor input{min-height:40px}
+.cz-ekler{margin-top:6px}
+.cz-ozet{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}
+.cz-ozet b{font-size:26px;margin-right:6px}
+.cz-hedefler{margin:0;padding-left:20px}
+.cz-hedefler li{margin:6px 0}
+.cz-hedefler li.ok{color:var(--ok)}
+.cz-hedef{display:grid;gap:8px}
+.cz-hedef input[type=text]{min-height:40px}
+.cz-arsiv{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;padding:4px 0}
+.cz-a{display:grid;justify-items:center;gap:3px;min-width:52px;padding:6px 4px;background:none;border:1px solid transparent}
+.cz-a.on{border-color:var(--teal)}
+.cz-a-bar{display:flex;align-items:flex-end;width:22px;height:90px;border-radius:4px;background:light-dark(#eef0f3,#222b38);overflow:hidden}
+.cz-a-bar i{display:block;width:100%;background:var(--teal)}
+.cz-prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cz-pg{display:grid;gap:6px}
+.cz-pg textarea{width:100%;font:inherit;font-size:14px}
+.cz-uyari a{font-weight:700}

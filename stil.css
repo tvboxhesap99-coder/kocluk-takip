@@ -1173,57 +1173,33 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 .mk-konu.alt{padding-left:20px;background:light-dark(#fafcff,#131b2b)}
 @media(max-width:360px){.mk-dersler{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 9. Polen Asistanı: Kovan şeklinde asistan barı + hareketli arı avatarı */
+/* 9. Duru Asistanı: Sade koyu lacivert bar + hareketli arı avatarı */
 #sohbetAc{
   position:fixed;right:22px;bottom:22px;z-index:40;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:54px;padding:12px 22px 14px 16px;
-  border-radius:34px 34px 20px 20px;
-  border:2px solid #b45309;
-  color:#0d1b2e;font-weight:800;font-size:15px;letter-spacing:-.01em;
-  background:
-    repeating-linear-gradient(180deg,transparent 0 11px,rgba(146,64,14,.22) 11px 13px,rgba(255,251,235,.32) 13px 14.5px),
-    linear-gradient(180deg,#fde047 0%,#f59e0b 58%,#d97706 100%);
-  box-shadow:inset 0 3px 4px rgba(255,255,255,.55),inset 0 -3px 6px rgba(146,64,14,.3),0 12px 28px rgba(13,27,46,.32);
-  overflow:visible;cursor:pointer;
-}
-/* Kovan tepeliği (üst kapak kubbesi) */
-#sohbetAc::before{
-  content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
-  width:46%;max-width:64px;height:10px;
-  border-radius:14px 14px 3px 3px;
-  background:linear-gradient(180deg,#fef08a,#f59e0b);
-  border:2px solid #b45309;border-bottom:0;
-  box-shadow:inset 0 2px 2px rgba(255,255,255,.6);
-  pointer-events:none;
-}
-/* Kovan alt giriş kemeri */
-#sohbetAc::after{
-  content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-  width:18px;height:10px;
-  border-radius:10px 10px 0 0;
-  background:#0d1b2e;
-  box-shadow:inset 0 2px 3px rgba(0,0,0,.5);
-  pointer-events:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;padding:8px 18px 8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);
+  color:#fff;font-weight:700;font-size:15px;
+  background:#142c4e;
+  box-shadow:0 8px 24px rgba(13,27,46,.28);
+  cursor:pointer;
 }
 #sohbetAc:hover{
-  filter:none;transform:translateY(-3px);
-  background:
-    repeating-linear-gradient(180deg,transparent 0 11px,rgba(146,64,14,.2) 11px 13px,rgba(255,251,235,.38) 13px 14.5px),
-    linear-gradient(180deg,#fef08a 0%,#fbbf24 55%,#d97706 100%);
-  border-color:#92400e;
-  box-shadow:inset 0 3px 5px rgba(255,255,255,.68),inset 0 -3px 6px rgba(146,64,14,.25),0 16px 34px rgba(217,119,6,.42);
+  filter:none;transform:translateY(-2px);
+  background:linear-gradient(135deg,#142c4e,#0f766e);
+  border-color:rgba(94,234,212,.45);
+  box-shadow:0 12px 30px rgba(15,118,110,.34);
 }
 #sohbetAc svg{width:auto;height:auto;fill:revert;stroke:revert;stroke-width:revert}
 #sohbetAc svg circle{fill:revert;stroke:revert}
-#sohbetAc .polen-uc{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;margin:-4px 0 0 -2px;transition:transform .28s cubic-bezier(.2,.8,.2,1);font-style:normal}
-#sohbetAc:hover .polen-uc{transform:translate(-2px,-6px) rotate(-6deg) scale(1.12)}
-#sohbetAc .polen-svg{width:30px;height:30px;display:block;filter:drop-shadow(0 2px 4px rgba(13,27,46,.28))}
-#sohbetAc span{position:relative;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-.sb-av{width:40px;height:40px;background:rgba(250,204,21,.18);border:1px solid rgba(250,204,21,.45);flex:none}
+#sohbetAc .polen-uc{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .26s cubic-bezier(.2,.8,.2,1);font-style:normal}
+#sohbetAc:hover .polen-uc{transform:translateY(-3px) scale(1.08)}
+#sohbetAc .polen-svg{width:30px;height:30px;display:block}
+#sohbetAc .polen-anten,.sb-av .polen-anten{stroke:#fde047}
+#sohbetAc .polen-anten circle,.sb-av .polen-anten circle{fill:#fde047}
+.sb-av{width:40px;height:40px;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.38);flex:none}
 .sb-av .polen-svg{width:34px;height:34px;display:block}
-.sb-av .polen-anten{stroke:#fde047}
-.sb-av .polen-anten circle{fill:#fde047}
 .polen-govde{transform-origin:center;animation:polenSuzul 2.4s ease-in-out infinite}
 .polen-kanat-sol{transform-origin:20px 18px;animation:polenKanatSol .28s ease-in-out infinite}
 .polen-kanat-sag{transform-origin:28px 18px;animation:polenKanatSag .28s ease-in-out infinite}
@@ -1236,8 +1212,8 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 @keyframes polenKanatSag{0%,100%{transform:rotate(10deg) scaleY(1)}50%{transform:rotate(-22deg) scaleY(.84)}}
 @keyframes polenKirp{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.12)}}
 @keyframes polenAnten{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
-@media(max-width:600px){#sohbetAc{width:58px;height:54px;padding:6px 0 12px;border-radius:30px 30px 18px 18px}#sohbetAc .polen-uc{margin:0}#sohbetAc .polen-svg{width:30px;height:30px}}
-@media(min-width:901px){body.girissiz.lp-ust #sohbetAc{width:58px;height:54px;padding:6px 0 12px;border-radius:30px 30px 18px 18px}body.girissiz.lp-ust #sohbetAc .polen-uc{margin:0}}
+@media(max-width:600px){#sohbetAc{padding:10px;width:52px;height:52px}}
+@media(min-width:901px){body.girissiz.lp-ust #sohbetAc{padding:10px;width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){.polen-govde,.polen-kanat-sol,.polen-kanat-sag,.polen-goz,.polen-anten{animation:none!important}}
 
 

@@ -118,7 +118,13 @@ service cloud.firestore {
     }
     // Sınıf Sonuçları: belge kimliği haftalık 6 haneli koddur. Kodu bilen tek belgeyi okuyabilir, liste alınamaz.
     match /sonucKod/{kod} {
-      allow get: if kod.matches('^[0-9]{6}$');
+      allow get: if kod.matches('^[0-9]{6}$')
+        && (resource.data.get('acilis', null) == null || request.time >= resource.data.acilis);
+      allow list, write: if ogretmen();
+    }
+    // Sonuç sayfasının ana ekranı: cevap anahtarı ve sayacın bitiş zamanı herkese açık
+    match /sonucAcik/{id} {
+      allow get: if true;
       allow list, write: if ogretmen();
     }
     match /sonucKodAyar/{id} {

@@ -1274,3 +1274,6 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 .sk-buyuk{font:800 64px ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--teal);text-align:center;margin:22px 0 18px}
 .sk-btn{font-size:17px;padding:14px 26px}
 @media (max-width:520px){.sk-buyuk{font-size:46px}}
+.den-yonet{margin-top:12px}
+.den-yonet summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
+.den-yonet li{display:flex;justify-content:space-between;align-items:center;gap:10px}

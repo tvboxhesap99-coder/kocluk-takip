@@ -1338,3 +1338,4 @@ body.genel-sayfa #dersChips,body.genel-sayfa #altbaslik{display:none}
   nav.tabs a .yeni{margin-left:auto;font-size:10px;font-weight:800;background:#f97316!important;color:#fff!important;border:0!important;border-radius:6px;padding:1px 6px}
   nav.tabs a .say-rozet{margin-left:auto}
 }
+@media print{.den-yonet,.menu-ac,.ders-ac,.bank-arac,#bankDaha{display:none!important}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261214223600">
+<meta name="surum" content="20261214225000">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1022,8 +1022,9 @@ function ciz(){
   if(h==='hesaplar'&&S.rol==='ogretmen'){
     // form doldurulurken sayfayı yenileme (çevrimiçi durumu ve zamanlayıcı yüzünden yazılanlar siliniyordu)
     if(p.querySelector('.h-tablo,#hesapForm,.yh')){const a=document.activeElement,odak=p.contains(a)&&a.matches('input,select,textarea');
-      const degisti=[...p.querySelectorAll('input,select,textarea')].some(i=>i.type==='checkbox'||i.type==='radio'?i.checked!==i.defaultChecked:i.tagName==='SELECT'?[...i.options].some(o=>o.selected!==o.defaultSelected):i.value!==i.defaultValue);
-      if(odak||degisti){S.bekCiz=true;return}}
+      const degisti=[...p.querySelectorAll('input,select,textarea')].some(i=>i.type==='checkbox'||i.type==='radio'?i.checked!==i.defaultChecked:i.tagName==='SELECT'?i.selectedIndex!==Math.max(0,[...i.options].findIndex(o=>o.defaultSelected)):i.value!==i.defaultValue);
+      if(!S.hZorla&&(odak||degisti)){S.bekCiz=true;return}}
+    S.hZorla=false;S.bekCiz=false;
     p.innerHTML=ust+hesaplarSayfa();return}
   if(h==='sorular'&&S.rol==='ogretmen'){p.innerHTML=ust+sorularSayfa();return}
   if(h==='sinifsonuc'&&S.rol==='ogretmen'){const a=document.activeElement;if(p.contains(a)&&a.hasAttribute('data-korun')){S.bekCiz=true;return}if($('waBtn'))$('waBtn').hidden=true;p.innerHTML=ust+sinifSonucSayfa();return}
@@ -1045,7 +1046,7 @@ function ciz(){
 }
 const ro=new ResizeObserver(()=>grafikCiz());ro.observe(document.body);
 addEventListener('hashchange',ciz);
-document.addEventListener('focusout',e=>{if(S.bekCiz&&e.target.hasAttribute&&e.target.hasAttribute('data-korun'))setTimeout(()=>{if(S.bekCiz&&!(document.activeElement&&document.activeElement.hasAttribute('data-korun'))){S.bekCiz=false;ciz()}},250)});
+document.addEventListener('focusout',e=>{if(S.bekCiz&&location.hash==='#hesaplar'&&e.target.closest&&e.target.closest('#sayfa'))setTimeout(()=>{if(S.bekCiz&&!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('#sayfa input,#sayfa select,#sayfa textarea')))ciz()},300);if(S.bekCiz&&e.target.hasAttribute&&e.target.hasAttribute('data-korun'))setTimeout(()=>{if(S.bekCiz&&!(document.activeElement&&document.activeElement.hasAttribute('data-korun'))){S.bekCiz=false;ciz()}},250)});
 
 async function yaz(fn){if(!S.db){S.hata='Kayıt şu an yapılamıyor.';ciz();return}try{await fn(S.db)}catch(e){S.hata='Kaydedilemedi: '+(e&&e.message||e);ciz()}}
 
@@ -1433,9 +1434,9 @@ function hesaplarSayfa(){
 document.addEventListener('submit',async e=>{
   if(e.target.id==='kayitForm'){e.preventDefault();if(!window.firebase||!auth){durumYaz('kayitDurum','Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.');return}kayitGonder();return}
   if(e.target.classList.contains('h-form')){e.preventDefault();const uid=e.target.dataset.uid,v=e.target.querySelector('.h-yeni').value.trim();
-    if(v.length<6){S.hesapNot[uid]='Şifre en az 6 karakter olmalı.';ciz();return}
-    S.hesapNot[uid]='Kaydediliyor…';ciz();
-    try{await api('/yonetim',{islem:'sifre',uid,sifre:v});S.hesapAc=null;S.hesapNot[uid]=`Şifre değişti. Yeni şifre: <b>${esc(v)}</b>`}catch(x){S.hesapNot[uid]='Olmadı: '+esc(x.message)}ciz()}
+    if(v.length<6){S.hesapNot[uid]='Şifre en az 6 karakter olmalı.';S.hZorla=true;ciz();return}
+    S.hesapNot[uid]='Kaydediliyor…';S.hZorla=true;ciz();
+    try{await api('/yonetim',{islem:'sifre',uid,sifre:v});S.hesapAc=null;S.hesapNot[uid]=`Şifre değişti. Yeni şifre: <b>${esc(v)}</b>`}catch(x){S.hesapNot[uid]='Olmadı: '+esc(x.message)}S.hZorla=true;ciz()}
 });
 
 // öğretmenin kendi açtığı hesap
@@ -1472,14 +1473,14 @@ async function yeniHesapAc(){const Y=S.yeniHesap,veli=Y.rol==='veli',FV=firebase
     if(sec==='__yeni'){oid='o'+Date.now().toString(36);await fs.doc('ogrenciler/'+oid).set({ad:ogrAd,sinif,sube,dersler:['turkce'],olusturma:bugun})}
     await fs.doc('ogrenciler/'+oid).update(veli?{veliler:FV.arrayUnion(uid),veliKullanicilar:FV.arrayUnion(kad),erisenler:FV.arrayUnion(uid)}:{uid,kullanici:kad,erisenler:FV.arrayUnion(uid)});
     await fs.doc('kullanicilar/'+uid).set({kad,ad,rol:veli?'veli':'ogrenci',durum:'onayli',ogrenci:oid,kaynak:'ogretmen',olusturma:FV.serverTimestamp(),onayTarihi:FV.serverTimestamp()});
-    S.yeniHesap={acik:false,rol:Y.rol,not:`<b>${esc(ad)}</b> için ${veli?'veli':'öğrenci'} hesabı açıldı. Kişiye iletin: kullanıcı adı <b>${esc(kad)}</b> · şifre <b>${esc(sifre)}</b> · giriş: <b>kocluktakip.com.tr</b>, ${veli?'Veli':'Öğrenci'} sekmesi. <button type="button" class="baglanti" data-yh-kopya="1">Bilgileri kopyala</button>`,kopya:`Koçluk Takip giriş bilgileri\nAdres: kocluktakip.com.tr (${veli?'Veli':'Öğrenci'} sekmesi)\nKullanıcı adı: ${kad}\nŞifre: ${sifre}`};ciz()}
+    S.yeniHesap={acik:false,rol:Y.rol,not:`<b>${esc(ad)}</b> için ${veli?'veli':'öğrenci'} hesabı açıldı. Kişiye iletin: kullanıcı adı <b>${esc(kad)}</b> · şifre <b>${esc(sifre)}</b> · giriş: <b>kocluktakip.com.tr</b>, ${veli?'Veli':'Öğrenci'} sekmesi. <button type="button" class="baglanti" data-yh-kopya="1">Bilgileri kopyala</button>`,kopya:`Koçluk Takip giriş bilgileri\nAdres: kocluktakip.com.tr (${veli?'Veli':'Öğrenci'} sekmesi)\nKullanıcı adı: ${kad}\nŞifre: ${sifre}`};S.hZorla=true;ciz()}
   catch(x){dug.disabled=false;durumYaz('yhDurum',(x&&x.code==='auth/email-already-in-use')?'Bu kullanıcı adı kullanılıyor; başka bir ad seçin.':hataMetni(x))}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yh-ac],[data-yh-kapat],[data-yh-rol],[data-yh-kopya]');if(!b)return;
   if(b.dataset.yhKopya!==undefined){const m=S.yeniHesap.kopya||'';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>{b.textContent='Kopyalandı'},()=>{b.textContent='Kopyalanamadı'});return}
-  if(b.hasAttribute('data-yh-ac')){S.yeniHesap={acik:true,rol:S.yeniHesap.rol,not:''};ciz();setTimeout(()=>{const i=$('yhAd');if(i)i.focus()},30);return}
-  if(b.hasAttribute('data-yh-kapat')){S.yeniHesap={acik:false,rol:S.yeniHesap.rol,not:''};ciz();return}
-  if(b.dataset.yhRol){const ad=$('yhAd')?.value||'',kad=$('yhKad')?.value||'';S.yeniHesap.rol=b.dataset.yhRol;ciz();if($('yhAd')){$('yhAd').value=ad;$('yhKad').value=kad}}});
+  if(b.hasAttribute('data-yh-ac')){S.yeniHesap={acik:true,rol:S.yeniHesap.rol,not:''};S.hZorla=true;ciz();setTimeout(()=>{const i=$('yhAd');if(i)i.focus()},30);return}
+  if(b.hasAttribute('data-yh-kapat')){S.yeniHesap={acik:false,rol:S.yeniHesap.rol,not:''};S.hZorla=true;ciz();return}
+  if(b.dataset.yhRol){const ad=$('yhAd')?.value||'',kad=$('yhKad')?.value||'';S.yeniHesap.rol=b.dataset.yhRol;S.hZorla=true;ciz();if($('yhAd')){$('yhAd').value=ad;$('yhKad').value=kad}}});
 document.addEventListener('input',e=>{if(e.target.id!=='yhAd'&&e.target.id!=='yhOgrAd')return;if(S.yeniHesap.rol==='veli'&&e.target.id==='yhAd')return;const s=$('yhOgr');if(!s||s.value&&s.value!=='__yeni')return;const o=S.ogr.find(x=>adNorm(x.ad)===adNorm(e.target.value));if(o&&[...s.options].some(p=>p.value===o.id)){s.value=o.id;const y=document.querySelector('.yh-yeni');if(y)y.hidden=true}});
 document.addEventListener('change',e=>{if(e.target.id==='yhOgr'){const y=document.querySelector('.yh-yeni');if(y)y.hidden=e.target.value!=='__yeni'}});
 document.addEventListener('submit',e=>{if(e.target.id!=='yhForm')return;e.preventDefault();yeniHesapAc()});
@@ -1491,12 +1492,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(b.dataset.red){if(hesapOnay!=='red'+b.dataset.red){hesapOnay='red'+b.dataset.red;b.textContent='Emin misiniz?';return}hesapOnay=null;b.disabled=true;b.textContent='Reddediliyor…';try{await reddet(b.dataset.red)}catch(x){S.hata='Reddedilemedi: '+x.message;ciz()}return}
   const h=uid=>hesapListesi().find(x=>x.uid===uid);
   if(b.dataset.cekle){const uid=b.dataset.cekle,x=h(uid),oid=b.parentElement.querySelector('select').value,FV=firebase.firestore.FieldValue;b.disabled=true;
-    try{await fs.doc('ogrenciler/'+oid).update({veliler:FV.arrayUnion(uid),erisenler:FV.arrayUnion(uid),...(x&&x.kad?{veliKullanicilar:FV.arrayUnion(x.kad)}:{})});S.hesapNot[uid]='Çocuk eklendi. Veli bir sonraki girişte çocuklar arasında seçim yapabilir.'}catch(y){S.hesapNot[uid]='Eklenemedi: '+esc(y.message)}ciz();return}
-  if(b.dataset.hsif){S.hesapAc=S.hesapAc===b.dataset.hsif?null:b.dataset.hsif;ciz();setTimeout(()=>{const i=document.querySelector('.h-form .h-yeni');if(i)i.focus()},30);return}
-  if(b.dataset.hsfr){const uid=b.dataset.hsfr;if(hesapOnay!=='sfr'+uid){hesapOnay='sfr'+uid;b.textContent='Emin misiniz?';return}hesapOnay=null;const y=yeniSifre();S.hesapNot[uid]='Sıfırlanıyor…';ciz();
-    try{await api('/yonetim',{islem:'sifre',uid,sifre:y});S.hesapNot[uid]=`Şifre sıfırlandı. Yeni şifre: <b>${y}</b> · Bunu kişiye iletin.`}catch(x){S.hesapNot[uid]='Olmadı: '+esc(x.message)}ciz();return}
-  if(b.dataset.hsil){const uid=b.dataset.hsil;if(hesapOnay!=='sil'+uid){hesapOnay='sil'+uid;b.textContent='Kalıcı silinsin mi?';return}hesapOnay=null;const x=h(uid);S.hesapNot[uid]='Siliniyor…';ciz();
-    try{await hesapSil(x);delete S.hesapNot[uid]}catch(y){S.hesapNot[uid]='Silinemedi: '+esc(y.message)}ciz();return}
+    try{await fs.doc('ogrenciler/'+oid).update({veliler:FV.arrayUnion(uid),erisenler:FV.arrayUnion(uid),...(x&&x.kad?{veliKullanicilar:FV.arrayUnion(x.kad)}:{})});S.hesapNot[uid]='Çocuk eklendi. Veli bir sonraki girişte çocuklar arasında seçim yapabilir.'}catch(y){S.hesapNot[uid]='Eklenemedi: '+esc(y.message)}S.hZorla=true;ciz();return}
+  if(b.dataset.hsif){S.hesapAc=S.hesapAc===b.dataset.hsif?null:b.dataset.hsif;S.hZorla=true;ciz();setTimeout(()=>{const i=document.querySelector('.h-form .h-yeni');if(i)i.focus()},30);return}
+  if(b.dataset.hsfr){const uid=b.dataset.hsfr;if(hesapOnay!=='sfr'+uid){hesapOnay='sfr'+uid;b.textContent='Emin misiniz?';return}hesapOnay=null;const y=yeniSifre();S.hesapNot[uid]='Sıfırlanıyor…';S.hZorla=true;ciz();
+    try{await api('/yonetim',{islem:'sifre',uid,sifre:y});S.hesapNot[uid]=`Şifre sıfırlandı. Yeni şifre: <b>${y}</b> · Bunu kişiye iletin.`}catch(x){S.hesapNot[uid]='Olmadı: '+esc(x.message)}S.hZorla=true;ciz();return}
+  if(b.dataset.hsil){const uid=b.dataset.hsil;if(hesapOnay!=='sil'+uid){hesapOnay='sil'+uid;b.textContent='Kalıcı silinsin mi?';return}hesapOnay=null;const x=h(uid);S.hesapNot[uid]='Siliniyor…';S.hZorla=true;ciz();
+    try{await hesapSil(x);delete S.hesapNot[uid]}catch(y){S.hesapNot[uid]='Silinemedi: '+esc(y.message)}S.hZorla=true;ciz();return}
 });
 
 // ---------- Yapay zekâ sohbeti ----------
@@ -2126,7 +2127,7 @@ document.addEventListener('submit',async e=>{
       const veli=(document.querySelector('input[name=hTur]:checked')||{}).value==='veli',FV=firebase.firestore.FieldValue,yeniUid=c.user.uid;
       await fs.doc('ogrenciler/'+oid).update(veli?{veliler:FV.arrayUnion(yeniUid),veliKullanicilar:FV.arrayUnion(kad),erisenler:FV.arrayUnion(yeniUid)}:{uid:yeniUid,kullanici:kad,erisenler:FV.arrayUnion(yeniUid)});
       try{await fs.doc('kullanicilar/'+yeniUid).set({kad,ad:veli?'Veli · '+o.ad:o.ad,rol:veli?'veli':'ogrenci',ogrenciAd:o.ad,durum:'onayli',ogrenci:oid,olusturma:FV.serverTimestamp(),kaynak:'ogretmen'})}catch(x){}
-      S.hesapMesaj=`${o.ad} için ${veli?'veli':'öğrenci'} hesabı hazır. Kullanıcı adı: ${kad} · Şifre: ${sifre}. Bu bilgileri ${veli?'veliye':'öğrenciye'} verin.`;e.target.reset();if(document.activeElement)document.activeElement.blur();S.bekCiz=false;ciz()}
+      S.hesapMesaj=`${o.ad} için ${veli?'veli':'öğrenci'} hesabı hazır. Kullanıcı adı: ${kad} · Şifre: ${sifre}. Bu bilgileri ${veli?'veliye':'öğrenciye'} verin.`;e.target.reset();if(document.activeElement)document.activeElement.blur();S.bekCiz=false;S.hZorla=true;ciz()}
     catch(x){durumYaz('hesapDurum',hataMetni(x))}}
 });
 document.addEventListener('click',async e=>{

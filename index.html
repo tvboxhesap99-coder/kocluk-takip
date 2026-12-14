@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261214170500">
+<meta name="surum" content="20261214170800">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1428,6 +1428,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='sohbetForm')return;e.pr
 
 // ---------- Tanıtım sayfası: giriş penceresi, rapor sekmeleri, kaydırma ----------
 function girisPencere(ac){S.girisAcik=ac;const g=document.querySelector('.giris.lp');if(!g)return;g.classList.toggle('modal-acik',ac);document.documentElement.style.overflow=ac?'hidden':'';
+  if(!ac&&location.hash==='#giris')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(ac){const m=g.querySelector('.giris-modal .gk-marka');if(m&&window.zirveLogo)zirveLogo(m,{oran:1,gecikme:150});setTimeout(()=>{const i=$('gKad')||$('kAd');if(i)i.focus()},60)}}
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-giris-ac]')){e.preventDefault();girisPencere(true);return}
@@ -1959,7 +1960,7 @@ function baglan(){
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
     for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
     S.authHazir=true;S.onIzleme=false;S.kullanici=u||null;S.hata=null;S.db=null;try{u?localStorage.setItem('kt_oturum','1'):localStorage.removeItem('kt_oturum')}catch(e){}
-    if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&!S.girisAcik&&document.querySelector('.giris.lp')){S.lpOnCizim=false;sohbetGorunum();return}S.lpOnCizim=false;ciz();return}
+    if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&document.querySelector('.giris.lp')){S.lpOnCizim=false;sohbetGorunum();return}const girisIstek=location.hash==='#giris';if(girisIstek)S.girisAcik=true;S.lpOnCizim=false;ciz();if(girisIstek)requestAnimationFrame(()=>girisPencere(true));return}
     S.rol=u.email===ePosta(AY.ogretmen||'burak')?'ogretmen':'ogrenci';
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
@@ -2071,7 +2072,8 @@ function lpYolGuncelle(){
  if('ResizeObserver' in window){let son=0;new ResizeObserver(()=>{const g=document.querySelector('.giris.lp');if(!g)return;const hh=g.offsetHeight;if(Math.abs(hh-son)>40){son=hh;clearTimeout(zz);zz=setTimeout(()=>{try{lpYol()}catch(e){}},150)}}).observe(document.getElementById('sayfa'))}}
 
 (function(){let oturum=false;try{oturum=localStorage.getItem('kt_oturum')==='1'}catch(e){}
-  if(!oturum){S.onIzleme=true;S.lpOnCizim=true;ciz();const b=(location.hash||'').slice(1);if(b&&/^(biz|fark|raporlar|sss|sor|neden|ozellikler)$/.test(b))requestAnimationFrame(()=>{const el=document.getElementById(b);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70})})}
+  addEventListener('hashchange',()=>{if(location.hash==='#giris'&&!S.kullanici)girisPencere(true)});
+  if(!oturum){const b=(location.hash||'').slice(1);if(b==='giris')S.girisAcik=true;S.onIzleme=true;S.lpOnCizim=true;ciz();if(b==='giris')requestAnimationFrame(()=>girisPencere(true));else if(b&&/^(biz|fark|raporlar|sss|sor|neden|surec|programlar|ozellikler)$/.test(b))requestAnimationFrame(()=>{const el=document.getElementById(b);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70})})}
   const ust=()=>document.body.classList.toggle('lp-ust',scrollY<300);ust();addEventListener('scroll',ust,{passive:true});
   const L=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let i=0;
   (function yukle(){if(i>=L.length){baglan();return}const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/'+L[i++];s.onload=yukle;s.onerror=()=>baglan();document.head.appendChild(s)})();

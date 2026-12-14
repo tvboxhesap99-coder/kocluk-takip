@@ -1277,3 +1277,64 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 .den-yonet{margin-top:12px}
 .den-yonet summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
 .den-yonet li{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* Aralık 2026 panel düzeltmeleri: kontrast (WCAG AA) ve genel sayfalar */
+.dp-ok{color:#24620f}.dp-ok2{color:#106430}.dp-mid{color:#8a4604}
+.t-ok{color:light-dark(#14593b,var(--ok))}.t-mid{color:light-dark(#7a4806,var(--mid))}
+.t-gray,.rz-sev.s0{color:light-dark(#475162,var(--mute))}
+body.genel-sayfa #dersChips,body.genel-sayfa #altbaslik{display:none}
+.hc.h1{color:#8f3f06}.hk-eyebrow{color:#8a5a12}.rz-git{color:#0f6f63}
+.bank-arac{gap:8px;margin:12px 0;flex-wrap:wrap;align-items:center}
+.bank-arac input[type=search]{flex:1 1 260px;min-height:42px}
+.bank-arac select{min-height:42px;max-width:280px}
+.ogr-durum{display:inline-block;margin-top:2px}
+.bg-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bg-liste a{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none}
+.bg-liste a:hover,.bg-liste a:focus-visible{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 6%,transparent)}
+/* Telefon düzeni (Aralık 2026): tek satır başlık, çekmece menü, katlanır dersler, kart planı */
+.menu-ac,.ders-ac{display:none}
+@media(max-width:700px){
+  header.band .wrap>.row:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+  header.band .wrap>.row:first-child>.row{grid-column:1 / -1;flex-wrap:nowrap;gap:6px}
+  .menu-ac{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:10px}
+  .bas-kutu{min-width:0}
+  .bas-kutu .band-h1{font-size:20px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bas-kutu .sub{font-size:12.5px;margin:2px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header.band label[for=ogrSec],.tel-gizle{display:none}
+  #ogrSec{flex:1 1 auto;min-width:0;min-height:44px}
+  #yeniOgr,#zilDug,#temaDug,#cikis{min-height:44px;min-width:44px;padding:0 10px;flex:none}
+  .ders-ac{display:inline-flex;align-items:center;margin-top:8px;min-height:40px;padding:0 12px;font-size:14px}
+  .ders-ac::after{content:"▾";margin-left:8px}
+  body.dersler-acik .ders-ac::after{content:"▴"}
+  #dersChips{display:none;margin-top:8px}
+  body.dersler-acik #dersChips{display:flex}
+  body.genel-sayfa .ders-ac{display:none}
+  /* çekmece menü */
+  nav.tabs{position:fixed!important;top:0;bottom:0;left:0;z-index:60;width:min(82vw,320px);height:100%!important;flex-direction:column!important;overflow-y:auto!important;overflow-x:hidden!important;background:var(--paper)!important;padding:18px 12px 28px!important;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 0 100vmax transparent}
+  body.menu-acik nav.tabs{transform:none;box-shadow:0 0 0 100vmax rgba(10,16,28,.45)}
+  nav.tabs .grp:not([hidden]),nav.tabs .brand{display:flex!important}
+  nav.tabs a{flex:none!important;padding:11px 12px!important;color:light-dark(#344054,#c3cad5)!important;border:0!important}
+  nav.tabs a .yeni{display:inline-block!important}
+  body.ogr-mod nav.tabs .yonetim{display:none!important}
+  /* Koçluk planı kart satırları */
+  #planTablo thead{display:none}
+  #planTablo,#planTablo tbody{display:block}
+  #planTablo tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  #planTablo td{display:block;padding:0;border:0;text-align:left!important}
+  #planTablo td.pl-konu{grid-column:1 / -1;order:-2}
+  #planTablo td.pl-sev{order:-3;grid-column:1 / -1}
+  #planTablo td.pl-durum{grid-column:1 / -1}
+  #planTablo td.pl-bos{display:none}
+  #planTablo td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute);font-weight:600;margin-bottom:3px}
+  #planTablo .pin{width:100%;min-height:44px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){nav.tabs{transition:none}}
+.plan-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:860px){.plan-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  nav.tabs .brand,nav.tabs .brand span{color:var(--ink)!important}
+  nav.tabs a,nav.tabs a[aria-current=page]{background:transparent;display:flex!important;gap:11px;align-items:center}
+  html nav#tabs.tabs a[aria-current=page]{background:var(--acc-bg,rgba(20,184,166,.15))!important;color:var(--acc,#0f766e)!important}
+  nav.tabs a svg{display:block!important;width:17px;height:17px}
+  nav.tabs a .yeni{margin-left:auto;font-size:10px;font-weight:800;background:#f97316!important;color:#fff!important;border:0!important;border-radius:6px;padding:1px 6px}
+  nav.tabs a .say-rozet{margin-left:auto}
+}

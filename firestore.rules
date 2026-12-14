@@ -136,7 +136,7 @@ service cloud.firestore {
         && request.resource.data.durum == 'yeni'
         && request.resource.data.konu is string && request.resource.data.konu.size() <= 160);
     }
-    // Günlük çizelge: öğrenci her günü ertesi gün 12.00'ye (Türkiye) kadar girer; veli Pazar 23.59'a kadar onaylar ya da düzeltmeye gönderir.
+    // Günlük çizelge: öğrenci her günü ertesi gün 17.00'ye (Türkiye) kadar girer; veli Pazar 23.59'a kadar onaylar ya da düzeltmeye gönderir.
     // Onaylanan gün kilitlenir. Düzeltmeye gönderilen günü öğrenci hafta sonuna kadar düzeltebilir. Öğretmen her şeyi yapabilir.
     function czHafta(h) {
       return timestamp.date(int(h[0:4]), int(h[5:7]), int(h[8:10])) - duration.value(3, 'h');
@@ -161,11 +161,11 @@ service cloud.firestore {
         && request.resource.data.giris is map && request.resource.data.giris.keys().hasOnly(['e', 'p', 'k', 'kt', 'z'])
         && request.time >= czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24, 'h')
         && (resource == null
-          ? (request.time < czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24 + 36, 'h'))
+          ? (request.time < czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24 + 41, 'h'))
           : (resource.data.ogrenci == request.resource.data.ogrenci && resource.data.hafta == request.resource.data.hafta
              && resource.data.gun == request.resource.data.gun
              && resource.data.get('onay', {}).get('durum', '') != 'onayli'
-             && (request.time < czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24 + 36, 'h')
+             && (request.time < czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24 + 41, 'h')
                  || (resource.data.get('onay', {}).get('durum', '') == 'duzelt'
                      && request.time < czHafta(request.resource.data.hafta) + duration.value(168, 'h'))))))
       || (

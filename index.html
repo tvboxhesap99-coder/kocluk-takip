@@ -424,12 +424,12 @@ function ogrBugunKart(o){
   const h=czBuHafta(),prog=czProgram(o,h);if(!prog)return '';
   const simdi=Date.now(),g=czBugunGun(),pr=czGunProg(o,h,g),du=czDurum(o,h,g,simdi),d=czGunDoc(o,h,g);
   const yapilan=d?pr.e.reduce((t,_,i)=>t+czDeger((d.giris&&d.giris.e&&d.giris.e[i]||{}).d),0):0;
-  // dün: giriş süresi (bugün 12.00) dolmadıysa ve girilmediyse hatırlat
-  let dun='';if(g>0){const dd=czDurum(o,h,g-1,simdi);if(dd.k==='acik')dun=`<p class="bk-dun">Dünün (${CZ_GUN[g-1]}) çalışmasını henüz girmedin. Bugün <b>12.00'ye kadar</b> girebilirsin.</p>`;else if(dd.k==='duzelt')dun=`<p class="bk-dun">Velin ${CZ_GUN[g-1]} gününü düzeltmeye gönderdi. Pazar akşamına kadar düzeltebilirsin.</p>`}
+  // dün: giriş süresi (bugün 17.00) dolmadıysa ve girilmediyse hatırlat
+  let dun='';if(g>0){const dd=czDurum(o,h,g-1,simdi);if(dd.k==='acik')dun=`<p class="bk-dun">Dünün (${CZ_GUN[g-1]}) çalışmasını henüz girmedin. Bugün <b>17.00'ye kadar</b> girebilirsin.</p>`;else if(dd.k==='duzelt')dun=`<p class="bk-dun">Velin ${CZ_GUN[g-1]} gününü düzeltmeye gönderdi. Pazar akşamına kadar düzeltebilirsin.</p>`}
   const duz=[0,1,2,3,4,5,6].filter(x=>x<g-1&&czDurum(o,h,x,simdi).k==='duzelt');
   const duzMetin=duz.length?`<p class="bk-dun">Velin ${duz.map(x=>CZ_GUN[x]).join(', ')} gün${duz.length>1?'lerini':'ünü'} düzeltmeye gönderdi.</p>`:'';
   const yarin=CZ_GUN[(g+1)%7];
-  const durumYazi=du.k==='acik'?`Bu akşam yatmadan önce gir. Son saat: yarın (${yarin}) 12.00.`:du.k==='bekliyor'?'Girdin, velinin onayını bekliyor. Yarın 12.00\'ye kadar değiştirebilirsin.':du.k==='onayli'?'Bugün tamam, velin onayladı.':du.ad;
+  const durumYazi=du.k==='acik'?`Bu akşam yatmadan önce gir. Son saat: yarın (${yarin}) 17.00.`:du.k==='bekliyor'?'Girdin, velinin onayını bekliyor. Yarın 17.00\'ye kadar değiştirebilirsin.':du.k==='onayli'?'Bugün tamam, velin onayladı.':du.ad;
   return `<section class="card bk-kart"><div class="bk-ust"><div><span class="bk-etiket">Bugün · ${CZ_GUN[g]}</span><h2>${pr.e.length} etüt${d?` · ${czSay(yapilan)} yapıldı`:''}</h2></div><span class="tag ${du.cls}">${du.k==='acik'?'Henüz girilmedi':du.ad}</span></div>
    <ul class="bk-liste">${pr.e.map((x,i)=>{const v=d&&d.giris&&d.giris.e&&d.giris.e[i]||{};return `<li class="${v.d==='tam'?'bitti':v.d==='yarim'?'yarim':''}">${v.d==='tam'?'✓ ':v.d==='yarim'?'½ ':''}${esc(x.a)}</li>`}).join('')}
     ${pr.p?'<li class="ek">Paragraf soruları</li>':''}${pr.k?`<li class="ek">${pr.k} İngilizce kelime${g===6?' tekrarı':''}</li>`:''}${pr.kt?'<li class="ek">Kitap okuma</li>':''}</ul>
@@ -1083,7 +1083,7 @@ const ALAN=AY.alan||'kocluk-takip.app';
 const kadTemiz=k=>String(k||'').trim().toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9._-]/g,'');
 const ePosta=k=>kadTemiz(k)+'@'+ALAN;
 // ---------- GÜNLÜK ÇİZELGE: öğrenci her gün girer, veli Pazar'a kadar onaylar (Burak ile kararlaştırıldı, Aralık 2026) ----------
-// Kurallar: öğrenci bir günü ertesi gün 12.00'ye kadar girer/düzeltir; veli onaylayınca gün kilitlenir; veli "düzelt" derse öğrenci Pazar sonuna kadar düzeltebilir;
+// Kurallar: öğrenci bir günü ertesi gün 17.00'ye kadar girer/düzeltir; veli onaylayınca gün kilitlenir; veli "düzelt" derse öğrenci Pazar sonuna kadar düzeltebilir;
 // Pazar 23.59'a kadar onaylanmayan gün yapılmadı sayılır; öğretmen istediği zaman onaylayabilir. Saatler Türkiye saatidir.
 // Taha'nın kâğıt çizelgesinden alınan ilk program (koç düzenleyebilir)
 const CZ_ORNEK=[['MATEMATİK güncel konu','FEN güncel konu'],['TÜRKÇE güncel konu','MATEMATİK eksik konu: Rasyonel sayılarda sıralama'],['SOSYAL güncel konu','FEN güncel konu'],
@@ -1093,7 +1093,7 @@ const CZ_GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','P
 const czBugun=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());
 const czBuHafta=()=>haftaBas(czBugun());
 const czT=h=>Date.parse(h+'T00:00:00Z')-3*3600e3; // haftanın Pazartesi 00.00'ı (Türkiye)
-const czGunBas=(h,g)=>czT(h)+g*864e5, czGirisSon=(h,g)=>czT(h)+(g+1)*864e5+12*3600e3, czHaftaSon=h=>czT(h)+7*864e5;
+const czGunBas=(h,g)=>czT(h)+g*864e5, czGirisSon=(h,g)=>czT(h)+(g+1)*864e5+17*3600e3, czHaftaSon=h=>czT(h)+7*864e5;
 const czDeneme=a=>/^DENEME(?!\s+ANAL)/i.test(String(a||'').trim());
 function czProgram(o,h){const L=(S.dCzH||[]).filter(x=>x.ogrenci===o.id&&x.hafta<=h&&x.program).sort((a,b)=>a.hafta<b.hafta?1:-1);return L[0]?L[0].program:null}
 function czHaftaDoc(o,h){return (S.dCzH||[]).find(x=>x.ogrenci===o.id&&x.hafta===h)}
@@ -1138,7 +1138,7 @@ function cizelgeSayfa(o){
   const simdi=Date.now(),bu=czBuHafta(),h=S.czHafta||bu,rol=S.rol,hd=czHaftaDoc(o,h),prog=czProgram(o,h),oz=czOzet(o,h);
   const nav=`<div class="row" style="gap:6px"><button data-czh="-7" aria-label="Önceki hafta">◀</button><button data-czh="0">Bu hafta</button><button data-czh="7" aria-label="Sonraki hafta"${h>=bu&&rol!=='ogretmen'?' disabled':''}>▶</button></div>`;
   const ust=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Günlük Çizelge · ${trTarih(h)} – ${trTarih(gunEkle(h,6))}</h2>${nav}</div>
-   <p class="small">${rol==='ogrenci'?'Her akşam yatmadan önce 2 dakikanı ayır. Bir günü ertesi gün öğlen 12.00\'ye kadar girebilir ve düzeltebilirsin. Velin onaylayınca o gün kilitlenir.':rol==='veli'?'Öğrencinin girdiği günleri kontrol edip onaylayın. Pazar 23.59\'a kadar onaylanmayan günler yapılmadı sayılır. Yanlış gördüğünüz günü not yazarak düzeltmeye gönderebilirsiniz.':'Öğrenci her günü ertesi gün 12.00\'ye kadar girer, veli Pazar 23.59\'a kadar onaylar. Onaylanmayan günleri sen de onaylayabilirsin.'}</p>
+   <p class="small">${rol==='ogrenci'?'Her akşam yatmadan önce 2 dakikanı ayır. Bir günü ertesi gün 17.00\'ye kadar girebilir ve düzeltebilirsin. Velin onaylayınca o gün kilitlenir.':rol==='veli'?'Öğrencinin girdiği günleri kontrol edip onaylayın. Pazar 23.59\'a kadar onaylanmayan günler yapılmadı sayılır. Yanlış gördüğünüz günü not yazarak düzeltmeye gönderebilirsiniz.':'Öğrenci her günü ertesi gün 17.00\'ye kadar girer, veli Pazar 23.59\'a kadar onaylar. Onaylanmayan günleri sen de onaylayabilirsin.'}</p>
    ${oz.plan?`<div class="cz-ozet"><div class="cz-halka" style="--o:${Math.round(oz.oran*100)}"><span>%${Math.round(oz.oran*100)}</span></div><div><b>${czSay(oz.yap)}</b><span>/ ${oz.plan} etüt onaylı</span></div>${oz.bek?`<div><b>${czSay(oz.bek)}</b><span>onay bekliyor</span></div>`:''}<div>${simdi>=czHaftaSon(h)?`<span class="tag ${oz.oran>=16/18?'t-ok':oz.oran>=13/18?'t-teal':'t-mid'}">Hafta sonucu: ${oz.etiket}</span>`:'<span class="small">Hafta sürüyor · 16–18 harika, 13–15 iyi</span>'}</div></div><div class="track"><div class="fill" style="width:${Math.round(oz.oran*100)}%;background:var(--teal)"></div></div>${(()=>{const t=czToplam(o,h);return `<div class="cz-toplam"><div class="ct-soru"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></i><b>${t.soru}</b><span>etüt sorusu</span></div><div class="ct-par"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></svg></i><b>${t.par}</b><span>paragraf sorusu</span></div><div class="ct-kitap"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1zM12 6.5V20"/></svg></i><b>${t.sy}</b><span>kitap sayfası${t.dk?` · ${t.dk} dk`:''}</span></div><div class="ct-kel"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l4.5-12h1L14 18M5.7 14h6.6M15.5 11.5c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.7V18m0-3.5c-1 .1-5.4-.3-5.4 1.8 0 1 .8 1.7 2 1.7 1.8 0 3.4-1.2 3.4-3.5"/></svg></i><b>${t.kelGun}/7</b><span>gün İngilizce kelime${t.kel?` · ${t.kel} kelime`:''}</span></div></div><p class="small" style="margin:6px 0 0">Bu haftanın toplamları; yalnızca veli ya da koç onaylı günler sayılır.</p>`})()}`:''}
    ${rol==='veli'&&h===bu?(()=>{const bek=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor');return bek.length?`<div class="row" style="margin-top:12px;gap:10px"><button class="btn-teal" id="czTopluOnay">Girilen ${bek.length} günün hepsini onayla</button></div>`:''})():''}
   </section>`;

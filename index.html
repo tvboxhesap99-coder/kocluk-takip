@@ -2147,9 +2147,10 @@ function lpTurAt(b){clearTimeout(b._tur);if(b._anim)b._anim.cancel();const es=b.
   // kutunun çevresinde eşit hızla dönen çizgi (SVG çerçeve): soldaki çizginin yerinden çıkar, tur atıp aynı yere döner
   const w=b.offsetWidth,h=b.offsetHeight,r=Math.min(15,h/2),P=2*(w+h-4*r)+2*Math.PI*r,sol=(P-(h/2-r)-Math.PI*r/2)/P*100,L=14;
   b.insertAdjacentHTML('beforeend',`<svg class="lp-tur" viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect x="1.5" y="1.5" width="${w-3}" height="${h-3}" rx="${r}" pathLength="100" stroke-dasharray="${L} ${100-L}"/></svg>`);
-  const rc=b.querySelector('.lp-tur rect'),bas=-(sol),son=bas-100;b.classList.add('tur');
-  b._anim=rc.animate([{strokeDashoffset:bas},{strokeDashoffset:son}],{duration:1100,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'});
-  b._anim.onfinish=()=>{const sv=b.querySelector('.lp-tur');b.classList.remove('tur');if(b.getAttribute('aria-selected')==='true')b.classList.add('parla');if(sv){sv.classList.add('bitti');setTimeout(()=>sv.remove(),350)}};
+  const rc=b.querySelector('.lp-tur rect'),bas=-(sol-L),son=bas-100;b.classList.add('tur');
+  const kose=Math.max(.6,Math.min(.95,(P-(h/2-r)-Math.PI*r/2)/P-.02));// son köşeye (sol alt) varış
+  b._anim=rc.animate([{strokeDashoffset:bas,opacity:1},{strokeDashoffset:bas-100*kose,opacity:1,offset:kose},{strokeDashoffset:son,opacity:0}],{duration:1150,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'});
+  b._anim.onfinish=()=>{const sv=b.querySelector('.lp-tur');b.classList.remove('tur');if(b.getAttribute('aria-selected')==='true')b.classList.add('parla');if(sv)sv.remove()};
 }
 function lpRapSec(){return S.lpRapor!=null?S.lpRapor:(innerWidth<=900?Math.max(0,LP_RAPOR.findIndex(r=>r[0]==='sinav')):0)}
 const LP_DURAK=['biz','fark','raporlar','neden','ozellikler','sss','sor'];

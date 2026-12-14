@@ -1372,3 +1372,54 @@ nav.tabs a .yeni[hidden],.tabs a .yeni[hidden]{display:none!important}
 .kisayol a{flex:1 1 200px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:700;text-decoration:none;color:inherit}
 .kisayol a:hover,.kisayol a:focus-visible{border-color:var(--teal)}
 body.veli-mod:not(.cok-cocuk) header.band label[for=ogrSec],body.veli-mod:not(.cok-cocuk) #ogrSec{display:none!important}
+/* ===== Renkli kenar menü (Aralık 2026) ===== */
+nav.tabs a.mg1{--mr:#0d9488}
+nav.tabs a.mg2{--mr:#2563eb}
+nav.tabs a.mg3{--mr:#ea580c}
+nav.tabs a.mg4{--mr:#7c3aed}
+nav.tabs a svg{box-sizing:content-box;width:16px!important;height:16px!important;padding:7px;border-radius:9px;color:var(--mr,var(--acc));background:color-mix(in srgb,var(--mr,#64748b) 13%,transparent);opacity:1!important;flex:none}
+nav.tabs a:hover svg{background:color-mix(in srgb,var(--mr,#64748b) 22%,transparent)}
+html nav#tabs.tabs a[aria-current=page]{background:color-mix(in srgb,var(--mr,#0f766e) 11%,transparent)!important;color:light-dark(color-mix(in srgb,var(--mr,#0f766e) 85%,#0b1220),#fff)!important;font-weight:700}
+html nav#tabs.tabs a[aria-current=page] svg{background:var(--mr,#0f766e);color:#fff}
+html nav#tabs.tabs a[aria-current=page]::before{display:none}
+nav.tabs .grp:not([hidden]){display:flex;align-items:center;gap:7px}
+nav.tabs .grp::before{content:"";width:7px;height:7px;border-radius:50%;background:#0d9488;flex:none}
+nav.tabs .grp:nth-of-type(2)::before{background:#2563eb}
+nav.tabs .grp:nth-of-type(3)::before{background:#ea580c}
+nav.tabs .grp:nth-of-type(4)::before{background:#7c3aed}
+/* ===== Günlük çizelge görsel düzen ===== */
+.cz-ozet{gap:16px;margin:12px 0 14px}
+.cz-halka{--o:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#0d9488 calc(var(--o)*1%),light-dark(#e6ece9,#22302c) 0);flex:none}
+.cz-halka span{width:48px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:14px;color:light-dark(#0f6f63,#5eead4)}
+.cz-ozet b{font-size:30px!important}
+.track:has(.fill[style*="var(--teal)"]){height:10px;border-radius:99px}
+.track .fill[style*="var(--teal)"]{border-radius:99px;background:linear-gradient(90deg,#14b8a6,#0f766e)!important}
+.cz-toplam>div{position:relative;border:0!important;border-radius:14px!important;padding:14px 14px 12px!important;background:var(--cz-bg);gap:4px!important}
+.cz-toplam i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--cz-c);color:#fff;margin-bottom:4px}
+.cz-toplam i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cz-toplam b{color:light-dark(#111827,#f3f4f6)}
+.cz-toplam span{color:light-dark(#475162,#b8c2d0)!important}
+.ct-soru{--cz-c:#2563eb;--cz-bg:light-dark(#eaf1fe,#17233a)}
+.ct-par{--cz-c:#7c3aed;--cz-bg:light-dark(#f1ebfe,#241b38)}
+.ct-kitap{--cz-c:#ea580c;--cz-bg:light-dark(#fdf0e7,#33210f)}
+.ct-kel{--cz-c:#0d9488;--cz-bg:light-dark(#e4f5f2,#11302c)}
+/* gün kartları: durum rengi solda, başlık şeridi */
+.cz-gun{border-left:5px solid var(--gd,#cbd5e1)!important;border-radius:14px!important}
+.cz-gun.cz-onayli{--gd:#16a34a}
+.cz-gun.cz-bekliyor{--gd:#0d9488}
+.cz-gun.cz-duzelt{--gd:#f59e0b}
+.cz-gun.cz-girilmedi,.cz-gun.cz-onaysiz{--gd:#dc2626}
+.cz-gun.cz-acik{--gd:#2563eb}
+.cz-gun.cz-gelecek{--gd:#cbd5e1;opacity:.85}
+.cz-gun.bugun{outline:0!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--gd) 55%,transparent),0 6px 18px rgba(15,23,42,.08)}
+.cz-gun.bugun .cz-bas>div>b::after{content:"Bugün";margin-left:8px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--gd);padding:2px 7px;border-radius:99px;vertical-align:2px}
+.cz-bas b{font-size:17px}
+.cz-gun .cz-plan li{padding:3px 0}
+.cz-gun select,.cz-gun input[type=number],.cz-gun input[type=text]{border-radius:10px}
+.cz-gun .btn-teal{border-radius:10px}
+.cz-arsiv .cz-a-bar i{background:linear-gradient(180deg,#14b8a6,#0f766e)}
+@media(max-width:700px){
+  .cz-izgara{gap:12px}
+  .cz-ozet b{font-size:26px!important}
+  .cz-toplam{gap:10px!important}
+}

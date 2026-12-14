@@ -1339,3 +1339,7 @@ body.genel-sayfa #dersChips,body.genel-sayfa #altbaslik{display:none}
   nav.tabs a .say-rozet{margin-left:auto}
 }
 @media print{.den-yonet,.menu-ac,.ders-ac,.bank-arac,#bankDaha{display:none!important}}
+.yeni[hidden]{display:none!important}
+@media(max-width:700px){.kaydir{position:relative}.kaydir::before{content:"← Tabloyu yana kaydır →";display:block;font-size:12px;color:var(--mute);text-align:center;padding:4px 0 6px;position:sticky;left:0}}
+.kaydir:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+nav.tabs a .yeni[hidden],.tabs a .yeni[hidden]{display:none!important}

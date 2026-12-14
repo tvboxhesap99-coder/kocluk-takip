@@ -1427,11 +1427,10 @@ nav.tabs .grp:nth-of-type(4)::before{background:#7c3aed}
 @property --lp-tur{syntax:'<angle>';inherits:false;initial-value:270deg}
 .lp-liste button{position:relative}
 .lp-liste button.tur::before{opacity:0}
-.lp-liste button.tur::after{content:"";position:absolute;inset:-2px;border-radius:16px;padding:3px;pointer-events:none;
-  background:conic-gradient(from var(--lp-tur),transparent 0deg 250deg,rgba(27,159,142,.3) 300deg,#1b9f8e 345deg,#5eead4 360deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  animation:lpTur .9s cubic-bezier(.45,.1,.35,1) forwards}
-@keyframes lpTur{from{--lp-tur:270deg}to{--lp-tur:630deg}}
+.lp-liste button::before{transition:opacity .3s ease}
+.lp-tur{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;transition:opacity .3s ease}
+.lp-tur rect{fill:none;stroke:#1b9f8e;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(94,234,212,.7))}
+.lp-tur.bitti{opacity:0}
 .lp-liste button.parla{overflow:hidden;border-color:#1b9f8e!important;box-shadow:0 0 0 1px rgba(27,159,142,.25),0 8px 24px rgba(15,27,51,.08)}
 .lp-liste button.parla::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(115deg,transparent 0 38%,rgba(94,234,212,.15) 44%,rgba(45,212,191,.55) 50%,rgba(94,234,212,.15) 56%,transparent 62% 100%);

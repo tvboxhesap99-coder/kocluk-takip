@@ -1356,3 +1356,19 @@ nav.tabs a .yeni[hidden],.tabs a .yeni[hidden]{display:none!important}
 .bk-dun{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:light-dark(#fff7ed,#2c1f12);font-size:14px}
 .bk-dug{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;text-decoration:none;font-weight:700}
 @media(max-width:700px){.bk-dug{width:100%}}
+/* Öğrenci ve veli sadeleştirme */
+.salt-gizli{display:none!important}
+.katla{padding:0}
+.katla>summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style-position:inside}
+.katla[open]>summary{border-bottom:1px solid var(--line)}
+.katla>:not(summary){margin:12px}
+.rz-bosluk{list-style:none;text-align:center;color:var(--mute);padding:2px 0!important;background:none!important;border:0!important}
+.rz-veli-sira{font-size:16px;margin:12px 0 4px}
+.vd-kart{margin-bottom:16px}
+.vd-cumle{font-size:16.5px;line-height:1.55;margin:6px 0 0}
+.vd-not{margin-top:12px;padding:12px 14px;border-radius:10px;background:light-dark(#f0f7f6,#14282a);border-left:4px solid var(--teal)}
+.vd-not p{margin:6px 0 0;white-space:pre-line}
+.kisayol{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kisayol a{flex:1 1 200px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:700;text-decoration:none;color:inherit}
+.kisayol a:hover,.kisayol a:focus-visible{border-color:var(--teal)}
+body.veli-mod:not(.cok-cocuk) header.band label[for=ogrSec],body.veli-mod:not(.cok-cocuk) #ogrSec{display:none!important}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261214165500">
+<meta name="surum" content="20261214170100">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261214a">
+<link rel="stylesheet" href="stil.css?v=20261214b">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -2034,35 +2034,36 @@ document.addEventListener('change',async e=>{
   catch(x){durumYaz('iceDurum','Aktarılamadı: '+hataMetni(x))}
   e.target.value='';
 });
-// ---------- Işık hattı: bölümler arasında kaydırdıkça ampule akan parlayan hat ----------
+// ---------- Duru arısı + polen izi: bölümler arasında kaydırdıkça uçan arı ----------
 function lpRapSec(){return S.lpRapor!=null?S.lpRapor:(innerWidth<=900?Math.max(0,LP_RAPOR.findIndex(r=>r[0]==='sinav')):0)}
 const LP_DURAK=['biz','fark','raporlar','neden','ozellikler','sss','sor'];
-const LP_AMPUL_IKON='<svg viewBox="0 0 24 24" width="13" height="13" fill="none"><path d="M9 18h6m-5 3h4M12 3a6 6 0 00-3.8 10.6c.7.6 1.1 1.4 1.3 2.4h5c.2-1 .6-1.8 1.3-2.4A6 6 0 0012 3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LP_YILDIZ='<svg viewBox="0 0 24 24" width="13" height="13"><path d="M12 2.8l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.7 6.6 19.6l1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg>';
 let lpYolVeri=null;
 function lpYol(){
   const g=document.querySelector('.giris.lp');if(!g){lpYolVeri=null;return}
   const els=LP_DURAK.map(i=>document.getElementById(i)).filter(Boolean);if(!els.length)return;
-  els.forEach((s,i)=>{const e=s.querySelector('.lp-ust-yazi');if(e&&!e.querySelector('.kamp')){const z=i===els.length-1;e.insertAdjacentHTML('afterbegin',`<span class="kamp${z?' zirve':''}" aria-hidden="true">${z?LP_AMPUL_IKON:i+1}</span>`)}});
+  els.forEach((s,i)=>{const e=s.querySelector('.lp-ust-yazi');if(e&&!e.querySelector('.kamp')){const z=i===els.length-1;e.insertAdjacentHTML('afterbegin',`<span class="kamp${z?' zirve':''}" aria-hidden="true">${z?LP_YILDIZ:i+1}</span>`)}});
   const ic=els[0].querySelector('.lp-ic');const sol=ic?ic.getBoundingClientRect().left:0;
   let y=g.querySelector('.lp-yol');
   const gTop=g.getBoundingClientRect().top+scrollY;
   const nok=els.map(s=>{const e=s.querySelector('.lp-ust-yazi')||s;const r=e.getBoundingClientRect();return r.top+scrollY-gTop+r.height/2});
-  lpYolVeri={g,gTop,nok,els,bas:0,son:0,uzunluk:0,yolEl:null,parlaEl:null,kivEl:null};
+  lpYolVeri={g,gTop,nok,els,bas:0,son:0,uzunluk:0,yolEl:null,kesRect:null,ariEl:null,polenler:[]};
   if(sol<96||innerWidth<=900){if(y)y.remove();lpYolGuncelle();return}
   const xa=Math.round(sol*.32),xb=Math.round(sol*.64),X=i=>i%2?xa:xb;
   const bas=Math.max(0,nok[0]-150),son=nok[nok.length-1];
   let d=`M${X(0)} ${bas} L${X(0)} ${nok[0]}`;
   for(let i=1;i<nok.length;i++){const dy=nok[i]-nok[i-1];d+=` C${X(i-1)} ${nok[i-1]+dy*.55} ${X(i)} ${nok[i]-dy*.55} ${X(i)} ${nok[i]}`}
   const W=Math.ceil(sol),H=Math.ceil(son+40);
-  const isaret=nok.map((v,i)=>{const z=i===nok.length-1;return `<g class="yd${z?' zirve':''}" data-y="${Math.round(v)}" transform="translate(${X(i)} ${Math.round(v)})">${z?`<circle class="yd-halo" r="22"/><circle class="yd-dis" r="15"/><g transform="translate(-8 -8)">${LP_AMPUL_IKON.replace('width="13" height="13"','width="16" height="16"')}</g>`:`<circle class="yd-halo" r="15"/><circle class="yd-dis" r="9.5"/><circle class="yd-ic" r="3.6"/>`}</g>`}).join('');
-  const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lpIsikGrad" gradientUnits="userSpaceOnUse" x1="0" y1="${bas}" x2="0" y2="${son}"><stop offset="0%" stop-color="#0f766e"/><stop offset="48%" stop-color="#14b8a6"/><stop offset="82%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path class="iz" d="${d}"/><path class="isik-parla" d="${d}"/><path class="dolu" d="${d}"/>${isaret}<g class="kivilcim" id="lpKivilcim" opacity="0" transform="translate(${X(0)} ${bas})"><circle class="kiv-halo" r="11"/><circle class="kiv-cek" r="4.2"/></g></svg>`;
+  const isaret=nok.map((v,i)=>{const z=i===nok.length-1;return `<g class="yd${z?' zirve':''}" data-y="${Math.round(v)}" transform="translate(${X(i)} ${Math.round(v)})">${z?`<circle class="yd-halo" r="22"/><circle class="yd-dis" r="15"/><g transform="translate(-8 -8)">${LP_YILDIZ.replace('width="13" height="13"','width="16" height="16"')}</g>`:`<circle class="yd-halo" r="18"/><circle class="yd-dis" r="12"/><text y="4.5" text-anchor="middle">${i+1}</text>`}</g>`}).join('');
+  const duruIkon=POLEN_SVG.replace('<svg class="polen-svg polen-govde"','<svg class="polen-svg" x="-20" y="-20" width="40" height="40"');
+  const polenNok=[0,1,2,3].map(k=>`<circle class="polen-tane" id="lpPolen${k}" r="${(3.1-k*.45).toFixed(1)}" opacity="0"/>`).join('');
+  const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lpPolenGrad" gradientUnits="userSpaceOnUse" x1="0" y1="${bas}" x2="0" y2="${son}"><stop offset="0%" stop-color="#0f766e"/><stop offset="58%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient><clipPath id="lpYolKes"><rect x="0" y="0" width="${W}" height="0"/></clipPath></defs><path class="iz" d="${d}"/><path class="dolu" d="${d}" clip-path="url(#lpYolKes)"/>${isaret}<g id="lpPolenler">${polenNok}</g><g class="duru-ari" id="lpDuruAri" opacity="0" transform="translate(${X(0)} ${bas})">${duruIkon}</g></svg>`;
   if(!y){y=document.createElement('div');y.className='lp-yol';y.setAttribute('aria-hidden','true');g.appendChild(y)}
   y.style.width=W+'px';y.style.height=H+'px';y.innerHTML=svg;
-  const yolEl=y.querySelector('.dolu'),parlaEl=y.querySelector('.isik-parla'),kivEl=y.querySelector('#lpKivilcim');
+  const yolEl=y.querySelector('.dolu'),kesRect=y.querySelector('#lpYolKes rect'),ariEl=y.querySelector('#lpDuruAri');
+  const polenler=[0,1,2,3].map(k=>y.querySelector('#lpPolen'+k));
   const uzunluk=yolEl?yolEl.getTotalLength():0;
-  if(yolEl){yolEl.style.strokeDasharray=uzunluk;yolEl.style.strokeDashoffset=uzunluk}
-  if(parlaEl){parlaEl.style.strokeDasharray=uzunluk;parlaEl.style.strokeDashoffset=uzunluk}
-  lpYolVeri={g,gTop,nok,els,bas,son,uzunluk,yolEl,parlaEl,kivEl};
+  lpYolVeri={g,gTop,nok,els,bas,son,uzunluk,yolEl,kesRect,ariEl,polenler};
   lpYolGuncelle();
 }
 function lpYolUzunlukBul(yolEl,uzunluk,hedefY){
@@ -2078,15 +2079,27 @@ function lpYolGuncelle(){
     if(hedef<=v.bas)cur=0;
     else if(hedef>=v.son)cur=v.uzunluk;
     else cur=lpYolUzunlukBul(v.yolEl,v.uzunluk,hedef);
-    const ofs=Math.max(0,v.uzunluk-cur);
-    v.yolEl.style.strokeDashoffset=ofs;
-    if(v.parlaEl)v.parlaEl.style.strokeDashoffset=ofs;
-    if(v.kivEl){
-      const pt=v.yolEl.getPointAtLength(cur);
-      v.kivEl.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
-      const gorunur=hedef>v.bas+6&&hedef<v.son-6;
-      v.kivEl.setAttribute('opacity',gorunur?'1':'0');
+    const pt=v.yolEl.getPointAtLength(cur);
+    if(v.kesRect)v.kesRect.setAttribute('height',Math.max(0,pt.y).toFixed(1));
+    const gorunur=hedef>v.bas+4;
+    if(v.ariEl){
+      const ptIleri=v.yolEl.getPointAtLength(Math.min(v.uzunluk,cur+4));
+      const aci=Math.atan2(ptIleri.y-pt.y,ptIleri.x-pt.x)*180/Math.PI;
+      const egim=Math.max(-20,Math.min(20,(aci-90)*.32));
+      const ariY=hedef>=v.son?pt.y-28:pt.y;
+      v.ariEl.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${ariY.toFixed(1)}) rotate(${egim.toFixed(1)})`);
+      v.ariEl.setAttribute('opacity',gorunur?'1':'0');
     }
+    v.polenler.forEach((p,k)=>{
+      if(!p)return;
+      const d=cur-(k+1)*16;
+      if(!gorunur||d<=4){p.setAttribute('opacity','0');return}
+      const pp=v.yolEl.getPointAtLength(d);
+      const sapma=(k%2?5:-5);
+      p.setAttribute('cx',(pp.x+sapma).toFixed(1));
+      p.setAttribute('cy',pp.y.toFixed(1));
+      p.setAttribute('opacity',(0.85-k*0.18).toFixed(2));
+    });
   }
   v.g.querySelectorAll('.lp-yol .yd').forEach(e=>e.classList.toggle('ulasti',+e.dataset.y<=hedef));
   v.els.forEach((s,i)=>{const k=s.querySelector('.kamp');if(k)k.classList.toggle('ulasti',v.nok[i]<=hedef)});

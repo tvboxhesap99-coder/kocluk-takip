@@ -166,7 +166,7 @@ service cloud.firestore {
              && resource.data.gun == request.resource.data.gun
              && resource.data.get('onay', {}).get('durum', '') != 'onayli'
              && (request.time < czHafta(request.resource.data.hafta) + duration.value(request.resource.data.gun * 24 + 41, 'h')
-                 || (resource.data.get('onay', {}).get('durum', '') == 'duzelt'
+                 || (resource.data.get('onay', {}).get('durum', '') in ['duzelt', 'sifir']
                      && request.time < czHafta(request.resource.data.hafta) + duration.value(168, 'h'))))))
       || (
         // veli onayı
@@ -175,7 +175,7 @@ service cloud.firestore {
         && request.resource.data.onay is map && request.resource.data.onay.keys().hasOnly(['durum', 'kim', 'zaman', 'not'])
         && request.resource.data.onay.durum in ['onayli', 'duzelt'] && request.resource.data.onay.kim == 'veli'
         && request.resource.data.onay.get('not', '').size() <= 300
-        && resource.data.get('onay', {}).get('durum', '') != 'onayli'
+        && !(resource.data.get('onay', {}).get('durum', '') in ['onayli', 'sifir'])
         && request.time < czHafta(resource.data.hafta) + duration.value(168, 'h'));
     }
     match /{kol}/{id} {

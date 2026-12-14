@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261214v">
+<link rel="stylesheet" href="stil.css?v=20261214w">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1536,7 +1536,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#lpMenu a')){const m=$('lpMenu'),d=document.querySelector('[data-lp-menu]');if(m)m.hidden=true;if(d){d.setAttribute('aria-expanded','false');d.setAttribute('aria-label','Menüyü aç')}}
   const git=e.target.closest('[data-lp-git]');if(git){e.preventDefault();const h=document.getElementById(git.dataset.lpGit);if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});if(git.classList.contains('lp-atla'))h.focus({preventScroll:true})}return}
   if(e.target.closest('[data-lp-ust]')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return}
-  const r=e.target.closest('[data-lp-rapor]');if(r){const i=+r.dataset.lpRapor;S.lpRapor=i;document.querySelectorAll('[data-lp-rapor]').forEach(x=>x.setAttribute('aria-selected',String(x===r)));const d=$('lpDetay');if(d){d.innerHTML=lpDetay(i);d.classList.remove('degisti');void d.offsetWidth;d.classList.add('degisti')}if(innerWidth<=900)r.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
+  const r=e.target.closest('[data-lp-rapor]');if(r){const i=+r.dataset.lpRapor;S.lpRapor=i;document.querySelectorAll('[data-lp-rapor]').forEach(x=>{x.setAttribute('aria-selected',String(x===r));if(x!==r)x.classList.remove('tur','parla')});lpTurAt(r);const d=$('lpDetay');if(d){d.innerHTML=lpDetay(i);d.classList.remove('degisti');void d.offsetWidth;d.classList.add('degisti')}if(innerWidth<=900)r.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}
   const gm=e.target.closest('[data-gel-mod]');if(gm){S.gelMod=gm.dataset.gelMod;ciz();return}
   const gd=e.target.closest('[data-gel-ders]');if(gd){S.gelDers=gd.dataset.gelDers;ciz();return}
 });
@@ -2141,6 +2141,8 @@ document.addEventListener('change',async e=>{
   e.target.value='';
 });
 // ---------- Zirve patikası: bölümler arasında kaydırdıkça dolan yol ----------
+// Rapor sekmesi seçilince yeşil çizgi kutunun çevresinde bir tur atar, ardından kutu yeşil parlar
+function lpTurAt(b){clearTimeout(b._tur);b.classList.remove('tur','parla');if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('parla');return}void b.offsetWidth;b.classList.add('tur');b._tur=setTimeout(()=>{b.classList.remove('tur');if(b.getAttribute('aria-selected')==='true')b.classList.add('parla')},950)}
 function lpRapSec(){return S.lpRapor!=null?S.lpRapor:(innerWidth<=900?Math.max(0,LP_RAPOR.findIndex(r=>r[0]==='sinav')):0)}
 const LP_DURAK=['biz','fark','raporlar','neden','ozellikler','sss','sor'];
 const LP_BAYRAK='<svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 4h11l-2.5 3.5L17 11H6z" fill="currentColor"/></svg>';

@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261214z">
+<link rel="stylesheet" href="stil.css?v=20261214r1">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -832,7 +832,7 @@ let madalyaSay=0;
 function madalya(ikon,sev,boyut){const id='m'+ikon+(sev||0)+'_'+(++madalyaSay),C=[['#cbd5e1','#e2e8f0','#94a3b8'],['#a0612b','#e3a26a','#7a4519'],['#8b96a1','#e8edf1','#66717c'],['#b8860b','#ffd76a','#8a6408']][sev||0];
   return `<svg class="madalya s${sev||0}" viewBox="0 0 64 72" width="${boyut||64}" height="${Math.round((boyut||64)*1.125)}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[0]}"/></linearGradient></defs>
   <path d="M20 40l-6 30 12-6 6 8 4-30z" fill="${sev?'#1b9f8e':'#cbd5e1'}" opacity=".9"/><path d="M44 40l6 30-12-6-6 8-4-30z" fill="${sev?'#16808f':'#b8c2cf'}" opacity=".9"/>
-  <circle cx="32" cy="30" r="24" fill="url(#${id})" stroke="${C[2]}" stroke-width="2.5"/><circle cx="32" cy="30" r="18.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="2 3"/>
+  <circle cx="32" cy="30" r="24" fill="${C[0]}"/><circle cx="32" cy="30" r="24" fill="url(#${id}) ${C[0]}" stroke="${C[2]}" stroke-width="2.5"/><circle cx="32" cy="30" r="18.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="2 3"/>
   <g transform="translate(20 18)" fill="none" stroke="${sev?'#fff':'#94a3b8'}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${(ROZ_IKON[ikon]||ROZ_IKON.yildiz)}</g>${sev?'<path class="parilti" d="M14 18a20 20 0 0112-9" stroke="rgba(255,255,255,.8)" stroke-width="3" fill="none" stroke-linecap="round"/>':''}</svg>`}
 const kisaAd=ad=>{const p=String(ad||'').trim().split(/\s+/);return p.length>1?p[0]+' '+p.slice(1).map(x=>x[0].toLocaleUpperCase('tr')+'.').join(' '):p[0]||''};
 const ogrGrup=o=>o.sube||((o.sinif||7)+'. sınıf');

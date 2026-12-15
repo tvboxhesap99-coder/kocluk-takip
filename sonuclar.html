@@ -155,21 +155,29 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 .tekrar{border:0;background:none;color:var(--teal);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:8px 4px;min-height:40px}
 .sube+.sube{border-top:1px dashed var(--line);margin-top:14px;padding-top:6px}
 .sube h3{margin:12px 0 2px;font-size:13px;color:var(--mute);font-weight:700;letter-spacing:.05em}
-.ilk3{list-style:none;margin:0;padding:14px 0 6px;display:flex;justify-content:center;align-items:flex-end;gap:16px 34px;flex-wrap:wrap}
-.iy{display:grid;justify-items:center;gap:3px;animation:suz 5.6s ease-in-out infinite;animation-delay:calc(var(--g) * -1.9s)}
-.iy .sira{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.06em}
-.iy .ad{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.01em;-webkit-background-clip:text;background-clip:text;color:transparent}
-.iy .net{font-size:12.5px;color:var(--mute)}
-.iy.s1{order:2}.iy.s2{order:1}.iy.s3{order:3}.iy.s3.fazla{order:4}.kir{order:3;flex-basis:100%;height:0;margin:0;padding:0}
-.iy.s1 .ad{font-size:27px;background-image:linear-gradient(100deg,#9a6300 0%,#d9a10c 28%,#fff4bf 44%,#d9a10c 60%,#9a6300 100%);background-size:260% 100%;background-position:100% 0;animation:altin 4.8s ease-in-out infinite}
-.iy.s1 .sira{color:#b7860b}
-.iy.s2 .ad{background-image:linear-gradient(100deg,#5f6772,#aeb5bf 45%,#7b838e)}
-.iy.s2 .sira{color:#7b838e}
-.iy.s3 .ad{background-image:linear-gradient(100deg,#7a4519,#c47a3e 45%,#8f5422)}
-.iy.s3 .sira{color:#a0612b}
+.ilk3{list-style:none;margin:0;padding:18px 0 0;display:flex;justify-content:center;align-items:flex-end;gap:0 8px;flex-wrap:wrap;border-bottom:3px solid #e6eaf1}
+.iy{display:flex;flex-direction:column;align-items:center;flex:0 1 210px;min-width:0}
+.iy-ust{display:grid;justify-items:center;gap:2px;padding:0 6px 10px;text-align:center;animation:suz 5.6s ease-in-out infinite;animation-delay:calc(var(--g) * -1.9s)}
+.iy .ad{display:block;font-weight:800;line-height:1.15;letter-spacing:-.01em;-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.iy .net{font-size:12.5px;color:var(--mute);font-weight:600}
+.bas{width:100%;display:flex;justify-content:center;align-items:flex-start;padding-top:8px;border-radius:12px 12px 0 0;color:#fff;font-weight:800;line-height:1;box-shadow:inset 0 -10px 18px rgba(0,0,0,.08)}
+.bas span{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.iy.s1{order:2}.iy.s2{order:1}.iy.s3{order:3}
+.iy.s1 .ad{font-size:31px;background-image:linear-gradient(100deg,#9a6300 0%,#d9a10c 28%,#fff4bf 44%,#d9a10c 60%,#9a6300 100%);background-size:260% 100%;background-position:100% 0;animation:altin 4.8s ease-in-out infinite}
+.iy.s1 .net{font-size:14px;color:#8a6508}
+.iy.s1 .bas{height:118px;font-size:42px;background:linear-gradient(180deg,#f7cd3c,#d69e0a)}
+.iy.s2 .ad{font-size:23px;background-image:linear-gradient(100deg,#5f6772,#aeb5bf 45%,#7b838e)}
+.iy.s2 .bas{height:82px;font-size:32px;background:linear-gradient(180deg,#cfd5dd,#9aa3ae)}
+.iy.s3 .ad{font-size:19px;background-image:linear-gradient(100deg,#7a4519,#c47a3e 45%,#8f5422)}
+.iy.s3 .net{font-size:12px}
+.iy.s3 .bas{height:54px;font-size:26px;background:linear-gradient(180deg,#e0a06a,#b06a33)}
+.iy.esit .iy-ust{gap:4px}.iy.s1.esit .ad{font-size:25px}.iy.s2.esit .ad{font-size:19px}.iy.s3.esit .ad{font-size:16px}
 @keyframes suz{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes altin{0%,58%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(234,179,8,0))}78%{filter:drop-shadow(0 0 9px rgba(234,179,8,.55))}92%,100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(234,179,8,0))}}
-@media(max-width:560px){.ilk3{flex-direction:column;align-items:center;gap:12px}.iy.s1,.iy.s2,.iy.s3,.iy.s3.fazla{order:0}.kir{display:none}}
+@media(max-width:560px){.ilk3{gap:0 5px}.iy{flex:1 1 0}.iy-ust{padding:0 2px 8px}
+ .iy.s1 .ad{font-size:19px}.iy.s2 .ad{font-size:15.5px}.iy.s3 .ad{font-size:13.5px}.iy .net,.iy.s3 .net{font-size:11.5px}.iy.s1 .net{font-size:12.5px}
+ .iy.s1 .bas{height:92px;font-size:34px}.iy.s2 .bas{height:64px;font-size:26px}.iy.s3 .bas{height:42px;font-size:21px}
+ .iy.s1.esit .ad{font-size:16px}.iy.s2.esit .ad{font-size:13.5px}.iy.s3.esit .ad{font-size:12.5px}}
 /* gökyüzü gösterisi */
 .gok{position:fixed;inset:0;z-index:1000;cursor:pointer;overflow:hidden}
 .gok-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 32%,#1d3b70 0%,#0b1630 55%,#040915 100%)}
@@ -186,7 +194,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 .yz-ad .ad{display:block}
 .yz-ad.s2 .ad{background-image:linear-gradient(100deg,#c3cad3,#f4f6f9 45%,#cfd5dd);filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
 .yz-ad.s3 .ad{background-image:linear-gradient(100deg,#d8894b,#f6c193 45%,#dc8f52);filter:drop-shadow(0 0 6px rgba(255,190,140,.35))}
-@media(prefers-reduced-motion:reduce){.iy,.iy.s1 .ad{animation:none!important}.iy.s1 .ad{background-position:50% 0}}
+@media(prefers-reduced-motion:reduce){.iy-ust,.iy.s1 .ad{animation:none!important}.iy.s1 .ad{background-position:50% 0}}
 @media print{.bar,.ara,.denemeler{display:none}.ust{background:none;color:#000}main{margin-top:0}}
 </style>
 </head>
@@ -273,24 +281,25 @@ function ilkUc(x){return x.siniflar.map(s=>{const L=x.liste.filter(o=>o.sinif===
   return{ad:s.ad,L:L.filter(o=>netler.includes(Math.round(o.net*100))).map(o=>({...o,der:netler.indexOf(Math.round(o.net*100))+1}))}}).filter(g=>g.L.length)}
 function ilkUcKart(x){const G=ilkUc(x);if(!G.length)return '';
   return `<section class="kart ilk3-kart"><div class="ilk3-bas"><h2>Haftanın ilk üçü</h2><button type="button" class="tekrar" data-yildiz>Yıldızları tekrar izle</button></div>
-   ${G.map(g=>`<div class="sube"><h3>${esc(g.ad)}</h3><ol class="ilk3">${(()=>{let ucS=0;return g.L.map((o,i)=>{const fazla=o.der===3&&ucS++>0;return `<li class="iy s${o.der}${fazla?' fazla':''}" style="--g:${i%3}"><span class="sira">${o.der}.</span><b class="ad">${esc(o.ad||o.kod)}</b><span class="net">${f2(o.net)} net</span></li>${o.der===3&&ucS===1&&g.L.filter(x=>x.der===3).length>1?'<li class="kir" aria-hidden="true"></li>':''}`}).join('')})()}</ol></div>`).join('')}</section>`}
+   ${G.map(g=>`<div class="sube"><h3>${esc(g.ad)}</h3><ol class="ilk3">${[1,2,3].map(d=>{const K=g.L.filter(o=>o.der===d);if(!K.length)return '';
+     return `<li class="iy s${d}${K.length>1?' esit':''}" style="--g:${d-1}"><div class="iy-ust">${K.map(o=>`<b class="ad">${esc(o.ad||o.kod)}</b>`).join('')}<span class="net">${f2(K[0].net)} net${K.length>1?' · '+K.length+' öğrenci eşit':''}</span></div><div class="bas" aria-label="${d}. sıra"><span>${d}</span></div></li>`}).join('')}</ol></div>`).join('')}</section>`}
 // Yıldızlar gökten süzülüp ortada toplanır, ekranı parlatarak kaybolur; isimler yerlerine uçar
 function yildizGosteri(){
-  const hedef=[...document.querySelectorAll('.ilk3-kart .iy')];if(!hedef.length)return;
+  const hedef=[...document.querySelectorAll('.ilk3-kart .iy .ad')];if(!hedef.length)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
   const eski=document.querySelector('.gok');if(eski)return;
   window.scrollTo(0,0);hedef.forEach(li=>li.style.visibility='hidden');
   const ov=document.createElement('div');ov.className='gok';ov.setAttribute('aria-hidden','true');ov.innerHTML='<div class="gok-bg"></div><div class="gok-flas"></div><span class="gok-gec">Geçmek için dokun</span>';
   document.body.appendChild(ov);const govdeTasma=document.body.style.overflow;document.body.style.overflow='hidden';
   const W=innerWidth,H=innerHeight,n=hedef.length,dar=W<560,sut=Math.min(n,dar?1:3),sat=Math.ceil(n/sut),ara=Math.min(190,(W-24)/sut),A=[],parcalar=[];
-  const der=li=>+(li.className.match(/s(\d)/)||[0,1])[1];
+  const der=el=>+(el.closest('.iy').className.match(/s(\d)/)||[0,1])[1];
   // telefonda 1-2-3 alt alta; geniş ekranda sayfadaki gibi 2. solda, 1. ortada, 3. sağda
   const sira=dar?hedef.slice():hedef.slice().sort((a,b)=>({2:0,1:1,3:2}[der(a)])-({2:0,1:1,3:2}[der(b)]));
   hedef.forEach((li,i)=>{const s=der(li),j=sira.indexOf(li),grup=Math.floor(j/sut),yer=j%sut,buSatir=Math.min(sut,n-grup*sut);
     const cx=dar?W/2:W/2+(yer-(buSatir-1)/2)*ara,cy=dar?H*(0.5+(j-(n-1)/2)*Math.min(0.24,0.84/n))-24:H*0.40+(grup-(sat-1)/2)*Math.min(160,H/(sat+1))-(s===1?14:0);
     const yz=document.createElement('div');yz.className='yz s'+s;yz.innerHTML='<svg viewBox="0 0 100 100"><path d="M50 3l13.6 30.4 33 3.4-24.8 22.3 7 32.6L50 75.2 21.2 91.7l7-32.6L3.4 36.8l33-3.4z"/></svg>';document.body.appendChild(yz);
-    const ad=document.createElement('div');ad.className='yz-ad iy s'+s;const hAd=li.querySelector('.ad');ad.innerHTML=`<b class="ad">${esc(hAd.textContent)}</b>`;
-    const fs=getComputedStyle(hAd).fontSize;ad.querySelector('.ad').style.fontSize=W<560?fs:`calc(${fs} * 1.12)`;document.body.appendChild(ad);
+    const ad=document.createElement('div');ad.className='yz-ad iy s'+s;const hAd=li;ad.innerHTML=`<b class="ad">${esc(hAd.textContent)}</b>`;
+    const fs=getComputedStyle(hAd).fontSize;ad.querySelector('.ad').style.fontSize=W<560?({1:26,2:21,3:18}[s]+'px'):`calc(${fs} * 1.12)`;document.body.appendChild(ad);
     const w=ad.offsetWidth,h=ad.offsetHeight,ax=cx-w/2,ay=cy+44;ad.style.transform=`translate(${ax}px,${ay}px)`;ad.style.opacity='0';
     parcalar.push({li,yz,ad,ax,ay,w,h,s});
     const bx=Math.random()*W,gec=320+i*230;
@@ -308,7 +317,7 @@ function yildizGosteri(){
     A.push(bg.animate([{opacity:1},{opacity:0}],{duration:800,delay:250,easing:'ease-in',fill:'forwards'}));
     ov.querySelector('.gok-gec').remove();
     zaman.push(setTimeout(()=>{let kalanSay=parcalar.length;
-      parcalar.forEach((p,i)=>{const r=p.li.querySelector('.ad').getBoundingClientRect(),dx=r.left+r.width/2-p.w/2,dy=r.top+r.height/2-p.h/2,sc=r.width/p.w||1;
+      parcalar.forEach((p,i)=>{const r=p.li.getBoundingClientRect(),dx=r.left+r.width/2-p.w/2,dy=r.top+r.height/2-p.h/2,sc=r.width/p.w||1;
         const a=p.ad.animate([{transform:`translate(${p.ax}px,${p.ay}px) scale(1)`},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:1050,delay:i*90,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'});A.push(a);
         a.onfinish=()=>{p.li.style.visibility='';p.ad.remove();if(--kalanSay===0)son()}})},380))},t1))}
 function denemeCiz(){

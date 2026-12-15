@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261215075000">
+<meta name="surum" content="20261215081500">
 <title>Sınıf Sonuçları · Koçluk Takip</title>
 <meta name="description" content="Haftalık Türkçe denemelerinin cevap anahtarları, sınıf ortalamaları ve kodla sonuç sorgulama.">
 <link rel="canonical" href="https://kocluktakip.com.tr/sonuclar.html">
@@ -224,7 +224,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 <div class="hesap"><h3>Net nasıl hesaplanır?</h3><p>LGS'de olduğu gibi her 3 yanlış 1 doğruyu götürür: <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru neti etkilemez. Örneğin 16 doğru, 3 yanlış yapan öğrencinin neti 15'tir.</p>
 <p>"Haftanın şampiyon sınıfı" sınıfların net ortalamasına göre belirlenir. Sınava girmeyen öğrenci ortalamaya katılmaz.</p></div>
 </div></section>
-<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.15.12-0750</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
+<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.15.12-0815</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
 
 <script src="ayar.js"></script>
 <script src="zirve-logo.js"></script>
@@ -304,26 +304,33 @@ function yildizGosteri(){
   const ustler=[...document.querySelectorAll('.ilk3-kart .iy-ust')];ustler.forEach(u=>u.style.animation='none');
   const ov=document.createElement('div');ov.className='gok';ov.setAttribute('aria-hidden','true');
   ov.innerHTML='<div class="gok-bg"></div><canvas class="gok-tuval"></canvas><div class="gok-flas"></div><span class="gok-gec">Geçmek için dokun</span>';
-  document.body.appendChild(ov);const govdeTasma=document.body.style.overflow;document.body.style.overflow='hidden';
+  document.body.appendChild(ov);const engel=e=>e.preventDefault();ov.addEventListener('wheel',engel,{passive:false});ov.addEventListener('touchmove',engel,{passive:false});
   const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1),tv=ov.querySelector('canvas'),cx2=tv.getContext('2d');
   tv.width=W*dpr;tv.height=H*dpr;cx2.scale(dpr,dpr);
-  const n=hedef.length,dar=W<560,sut=Math.min(n,dar?1:3),sat=Math.ceil(n/sut),ara=Math.min(190,(W-24)/sut);
+  const n=hedef.length,dar=W<560;
   const der=el=>+(el.closest('.iy').className.match(/s(\d)/)||[0,1])[1];
   const sira=dar?hedef.slice():hedef.slice().sort((a,b)=>({2:0,1:1,3:2}[der(a)])-({2:0,1:1,3:2}[der(b)]));
   // arka plandaki göz kırpan yıldızlar ve parçacıklar
   const gok=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,f:Math.random()*6.28,h:Math.random()*.8+.4}));
   const P=[];const kivilcim=(x,y,renk,o={})=>P.push({x,y,vx:o.vx??(Math.random()-.5)*.6,vy:o.vy??(Math.random()-.5)*.6+.25,g:o.g??.012,o:1,r:o.r??(Math.random()*1.8+.6),om:o.om??(.012+Math.random()*.02),c:renk});
   let kayan=null;const parcalar=[];let bitti=false,t0=performance.now(),rafId=0;const zaman=[],A=[];
-  hedef.forEach((el,i)=>{const s=der(el),j=sira.indexOf(el),grup=Math.floor(j/sut),yer=j%sut,buSatir=Math.min(sut,n-grup*sut);
-    const cx=dar?W/2:W/2+(yer-(buSatir-1)/2)*ara,cy=dar?H*(0.5+(j-(n-1)/2)*Math.min(0.24,0.84/n))-24:H*0.40+(grup-(sat-1)/2)*Math.min(160,H/(sat+1))-(s===1?14:0);
+  // 1) önce isimleri ölç, 2) en geniş isme göre çakışmayan bir yerleşim kur
+  const olc=hedef.map(el=>{const s=der(el),ad=document.createElement('div');ad.className='yz-ad iy s'+s;ad.innerHTML=`<b class="ad">${esc(el.textContent)}</b>`;
+    const fs=parseFloat(getComputedStyle(el).fontSize);ad.querySelector('.ad').style.fontSize=(dar?{1:26,2:21,3:18}[s]:fs*1.12)+'px';ad.style.opacity='0';ov.appendChild(ad);return{el,s,ad,fs:dar?{1:26,2:21,3:18}[s]:fs*1.12}});
+  let enGenis=Math.max(...olc.map(o=>o.ad.offsetWidth))+36;
+  let sut=dar?1:Math.max(1,Math.min(3,n,Math.floor((W-32)/Math.max(enGenis,120))));
+  if(!dar&&sut<3&&n>=3&&(W-32)/3>=150){sut=3}
+  const ara=(W-32)/sut>=enGenis?Math.min(enGenis+20,(W-32)/sut):(W-32)/sut,kucult=Math.min(1,(ara-16)/(enGenis-36));
+  if(kucult<1)olc.forEach(o=>{o.fs*=kucult;o.ad.querySelector('.ad').style.fontSize=o.fs+'px'});
+  const sat=Math.ceil(n/sut),satirH=Math.min(dar?150:170,(H*0.82)/sat),sIlk=H/2-(sat-1)*satirH/2-30;
+  olc.forEach((o,i)=>{const{el,s,ad}=o,j=sira.indexOf(el),grup=Math.floor(j/sut),yer=j%sut,buSatir=Math.min(sut,n-grup*sut);
+    const cx=W/2+(yer-(buSatir-1)/2)*ara,cy=sIlk+grup*satirH-(s===1&&!dar?10:0);
     const yz=document.createElement('div');yz.className='yz s'+s;
     yz.innerHTML='<i class="yz-hale"></i><svg viewBox="0 0 100 100"><defs><radialGradient id="yzg'+i+'" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="'+RENKLER[s][0]+'"/><stop offset=".55" stop-color="'+RENKLER[s][1]+'"/><stop offset="1" stop-color="'+RENKLER[s][2]+'"/></radialGradient></defs><path fill="url(#yzg'+i+')" d="M50 3l13.6 30.4 33 3.4-24.8 22.3 7 32.6L50 75.2 21.2 91.7l7-32.6L3.4 36.8l33-3.4z"/></svg><i class="yz-halka"></i>';
-    ov.appendChild(yz);
-    const ad=document.createElement('div');ad.className='yz-ad iy s'+s;ad.innerHTML=`<b class="ad">${esc(el.textContent)}</b>`;
-    const fs=getComputedStyle(el).fontSize;ad.querySelector('.ad').style.fontSize=dar?({1:26,2:21,3:18}[s]+'px'):`calc(${fs} * 1.12)`;ov.appendChild(ad);
-    const w=ad.offsetWidth,h=ad.offsetHeight,ax=cx-w/2,ay=cy+46;ad.style.transform=`translate(${ax}px,${ay}px)`;ad.style.opacity='0';
+    ov.insertBefore(yz,ad);
+    const w=ad.offsetWidth,h=ad.offsetHeight,ax=cx-w/2,ay=cy+Math.min(46,satirH*.34);ad.style.transform=`translate(${ax}px,${ay}px)`;
     const bx=Math.random()*W*.8+W*.1,by=-80,kx=(bx+cx)/2+(cx<bx?-1:1)*Math.min(160,W*.25),ky=Math.min(cy*.35,H*.2);
-    parcalar.push({el,yz,ad,ax,ay,w,h,s,cx,cy,bx,by,kx,ky,gec:300+i*260,sure:1500,uc:false,x:bx,y:by});
+    parcalar.push({yo:Math.min(1,satirH/130),el,yz,ad,ax,ay,w,h,s,cx,cy,bx,by,kx,ky,gec:300+i*260,sure:1500,uc:false,x:bx,y:by});
     yz.style.transform=`translate(${bx}px,${by}px) scale(.6)`;yz.style.opacity='0'});
   const bg=ov.querySelector('.gok-bg'),fl=ov.querySelector('.gok-flas');
   A.push(bg.animate([{opacity:0},{opacity:1}],{duration:450,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'}));
@@ -334,7 +341,7 @@ function yildizGosteri(){
     if(!kayan&&t>700&&t<t1&&Math.random()<.006)kayan={x:Math.random()*W*.6,y:Math.random()*H*.3,v:9,o:1};
     if(kayan){const g=cx2.createLinearGradient(kayan.x,kayan.y,kayan.x-80,kayan.y-40);g.addColorStop(0,'rgba(255,255,255,'+kayan.o+')');g.addColorStop(1,'rgba(255,255,255,0)');cx2.globalAlpha=1;cx2.strokeStyle=g;cx2.lineWidth=1.6;cx2.beginPath();cx2.moveTo(kayan.x,kayan.y);cx2.lineTo(kayan.x-80,kayan.y-40);cx2.stroke();kayan.x+=kayan.v;kayan.y+=kayan.v/2;kayan.o-=.018;if(kayan.o<=0)kayan=null}
     for(const p of parcalar){if(p.uc||t<p.gec)continue;const k=Math.min(1,(t-p.gec)/p.sure),e=EZ.cikis(k),u=1-e;
-      const x=u*u*p.bx+2*u*e*p.kx+e*e*p.cx,y=u*u*p.by+2*u*e*p.ky+e*e*p.cy,sc=.6+.4*e,rot=(1-e)*-240;
+      const x=u*u*p.bx+2*u*e*p.kx+e*e*p.cx,y=u*u*p.by+2*u*e*p.ky+e*e*p.cy,sc=(.6+.4*e)*p.yo,rot=(1-e)*-240;
       p.yz.style.transform=`translate(${x}px,${y}px) scale(${sc}) rotate(${rot}deg)`;p.yz.style.opacity=String(Math.min(1,k*5));
       const hiz=Math.hypot(x-p.x,y-p.y);for(let q=0;q<Math.min(4,1+hiz/6);q++)kivilcim(x+(Math.random()-.5)*10,y+(Math.random()-.5)*10,RENKLER[p.s][q%2?0:1],{vy:Math.random()*.4,om:.02+Math.random()*.02});
       p.x=x;p.y=y;if(k>=1){p.uc=true;p.yz.classList.add('vardi');A.push(p.ad.animate([{opacity:0,transform:`translate(${p.ax}px,${p.ay+8}px)`,filter:'blur(6px)'},{opacity:1,transform:`translate(${p.ax}px,${p.ay}px)`,filter:'blur(0)'}],{duration:520,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'}));
@@ -344,7 +351,7 @@ function yildizGosteri(){
       cx2.globalAlpha=k.o;cx2.fillStyle=k.c;cx2.beginPath();cx2.arc(k.x,k.y,k.r,0,6.283);cx2.fill()}
     cx2.globalAlpha=1;rafId=requestAnimationFrame(kare)};
   rafId=requestAnimationFrame(kare);
-  const son=()=>{if(bitti)return;bitti=true;cancelAnimationFrame(rafId);zaman.forEach(clearTimeout);A.forEach(a=>{try{a.cancel()}catch(e){}});parcalar.forEach(p=>{p.el.style.visibility='';p.el.style.opacity=''});ustler.forEach(u=>u.style.animation='');ov.remove();document.body.style.overflow=govdeTasma};
+  const son=()=>{if(bitti)return;bitti=true;cancelAnimationFrame(rafId);zaman.forEach(clearTimeout);A.forEach(a=>{try{a.cancel()}catch(e){}});parcalar.forEach(p=>{p.el.style.visibility='';p.el.style.opacity=''});ustler.forEach((u,k)=>{u.style.animation='';u.style.animationDelay=(k*.7)+'s'});ov.remove();};
   ov.addEventListener('click',son);
   // patlama: ışık halkası + kıvılcım saçılması + ekran parlaması (aynı zamanlama)
   zaman.push(setTimeout(()=>{const pat={duration:620,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'};
@@ -363,7 +370,7 @@ function yildizGosteri(){
         zaman.push(setTimeout(()=>{if(bitti)return;p.el.style.animation='none';void p.el.offsetWidth;p.el.style.animation='';p.el.style.visibility='';
           A.push(p.el.animate([{opacity:0},{opacity:1}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'}));
           A.push(p.ad.animate([{opacity:1},{opacity:0}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'}))},gec+sure-260));
-        a.onfinish=()=>{p.ucus=false;if(--kalanSay===0){ustler.forEach(u=>u.style.animation='');
+        a.onfinish=()=>{p.ucus=false;if(--kalanSay===0){ustler.forEach((u,k)=>{u.style.animation='';u.style.animationDelay=(k*.7)+'s'});
           const tv2=ov.querySelector('.gok-tuval');const k=tv2.animate([{opacity:1},{opacity:0}],{duration:500,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'});k.onfinish=son}}})},120))},t1))}
 function denemeCiz(){
   $('denemeler').innerHTML=D.length>1?D.map(x=>`<button type="button" data-d="${esc(x.id)}" aria-pressed="${x.id===sec}">${esc(x.ad)} · ${trTarih(x.tarih).slice(0,5)}</button>`).join(''):'';

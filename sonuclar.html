@@ -160,7 +160,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 .iy .sira{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.06em}
 .iy .ad{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.01em;-webkit-background-clip:text;background-clip:text;color:transparent}
 .iy .net{font-size:12.5px;color:var(--mute)}
-.iy.s1{order:2}.iy.s2{order:1}.iy.s3{order:3}
+.iy.s1{order:2}.iy.s2{order:1}.iy.s3{order:3}.iy.s3.fazla{order:4}.kir{order:3;flex-basis:100%;height:0;margin:0;padding:0}
 .iy.s1 .ad{font-size:27px;background-image:linear-gradient(100deg,#9a6300 0%,#d9a10c 28%,#fff4bf 44%,#d9a10c 60%,#9a6300 100%);background-size:260% 100%;background-position:100% 0;animation:altin 4.8s ease-in-out infinite}
 .iy.s1 .sira{color:#b7860b}
 .iy.s2 .ad{background-image:linear-gradient(100deg,#5f6772,#aeb5bf 45%,#7b838e)}
@@ -169,7 +169,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 .iy.s3 .sira{color:#a0612b}
 @keyframes suz{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes altin{0%,58%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(234,179,8,0))}78%{filter:drop-shadow(0 0 9px rgba(234,179,8,.55))}92%,100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(234,179,8,0))}}
-@media(max-width:560px){.ilk3{flex-direction:column;align-items:center;gap:12px}.iy.s1,.iy.s2,.iy.s3{order:0}}
+@media(max-width:560px){.ilk3{flex-direction:column;align-items:center;gap:12px}.iy.s1,.iy.s2,.iy.s3,.iy.s3.fazla{order:0}.kir{display:none}}
 /* gökyüzü gösterisi */
 .gok{position:fixed;inset:0;z-index:1000;cursor:pointer;overflow:hidden}
 .gok-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 32%,#1d3b70 0%,#0b1630 55%,#040915 100%)}
@@ -268,10 +268,12 @@ async function kodAc(k,sessiz){k=String(k||'').replace(/\D/g,'');girisBilgi='';
   catch(e){if(e&&e.code==='permission-denied')return hata(kalan()>0?'Sonuçlar henüz açılmadı.':'Bu kod geçersiz ya da süresi dolmuş. Sınıf grubundaki bu haftanın kodunu kontrol et.');
     girisHata='Bağlantı kurulamadı. Biraz sonra yeniden dene.';anaCiz()}}
 // Her şubenin ilk üçü: isimler en üstte süzülür
-function ilkUc(x){return x.siniflar.map(s=>({ad:s.ad,L:x.liste.filter(o=>o.sinif===s.ad).slice(0,3)})).filter(g=>g.L.length)}
+// Eşit netler aynı dereceyi alır: ilk üç farklı net değerinin hepsi (ör. 1., 2., 3., 3., 3.)
+function ilkUc(x){return x.siniflar.map(s=>{const L=x.liste.filter(o=>o.sinif===s.ad),netler=[...new Set(L.map(o=>Math.round(o.net*100)))].sort((a,b)=>b-a).slice(0,3);
+  return{ad:s.ad,L:L.filter(o=>netler.includes(Math.round(o.net*100))).map(o=>({...o,der:netler.indexOf(Math.round(o.net*100))+1}))}}).filter(g=>g.L.length)}
 function ilkUcKart(x){const G=ilkUc(x);if(!G.length)return '';
   return `<section class="kart ilk3-kart"><div class="ilk3-bas"><h2>Haftanın ilk üçü</h2><button type="button" class="tekrar" data-yildiz>Yıldızları tekrar izle</button></div>
-   ${G.map(g=>`<div class="sube"><h3>${esc(g.ad)}</h3><ol class="ilk3">${g.L.map((o,i)=>`<li class="iy s${i+1}" style="--g:${i}"><span class="sira">${i+1}.</span><b class="ad">${esc(o.ad||o.kod)}</b><span class="net">${f2(o.net)} net</span></li>`).join('')}</ol></div>`).join('')}</section>`}
+   ${G.map(g=>`<div class="sube"><h3>${esc(g.ad)}</h3><ol class="ilk3">${(()=>{let ucS=0;return g.L.map((o,i)=>{const fazla=o.der===3&&ucS++>0;return `<li class="iy s${o.der}${fazla?' fazla':''}" style="--g:${i%3}"><span class="sira">${o.der}.</span><b class="ad">${esc(o.ad||o.kod)}</b><span class="net">${f2(o.net)} net</span></li>${o.der===3&&ucS===1&&g.L.filter(x=>x.der===3).length>1?'<li class="kir" aria-hidden="true"></li>':''}`}).join('')})()}</ol></div>`).join('')}</section>`}
 // Yıldızlar gökten süzülüp ortada toplanır, ekranı parlatarak kaybolur; isimler yerlerine uçar
 function yildizGosteri(){
   const hedef=[...document.querySelectorAll('.ilk3-kart .iy')];if(!hedef.length)return;
@@ -280,10 +282,12 @@ function yildizGosteri(){
   window.scrollTo(0,0);hedef.forEach(li=>li.style.visibility='hidden');
   const ov=document.createElement('div');ov.className='gok';ov.setAttribute('aria-hidden','true');ov.innerHTML='<div class="gok-bg"></div><div class="gok-flas"></div><span class="gok-gec">Geçmek için dokun</span>';
   document.body.appendChild(ov);const govdeTasma=document.body.style.overflow;document.body.style.overflow='hidden';
-  const W=innerWidth,H=innerHeight,n=hedef.length,sut=Math.min(n,3),sat=Math.ceil(n/sut),ara=Math.min(190,(W-24)/sut),A=[],parcalar=[];
-  const kolon=[1,0,2];// 2. solda, 1. ortada, 3. sağda
-  hedef.forEach((li,i)=>{const s=+(li.className.match(/s(\d)/)||[0,1])[1],grup=Math.floor(i/3),yer=n>=3?kolon[i%3]:i%sut;
-    const dar=W<560,cx=dar?W/2:W/2+(yer-(sut-1)/2)*ara,cy=dar?H*(0.5+(i-(n-1)/2)*Math.min(0.24,0.8/n))-24:H*0.40+(grup-(sat-1)/2)*Math.min(150,H/(sat+1))-(s===1?14:0);
+  const W=innerWidth,H=innerHeight,n=hedef.length,dar=W<560,sut=Math.min(n,dar?1:3),sat=Math.ceil(n/sut),ara=Math.min(190,(W-24)/sut),A=[],parcalar=[];
+  const der=li=>+(li.className.match(/s(\d)/)||[0,1])[1];
+  // telefonda 1-2-3 alt alta; geniş ekranda sayfadaki gibi 2. solda, 1. ortada, 3. sağda
+  const sira=dar?hedef.slice():hedef.slice().sort((a,b)=>({2:0,1:1,3:2}[der(a)])-({2:0,1:1,3:2}[der(b)]));
+  hedef.forEach((li,i)=>{const s=der(li),j=sira.indexOf(li),grup=Math.floor(j/sut),yer=j%sut,buSatir=Math.min(sut,n-grup*sut);
+    const cx=dar?W/2:W/2+(yer-(buSatir-1)/2)*ara,cy=dar?H*(0.5+(j-(n-1)/2)*Math.min(0.24,0.84/n))-24:H*0.40+(grup-(sat-1)/2)*Math.min(160,H/(sat+1))-(s===1?14:0);
     const yz=document.createElement('div');yz.className='yz s'+s;yz.innerHTML='<svg viewBox="0 0 100 100"><path d="M50 3l13.6 30.4 33 3.4-24.8 22.3 7 32.6L50 75.2 21.2 91.7l7-32.6L3.4 36.8l33-3.4z"/></svg>';document.body.appendChild(yz);
     const ad=document.createElement('div');ad.className='yz-ad iy s'+s;const hAd=li.querySelector('.ad');ad.innerHTML=`<b class="ad">${esc(hAd.textContent)}</b>`;
     const fs=getComputedStyle(hAd).fontSize;ad.querySelector('.ad').style.fontSize=W<560?fs:`calc(${fs} * 1.12)`;document.body.appendChild(ad);
@@ -322,7 +326,7 @@ function denemeCiz(){
     ${siralı.map((s,i)=>`<div class="sinif${i===0?' birinci':''}"><span class="ad">${esc(s.ad)}<small>${s.katilim} öğrenci</small></span><span class="yol"><i style="width:${(s.ort/max*100).toFixed(1)}%"></i></span><span class="n">${f2(s.ort)}<small>en yüksek ${f2(s.enYuksek)}</small></span></div>`).join('')}</section>`:''}
   ${x.anahtar?`<section class="kart"><h2>Cevap anahtarı</h2><div class="cevaplar">${[...x.anahtar.toUpperCase()].map((a,i)=>`<div>${i+1}<b>${esc(a)}</b></div>`).join('')}</div></section>`:''}
   ${x.oran?`<section class="kart"><h2>Soru soru doğru oranı</h2><p class="alt">Tüm sınıflarda soruyu doğru yapanların yüzdesi. Yeşil sütun: öğrencilerin en az yarısı doğru yaptı. Turuncu sütun: yarıdan azı doğru yaptı, yani en çok zorlanılan sorular.</p><div class="oran">${x.oran.map((p,i)=>`<div><div class="c"><i class="${p<.5?'dusuk':''}" style="height:${(p*100).toFixed(0)}%"></i></div><b>%${Math.round(p*100)}</b>${i+1}. soru</div>`).join('')}</div></section>`:''}
-  <section class="kart"><details><summary>Tüm sonuçlar (${top} öğrenci)</summary><div class="tablo"><table><thead><tr><th>Sıra</th><th>Ad Soyad</th><th>Sınıf</th><th class="r">D</th><th class="r">Y</th><th class="r">B</th><th class="r">Net</th></tr></thead><tbody>${x.liste.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.ad||o.kod)}</td><td>${esc(o.sinif)}</td><td class="r">${o.d}</td><td class="r">${o.y}</td><td class="r">${o.b}</td><td class="r"><b>${f2(o.net)}</b></td></tr>`).join('')}</tbody></table></div></details>
+  <section class="kart"><details><summary>Tüm sonuçlar (${top} öğrenci)</summary><div class="tablo"><table><thead><tr><th>Sıra</th><th>Ad Soyad</th><th>Sınıf</th><th class="r">D</th><th class="r">Y</th><th class="r">B</th><th class="r">Net</th></tr></thead><tbody>${x.liste.map((o,i)=>`<tr><td>${x.liste.findIndex(z=>Math.round(z.net*100)===Math.round(o.net*100))+1}</td><td>${esc(o.ad||o.kod)}</td><td>${esc(o.sinif)}</td><td class="r">${o.d}</td><td class="r">${o.y}</td><td class="r">${o.b}</td><td class="r"><b>${f2(o.net)}</b></td></tr>`).join('')}</tbody></table></div></details>
    <p class="not">Net, doğru sayısından yanlışın üçte biri çıkarılarak hesaplanır.</p></section>`;
 }
 function kodGoster(){
@@ -330,7 +334,7 @@ function kodGoster(){
   if(!k){el.innerHTML='';return}
   const i=x.liste.findIndex(o=>o.kod===k);if(i<0){el.innerHTML='<p class="hata">Bu kodla bir sonuç bulunamadı. Kodu kontrol edip yeniden dene.</p>';return}
   const o=x.liste[i],sL=x.liste.filter(y=>y.sinif===o.sinif),si=sL.indexOf(o),sn=x.siniflar.find(s=>s.ad===o.sinif),fark=o.net-sn.ort,A=(x.anahtar||'').toUpperCase();
-  el.innerHTML=`<div class="sn-ust"><div><b>${f2(o.net)}</b><span>Net (${o.d} D · ${o.y} Y · ${o.b} B)</span></div><div><b>${si+1}/${sL.length}</b><span>${esc(o.sinif)} sınıf sırası</span></div><div><b>${i+1}/${x.liste.length}</b><span>Genel sıra</span></div><div><b style="color:${fark>=0?'var(--teal)':'var(--red)'}">${fark>=0?'+':''}${f2(fark)}</b><span>Sınıf ortalamasına göre</span></div></div>
+  el.innerHTML=`<div class="sn-ust"><div><b>${f2(o.net)}</b><span>Net (${o.d} D · ${o.y} Y · ${o.b} B)</span></div><div><b>${sL.findIndex(z=>Math.round(z.net*100)===Math.round(o.net*100))+1}/${sL.length}</b><span>${esc(o.sinif)} sınıf sırası</span></div><div><b>${i+1}/${x.liste.length}</b><span>Genel sıra</span></div><div><b style="color:${fark>=0?'var(--teal)':'var(--red)'}">${fark>=0?'+':''}${f2(fark)}</b><span>Sınıf ortalamasına göre</span></div></div>
    ${o.c!=null&&A?`<div class="cevaplar">${[...A].map((a,q)=>{const c=(o.c[q]||' ').toUpperCase(),bos=c===' '||c==='-'||c==='.';return `<div class="${bos?'bo':c===a?'d':'y'}">${q+1}<b>${bos?'–':esc(c)}</b>${!bos&&c!==a?`<small>Doğru: ${a}</small>`:''}</div>`}).join('')}</div>`:''}`;
 }
 document.addEventListener('click',e=>{const m=e.target.closest('#menuDug');if(m){const ac=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',ac);m.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');$('mmenu').hidden=!ac;return}

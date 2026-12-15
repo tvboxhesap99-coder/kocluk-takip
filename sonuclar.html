@@ -281,7 +281,7 @@ function ilkUc(x){return x.siniflar.map(s=>{const L=x.liste.filter(o=>o.sinif===
   return{ad:s.ad,L:L.filter(o=>netler.includes(Math.round(o.net*100))).map(o=>({...o,der:netler.indexOf(Math.round(o.net*100))+1}))}}).filter(g=>g.L.length)}
 function ilkUcKart(x){const G=ilkUc(x);if(!G.length)return '';
   return `<section class="kart ilk3-kart"><div class="ilk3-bas"><h2>Haftanın ilk üçü</h2><button type="button" class="tekrar" data-yildiz>Yıldızları tekrar izle</button></div>
-   ${G.map(g=>`<div class="sube"><h3>${esc(g.ad)}</h3><ol class="ilk3">${[1,2,3].map(d=>{const K=g.L.filter(o=>o.der===d);if(!K.length)return '';
+   ${G.map(g=>`<div class="sube"><h3>${esc(g.ad)}</h3><ol class="ilk3">${[1,2,3].map(d=>{const K=g.L.filter(o=>o.der===d).sort((a,b)=>String(a.ad||a.kod).localeCompare(String(b.ad||b.kod),'tr'));if(!K.length)return '';
      return `<li class="iy s${d}${K.length>1?' esit':''}" style="--g:${d-1}"><div class="iy-ust">${K.map(o=>`<b class="ad">${esc(o.ad||o.kod)}</b>`).join('')}<span class="net">${f2(K[0].net)} net${K.length>1?' · '+K.length+' öğrenci eşit':''}</span></div><div class="bas" aria-label="${d}. sıra"><span>${d}</span></div></li>`}).join('')}</ol></div>`).join('')}</section>`}
 // Yıldızlar gökten süzülüp ortada toplanır, ekranı parlatarak kaybolur; isimler yerlerine uçar
 function yildizGosteri(){

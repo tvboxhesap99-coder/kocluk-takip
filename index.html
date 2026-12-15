@@ -848,9 +848,12 @@ const kisaAd=ad=>{const p=String(ad||'').trim().split(/\s+/);return p.length>1?p
 const ogrGrup=o=>o.sube||((o.sinif||7)+'. sınıf');
 function vitrinVerisi(o){const K=kazanilanlar(o),say=[0,0,0,0];for(const x of K)say[x.sev]++;
   return{ogrenci:o.id,ad:kisaAd(o.ad),grup:ogrGrup(o),n80:n80Say(o),puan:K.reduce((s,x)=>s+x.sev,0),bronz:say[1],gumus:say[2],altin:say[3],son:K.slice(-4).reverse().map(x=>({ad:x.ad,ikon:x.ikon,sev:x.sev}))}}
+const vitrinSirala=L=>L.sort((a,b)=>b.puan-a.puan||b.altin-a.altin||a.ad.localeCompare(b.ad,'tr')).map((v,i)=>({...v,sira:i+1}));
+// Öğretmen tüm grubu görür. Öğrenci ve veliye yalnızca kendi vitrin kaydı gelir: kendi sırası, grup mevcudu ve ilk 3 (diğer adlar tarayıcıya hiç gönderilmez)
 function vitrinListesi(o){const g=ogrGrup(o);
-  const L=S.rol==='ogretmen'?S.ogr.filter(x=>ogrGrup(x)===g).map(vitrinVerisi):(S.dVit||[]).filter(x=>x.grup===g);
-  return L.sort((a,b)=>b.puan-a.puan||b.altin-a.altin||a.ad.localeCompare(b.ad,'tr'))}
+  if(S.rol==='ogretmen'){const L=vitrinSirala(S.ogr.filter(x=>ogrGrup(x)===g).map(vitrinVerisi));L.toplam=L.length;return L}
+  const ben=(S.dVit||[]).find(x=>x.ogrenci===o.id);if(!ben||!ben.sira){const L=[];L.toplam=0;return L}
+  const L=(ben.ilk||[]).filter(x=>x.ogrenci!==o.id).concat([ben]).sort((a,b)=>a.sira-b.sira);L.toplam=ben.toplam||L.length;return L}
 function rozetSayfa(o){
   const R=rozetHesap(o),og=ogrtRozetleri(o),K=kazanilanlar(o),puan=K.reduce((s,x)=>s+x.sev,0),say=[0,0,0,0];for(const x of K)say[x.sev]++;
   const ogrt=S.rol==='ogretmen',ben=S.rol==='ogrenci';
@@ -868,19 +871,22 @@ function rozetSayfa(o){
    ${ogrt?`<form id="rzForm" class="rz-form"><select id="rzTur" aria-label="Rozet türü">${Object.entries(OGRT_ROZET).map(([k,v])=>`<option value="${k}">${v.ad}</option>`).join('')}</select><input id="rzBaslik" placeholder="Rozet adı (Özel rozet için)" maxlength="40" hidden><select id="rzSev" aria-label="Rozet seviyesi"><option value="1">Bronz</option><option value="2">Gümüş</option><option value="3" selected>Altın</option></select><input id="rzNot" placeholder="Kısa not (isteğe bağlı), örn. Kasım ayının en çok soru çözeni" maxlength="140"><button class="btn-teal">Rozet ver</button><span class="small" id="rzDurum"></span></form>`:''}</section>`:''}
   ${gruplar.map(g=>`<section class="card"><h2>${g}</h2><div class="rz-izgara">${R.filter(r=>r.grup===g).map(kart).join('')}</div></section>`).join('')}
   <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Sınıf vitrini · ${esc(ogrGrup(o))}</h2><span class="small">Sıralama rozet puanına göre: Altın 3, Gümüş 2, Bronz 1</span></div>
-   ${vit.length&&S.rol==='veli'?(()=>{const i=vit.findIndex(v=>v.ogrenci===o.id);return `<p class="rz-veli-sira">${i<0?'Sınıf sıralaması henüz hazır değil.':`${esc(o.ad.split(' ')[0])}, ${esc(ogrGrup(o))} grubundaki ${vit.length} öğrenci arasında rozet puanında <b>${i+1}. sırada</b>.`}</p><p class="small">Diğer öğrencilerin adları velilere gösterilmez.</p>`})():''}
-   ${S.rol==='veli'?'':vit.length?`<ol class="rz-vitrin">${vit.map((v,i)=>({v,i})).filter(({v,i})=>S.rol!=='ogrenci'||i<3||v.ogrenci===o.id).map(({v,i},j,A)=>`${j>0&&A[j-1].i!==i-1?'<li class="rz-bosluk" aria-hidden="true">…</li>':''}<li class="${v.ogrenci===o.id?'ben':''}" value="${i+1}"><span class="rz-sira">${i+1}</span><span class="rz-ad">${esc(v.ad)}${n80Isaret(v.n80)}${v.ogrenci===o.id?' <small>(sen)</small>'.replace('(sen)',ben?'(sen)':'(seçili)'):''}</span><span class="rz-mini">${(v.son||[]).map(x=>madalya(x.ikon,x.sev,26)).join('')}</span><span class="rz-say"><span class="rz-nokta s3"></span>${v.altin}<span class="rz-nokta s2"></span>${v.gumus}<span class="rz-nokta s1"></span>${v.bronz}</span><b class="rz-puan">${v.puan}</b></li>`).join('')}</ol>`:`<p class="small">${S.rol==='ogretmen'?'Bu grupta öğrenci yok.':'Vitrin hazırlanıyor; öğretmenin paneli açtığında güncellenir.'}</p>`}
-   ${S.rol==='ogrenci'&&vit.length>3?'<p class="small" style="margin:10px 0 0">Vitrinde ilk 3 ve senin sıran görünür.</p>':''}
-   ${ogrt?'<p class="small" style="margin:10px 0 0">Öğrenciler vitrinde yalnızca ilk 3 öğrenciyi ve kendi sırasını görür (ad, soyadın baş harfi ve rozet sayıları); veliler sadece kendi çocuğunun sırasını görür. Netler görünmez. Vitrin şubeye göre, şube girilmemişse sınıfa göre gruplanır.</p>':''}</section>`;
+   ${vit.length&&S.rol==='veli'?(()=>{const b=vit.find(v=>v.ogrenci===o.id);return `<p class="rz-veli-sira">${!b?'Sınıf sıralaması henüz hazır değil.':`${esc(o.ad.split(' ')[0])}, ${esc(ogrGrup(o))} grubundaki ${vit.toplam} öğrenci arasında rozet puanında <b>${b.sira}. sırada</b>.`}</p><p class="small">Diğer öğrencilerin adları velilere gösterilmez.</p>`})():''}
+   ${S.rol==='veli'?'':vit.length?`<ol class="rz-vitrin">${vit.filter(v=>S.rol!=='ogrenci'||v.sira<=3||v.ogrenci===o.id).map((v,j,A)=>`${j>0&&A[j-1].sira!==v.sira-1?'<li class="rz-bosluk" aria-hidden="true">…</li>':''}<li class="${v.ogrenci===o.id?'ben':''}" value="${v.sira}"><span class="rz-sira">${v.sira}</span><span class="rz-ad">${esc(v.ad)}${n80Isaret(v.n80)}${v.ogrenci===o.id?' <small>(sen)</small>'.replace('(sen)',ben?'(sen)':'(seçili)'):''}</span><span class="rz-mini">${(v.son||[]).map(x=>madalya(x.ikon,x.sev,26)).join('')}</span><span class="rz-say"><span class="rz-nokta s3"></span>${v.altin}<span class="rz-nokta s2"></span>${v.gumus}<span class="rz-nokta s1"></span>${v.bronz}</span><b class="rz-puan">${v.puan}</b></li>`).join('')}</ol>`:`<p class="small">${S.rol==='ogretmen'?'Bu grupta öğrenci yok.':'Vitrin hazırlanıyor; öğretmenin paneli açtığında güncellenir.'}</p>`}
+   ${S.rol==='ogrenci'&&vit.toplam>3?'<p class="small" style="margin:10px 0 0">Vitrinde ilk 3 ve senin sıran görünür.</p>':''}
+   ${ogrt?'<p class="small" style="margin:10px 0 0">Öğrenciler vitrinde yalnızca ilk 3 öğrenciyi ve kendi sırasını görür (ad, soyadın baş harfi ve rozet sayıları); diğer öğrencilerin adları onların cihazına hiç gönderilmez. Veliler sadece kendi çocuğunun sırasını görür. Netler görünmez. Vitrin şubeye göre, şube girilmemişse sınıfa göre gruplanır.</p>':''}</section>`;
 }
 function rozetSerit(o){const K=kazanilanlar(o);if(!K.length)return '';const son=K.slice(-6).reverse();
   return `<a class="card rz-serit" href="#rozetler"><div><b>Rozetler</b><small>${K.length} rozet · ${K.reduce((s,x)=>s+x.sev,0)} puan</small></div><div class="rz-mini">${son.map(x=>`<span title="${esc(x.ad)} · ${SEV_AD[x.sev]}">${madalya(x.ikon,x.sev,34)}</span>`).join('')}</div><span class="rz-git">Tümü →</span></a>`}
 // öğretmen paneli açıkken vitrin ve grup alanını güncel tut
 let vitrinZam=null;
 function vitrinEsitle(){if(S.rol!=='ogretmen'||!fs||!S.yuklendi)return;clearTimeout(vitrinZam);vitrinZam=setTimeout(async()=>{
-  for(const o of S.dOgr||[]){if(o.silindi)continue;const v=vitrinVerisi(o),eski=(S.dVit||[]).find(x=>x.id===o.id);
+  const aktif=(S.dOgr||[]).filter(o=>!o.silindi),gruplar=new Map();
+  for(const o of aktif){const v=vitrinVerisi(o);if(!gruplar.has(v.grup))gruplar.set(v.grup,[]);gruplar.get(v.grup).push(v)}
+  const kayit=new Map();for(const L of gruplar.values()){const S2=vitrinSirala(L),ilk=S2.slice(0,3);for(const v of S2)kayit.set(v.ogrenci,{...v,toplam:S2.length,ilk})}
+  for(const o of aktif){const v=kayit.get(o.id),eski=(S.dVit||[]).find(x=>x.id===o.id);
     try{if(o.grup!==v.grup)await fs.doc('ogrenciler/'+o.id).update({grup:v.grup});
-      const k=x=>JSON.stringify([x.ad,x.grup,x.n80||0,x.puan,x.bronz,x.gumus,x.altin,x.son]);if(!eski||k(eski)!==k(v))await fs.doc('vitrin/'+o.id).set({...v,guncelleme:firebase.firestore.FieldValue.serverTimestamp()})}catch(x){}}
+      const k=x=>JSON.stringify([x.ad,x.grup,x.n80||0,x.puan,x.bronz,x.gumus,x.altin,x.son,x.sira,x.toplam,x.ilk],(_,d)=>d&&typeof d==='object'&&!Array.isArray(d)?Object.fromEntries(Object.keys(d).sort().map(n=>[n,d[n]])):d);if(!eski||k(eski)!==k(v))await fs.doc('vitrin/'+o.id).set({...v,guncelleme:firebase.firestore.FieldValue.serverTimestamp()})}catch(x){}}
   const ids=new Set((S.dOgr||[]).filter(o=>!o.silindi).map(o=>o.id));for(const v of S.dVit||[])if(!ids.has(v.id))try{await fs.doc('vitrin/'+v.id).delete()}catch(x){}
 },2500)}
 // yeni rozet kutlaması (öğrenci ve veli)
@@ -2162,7 +2168,8 @@ function baglan(){
           cocukDinle(fs.collection('etutler').where('ogrenci','==',cid).where('durum','==','onayli'),'dEtut',cid);
           cocukDinle(fs.collection('fasikulTalep').where('ogrenci','==',cid),'dFas',cid);
         }
-        for(const g of [...new Set(S.dOgr.map(x=>x.grup||ogrGrup(x)))])cocukDinle(fs.collection('vitrin').where('grup','==',g),'dVit','v_'+g);}
+        // vitrinde yalnızca kendi kaydı okunur (sırası, mevcut ve ilk 3 bu kaydın içinde)
+        for(const cid of ids){const ref=fs.doc('vitrin/'+cid);cocukDinle({onSnapshot:(ok,er)=>ref.onSnapshot(d=>ok({docs:d.exists?[d]:[]}),er)},'dVit','v_'+cid)}}
       clearTimeout(zam);S.yuklendi=true;ciz();
     },err=>{clearTimeout(zam);S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
     }

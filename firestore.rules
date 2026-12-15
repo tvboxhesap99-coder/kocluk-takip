@@ -62,12 +62,11 @@ service cloud.firestore {
       allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
       allow write: if ogretmen();
     }
-    // Sınıf vitrini: yalnızca kısaltılmış ad ve rozet sayıları; aynı gruptaki (şube ya da sınıf) onaylı öğrenci ve veliler görür
+    // Sınıf vitrini: her öğrencinin kaydında kendi sırası, grup mevcudu ve ilk 3 durur.
+    // Öğrenci ve veli yalnızca kendi kaydını okur; diğer öğrencilerin kayıtları onlara gönderilmez.
     match /vitrin/{id} {
       allow write: if ogretmen();
-      allow read: if ogretmen() || (request.auth != null
-        && get(/databases/$(database)/documents/kullanicilar/$(request.auth.uid)).data.get('durum', '') == 'onayli'
-        && resource.data.grup == get(/databases/$(database)/documents/ogrenciler/$(get(/databases/$(database)/documents/kullanicilar/$(request.auth.uid)).data.ogrenci)).data.get('grup', ''));
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
     }
     // Giriş sayfasındaki "Bize soru sor" formu: herkes yeni soru bırakabilir, yalnızca öğretmen okur
     match /sorular/{id} {

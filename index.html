@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261217001500">
+<meta name="surum" content="20261217003000">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -487,7 +487,10 @@ function ogrenciler(){
     return `<span class="ogr-durum small">${nt!=null?`Son net <b>${f1(nt)}</b>`:'Deneme yok'}${oz.plan?` · Çizelge <b>${czSay(oz.yap)}/${oz.plan}</b>`:''}${h?` · ${durumNokta(h)}${esc(sonGorulmeMetni(h))}`:' · Giriş hesabı yok'}</span>`};
   return `<div class="grid2"><section class="card"><h2>Öğrenciler <span class="small">(${S.ogr.length})</span></h2>${S.ogr.length>5?`<input type="search" id="ogrAra" placeholder="Öğrenci ara" aria-label="Öğrenci ara" data-korun value="${esc(S.ogrAra||'')}" style="width:100%;margin-bottom:8px">`:''}${S.ogr.length?`<ul class="plain ogr-liste">${S.ogr.map(x=>`<li style="flex-wrap:wrap" data-ara="${esc(String(x.ad).toLocaleLowerCase('tr'))}"${S.ogrAra&&!String(x.ad).toLocaleLowerCase('tr').includes(S.ogrAra)?' hidden':''}><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a>${n80Isaret(n80Say(x))} <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span><br>${durum(x)}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}${(x.veliKullanicilar||[]).map(v=>`<span class="tag t-gray" title="Velinin giriş adı">veli: ${esc(v)}</span>`).join('')}<button type="button" data-ogr-duz="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Düzenle</button><button type="button" data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span>${S.ogrDuz===x.id?`<form class="ogr-duz-satir" data-ogr-kaydet="${esc(x.id)}"><input name="ad" required value="${esc(x.ad)}" placeholder="Ad Soyad" style="flex:1;min-width:150px"><select name="sinif">${[5,6,7,8].map(s=>`<option value="${s}"${(+x.sinif||7)===s?' selected':''}>${s}. sınıf</option>`).join('')}</select><input name="hedef" value="${esc(x.hedef||'')}" placeholder="Hedef (isteğe bağlı)" style="flex:1;min-width:130px"><button type="submit" class="btn-teal">Kaydet</button><button type="button" data-ogr-duz-iptal>Vazgeç</button></form>`:''}</li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}</section>
   <section class="card"><h2>Öğrenci ekle</h2><form id="ogrForm" class="stackgap"><input id="fAd" required placeholder="Ad Soyad" aria-label="Ad Soyad" style="width:100%"><div class="row"><select id="fSinif" aria-label="Sınıf" style="width:auto">${[5,6,7,8].map(s=>`<option value="${s}"${s===7?' selected':''}>${s}. sınıf${s===8?' (LGS)':''}</option>`).join('')}</select><input id="fHedef" placeholder="Hedef (isteğe bağlı)" aria-label="Hedef" style="flex:1"></div><button type="submit" class="btn-teal">Ekle ve panelini aç</button><p class="small">Eklenen öğrencinin paneli hemen açılır. Türkçe seçili gelir; diğer dersleri üstteki düğmelerden açarsınız. Bir öğrencinin adına tıklayınca paneli açılır.</p></form><p class="small" id="silOnay"></p></section></div>
-  <details class="card katla-kart"><summary>Yedek / Eski verileri içe aktar (JSON)</summary><p class="small" style="margin-top:10px">Daha önce yedek olarak alınan <b>veri.json</b> dosyasını seçin. Aynı kayıtlar varsa üzerine yazılır, başka bir şey silinmez.</p><input type="file" id="iceAktar" accept=".json,application/json"><p class="small" id="iceDurum"></p></details>`;
+  <details class="card katla-kart"><summary>Yedek al / geri yükle</summary>
+   <p class="small" style="margin-top:10px"><b>Yedek al:</b> Tüm öğrenciler, denemeler, planlar, çizelgeler, rozetler, sınıf listeleri ve sınıf denemeleri tek bir dosyaya iner. Ayda bir, önemli bir silmeden önce de mutlaka alın; dosyayı bilgisayarınızda ya da Drive'da saklayın.</p>
+   <button type="button" class="btn-teal" data-yedek-al>Yedeği indir</button> <span class="small" id="yedekDurum"></span>
+   <p class="small" style="margin-top:14px"><b>Geri yükle:</b> Daha önce indirilen yedek dosyasını seçin. Aynı kayıtlar varsa üzerine yazılır, başka bir şey silinmez. Giriş hesapları yedeğe girmez.</p><input type="file" id="iceAktar" accept=".json,application/json"><p class="small" id="iceDurum"></p></details>`;
 }
 
 function sinif(o){
@@ -1966,13 +1969,13 @@ function sdPuan(satir,A,soru){if(satir.c!=null&&A){let d=0,y=0;for(let i=0;i<A.l
 function sdSonuclar(den){const A=String(den.anahtar||'').toUpperCase(),soru=+den.soru||A.length,out=[],eksik=[];
   for(const s of sdSiniflar()){const ogr=new Map((s.ogrenciler||[]).map(o=>[String(+o.no),o]));
     for(const r of ((den.satirlar||{})[s.id]||[])){const o=ogr.get(String(+r.no));if(!o){eksik.push(s.ad+' · '+r.no);continue}
-      const p=sdPuan(r,A,soru);out.push({sinif:s.ad,sid:s.id,no:o.no,ad:o.ad,kod:o.kod,c:r.c,...p,net:Math.round((p.d-p.y/3)*100)/100})}}
+      const p=sdPuan(r,A,soru);out.push({sinif:s.ad,sid:s.id,no:o.no,ad:o.ad,gizli:!!o.gizli,kod:o.kod,c:r.c,...p,net:Math.round((p.d-p.y/3)*100)/100})}}
   return{L:out.sort((a,b)=>b.net-a.net),eksik}}
 function sinifSonucSayfa(){const SL=sdSiniflar(),DL=[...(S.dSD||[])].sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih))),sec=DL.find(d=>d.id===S.sdSec)||null;
   
   const sinifKart=SL.map(s=>{const L=[...(s.ogrenciler||[])].sort((a,b)=>+a.no-+b.no);
     if(S.slDuz===s.id)return `<div class="sd-sinif"><div class="row" style="justify-content:space-between"><b>${esc(s.ad)}</b></div>
-      <label class="small">Her satıra okul numarası ve ad soyad (ör. <code>12 Ayşe Yılmaz</code>). Excel'den iki sütunu kopyalayıp yapıştırabilirsin. Var olan öğrencilerin kodu değişmez.<textarea id="slMetin" data-korun rows="10">${esc(L.map(o=>o.no+' '+o.ad).join('\n'))}</textarea></label>
+      <label class="small">Her satıra okul numarası ve ad soyad (ör. <code>12 Ayşe Yılmaz</code>). Excel'den iki sütunu kopyalayıp yapıştırabilirsin. Var olan öğrencilerin kodu değişmez. Velisi adının sonuç sayfasında görünmesini istemeyen öğrencinin satırının sonuna <code>(gizli)</code> yaz; sayfada adı yerine kişisel kodu görünür.<textarea id="slMetin" data-korun rows="10">${esc(L.map(o=>o.no+' '+o.ad+(o.gizli?' (gizli)':'')).join('\n'))}</textarea></label>
       <div class="row" style="gap:8px"><button type="button" class="primary" data-sl-kaydet="${s.id}">Listeyi kaydet</button><button type="button" data-sl-iptal>Vazgeç</button></div></div>`;
     return `<div class="sd-sinif"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b>${esc(s.ad)}</b> <span class="small">${L.length} öğrenci</span></span>
       <span class="row" style="gap:6px;flex-wrap:wrap"><button type="button" data-sl-duz="${s.id}">Listeyi düzenle</button>${L.length?`<button type="button" data-sl-yazdir="${s.id}">Kod kâğıtlarını yazdır</button>`:''}<button type="button" class="baglanti" data-sl-sil="${s.id}">Sil</button></span></div>
@@ -2013,7 +2016,7 @@ document.addEventListener('click',async e=>{if(S.rol!=='ogretmen')return;const b
   if('slIptal' in d){S.slDuz=null;S.bekCiz=false;ciz();return}
   if(d.slKaydet){const s=(S.dSL||[]).find(x=>x.id===d.slKaydet);if(!s)return;const eski=new Map((s.ogrenciler||[]).map(o=>[String(+o.no),o])),kodlar=sdTumKodlar(),yeni=[],hatali=[],gor=new Set();
     for(const ham of $('slMetin').value.split(/\r?\n/)){const t=ham.trim();if(!t)continue;const m=t.match(/^(\d{1,6})[\s;,\t.\-]+(.+)$/);if(!m){hatali.push(t);continue}const no=String(+m[1]);if(gor.has(no)){hatali.push(t+' (numara tekrar ediyor)');continue}gor.add(no);
-      const o=eski.get(no);yeni.push({no,ad:m[2].trim().slice(0,80),kod:o?o.kod:sdKodUret(kodlar)})}
+      const o=eski.get(no),gizli=/\s*\((gizli|GİZLİ|Gizli)\)\s*$/.test(m[2]),ad=m[2].replace(/\s*\((gizli|GİZLİ|Gizli)\)\s*$/,'').trim().slice(0,80);yeni.push({no,ad,kod:o?o.kod:sdKodUret(kodlar),...(gizli?{gizli:true}:{})})}
     if(hatali.length&&!confirm('Şu satırlar okunamadı ve atlanacak:\n'+hatali.slice(0,8).join('\n')+'\n\nKalanlar kaydedilsin mi?'))return;
     S.slDuz=null;S.bekCiz=false;await yaz(db=>db.doc('sinifListe/'+s.id).update({ogrenciler:yeni}));return}
   if(d.slSil){const s=(S.dSL||[]).find(x=>x.id===d.slSil);if(!s||!confirm(`${s.ad} sınıfı ve öğrenci kodları silinsin mi? Bu sınıfın yayındaki sonuçları bir sonraki güncellemede sayfadan çıkar.`))return;await yaz(db=>db.doc('sinifListe/'+s.id).delete());return}
@@ -2078,7 +2081,7 @@ async function sdYayinla(id,sessiz){const den=(S.dSD||[]).find(x=>x.id===id);if(
   const acZ=msOf(den.acilis);
   if(!sessiz&&!confirm(`${L.length} öğrencinin sonucu sonuç sayfasında ad soyadıyla yayınlanacak.\n\n${acZ?(acZ>Date.now()?'Sonuçlar sayaç bitince ('+new Date(acZ).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+') görünür olur.':'Sayaç bitti; sonuçlar hemen görünür.'):'Bu deneme için sayaç başlatılmadı; sonuçlar hemen görünür.'}\n\nDevam edilsin mi?`))return;
   // sonuç sayfasına ad soyad, kişisel kod, sınıf ve cevaplar gider (numara gitmez)
-  const liste=L.map(r=>r.c!=null?{ad:r.ad,kod:r.kod,sinif:r.sinif,c:r.c}:{ad:r.ad,kod:r.kod,sinif:r.sinif,d:r.d,y:r.y});
+  const adi=r=>r.gizli?'':r.ad,liste=L.map(r=>r.c!=null?{ad:adi(r),kod:r.kod,sinif:r.sinif,c:r.c}:{ad:adi(r),kod:r.kod,sinif:r.sinif,d:r.d,y:r.y});
   await yaz(async db=>{await db.doc('duyurular/'+id).set({ad:den.ad,tarih:den.tarih,soru:+den.soru,anahtar:den.anahtar||'',liste,yayinda:true,guncel:firebase.firestore.FieldValue.serverTimestamp()});await db.doc('sinifDeneme/'+id).update({yayinda:true});await skGuncelle(id,skKayit(id,den,liste))})}
 
 // ---------- Bildirim zili (veriden türetilir; okunanlar tarayıcıda tutulur) ----------
@@ -2204,11 +2207,19 @@ document.addEventListener('click',async e=>{
     if(kad!==kadTemiz(AY.ogretmen||'burak')){durumYaz('girisDurum',`Öğretmen hesabı için kullanıcı adı "${AY.ogretmen||'burak'}" olmalı.`);return}
     try{await auth.createUserWithEmailAndPassword(ePosta(kad),$('gSifre').value)}catch(x){durumYaz('girisDurum',hataMetni(x))}}
 });
+// ---------- Yedek al: öğretmenin elindeki tüm koleksiyonlar tek JSON dosyasına ----------
+const YEDEK_EK=[['sinifListe','dSL'],['sinifDeneme','dSD'],['etutler','dEtut'],['etutAnahtar','dEtA'],['soruBankasi','dBank'],['sorular','dSor'],['fasikulTalep','dFas']];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yedek-al]');if(!b||S.rol!=='ogretmen')return;
+  try{const duz=y=>Array.isArray(y)?y.map(duz):y&&typeof y==='object'?(typeof y.toMillis==='function'?{__ts:y.toMillis()}:Object.fromEntries(Object.entries(y).map(([k,w])=>[k,duz(w)]))):y;
+    const v={surum:1,alindi:new Date().toISOString()};let n=0;for(const [c,k] of [...KOL,...YEDEK_EK]){v[c]=duz(S[k]||[]);n+=v[c].length}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:'application/json'}));a.download='kocluk-yedek-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    durumYaz('yedekDurum',n+' kayıt indirildi.')}catch(x){durumYaz('yedekDurum','İndirilemedi: '+hataMetni(x))}});
 document.addEventListener('change',async e=>{
   if(e.target.id!=='iceAktar'||S.rol!=='ogretmen')return;const f=e.target.files&&e.target.files[0];if(!f)return;
   durumYaz('iceDurum','Okunuyor…');
   try{const v=JSON.parse(await f.text());let n=0,batch=fs.batch(),say=0;
-    for(const [c] of KOL)for(const x of (v[c]||[])){if(!x||!x.id)continue;const {id,...veri}=x;batch.set(fs.doc(c+'/'+id),veri);n++;if(++say>=400){await batch.commit();batch=fs.batch();say=0}}
+    const canlan=y=>Array.isArray(y)?y.map(canlan):y&&typeof y==='object'?('__ts' in y&&Object.keys(y).length===1?firebase.firestore.Timestamp.fromMillis(y.__ts):Object.fromEntries(Object.entries(y).map(([k,w])=>[k,canlan(w)]))):y;
+    for(const c of [...KOL.map(k=>k[0]),...YEDEK_EK.map(k=>k[0])])for(const x of (v[c]||[])){if(!x||!x.id)continue;const {id,...veri}=canlan(x);batch.set(fs.doc(c+'/'+id),veri);n++;if(++say>=400){await batch.commit();batch=fs.batch();say=0}}
     if(say)await batch.commit();durumYaz('iceDurum',n+' kayıt aktarıldı.')}
   catch(x){durumYaz('iceDurum','Aktarılamadı: '+hataMetni(x))}
   e.target.value='';

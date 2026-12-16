@@ -1467,3 +1467,13 @@ nav.tabs .grp:nth-of-type(4)::before{background:#7c3aed}
 @keyframes lpIsik{0%{background-position:130% 0}38%{background-position:-30% 0}100%{background-position:-30% 0}}
 @media(prefers-reduced-motion:reduce){.lp-liste button.parla::after{animation:none;display:none}}
 .sd-sayac{background:#f4f8fb;border:1px solid var(--line,#e3e8f0);border-radius:12px;padding:10px 12px;margin:10px 0}
+
+/* öğretmen: günlük ziyaretçi kartı */
+.zy-sayi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 6px}
+.zy-sayi>div{background:#f4f8fb;border:1px solid var(--line,#e3e8f0);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.zy-sayi b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.zy-sayi span{font-size:12.5px;color:var(--mute,#64748b);font-weight:600}
+.zy-sayi small{font-size:11.5px;color:var(--mute,#64748b)}
+.zy-grafik{width:100%;max-width:720px;height:auto;display:block;margin-top:6px}
+button.link{background:none;border:0;color:var(--teal,#0f766e);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px;min-height:36px}
+@media(max-width:560px){.zy-sayi{grid-template-columns:repeat(2,1fr)}}

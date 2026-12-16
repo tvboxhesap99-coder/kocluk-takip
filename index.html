@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261215a">
+<link rel="stylesheet" href="stil.css?v=20261216a">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -423,7 +423,8 @@ function bugunListe(){
 function bugunSayfa(){const L=bugunListe(),gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7;
   const ad=['','Önce bunlar','Bu hafta içinde','Bilgi için'];
   const grup=[1,2,3].map(p=>{const G=L.filter(x=>x.oncelik===p);return G.length?`<section class="card bg-grup"><h2>${ad[p]} <span class="small">(${G.length})</span></h2><ul class="bg-liste">${G.map(x=>`<li><a href="#${x.link}"${x.ogr?` data-git="${esc(x.ogr)}"`:''}><b>${esc(x.baslik)}</b><span class="small">${esc(x.aciklama)}</span></a></li>`).join('')}</ul></section>`:''}).join('');
-  return `<section class="card"><h2 style="margin-top:0">Bugün · ${trTarih(czBugun())}, ${CZ_GUN[gun]}</h2><p class="small">Tüm öğrencilerde senin bakman gereken işler. Bir satıra basınca ilgili öğrencinin sayfası açılır.</p>${L.length?'':'<p><b>Bekleyen iş yok.</b> Her şey yolunda görünüyor.</p>'}</section>${grup}`;
+  ziyaretYukle();
+  return `${ziyaretKart()}<section class="card"><h2 style="margin-top:0">Bugün · ${trTarih(czBugun())}, ${CZ_GUN[gun]}</h2><p class="small">Tüm öğrencilerde senin bakman gereken işler. Bir satıra basınca ilgili öğrencinin sayfası açılır.</p>${L.length?'':'<p><b>Bekleyen iş yok.</b> Her şey yolunda görünüyor.</p>'}</section>${grup}`;
 }
 
 // ---------- Genel bakış üst kartları: öğrenciye "Bugün", veliye "Onayınızı bekleyenler" ----------
@@ -901,6 +902,7 @@ document.addEventListener('change',e=>{if(e.target.id==='rzTur'){const b=$('rzBa
 document.addEventListener('submit',async e=>{if(e.target.id!=='rzForm')return;e.preventDefault();const o=ogrenci();if(!o||S.rol!=='ogretmen')return;
   const tur=$('rzTur').value,baslik=tur==='ozel'?$('rzBaslik').value.trim():'';if(tur==='ozel'&&baslik.length<2)return durumYaz('rzDurum','Özel rozete bir ad yazın.');
   try{await fs.collection('rozetler').add({ogrenci:o.id,tur,baslik,sev:+$('rzSev').value,not:$('rzNot').value.trim(),tarih:bugun,olusturma:firebase.firestore.FieldValue.serverTimestamp()});durumYaz('rzDurum','Rozet verildi.')}catch(x){durumYaz('rzDurum',hataMetni(x))}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-zy-yenile]')&&S.rol==='ogretmen'){S.dZiy=null;ciz();ziyaretYukle(true)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-rz-sil]');if(!b||S.rol!=='ogretmen')return;if(!confirm('Bu rozet kaldırılsın mı?'))return;try{await fs.doc('rozetler/'+b.dataset.rzSil).delete()}catch(x){alert(hataMetni(x))}});
 
 
@@ -2106,16 +2108,31 @@ document.addEventListener('click',e=>{const pan=$('zilPanel');if(!pan)return;
     if(x){if(x.ogr&&x.ogr!==S.sec){S.sec=x.ogr;try{localStorage.setItem('kocluk_ogr',x.ogr)}catch(y){}}if(x.den)S.denSec=x.den;if(x.hafta)S.hafta=x.hafta;if(location.hash===x.git)ciz();else location.hash=x.git}zilCiz();return}
   if(!e.target.closest('.zil-kap'))pan.hidden=true});
 
+// ---------- Günlük ziyaretçi sayacı (yalnızca öğretmen görür) ----------
+const zGun=(t=Date.now())=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
+function ziyaretSay(sayfa){try{if(navigator.webdriver||localStorage.getItem('kt_ben')==='1')return;const k='kt_z_'+sayfa,g=zGun();if(localStorage.getItem(k)===g)return;
+  setTimeout(()=>{try{if(localStorage.getItem('kt_ben')==='1'||!fs)return;const FV=firebase.firestore.FieldValue;
+    fs.doc('ziyaret/'+g).set({toplam:FV.increment(1),[sayfa]:FV.increment(1)},{merge:true}).then(()=>localStorage.setItem(k,g)).catch(()=>{})}catch(e){}},2500)}catch(e){}}
+function ziyaretYukle(zorla){if(S.rol!=='ogretmen'||!fs)return;if(!zorla&&S.zYuk&&Date.now()-S.zYuk<5*60000)return;S.zYuk=Date.now();
+  try{fs.collection('ziyaret').where(firebase.firestore.FieldPath.documentId(),'>=',zGun(Date.now()-29*864e5)).get().then(q=>{S.dZiy={};q.docs.forEach(d=>S.dZiy[d.id]=d.data());if(location.hash==='#bugun'||location.hash==='')ciz()}).catch(()=>{S.dZiy=S.dZiy||{};ciz()})}catch(e){S.dZiy=S.dZiy||{}}}
+function ziyaretKart(){const Z=S.dZiy;if(!Z)return `<section class="card zy"><h2 style="margin-top:0">Site ziyaretçileri</h2><p class="small">Yükleniyor…</p></section>`;
+  const gun=i=>zGun(Date.now()-i*864e5),v=(i,a='toplam')=>((Z[gun(i)]||{})[a])||0,top=n=>Array.from({length:n},(_,i)=>v(i)).reduce((a,b)=>a+b,0);
+  const G=Array.from({length:14},(_,i)=>13-i),mx=Math.max(1,...G.map(i=>v(i))),W=560,H=120,bw=W/14;
+  const bar=G.map((i,k)=>{const n=v(i),h=Math.round(n/mx*(H-36)),x=k*bw+4,y=H-18-h,d=new Date(Date.now()-i*864e5);return `<g><title>${d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',timeZone:'Europe/Istanbul'})}: ${n} ziyaretçi</title><rect x="${x}" y="${y}" width="${bw-8}" height="${Math.max(h,n?2:0)}" rx="4" fill="${i===0?'var(--teal,#0f766e)':'#9ccfc6'}"/>${n?`<text x="${x+(bw-8)/2}" y="${y-4}" text-anchor="middle" font-size="11" fill="#64748b">${n}</text>`:''}<text x="${x+(bw-8)/2}" y="${H-4}" text-anchor="middle" font-size="10" fill="#94a3b8">${d.toLocaleDateString('tr-TR',{day:'numeric',timeZone:'Europe/Istanbul'})}</text></g>`}).join('');
+  return `<section class="card zy"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Site ziyaretçileri</h2><button type="button" class="link" data-zy-yenile>Yenile</button></div>
+   <div class="zy-sayi"><div><b>${v(0)}</b><span>bugün</span><small>ana sayfa ${v(0,'ana')} · sonuçlar ${v(0,'sonuc')}</small></div><div><b>${v(1)}</b><span>dün</span></div><div><b>${top(7)}</b><span>son 7 gün</span></div><div><b>${top(30)}</b><span>son 30 gün</span></div></div>
+   <svg class="zy-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günün ziyaretçi sayıları">${bar}</svg>
+   <p class="small" style="margin:6px 0 0">Bir tarayıcıdan gün içinde yapılan ziyaretler bir kez sayılır. Senin ziyaretlerin sayılmaz. Bu kartı yalnızca sen görürsün.</p></section>`}
 function baglan(){
   if(!AY.firebase||!window.firebase){S.kurulumEksik=true;S.authHazir=true;S.yuklendi=true;ciz();return}
-  firebase.initializeApp(AY.firebase);auth=firebase.auth();fs=firebase.firestore();
+  firebase.initializeApp(AY.firebase);auth=firebase.auth();fs=firebase.firestore();ziyaretSay('ana');
   try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
     for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
     S.authHazir=true;S.onIzleme=false;S.kullanici=u||null;S.hata=null;S.db=null;try{u?localStorage.setItem('kt_oturum','1'):localStorage.removeItem('kt_oturum')}catch(e){}
     if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&document.querySelector('.giris.lp')){S.lpOnCizim=false;sohbetGorunum();return}const girisIstek=location.hash==='#giris';if(girisIstek)S.girisAcik=true;S.lpOnCizim=false;ciz();if(girisIstek)requestAnimationFrame(()=>girisPencere(true));return}
-    S.rol=u.email===ePosta(AY.ogretmen||'burak')?'ogretmen':'ogrenci';
+    S.rol=u.email===ePosta(AY.ogretmen||'burak')?'ogretmen':'ogrenci';if(S.rol==='ogretmen'){try{localStorage.setItem('kt_ben','1')}catch(e){}ziyaretYukle(true)}
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
     const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;ciz()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));

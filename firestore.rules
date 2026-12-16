@@ -127,6 +127,20 @@ service cloud.firestore {
       allow get: if true;
       allow list, write: if ogretmen();
     }
+    // Günlük ziyaretçi sayacı: herkes yalnızca 1 artırabilir, yalnızca öğretmen okur
+    match /ziyaret/{gun} {
+      allow read: if ogretmen();
+      allow create: if gun.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['toplam', 'ana', 'sonuc'])
+        && request.resource.data.toplam == 1
+        && request.resource.data.get('ana', 0) + request.resource.data.get('sonuc', 0) == 1;
+      allow update: if request.resource.data.keys().hasOnly(['toplam', 'ana', 'sonuc'])
+        && request.resource.data.toplam == resource.data.toplam + 1
+        && request.resource.data.get('ana', 0) >= resource.data.get('ana', 0)
+        && request.resource.data.get('sonuc', 0) >= resource.data.get('sonuc', 0)
+        && request.resource.data.get('ana', 0) + request.resource.data.get('sonuc', 0)
+           == resource.data.get('ana', 0) + resource.data.get('sonuc', 0) + 1;
+    }
     match /sonucKodAyar/{id} {
       allow read, write: if ogretmen();
     }

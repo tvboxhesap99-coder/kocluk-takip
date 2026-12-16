@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261215081500">
+<meta name="surum" content="20261216090000">
 <title>Sınıf Sonuçları · Koçluk Takip</title>
 <meta name="description" content="Haftalık Türkçe denemelerinin cevap anahtarları, sınıf ortalamaları ve kodla sonuç sorgulama.">
 <link rel="canonical" href="https://kocluktakip.com.tr/sonuclar.html">
@@ -224,7 +224,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 <div class="hesap"><h3>Net nasıl hesaplanır?</h3><p>LGS'de olduğu gibi her 3 yanlış 1 doğruyu götürür: <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru neti etkilemez. Örneğin 16 doğru, 3 yanlış yapan öğrencinin neti 15'tir.</p>
 <p>"Haftanın şampiyon sınıfı" sınıfların net ortalamasına göre belirlenir. Sınava girmeyen öğrenci ortalamaya katılmaz.</p></div>
 </div></section>
-<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.15.12-0815</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
+<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.16.12-0900</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
 
 <script src="ayar.js"></script>
 <script src="zirve-logo.js"></script>
@@ -407,6 +407,9 @@ document.addEventListener('input',e=>{if(e.target.id==='kod'&&e.target.value.tri
 function goster(L){D=L;const h=location.hash.slice(1);sec=D.some(x=>x.id===h)?h:(D[0]&&D[0].id);denemeCiz()}
 try{
   const A=window.KOCLUK_AYAR||{};firebase.initializeApp(A.firebase);
+  // günlük ziyaretçi sayacı: tarayıcı başına günde bir kez, öğretmenin kendi ziyaretleri sayılmaz
+  try{const g=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});if(!navigator.webdriver&&localStorage.getItem('kt_ben')!=='1'&&localStorage.getItem('kt_z_sonuc')!==g)
+    setTimeout(()=>{const FV=firebase.firestore.FieldValue;firebase.firestore().doc('ziyaret/'+g).set({toplam:FV.increment(1),sonuc:FV.increment(1)},{merge:true}).then(()=>localStorage.setItem('kt_z_sonuc',g)).catch(()=>{})},2500)}catch(e){}
   const q=new URLSearchParams(location.search),uk=q.get('kod');let sk=null;try{sk=sessionStorage.getItem('sinifKod')}catch(e){}
   acikYukle().then(()=>{if(uk){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}kodAc(uk)}else if(sk)kodAc(sk,true);else anaCiz()});
 }catch(e){anaCiz()}

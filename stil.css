@@ -1477,3 +1477,19 @@ nav.tabs .grp:nth-of-type(4)::before{background:#7c3aed}
 .zy-grafik{width:100%;max-width:720px;height:auto;display:block;margin-top:6px}
 button.link{background:none;border:0;color:var(--teal,#0f766e);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 2px;min-height:36px}
 @media(max-width:560px){.zy-sayi{grid-template-columns:repeat(2,1fr)}}
+
+/* Öncelik 3: çizelgede bugünün kartı en başta */
+.cz-izgara .cz-gun.bugun{order:-1}
+/* Öncelik 7: asistan düğmesi sayfanın son satırlarını kapatmasın */
+body:not(.girissiz) #sayfa{padding-bottom:88px}
+/* Öncelik 8: kilitli rozet ve 80+ adımları okunur kalsın; soluklaşan yalnız simge */
+.n80-adim{opacity:1;filter:none;position:relative}
+.n80-adim:not(.kaz) .n80-ik{opacity:.4;filter:grayscale(1)}
+.n80-adim:not(.kaz) b{color:light-dark(#475162,var(--mute))}
+.n80-adim:not(.kaz) small{color:light-dark(#5b6577,var(--mute))}
+.n80-adim .kilit,.rz-mad .kilit{position:absolute;width:18px;height:18px;padding:3px;border-radius:50%;background:var(--paper,#fff);border:1px solid var(--line);fill:none;stroke:light-dark(#475162,#cbd5e1);stroke-width:2.2;stroke-linecap:round}
+.n80-adim .kilit{top:6px;right:6px}
+.rz-mad{position:relative;flex:none;display:inline-flex}.rz-mad .kilit{right:-2px;bottom:6px}
+.rz-kart.kilitli .rz-bilgi b{color:light-dark(#334155,var(--ink))}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note{color:light-dark(#3f4a5c,var(--ink))}

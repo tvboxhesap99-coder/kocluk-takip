@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261219k">
+<link rel="stylesheet" href="stil.css?v=20261219l">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1033,7 +1033,7 @@ function ciz(){
   {const r=$('soruRozet');if(r){const y=(S.dSor||[]).filter(x=>x.durum==='yeni').length;r.hidden=!y;r.textContent=y}}
   cizBaslik();try{istekPanelCiz();sohbetGorunum();zilCiz()}catch(x){}
   document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');document.body.classList.toggle('cok-cocuk',S.rol==='veli'&&S.ogr.length>1);
-  if(!S.kullanici){const ilk=!S.girisCizildi;const statikVar=!!document.querySelector('.lp-statik');$('sayfa').innerHTML=girisEkrani();if(statikVar){const gg=document.querySelector('.giris.lp');if(gg)gg.classList.add('sakin')}setTimeout(()=>{try{lpYol()}catch(e){}},0);const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
+  if(!S.kullanici){const ilk=!S.girisCizildi;const statikVar=!!document.querySelector('.lp-statik');$('sayfa').innerHTML=girisEkrani();if(statikVar){const gg=document.querySelector('.giris.lp');if(gg)gg.classList.add('sakin')}setTimeout(()=>{try{lpYol()}catch(e){}try{lpFosfor()}catch(e){}},0);const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
   let h=(location.hash||'#ozet').slice(1);if(h==='gelisim'){S.karneAlt='grafik';h='karne';try{history.replaceState(null,'','#karne')}catch(e){}}else if(h==='calisma'){S.etutAlt='takip';h='etutler';try{history.replaceState(null,'','#etutler')}catch(e){}}else if(h==='kodolustur'){h='sinifsonuc';try{history.replaceState(null,'','#sinifsonuc')}catch(e){}}if(salt()&&!(S.rol==='veli'?VELI_SEKME:OGR_SEKME).includes(h))h='ozet';
   const izinli=salt()?(S.rol==='veli'?VELI_SEKME:OGR_SEKME):null;
   {const nv=$('tabs');if(nv&&!nv.dataset.grp){let gi=0;for(const el of nv.children){if(el.classList.contains('grp'))gi++;else if(el.tagName==='A')el.classList.add('mg'+Math.max(1,gi))}nv.dataset.grp='1'}}
@@ -2239,6 +2239,18 @@ function lpTurAt(b){clearTimeout(b._tur);if(b._anim)b._anim.cancel();const es=b.
 function lpRapSec(){return S.lpRapor!=null?S.lpRapor:(innerWidth<=900?Math.max(0,LP_RAPOR.findIndex(r=>r[0]==='sinav')):0)}
 const LP_DURAK=['biz','fark','raporlar','surec','programlar','sss','sor'];
 const LP_BAYRAK='<svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 4h11l-2.5 3.5L17 11H6z" fill="currentColor"/></svg>';
+
+// Fosforlu kalem: anahtar ifadeler göründüğü anda soldan sağa çizilir
+let lpFosGoz=null;
+function lpFosfor(){
+  const el=[...document.querySelectorAll('.giris.lp .vurgu:not(.cizildi)')];if(!el.length)return;
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){el.forEach(e=>e.classList.add('cizildi'));return}
+  if(lpFosGoz)lpFosGoz.disconnect();
+  lpFosGoz=new IntersectionObserver(gs=>{gs.forEach(g=>{if(!g.isIntersecting)return;const e=g.target;lpFosGoz.unobserve(e);
+    const kardes=[...e.parentElement.querySelectorAll('.vurgu')];const sira=Math.max(0,kardes.indexOf(e));
+    setTimeout(()=>e.classList.add('cizildi'),250+sira*450)})},{rootMargin:'0px 0px -18% 0px',threshold:1});
+  el.forEach(e=>lpFosGoz.observe(e));
+}
 let lpYolVeri=null;
 function lpYol(){
   const g=document.querySelector('.giris.lp');if(!g){lpYolVeri=null;return}

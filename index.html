@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219224800">
+<meta name="surum" content="20261219k">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261219y">
+<link rel="stylesheet" href="stil.css?v=20261219k">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -256,37 +256,26 @@ function ozet(o){
 function konular(o){
   const ks=konuIstat(o).sort((a,b)=>a.ders.localeCompare(b.ders)||a.basari-b.basari);
   if(!ks.length)return '<div class="card empty">Konu bilgisi gelince burada konu konu harita oluşur.</div>';
-  const fd=S.konuDurum||'tumu',mod=S.konuMod==='tablo'?'tablo':'sade',q=(S.konuAra||'').toLocaleLowerCase('tr');
-  const say={tumu:ks.length,eksik:0,orta:0,guclu:0};
-  ks.forEach(k=>{if(k.basari>=.8)say.guclu++;else if(k.basari>=.5)say.orta++;else say.eksik++});
-  const turKisa=t=>!t||t==='—'?'':(t.startsWith('Bilinmiyor')?'Bilgi eksiği':'Dikkat');
-  const turFarkli=new Set(ks.map(k=>k.tur)).size>1;
-  const barOzet=`<div class="kh-ozet" aria-label="Konu dağılımı"><i style="width:${(say.eksik/say.tumu*100).toFixed(1)}%;background:var(--bad)" title="Eksik: ${say.eksik}"></i><i style="width:${(say.orta/say.tumu*100).toFixed(1)}%;background:#f59e0b" title="Geliştirilmeli: ${say.orta}"></i><i style="width:${(say.guclu/say.tumu*100).toFixed(1)}%;background:var(--ok)" title="Güçlü: ${say.guclu}"></i></div>`;
+  const mod=S.konuMod==='tablo'?'tablo':'sade';
+  const dkOf=b=>b>=.8?'guclu':b>=.5?'orta':'eksik';
   let ic='';
   if(mod==='sade'){
-    const gruplar={};ks.forEach(k=>(gruplar[k.ders]=gruplar[k.ders]||[]).push(k));
-    ic=`<div id="konuListe" class="kh-liste">${Object.keys(gruplar).sort((a,b)=>dersAd(a).localeCompare(dersAd(b),'tr')).map(dkod=>{
-      const L=gruplar[dkod],c=dersRenk(dkod);
-      let gor=0;
-      const satirlar=L.map(k=>{
-        const [ad,cls]=durum(k.basari),dk=k.basari>=.8?'guclu':k.basari>=.5?'orta':'eksik';
-        const araM=(k.konu+' '+dersAd(k.ders)).toLocaleLowerCase('tr');
-        const gizli=(fd!=='tumu'&&fd!==dk)||(q&&!araM.includes(q));if(!gizli)gor++;
-        const tk=k.basari<.8?turKisa(k.tur):'',dg=k.degisim==null?'':`<span class="kh-dg" style="color:${k.degisim>=0?'var(--ok)':'var(--bad)'}">${k.degisim>=0?'▲':'▼'} ${pct(Math.abs(k.degisim))}</span>`;
-        const bRenk=dk==='guclu'?'var(--ok)':dk==='orta'?'#f59e0b':'var(--bad)';
-        return `<div class="kh-satir" data-ara="${esc(araM)}" data-durum="${dk}"${gizli?' style="display:none"':''}><div class="kh-sol"><b>${esc(k.konu)}</b>${tk?`<span class="kh-tur">${tk}</span>`:''}</div><div class="kh-orta"><div class="kh-yol"><i style="width:${Math.round(k.basari*100)}%;background:${bRenk}"></i></div><span class="kh-yuzde">${pct(k.basari)}</span>${dg}</div><div class="kh-sag"><span class="tag ${cls}">${ad}</span><span class="small">${k.kayit.length} kez</span></div></div>`;
-      }).join('');
-      return `<div class="kh-ders"${gor?'':' style="display:none"'}><div class="kh-ders-ust"><span><i class="dot" style="background:${c}"></i><b>${esc(dersAd(dkod))}</b></span><span class="small kh-say">${gor} konu</span></div>${satirlar}</div>`;
-    }).join('')}</div>`;
+    const KUTU=[['eksik','Eksik','Önce bunlara çalışılmalı','var(--bad)'],['orta','Geliştirilmeli','Biraz daha tekrar gerekiyor','#d97706'],['guclu','Güçlü','Arada tekrar yeterli','var(--ok)']];
+    ic=`<div class="kh-kutular">${KUTU.map(([k,ad,alt,renk])=>{
+      const X=ks.filter(x=>dkOf(x.basari)===k).sort((a,b)=>a.basari-b.basari);
+      const satir=X.map(x=>{const dg=x.degisim==null?0:Math.round(x.degisim*100);
+        const dgS=Math.abs(dg)<5?'':`<span class="kh-dg" style="color:${dg>0?'var(--ok)':'var(--bad)'}" title="Son denemedeki değişim">${dg>0?'↑':'↓'}${Math.abs(dg)}</span>`;
+        return `<li class="kh-oge"><i class="dot" style="background:${dersRenk(x.ders)}"></i><span class="kh-ad"><b>${esc(x.konu)}</b><small>${esc(dersAd(x.ders))}</small></span>${dgS}<span class="kh-yuzde" style="color:${renk}">${pct(x.basari)}</span></li>`}).join('');
+      return `<div class="kh-kutu"><div class="kh-kutu-ust" style="color:${renk};border-color:${renk}">${ad}<small>${X.length} konu</small></div><p class="kh-kutu-alt">${alt}</p>${X.length?`<ul>${satir}</ul>`:'<p class="kh-bos">Bu grupta konu yok.</p>'}</div>`;
+    }).join('')}</div><p class="small" style="margin:12px 0 0">↑↓ son denemedeki değişimi gösterir (5 puan ve üstü).</p>`;
   }else{
+    const turFarkli=new Set(ks.map(k=>k.tur)).size>1;
     ic=`<table class="stack" id="konuTablo"><thead><tr><th>Konu</th><th>Ders</th><th>Durum</th><th>Başarı</th><th>Son deneme</th><th>Değişim</th><th>Görüldü</th>${turFarkli?'<th>Hata türü</th>':''}</tr></thead><tbody>
-    ${ks.map(k=>{const [ad,cls]=durum(k.basari);const dk=k.basari>=.8?'guclu':k.basari>=.5?'orta':'eksik';const dg=k.degisim==null?'—':(k.degisim>=0?'▲ ':'▼ ')+pct(Math.abs(k.degisim));const araM=(k.konu+' '+dersAd(k.ders)).toLocaleLowerCase('tr');const gizli=(fd!=='tumu'&&fd!==dk)||(q&&!araM.includes(q));return `<tr data-ara="${esc(araM)}" data-durum="${dk}"${gizli?' style="display:none"':''}><td data-l="Konu"><b>${esc(k.konu)}</b></td><td data-l="Ders">${esc(dersAd(k.ders))}</td><td data-l="Durum"><span class="tag ${cls}">${ad}</span></td><td class="n" data-l="Başarı (son 3)">${pct(k.basari)}</td><td class="n" data-l="Son deneme">${pct(k.sonBasari)}</td><td class="n" data-l="Değişim" style="color:${k.degisim==null?'inherit':k.degisim>=0?'var(--ok)':'var(--bad)'}">${dg}</td><td class="n" data-l="Görüldü">${k.kayit.length} kez</td>${turFarkli?`<td data-l="Hata türü">${esc(k.tur)}</td>`:''}</tr>`}).join('')}
+    ${ks.map(k=>{const [ad,cls]=durum(k.basari);const dg=k.degisim==null?'—':(k.degisim>=0?'▲ ':'▼ ')+pct(Math.abs(k.degisim));return `<tr><td data-l="Konu"><b>${esc(k.konu)}</b></td><td data-l="Ders">${esc(dersAd(k.ders))}</td><td data-l="Durum"><span class="tag ${cls}">${ad}</span></td><td class="n" data-l="Başarı (son 3)">${pct(k.basari)}</td><td class="n" data-l="Son deneme">${pct(k.sonBasari)}</td><td class="n" data-l="Değişim" style="color:${k.degisim==null?'inherit':k.degisim>=0?'var(--ok)':'var(--bad)'}">${dg}</td><td class="n" data-l="Görüldü">${k.kayit.length} kez</td>${turFarkli?`<td data-l="Hata türü">${esc(k.tur)}</td>`:''}</tr>`}).join('')}
     </tbody></table>`;
   }
   return `<section class="card"><div class="gl-ust"><h2>Konu haritası</h2><div class="gl-mod" role="group" aria-label="Konu görünümü"><button type="button" data-konu-mod="sade" aria-pressed="${mod==='sade'}">Sade</button><button type="button" data-konu-mod="tablo" aria-pressed="${mod==='tablo'}">Ayrıntılı Tablo</button></div></div>
-  <p class="small" style="margin:0 0 10px">Son 3 deneme ortalamasına göre en zayıf konular her dersin en üstünde listelenir. ≥%80 güçlü · %50–79 geliştirilmeli · &lt;%50 eksik.</p>
-  ${barOzet}
-  <div class="konu-filtre"><input id="ara" placeholder="Konu veya ders ara" aria-label="Konu ara" value="${esc(S.konuAra||'')}"><div class="kf-grup" role="group" aria-label="Durum filtresi">${[['tumu','Tümü',say.tumu],['eksik','Eksik',say.eksik],['orta','Geliştirilmeli',say.orta],['guclu','Güçlü',say.guclu]].map(([k,ad,n])=>`<button type="button" class="kf-btn" data-konu-durum="${k}" aria-pressed="${fd===k}">${ad} (${n})</button>`).join('')}</div></div>
+  <p class="small" style="margin:0 0 14px">Son 3 denemenin ortalaması. ${mod==='sade'?'Her kutuda en zayıf konu en üstte.':'≥%80 güçlü · %50–79 geliştirilmeli · &lt;%50 eksik.'}</p>
   ${ic}</section>`;
 }
 

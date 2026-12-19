@@ -1310,6 +1310,23 @@ body.ogr-sayfa #yeniOgr{display:none!important}
   nav.tabs .grp{padding:10px 12px 4px}
   nav.tabs a{padding:7px 11px;font-size:13.8px;gap:10px}
 }
+/* Faz 3: Deneme ekle/düzenle formu ve Arşiv */
+.den-form-kart{border:1.5px solid var(--acc,var(--teal));margin-bottom:16px}
+.den-form-ust{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.den-form-ust label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.den-form-ust input{width:100%}
+.den-ders-tablo input{width:70px;min-height:36px!important;text-align:right;font-variant-numeric:tabular-nums}
+.den-ders-tablo tr.hata td{background:rgba(220,38,38,.08)}
+.den-konu-satir{display:grid;grid-template-columns:130px 1fr 68px 68px 68px auto;gap:8px;align-items:center;margin-top:8px}
+.den-konu-satir input,.den-konu-satir select{min-height:36px!important;font-size:13.5px!important}
+.den-konu-satir input[type=number]{text-align:right}
+.arsiv-grup{margin-top:12px}
+.arsiv-grup h3{font-size:13.5px;color:var(--mute);margin:0 0 6px}
+@media(max-width:720px){
+  .den-form-ust{grid-template-columns:1fr 1fr}
+  .den-konu-satir{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .den-konu-satir select,.den-konu-satir input[name=konu]{grid-column:1 / -1}
+}
 .hc.h1{color:#8f3f06}.hk-eyebrow{color:#8a5a12}.rz-git{color:#0f6f63}
 .bank-arac{gap:8px;margin:12px 0;flex-wrap:wrap;align-items:center}
 .bank-arac input[type=search]{flex:1 1 260px;min-height:42px}

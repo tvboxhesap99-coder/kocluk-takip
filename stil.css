@@ -1649,3 +1649,28 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 .kh-yuzde{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
 .kh-bos{margin:0;padding:10px 14px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:860px){.kh-kutular{grid-template-columns:1fr}}
+/* Sadeleştirilmiş Tam Genişlikli Koçluk Planı */
+.pl-bu{background:light-dark(rgba(15,118,110,.1),rgba(45,212,191,.16))!important;color:light-dark(#0f766e,#5eead4)!important;border-color:light-dark(rgba(15,118,110,.35),rgba(45,212,191,.4))!important;font-weight:700}
+.pl-ozet{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.pl-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.pl-kpi span{display:block;font-size:12px;color:var(--mute)}
+.pl-kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums;margin-top:2px}
+.pl-kpi small{font-size:12.5px;font-weight:600;color:var(--mute)}
+.pl-bar-yol{width:100%;height:8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.pl-bar-yol i{display:block;height:100%;border-radius:999px;background:#0f766e;transition:width .25s ease}
+.pl-liste{display:grid;gap:10px}
+.pl-satir{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;align-items:center;gap:12px 16px;padding:13px 15px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.pl-sol{display:grid;gap:7px;min-width:0}
+.pl-baslik{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.pl-baslik b{font-size:14.5px;line-height:1.3}
+.pl-iler{display:flex;align-items:center;gap:8px}
+.pl-iler .pl-bar-yol{flex:1;height:7px}
+.pl-soran{min-width:34px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pl-giris{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pl-giris label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin:0}
+.pl-giris label b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.pl-giris input.pin{width:64px;min-height:34px;padding:4px 8px;text-align:right;font-weight:700;border-radius:8px}
+.pl-durum{display:flex;justify-content:flex-end;white-space:nowrap}
+.plan-alt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.pl-satir{grid-template-columns:1fr;gap:10px}.pl-durum{justify-content:flex-start}.plan-alt-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.pl-kpi{grid-template-columns:1fr 1fr;gap:8px}.pl-kpi>div:last-child{grid-column:1/-1}}

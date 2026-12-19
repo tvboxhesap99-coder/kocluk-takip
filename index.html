@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219k">
+<meta name="surum" content="20261219230000">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261219k">
+<link rel="stylesheet" href="stil.css?v=20261219z">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -764,7 +764,9 @@ function koclukPlan(o){
   const h=S.hafta||buHafta,kayit=haftaKaydi(o,h),otom=!kayit,kal=kayit?kayit.kalemler:girdiUygula(o,h,planKalemleri(o));
   const ro=salt(),ogrGir=S.rol==='ogrenci';
   const L=Object.entries(kal);const topH=L.reduce((s,[,x])=>s+(+x.hedef||0),0),topC=L.reduce((s,[,x])=>s+(+x.cozulen||0),0),topD=L.reduce((s,[,x])=>s+(+x.dogru||0),0);
-  const durumEt=x=>x.cozulen==null||x.cozulen===''?'<span class="tag t-gray">Girilmedi</span>':(+x.cozulen>=+x.hedef?'<span class="tag t-ok">Tamamlandı</span>':'<span class="tag t-mid">Eksik</span>');
+  const tamSay=L.filter(([,x])=>x.cozulen!=null&&x.cozulen!==''&&+x.hedef>0&&+x.cozulen>=+x.hedef).length;
+  const topOran=topH?Math.min(100,Math.round(topC/topH*100)):0;
+  const durumEt=x=>x.cozulen==null||x.cozulen===''?'<span class="tag t-gray">Girilmedi</span>':(+x.cozulen>=+x.hedef?'<span class="tag t-ok">✓ Tamamlandı</span>':'<span class="tag t-mid">Devam ediyor</span>');
   const hb=haftaBas(dn[0].tarih);const haftalar=[];for(let t=hb;t<=buHafta;t=gunEkle(t,7))haftalar.push(t);
   const not=S.dNot.find(x=>x.ogrenci===o.id&&x.hafta===h);
   const kart=(t,i)=>{const k=haftaKaydi(o,t),ks=k?Object.values(k.kalemler):[],d=dn.filter(x=>haftaBas(x.tarih)===t),c=calismalar(o).filter(x=>haftaBas(x.tarih)===t),nt=S.dNot.find(x=>x.ogrenci===o.id&&x.hafta===t);
@@ -775,28 +777,43 @@ function koclukPlan(o){
     ${d.map(x=>`<div class="gz-d">${esc(x.ad||'Deneme')} · ${f1(toplamNet(x,secDers(o)).net)} net</div>`).join('')}
     ${c.map(x=>`<div class="gz-c">Paket: ${esc(x.konu)}</div>`).join('')}
     ${nt&&nt.metin?`<div class="gz-n">${!ro&&(nt.ogrPaylas||nt.veliPaylas)?'👁 ':''}✎ ${esc(nt.metin.slice(0,70))}${nt.metin.length>70?'…':''}</div>`:''}</button>`};
-  // soru takip grafiği (son 8 hafta)
   const son8=haftalar.slice(-8).map(t=>{const k=haftaKaydi(o,t),ks=k?Object.values(k.kalemler):[];return{t,h:ks.reduce((s,x)=>s+(+x.hedef||0),0),c:ks.reduce((s,x)=>s+(+x.cozulen||0),0),d:ks.reduce((s,x)=>s+(+x.dogru||0),0)}});
   const mx=Math.max(10,...son8.map(x=>Math.max(x.h,x.c)));const GW=560,GH=200,gl=34,gb=30,sl=(GW-gl-10)/son8.length,gy=v=>12+(1-v/mx)*(GH-12-gb);
   let gr='';for(let i=0;i<=4;i++){const v=mx*i/4;gr+=`<line x1="${gl}" x2="${GW-10}" y1="${gy(v)}" y2="${gy(v)}" stroke="var(--line)"/><text x="${gl-5}" y="${gy(v)+4}" text-anchor="end" font-size="10" fill="var(--mute)">${Math.round(v)}</text>`}
   son8.forEach((x,i)=>{const cx=gl+sl*(i+.5),w=Math.min(18,sl*.3);gr+=`<rect class="sutun" style="--i:${i}" x="${cx-w-1}" y="${gy(x.h)}" width="${w}" height="${gy(0)-gy(x.h)}" rx="3" fill="#cbd5e1"/><rect class="sutun" style="--i:${i}" x="${cx+1}" y="${gy(x.c)}" width="${w}" height="${gy(0)-gy(x.c)}" rx="3" fill="#0d9488"/><text x="${cx}" y="${GH-gb+15}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${trTarih(x.t).slice(0,5)}</text>${x.c?`<text x="${cx}" y="${GH-gb+26}" text-anchor="middle" font-size="9" fill="var(--ok)">%${Math.round(x.d/x.c*100)}</text>`:''}`});
-  return `<div class="grid2 plan-grid">
-  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Haftalık Plan · ${trTarih(h)} – ${trTarih(gunEkle(h,6))}</h2><div class="row" style="gap:6px"><button data-hgit="-7" aria-label="Önceki hafta">◀</button><button data-hgit="0">Bu hafta</button><button data-hgit="7" aria-label="Sonraki hafta">▶</button></div></div>
-   <p class="small">${ro?(ogrGir?'Bu haftanın çalışma hedefleri. Her konuda çözdüğün ve doğru yaptığın soru sayısını yazıp <b>Kaydet</b>\'e bas.':'Bu haftanın çalışma hedefleri ve çözülen soru sayıları.')+' ':''}${ro?'':(otom?'<span class="tag t-teal">Otomatik</span> Son 3 denemedeki konu başarısından üretildi. Kaydettiğinde bu haftaya sabitlenir.':'<span class="tag t-ok">Kayıtlı</span> Bu haftanın planı kaydedildi; çözülen soruları aşağıya gir.')} ${ro?'':`Öncelik: <span class="tag t-bad">Kritik</span> &lt;%50 → ${SEV.kritik.hedef} soru · <span class="tag t-mid">Önemli</span> %50–69 → ${SEV.onemli.hedef} · <span class="tag t-teal">Takip</span> %70–84 → ${SEV.takip.hedef}`}</p>
-   ${L.length?`<div class="scroll"><table class="kt" id="planTablo"><thead><tr><th>Öncelik</th><th>Konu</th><th style="text-align:right">Başarı</th><th style="text-align:right">Hedef</th><th style="text-align:right">Çözülen</th><th style="text-align:right">Doğru</th><th>Durum</th></tr></thead><tbody>
-   ${L.map(([key,x])=>`<tr data-key="${esc(key)}"><td class="pl-sev"><span class="tag ${SEV[x.seviye].cls}">${SEV[x.seviye].ad}</span></td><td class="pl-konu"><b>${esc(x.konu)}</b><div class="small">${esc(dersAd(x.ders))}</div></td><td class="n pl-bas" data-l="Başarı">%${Math.round(x.basari*100)}</td><td class="n" data-l="Hedef">${ro?esc(x.hedef??'–'):`<input class="pin" data-f="hedef" type="number" min="0" value="${x.hedef??''}" aria-label="${esc(x.konu)} hedef soru">`}</td><td class="n" data-l="Çözülen">${ro&&!ogrGir?esc(x.cozulen??'–'):`<input class="pin" data-f="cozulen" type="number" min="0" value="${x.cozulen??''}" placeholder="—" aria-label="${esc(x.konu)} çözülen soru">`}</td><td class="n" data-l="Doğru">${ro&&!ogrGir?esc(x.dogru??'–'):`<input class="pin" data-f="dogru" type="number" min="0" value="${x.dogru??''}" placeholder="—" aria-label="${esc(x.konu)} doğru soru">`}</td><td class="pl-durum">${durumEt(x)}</td></tr>`).join('')}
-   <tr class="top"><td class="pl-bos"></td><td class="pl-konu">Toplam</td><td class="pl-bos"></td><td class="n" data-l="Hedef">${topH}</td><td class="n" data-l="Çözülen">${topC}</td><td class="n" data-l="Doğru">${topD}${topC?` <span class="small">(%${Math.round(topD/topC*100)})</span>`:''}</td><td></td></tr></tbody></table></div>
-   ${ro?(ogrGir?'<div class="row" style="margin-top:12px"><button id="ogrGirKaydet" class="btn-teal">Kaydet</button><span class="small" id="planDurum"></span></div>':''):`<div class="row" style="margin-top:12px"><button id="planKaydet" class="btn-teal">${otom?'Planı bu haftaya kaydet':'Değişiklikleri kaydet'}</button>${otom?'':'<button id="planYenile">Son denemeye göre yeniden üret</button>'}<span class="small" id="planDurum"></span></div>`}`:'<p>Öncelikli konu yok; seçili derslerde bütün konular %85 üzerinde.</p>'}
+  const aciklama=ro?(ogrGir?'Çözdüğün ve doğru yaptığın soru sayısını girip <b>Kaydet</b>\'e bas; ilerlemen anında güncellenir.':'Bu haftanın çalışma hedefleri ve gerçekleşme durumu.'):(otom?'<span class="tag t-teal">Otomatik</span> Son 3 denemeden üretildi · Kaydedince bu haftaya sabitlenir.':'<span class="tag t-ok">Kayıtlı</span> Hedef, çözülen ve doğru sayılarını düzenleyip kaydedebilirsiniz.');
+  return `<section class="card pl-ana"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Haftalık Plan · ${trTarih(h)} – ${trTarih(gunEkle(h,6))}</h2><p class="small" style="margin:4px 0 0">${aciklama}</p></div><div class="row" style="gap:6px"><button data-hgit="-7" aria-label="Önceki hafta">◀ Önceki</button><button data-hgit="0" class="pl-bu">Bu hafta</button><button data-hgit="7" aria-label="Sonraki hafta">Sonraki ▶</button></div></div>
+   ${L.length?`<div class="pl-ozet"><div class="pl-kpi"><div><span>Çözülen / Hedef</span><b id="plKpiSoru">${topC} / ${topH} <small>(%${topOran})</small></b></div><div><span>Tamamlanan Konu</span><b id="plKpiTam" style="color:var(--ok)">${tamSay} / ${L.length}</b></div><div><span>Doğruluk</span><b id="plKpiDog">${topC?`%${Math.round(topD/topC*100)}`:'—'}</b></div></div><div class="pl-bar-yol"><i id="plKpiBar" style="width:${topOran}%"></i></div></div>
+   <div class="pl-liste" id="planTablo">${L.map(([key,x])=>{const or=+x.hedef?Math.min(100,Math.round((+x.cozulen||0)/(+x.hedef)*100)):0;return `<div class="pl-satir" data-key="${esc(key)}" data-hedef="${+x.hedef||0}"><div class="pl-sol"><div class="pl-baslik"><span class="tag ${SEV[x.seviye].cls}">${SEV[x.seviye].ad}</span><b>${esc(x.konu)}</b><span class="small">· ${esc(dersAd(x.ders))} (%${Math.round(x.basari*100)})</span></div><div class="pl-iler"><div class="pl-bar-yol"><i class="pl-sbar" style="width:${or}%;background:${or>=100?'var(--ok)':'#f59e0b'}"></i></div><span class="small pl-soran">%${or}</span></div></div><div class="pl-giris"><label><span>Hedef</span>${ro?`<b>${esc(x.hedef??'–')}</b>`:`<input class="pin" data-f="hedef" type="number" min="0" value="${x.hedef??''}" aria-label="${esc(x.konu)} hedef soru">`}</label><label><span>Çözülen</span>${ro&&!ogrGir?`<b>${esc(x.cozulen??'–')}</b>`:`<input class="pin" data-f="cozulen" type="number" min="0" value="${x.cozulen??''}" placeholder="—" aria-label="${esc(x.konu)} çözülen soru">`}</label><label><span>Doğru</span>${ro&&!ogrGir?`<b>${esc(x.dogru??'–')}</b>`:`<input class="pin" data-f="dogru" type="number" min="0" value="${x.dogru??''}" placeholder="—" aria-label="${esc(x.konu)} doğru soru">`}</label></div><div class="pl-durum">${durumEt(x)}</div></div>`}).join('')}</div>
+   ${ro?(ogrGir?'<div class="row" style="margin-top:14px"><button id="ogrGirKaydet" class="btn-teal">Çözdüklerimi Kaydet</button><span class="small" id="planDurum"></span></div>':''):`<div class="row" style="margin-top:14px"><button id="planKaydet" class="btn-teal">${otom?'Planı bu haftaya kaydet':'Değişiklikleri kaydet'}</button>${otom?'':'<button id="planYenile">Son denemeye göre yenile</button>'}<span class="small" id="planDurum"></span></div>`}`:'<p>Öncelikli konu yok; seçili derslerde bütün konular %85 üzerinde.</p>'}
   </section>
-  <div class="stackgap">
+  <div class="plan-alt-grid" style="margin-top:16px">
    <section class="card${salt()&&!topC?' salt-gizli':''}"><h2>Soru Takibi</h2><svg class="ksvg" viewBox="0 0 ${GW} ${GH}" role="img" aria-label="Hafta hafta hedef ve çözülen soru">${gr}</svg><div class="row small" style="gap:14px"><span><span class="dot" style="background:#cbd5e1"></span>Hedef</span><span><span class="dot" style="background:#0d9488"></span>Çözülen</span><span class="up">% doğru oranı</span></div></section>
-   ${ro?(not&&not.metin?`<section class="card"><h2>Koç Notu · ${trTarih(h).slice(0,5)} haftası</h2><p class="kn-metin">${esc(not.metin)}</p></section>`:''):`<section class="card"><h2>Koç Notu · ${trTarih(h).slice(0,5)} haftası</h2><textarea id="kocNot" rows="4" placeholder="Bu haftaya not: ne iyi gitti, neye dikkat edilecek? Öğrenme güzergahında görünür ve veli raporuna eklenebilir." style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)">${esc(not?not.metin:'')}</textarea><div class="row" style="margin-top:8px"><label class="row small kn-pay"><input type="checkbox" id="notOgr"${not&&not.ogrPaylas?' checked':''}> Öğrenci görsün</label><label class="row small kn-pay"><input type="checkbox" id="notVeli"${not&&not.veliPaylas?' checked':''}> Veli görsün</label><button id="notKaydet" class="btn-teal">Notu kaydet</button><span class="small" id="notDurum"></span></div></section>`}
-  </div></div>
-  <section class="card gz-kart${salt()?' salt-gizli':''}" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Öğrenme Güzergahı</h2><span class="small"><span class="sd kritik"></span>Kritik <span class="sd onemli"></span>Önemli <span class="sd takip"></span>Takip · <span class="gz-d" style="display:inline">Deneme</span> · <span class="gz-n" style="display:inline">Koç notu</span></span></div>
-  <p class="small">Denemeler, paketler ve koç notları haftasına kendiliğinden yerleşir. Bir haftaya tıklayınca planı yukarıda açılır.</p>
-  <div class="gz-row scroll">${haftalar.map(kart).join('')}</div></section>`;
+   ${ro?(not&&not.metin?`<section class="card"><h2>Koç Notu · ${trTarih(h).slice(0,5)} haftası</h2><p class="kn-metin">${esc(not.metin)}</p></section>`:''):`<section class="card"><h2>Koç Notu · ${trTarih(h).slice(0,5)} haftası</h2><textarea id="kocNot" rows="4" placeholder="Bu haftaya not: ne iyi gitti, neye dikkat edilecek?" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)">${esc(not?not.metin:'')}</textarea><div class="row" style="margin-top:8px"><label class="row small kn-pay"><input type="checkbox" id="notOgr"${not&&not.ogrPaylas?' checked':''}> Öğrenci görsün</label><label class="row small kn-pay"><input type="checkbox" id="notVeli"${not&&not.veliPaylas?' checked':''}> Veli görsün</label><button id="notKaydet" class="btn-teal">Notu kaydet</button><span class="small" id="notDurum"></span></div></section>`}
+  </div>
+  <details class="card gz-kart${salt()?' salt-gizli':''}" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center"><span>Öğrenme Güzergahı · Geçmiş Haftalar (${haftalar.length} hafta)</span><span class="small" style="font-weight:400">Görmek için tıklayın</span></summary>
+  <p class="small" style="margin-top:10px">Bir haftaya tıklayınca planı yukarıda açılır.</p>
+  <div class="gz-row scroll">${haftalar.map(kart).join('')}</div></details>`;
 }
-function planOku(){const m={};for(const tr of document.querySelectorAll('#planTablo tbody tr[data-key]')){const x={};for(const i of tr.querySelectorAll('input.pin'))x[i.dataset.f]=i.value===''?null:+i.value;m[tr.dataset.key]=x}return m}
+function planOku(){const m={};for(const tr of document.querySelectorAll('#planTablo [data-key]')){const x={};for(const i of tr.querySelectorAll('input.pin'))x[i.dataset.f]=i.value===''?null:+i.value;m[tr.dataset.key]=x}return m}
+function planCanliGuncelle(){
+  const rows=document.querySelectorAll('#planTablo [data-key]');if(!rows.length)return;
+  let topH=0,topC=0,topD=0,tam=0;
+  for(const r of rows){
+    const hEl=r.querySelector('input[data-f="hedef"]'),cEl=r.querySelector('input[data-f="cozulen"]'),dEl=r.querySelector('input[data-f="dogru"]');
+    const h=hEl?(+hEl.value||0):(+r.dataset.hedef||0),cRaw=cEl?cEl.value:'',c=cRaw===''?0:(+cRaw||0),d=dEl?(+dEl.value||0):0;
+    topH+=h;topC+=c;topD+=d;if(cRaw!==''&&h>0&&c>=h)tam++;
+    const or=h?Math.min(100,Math.round(c/h*100)):0;
+    const sb=r.querySelector('.pl-sbar');if(sb){sb.style.width=or+'%';sb.style.background=or>=100?'var(--ok)':'#f59e0b'}
+    const so=r.querySelector('.pl-soran');if(so)so.textContent='%'+or;
+    const dm=r.querySelector('.pl-durum');if(dm)dm.innerHTML=cRaw===''?'<span class="tag t-gray">Girilmedi</span>':(c>=h?'<span class="tag t-ok">✓ Tamamlandı</span>':'<span class="tag t-mid">Devam ediyor</span>');
+  }
+  const topOr=topH?Math.min(100,Math.round(topC/topH*100)):0;
+  if($('plKpiSoru'))$('plKpiSoru').innerHTML=`${topC} / ${topH} <small>(%${topOr})</small>`;
+  if($('plKpiTam'))$('plKpiTam').textContent=`${tam} / ${rows.length}`;
+  if($('plKpiDog'))$('plKpiDog').textContent=topC?`%${Math.round(topD/topC*100)}`:'—';
+  if($('plKpiBar'))$('plKpiBar').style.width=topOr+'%';
+}
 // Öğrencinin ve velinin görebileceği sayfalar (Aralık 2026)
 const OGR_SEKME=['ozet','cizelge','sinav','karne','plan','etutler','rozetler'];const VELI_SEKME=['ozet','cizelge','sinav','karne','plan','etutler','rozetler'];
 const salt=()=>S.rol==='ogrenci'||S.rol==='veli';
@@ -1161,7 +1178,7 @@ async function yaz(fn){if(!S.db){S.hata='Kayıt şu an yapılamıyor.';ciz();ret
 
 function konuFiltreUygula(){const q=(S.konuAra||'').toLocaleLowerCase('tr'),fd=S.konuDurum||'tumu';for(const tr of document.querySelectorAll('#konuTablo tbody tr')){const ok=(fd==='tumu'||tr.dataset.durum===fd)&&(!q||tr.dataset.ara.includes(q));tr.style.display=ok?'':'none'}for(const g of document.querySelectorAll('#konuListe .kh-ders')){let n=0;for(const s of g.querySelectorAll('.kh-satir')){const ok=(fd==='tumu'||s.dataset.durum===fd)&&(!q||s.dataset.ara.includes(q));s.style.display=ok?'':'none';if(ok)n++}g.style.display=n?'':'none';const sy=g.querySelector('.kh-say');if(sy)sy.textContent=n+' konu'}}
 document.addEventListener('change',e=>{if(e.target.id==='denSec'){S.denSec=e.target.value;ciz();return}if(e.target.id==='ogrSec'){S.hafta=null;S.denSec=null;S.denForm=null;S.sec=e.target.value;try{localStorage.setItem('kocluk_ogr',S.sec)}catch(x){}ciz()}});
-document.addEventListener('input',e=>{if(e.target.id==='ara'){S.konuAra=e.target.value;konuFiltreUygula();return}if(e.target.closest&&e.target.closest('#denForm'))denFormHesapla()});
+document.addEventListener('input',e=>{if(e.target.id==='ara'){S.konuAra=e.target.value;konuFiltreUygula();return}if(e.target.closest&&e.target.closest('#planTablo')){planCanliGuncelle();return}if(e.target.closest&&e.target.closest('#denForm'))denFormHesapla()});
 document.addEventListener('submit',e=>{
   if(e.target.id==='denForm'){
     e.preventDefault();if(S.rol!=='ogretmen')return;const o=ogrenci();if(!o)return;

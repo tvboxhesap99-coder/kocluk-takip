@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261216090000">
+<meta name="surum" content="20261219170000">
 <title>Sınıf Sonuçları · Koçluk Takip</title>
 <meta name="description" content="Haftalık Türkçe denemelerinin cevap anahtarları, sınıf ortalamaları ve kodla sonuç sorgulama.">
 <link rel="canonical" href="https://kocluktakip.com.tr/sonuclar.html">
@@ -217,16 +217,16 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 <h2 id="nasilBaslik">Bu sayfa nasıl çalışır?</h2>
 <ol class="adim">
 <li><b>Her hafta deneme</b><span>Sınıflarımızda her hafta bir Türkçe denemesi yapılır. Cevap anahtarı deneme günü bu sayfada yayımlanır ve 24 saatlik sayaç başlar.</span></li>
-<li><b>Sınıf kodunu gir</b><span>Sayaç bitince sonuçlar, öğretmenin sınıf grubunda paylaştığı 6 haneli kodla açılır. Bu kod her hafta değişir, eski kod çalışmaz.</span></li>
+<li><b>Sınıf kodunu gir</b><span>Sayaç bitince sonuçlar, öğretmenin sınıf grubunda paylaştığı 8 karakterli kodla açılır. Bu kod her hafta değişir, eski kod çalışmaz.</span></li>
 <li><b>Haftanın ilk üçü</b><span>Her şubenin ilk üç öğrencisi sayfanın en üstünde adıyla yer alır. Tüm sonuçlar listesinde de herkes adıyla görünür.</span></li>
 <li><b>Ayrıntılı sonucun</b><span>Sana verilen 5 karakterlik kişisel kodu yazınca hangi soruda ne işaretlediğin, netin ve sınıf içindeki sıran görünür.</span></li>
 </ol>
 <div class="hesap"><h3>Net nasıl hesaplanır?</h3><p>LGS'de olduğu gibi her 3 yanlış 1 doğruyu götürür: <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru neti etkilemez. Örneğin 16 doğru, 3 yanlış yapan öğrencinin neti 15'tir.</p>
 <p>"Haftanın şampiyon sınıfı" sınıfların net ortalamasına göre belirlenir. Sınava girmeyen öğrenci ortalamaya katılmaz.</p></div>
 </div></section>
-<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.16.12-0900</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
+<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.19.12-1700</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
 
-<script src="ayar.js"></script>
+<script src="ayar.js?v=5"></script>
 <script src="zirve-logo.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -265,16 +265,16 @@ function sayacKart(){
   return `<section class="kart sayac acik"><h2>Sonuçlar açıklandı</h2><p class="alt" style="margin:0">Sınıf kodunu girerek sonuçlara bakabilirsin.</p></section>`}
 function anahtarKart(){if(!ACIK||!ACIK.anahtar)return '';const A=String(ACIK.anahtar).toUpperCase();
   return `<section class="kart"><h2>Cevap anahtarı</h2><p class="alt">${ACIK.tarih?trTarih(ACIK.tarih)+' tarihli ':''}Türkçe denemesi · ${A.length} soru</p><div class="cevaplar">${[...A].map((a,i)=>`<div>${i+1}<b>${esc(a)}</b></div>`).join('')}</div></section>`}
-function kodKart(){const bekle=kalan()>0;return `<section class="kart giris-kod"><h2>Sınıf kodunu gir</h2><p class="alt">${bekle?'Kodu şimdiden girebilirsin; sayaç bitince sonuçlar bu sayfada kendiliğinden açılır.':'Sonuçları görmek için öğretmeninin sınıf grubunda paylaştığı 6 haneli kodu yaz. Kod her hafta değişir.'}</p>
-  <form class="ara" id="sinifForm"><input id="sinifKod" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="off" placeholder="482 915" aria-label="6 haneli sınıf kodu"${girisHata?' aria-invalid="true" aria-describedby="kodHata"':''}><button>Sonuçları aç</button></form>${girisHata?`<p class="hata" id="kodHata" role="alert">${esc(girisHata)}</p>`:''}${girisBilgi?`<p class="bilgi" role="status">${esc(girisBilgi)}</p>`:''}</section>`}
+function kodKart(){const bekle=kalan()>0;return `<section class="kart giris-kod"><h2>Sınıf kodunu gir</h2><p class="alt">${bekle?'Kodu şimdiden girebilirsin; sayaç bitince sonuçlar bu sayfada kendiliğinden açılır.':'Sonuçları görmek için öğretmeninin sınıf grubunda paylaştığı 8 karakterli kodu yaz (harf ve rakam). Kod her hafta değişir.'}</p>
+  <form class="ara" id="sinifForm"><input id="sinifKod" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="10" autocomplete="off" placeholder="K7MP 4RXA" aria-label="8 karakterli sınıf kodu"${girisHata?' aria-invalid="true" aria-describedby="kodHata"':''}><button>Sonuçları aç</button></form>${girisHata?`<p class="hata" id="kodHata" role="alert">${esc(girisHata)}</p>`:''}${girisBilgi?`<p class="bilgi" role="status">${esc(girisBilgi)}</p>`:''}</section>`}
 function anaCiz(){D=[];sec=null;$('denemeler').innerHTML='';$('icerik').innerHTML=sayacKart()+kodKart()+anahtarKart();sayacKur()}
 function sayacKur(){clearInterval(sayacT);if(kalan()<=0)return;
   sayacT=setInterval(()=>{const k=kalan();if(k<=0){clearInterval(sayacT);let bk=null;try{bk=sessionStorage.getItem('sinifKod')}catch(e){}if(D.length)return;girisBilgi='';if(bk)kodAc(bk,true);else anaCiz();return}
     const [h,m,sn]=parca(k),H=$('sH');if(!H)return;H.textContent=h;$('sM').textContent=m;$('sS').textContent=sn},1000)}
 async function acikYukle(){try{const d=await firebase.firestore().doc('sonucAcik/aktif').get();ACIK=d.exists?d.data():null}catch(e){ACIK=null}}
-async function kodAc(k,sessiz){k=String(k||'').replace(/\D/g,'');girisBilgi='';
+async function kodAc(k,sessiz){k=String(k||'').toLocaleUpperCase('en').replace(/[^A-Z0-9]/g,'');girisBilgi='';
   const hata=m=>{try{sessionStorage.removeItem('sinifKod')}catch(e){}girisHata=sessiz?'':m;anaCiz()};
-  if(k.length!==6)return hata('Kod 6 rakamdan oluşur.');
+  if(!(k.length===8||/^[0-9]{6}$/.test(k)))return hata('Kod 8 karakterden oluşur (harf ve rakam).');
   if(kalan()>0){try{sessionStorage.setItem('sinifKod',k)}catch(e){}girisHata='';girisBilgi='Kodun alındı. Sayaç bitince sonuçlar bu sayfada kendiliğinden açılacak; sayfayı açık bırakabilirsin.';anaCiz();return}
   try{const d=await firebase.firestore().doc('sonucKod/'+k).get();
     if(!d.exists)return hata('Bu kod geçersiz ya da süresi dolmuş. Sınıf grubundaki bu haftanın kodunu kontrol et.');

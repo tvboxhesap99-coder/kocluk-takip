@@ -10,7 +10,7 @@ const yanit = (veri, durum = 200, koken = '*') => new Response(durum === 204 ? n
   headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': koken, 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'POST, OPTIONS', 'vary': 'origin' }
 });
 
-const VARSAYILAN = { FIREBASE_API_KEY: 'AIzaSyD3f6awezfWIZKcRLPlnAk5m0JxVfPwXnc', PROJE: 'kocluk-takip-2766f', OGRETMEN_EPOSTA: 'burak@kocluk-takip.app', IZINLI_KOKENLER: 'https://kocluktakip.com.tr,https://www.kocluktakip.com.tr' };
+const VARSAYILAN = { FIREBASE_API_KEY: 'AIzaSyD3f6awezfWIZKcRLPlnAk5m0JxVfPwXnc', PROJE: 'kocluk-takip-2766f', OGRETMEN_UID: 'ZCcQfvceenWT4VJDoLW6XD95ru52', ESKI_ALAN: 'kocluk-takip.app', YENI_ALAN: 'hesap.kocluktakip.com.tr', IZINLI_KOKENLER: 'https://kocluktakip.com.tr,https://www.kocluktakip.com.tr' };
 
 export default {
   async fetch(istek, ortam) {
@@ -27,17 +27,23 @@ export default {
       if (yol === '/sohbet') return yanit(await sohbet(istek, env, govde), 200, koken);
       if (yol === '/test-uret') {
         const kim = await kimlik(istek, env);
-        if (!kim || kim.email !== env.OGRETMEN_EPOSTA) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
         return yanit(await testUret(env, govde), 200, koken);
       }
       if (yol === '/yonetim') {
         const kim = await kimlik(istek, env);
-        if (!kim || kim.email !== env.OGRETMEN_EPOSTA) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
         return yanit(await yonetim(env, govde), 200, koken);
+      }
+      if (yol === '/tasi') {
+        const kim = await kimlik(istek, env);
+        if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        return yanit(await tasi(env, govde), 200, koken);
       }
       return yanit({ hata: 'Bulunamadı.' }, 404, koken);
     } catch (e) {
-      return yanit({ hata: String(e && e.message || e) }, 500, koken);
+      console.log('hata', yol, String(e && e.message || e));
+      return yanit({ hata: yol === '/sohbet' ? 'Bir sorun oluştu.' : String(e && e.message || e) }, 500, koken);
     }
   }
 };
@@ -101,6 +107,49 @@ async function yonetim(env, g) {
   throw new Error('Bilinmeyen işlem.');
 }
 
+// ---- Hesap e-postalarını eski uzantıdan (sahibi olmadığımız alan adı) kendi alan adımıza taşır ----
+async function tasi(env, g) {
+  const ak = await erisimAnahtari(env);
+  const temel = `https://identitytoolkit.googleapis.com/v1/projects/${env.PROJE}/accounts`;
+  const eski = '@' + env.ESKI_ALAN, yeni = '@' + env.YENI_ALAN;
+  let sayfa = '', hepsi = [];
+  do {
+    const r = await fetch(`${temel}:batchGet?maxResults=500${sayfa ? '&nextPageToken=' + encodeURIComponent(sayfa) : ''}`, { headers: { authorization: `Bearer ${ak}` } });
+    const j = await r.json();
+    if (!r.ok) throw new Error((j.error && j.error.message) || ('Google hatası ' + r.status));
+    hepsi = hepsi.concat(j.users || []); sayfa = j.nextPageToken || '';
+  } while (sayfa);
+  const tasinacak = hepsi.filter(u => (u.email || '').toLowerCase().endsWith(eski));
+  const sonuc = { toplam: hepsi.length, tasinacak: tasinacak.length, yeniUzanti: hepsi.filter(u => (u.email || '').toLowerCase().endsWith(yeni)).length, tasindi: 0, hatalar: [] };
+  if (!g.uygula) return sonuc;
+  for (const u of tasinacak) {
+    const yeniE = u.email.toLowerCase().slice(0, -eski.length) + yeni;
+    const r = await fetch(`${temel}:update`, { method: 'POST', headers: { authorization: `Bearer ${ak}`, 'content-type': 'application/json' }, body: JSON.stringify({ localId: u.localId, email: yeniE }) });
+    if (r.ok) sonuc.tasindi++;
+    else { const j = await r.json().catch(() => ({})); sonuc.hatalar.push(u.email.split('@')[0] + ': ' + ((j.error && j.error.message) || r.status)); }
+  }
+  return sonuc;
+}
+
+// ---- Duru için kişi başı günlük sınır: sayaç Firestore'da (sohbetSayac), istemciler bu koleksiyona erişemez ----
+const GUNLUK_SINIR = { misafir: 40, uye: 60 };
+async function gunlukSay(env, anahtar) {
+  const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+  const ak = await erisimAnahtari(env);
+  const yol = `projects/${env.PROJE}/databases/(default)/documents`;
+  const r = await fetch(`https://firestore.googleapis.com/v1/${yol}:commit`, {
+    method: 'POST', headers: { authorization: `Bearer ${ak}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ writes: [{ transform: { document: `${yol}/sohbetSayac/${gun}_${anahtar}`, fieldTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }] } }] })
+  });
+  const j = await r.json();
+  const v = j.writeResults && j.writeResults[0] && j.writeResults[0].transformResults && j.writeResults[0].transformResults[0];
+  return v ? +v.integerValue : 0;
+}
+async function ozet(metin) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(metin));
+  return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 // ---- Yapay zekâ sohbeti (Google Gemini) ----
 const sinir = new Map(); // ip -> [zamanlar]; çok sık istekleri yavaşlatır
 let modeller = null;
@@ -135,6 +184,13 @@ async function sohbet(istek, env, g) {
 
   const kim = await kimlik(istek, env).catch(() => null);
   const rol = kim ? (g.rol === 'veli' ? 'veli' : 'ogrenci') : 'misafir';
+  if (!(kim && kim.uid === env.OGRETMEN_UID)) {
+    try {
+      const anahtar = kim ? 'u_' + kim.uid : 'ip_' + await ozet(ip + '|kocluk');
+      const n = await gunlukSay(env, anahtar);
+      if (n > (kim ? GUNLUK_SINIR.uye : GUNLUK_SINIR.misafir)) return { cevap: 'Bugünlük soru hakkın doldu. Yarın yeniden yazabilirsin; acil bir sorun varsa öğretmenine ulaşabilirsin.' };
+    } catch (e) { console.log('sayac', String(e && e.message || e)); }
+  }
   const baglam = kim ? String(g.baglam || '').slice(0, 6000) : '';
   const mesajlar = (Array.isArray(g.mesajlar) ? g.mesajlar : []).slice(-12)
     .map(m => ({ role: m.kim === 'bot' ? 'model' : 'user', parts: [{ text: String(m.metin || '').slice(0, 1500) }] }))
@@ -154,7 +210,7 @@ Kurallar:
 - Ciddi bir sıkıntı, üzüntü ya da güvenlik meselesi anlatılırsa: nazikçe dinle ve öğretmenine ya da ailesine haber vermesini öner.
 - Sınav sorusunun cevabını doğrudan vermek yerine çözüm yolunu adım adım anlat.`;
   const rolMetni = rol === 'misafir'
-    ? 'Şu an giriş yapmamış biriyle konuşuyorsun. Öğrenci verilerine erişimin yok. Siteyi, nasıl giriş yapılacağını ve kayıt olunacağını anlat: Öğrenci ya da Veli sekmesinden "Kayıt ol" ile başvurulur, öğretmen onaylayınca hesap açılır.\n\nSite hakkında bilmen gerekenler:\n- Programlar: "Temel Takip ve Çalışma Alışkanlığı" (5, 6 ve 7. sınıflar) ve "LGS Birebir Koçluk Programı" (8. sınıf). Program kapsamı ön görüşmede öğrencinin sınıfına ve ihtiyacına göre netleşir.\n- Süreç: Her deneme sonrası sınav karnesi ve ders/konu analizi çıkar; eksik konular ve hatanın bilgi mi dikkat mi kaynaklı olduğu belirlenir; buna göre öğrenciye özel haftalık plan ve soru hedefi hazırlanır; tekrar günleri (3 gün, 1 hafta, 1 ay) ve koç notlarıyla takip edilir. Hedef okul ve hedef net girilir, hedefe kalan fark izlenir.\n- Veli kendi hesabından çocuğunun Genel bakış, Sınav karnesi, Gelişim Dosyası, Koçluk planı ve İlerleme raporu sayfalarını görür; yalnızca kendi çocuğunun bilgilerini görür.\n- Güvenlik: Hesaplar öğretmen onayıyla açılır, her öğrenci ve veli yalnızca kendi verisini görür, veriler herkese açık değildir. Ayrıntı için sayfanın altındaki KVKK ve Gizlilik metinleri okunabilir.\n- Ön görüşme: Ana sayfadaki "Bize soru sor" formu doldurulur, en kısa sürede dönüş yapılır.\n- 80'ler Kulübü: Bir denemede 80 ve üzeri net yapan öğrencilerin kulübüdür. İlk seferde yıldız, ikincide madalya, üçüncüde kupa, sonraki her seferde kral tacı kazanılır ve bunlar öğrencinin adının yanında kalıcı görünür. Ayrıca deneme başarısı, düzenli çalışma ve konu ustalığı için Bronz, Gümüş ve Altın rozetler vardır.\n- Ücret ya da fiyat bilgisi verme; bu tür sorularda ön görüşme için "Bize soru sor" formunu öner. Koçun adını verme.'
+    ? 'Şu an giriş yapmamış biriyle konuşuyorsun. Öğrenci verilerine erişimin yok. Siteyi, nasıl giriş yapılacağını ve kayıt olunacağını anlat: Öğrenci ya da Veli sekmesinden "Kayıt ol" ile başvurulur, öğretmen onaylayınca hesap açılır.\n\nSite hakkında bilmen gerekenler:\n- Programlar: "Temel Takip ve Çalışma Alışkanlığı" (5, 6 ve 7. sınıflar) ve "LGS Birebir Koçluk Programı" (8. sınıf). Program kapsamı ön görüşmede öğrencinin sınıfına ve ihtiyacına göre netleşir.\n- Süreç: Her deneme sonrası sınav karnesi ve ders/konu analizi çıkar; eksik konular ve hatanın bilgi mi dikkat mi kaynaklı olduğu belirlenir; buna göre öğrenciye özel haftalık plan ve soru hedefi hazırlanır; tekrar günleri (3 gün, 1 hafta, 1 ay) ve koç notlarıyla takip edilir. Hedef okul ve hedef net girilir, hedefe kalan fark izlenir.\n- Veli kendi hesabından çocuğunun Genel bakış, Sınav karnesi, Gelişim Dosyası, Koçluk planı ve İlerleme raporu sayfalarını görür; yalnızca kendi çocuğunun bilgilerini görür.\n- Güvenlik: Hesaplar öğretmen onayıyla açılır, her öğrenci ve veli yalnızca kendi verisini görür, veriler herkese açık değildir. Ayrıntı için sayfanın altındaki KVKK ve Gizlilik metinleri okunabilir.\n- Ön görüşme: Ana sayfadaki "Bize soru sor" formu doldurulur, en kısa sürede dönüş yapılır.\n- 80\'ler Kulübü: Bir denemede 80 ve üzeri net yapan öğrencilerin kulübüdür. İlk seferde yıldız, ikincide madalya, üçüncüde kupa, sonraki her seferde kral tacı kazanılır ve bunlar öğrencinin adının yanında kalıcı görünür. Ayrıca deneme başarısı, düzenli çalışma ve konu ustalığı için Bronz, Gümüş ve Altın rozetler vardır.\n- Ücret ya da fiyat bilgisi verme; bu tür sorularda ön görüşme için "Bize soru sor" formunu öner. Koçun adını verme.'
     : rol === 'veli'
       ? `Bir veliyle konuşuyorsun. Çocuğunun verileri aşağıda. Saygılı ve "siz" diliyle konuş; çocuğun güçlü yönlerini ve eksiklerini anlaşılır anlat, evde nasıl destek olunacağına dair somut öneriler ver.\n\nVERİLER:\n${baglam}`
       : `Bir öğrenciyle konuşuyorsun ("sen" dili). Kendi verileri aşağıda. Neye çalışması gerektiğini, eksik konularını, ilerlemesini bu verilere dayanarak anlat; küçük, uygulanabilir hedefler öner.\n\nVERİLER:\n${baglam}`;

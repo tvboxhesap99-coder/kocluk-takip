@@ -2,7 +2,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function ogretmen() {
-      return request.auth != null && request.auth.token.email == 'burak@kocluk-takip.app';
+      // Öğretmen, e-posta yerine değişmeyen hesap kimliğiyle (uid) tanınır.
+      return request.auth != null && request.auth.uid == 'ZCcQfvceenWT4VJDoLW6XD95ru52';
     }
     function kendiOgrencisi(ogr) {
       return request.auth != null
@@ -115,9 +116,9 @@ service cloud.firestore {
     match /duyurular/{id} {
       allow read, write: if ogretmen();
     }
-    // Sınıf Sonuçları: belge kimliği haftalık 6 haneli koddur. Kodu bilen tek belgeyi okuyabilir, liste alınamaz.
+    // Sınıf Sonuçları: belge kimliği haftalık 8 karakterli (harf+rakam) koddur; eski 6 haneli kodlar da okunur. Kodu bilen tek belgeyi okuyabilir, liste alınamaz.
     match /sonucKod/{kod} {
-      allow get: if kod.matches('^[0-9]{6}$')
+      allow get: if kod.matches('^([0-9]{6}|[A-Z0-9]{8})$')
         && (resource.data.get('acilis', null) == null || request.time >= resource.data.acilis);
       allow list, write: if ogretmen();
     }

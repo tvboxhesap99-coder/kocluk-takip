@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261219d">
+<link rel="stylesheet" href="stil.css?v=20261219e">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -130,7 +130,7 @@ const dersRenk=k=>(DERS.find(d=>d.k===k)||{c:'#888'}).c;
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const net=(d,y)=>(+d||0)-(+y||0)/3;
 const f1=x=>(Math.round(x*100)/100).toLocaleString('tr-TR',{maximumFractionDigits:2});
-const pct=x=>Math.round(x*100)+'%';
+const pct=x=>'%'+Math.round(x*100);
 const trTarih=t=>{if(!t)return'';const [y,m,d]=t.split('-');return `${d}.${m}.${y}`};
 const gunEkle=(t,n)=>{const d=new Date(t+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const bugun=new Date().toISOString().slice(0,10);
@@ -283,7 +283,7 @@ function gelisim(o){
     if(pts.length){
       const ilk=pts[0],son=pts[pts.length-1],ort=pts.reduce((s,p)=>s+p.v,0)/pts.length,fark=(son.v-ilk.v)*100;
       const renk=sec==='genel'?'#0f766e':dersRenk(sec);
-      ozet=`<div class="gl-ozet"><span><span class="dot" style="background:${renk}"></span><b>${sec==='genel'?'Genel Ortalama':esc(dersAd(sec))}</b></span><span>Son: <b>%${Math.round(son.v*100)}</b> (${f1(son.net)}/${son.soru} net)</span><span>${pts.length} deneme ort.: <b>%${Math.round(ort*100)}</b></span><span class="dpill ${fark>=0?'dp-ok':'dp-bad'}">${fark>=0?'▲':'▼'} ${fark>=0?'+':''}${Math.round(fark)}%</span></div>`;
+      ozet=`<div class="gl-ozet"><span><span class="dot" style="background:${renk}"></span><b>${sec==='genel'?'Genel Ortalama':esc(dersAd(sec))}</b></span><span>Son: <b>%${Math.round(son.v*100)}</b> (${f1(son.net)}/${son.soru} net)</span><span>${pts.length} deneme ort.: <b>%${Math.round(ort*100)}</b></span><span class="dpill ${fark>=0?'dp-ok':'dp-bad'}">${fark>=0?'▲':'▼'} ${fark>=0?'+':''}%${Math.round(fark)}</span></div>`;
     }
   }
   const kartlar=mod==='kart'?`<div class="gl-kartlar">${ders.map(k=>{
@@ -295,9 +295,9 @@ function gelisim(o){
     const cizgi=`<polyline fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" points="${xy.map(q=>q.join(',')).join(' ')}"/>`;
     const noktalar=pts.map((p,idx)=>`<circle cx="${xy[idx][0]}" cy="${xy[idx][1]}" r="3.4" fill="var(--paper)" stroke="${c}" stroke-width="2"/>`).join('');
     const sonEt=`<text x="${xy[xy.length-1][0]}" y="${Math.max(11,xy[xy.length-1][1]-7)}" text-anchor="end" font-size="10.5" font-weight="800" fill="${c}">%${Math.round(son.v*100)}</text>`;
-    const eksen=[0,.5,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===0?'':'3 3'}"/><text x="${L-4}" y="${y(v)+3}" text-anchor="end" font-size="9.5" fill="var(--mute)">${v*100}%</text>`).join('');
+    const eksen=[0,.5,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===0?'':'3 3'}"/><text x="${L-4}" y="${y(v)+3}" text-anchor="end" font-size="9.5" fill="var(--mute)">%${v*100}</text>`).join('');
     const tarihler=`<text x="${x(pts[0].i)}" y="${H-4}" text-anchor="start" font-size="9.5" fill="var(--mute)">${esc(trTarih(ilk.d.tarih).slice(0,5))}</text><text x="${x(son.i)}" y="${H-4}" text-anchor="end" font-size="9.5" fill="var(--mute)">${esc(trTarih(son.d.tarih).slice(0,5))}</text>`;
-    return `<div class="gl-kart"><div class="gl-kart-ust"><span class="gl-kart-ad"><span class="dot" style="background:${c}"></span>${esc(dersAd(k))}</span><span class="dpill ${fark>=0?'dp-ok':'dp-bad'}">${fark>=0?'▲ +':'▼ '}${fark}%</span></div><div class="gl-kart-alt"><span>Son: <b>${f1(son.net)}</b>/${son.soru} net</span><span>İlk: %${Math.round(ilk.v*100)} → Son: %${Math.round(son.v*100)}</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(dersAd(k))} gelişim grafiği">${eksen}${alan}${cizgi}${noktalar}${sonEt}${tarihler}</svg></div>`;
+    return `<div class="gl-kart"><div class="gl-kart-ust"><span class="gl-kart-ad"><span class="dot" style="background:${c}"></span>${esc(dersAd(k))}</span><span class="dpill ${fark>=0?'dp-ok':'dp-bad'}">${fark>=0?'▲ +':'▼ '}%${fark}</span></div><div class="gl-kart-alt"><span>Son: <b>${f1(son.net)}</b>/${son.soru} net</span><span>İlk: %${Math.round(ilk.v*100)} → Son: %${Math.round(son.v*100)}</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(dersAd(k))} gelişim grafiği">${eksen}${alan}${cizgi}${noktalar}${sonEt}${tarihler}</svg></div>`;
   }).join('')}</div>`:'';
   const mobilDenemeler=`<div class="m-tel">${dn.slice().reverse().map(d=>{
     const rList=ders.map(k=>{const r=d.dersler&&d.dersler[k];return{k,r}});
@@ -319,7 +319,7 @@ function grafikCiz(){
   const dar=W<520,L=dar?36:44,R=18,T=22,B=dar?28:38;
   const x=i=>L+(dn.length<2?0:i*(W-L-R)/(dn.length-1)),y=v=>T+(1-v)*(H-T-B);
   let g='';
-  for(const v of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===0?'':'3 3'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11.5" fill="var(--mute)">${v*100}%</text>`;
+  for(const v of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="${v===0?'':'3 3'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11.5" fill="var(--mute)">%${v*100}</text>`;
   dn.forEach((d,i)=>{if(!dar||i%Math.ceil(dn.length/5)===0||i===dn.length-1)g+=`<text x="${x(i)}" y="${H-B+18}" text-anchor="middle" font-size="11.5" fill="var(--mute)">${esc(trTarih(d.tarih).slice(0,5))}</text>`});
   if(sec==='tumu'){
     for(const k of ders){
@@ -2273,8 +2273,9 @@ function lpYolGuncelle(){
 
 {const uk=()=>{const b=document.body,k=scrollY>120;if(k===b.classList.contains('ust-kucuk'))return;const h=document.querySelector('header.band');const H=h?h.offsetHeight:0;b.classList.toggle('ust-kucuk',k);if(h)h.style.marginBottom=k?Math.max(0,H-h.offsetHeight)+'px':''};uk();addEventListener('scroll',uk,{passive:true})}
 (function(){let oturum=false;try{oturum=localStorage.getItem('kt_oturum')==='1'}catch(e){}
-  addEventListener('hashchange',()=>{if(location.hash==='#giris'&&!S.kullanici)girisPencere(true)});
-  if(!oturum){const b=(location.hash||'').slice(1);if(b==='giris')S.girisAcik=true;S.onIzleme=true;S.lpOnCizim=true;ciz();if(b==='giris')requestAnimationFrame(()=>girisPencere(true));else if(b&&/^(biz|fark|raporlar|sss|sor|neden|surec|programlar|ozellikler)$/.test(b))requestAnimationFrame(()=>{const el=document.getElementById(b);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70})})}
+  const LP_BOL=/^(icerik|biz|fark|raporlar|surec|programlar|sss|sor)$/;const lpBolGit=b=>{const el=document.getElementById(b);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-70})};
+  addEventListener('hashchange',()=>{if(location.hash==='#giris'&&!S.kullanici)girisPencere(true);else if(!S.kullanici){const b=location.hash.slice(1);if(LP_BOL.test(b))lpBolGit(b)}});
+  if(!oturum){const b=(location.hash||'').slice(1);if(b==='giris')S.girisAcik=true;S.onIzleme=true;S.lpOnCizim=true;ciz();if(b==='giris')requestAnimationFrame(()=>girisPencere(true));else if(b&&LP_BOL.test(b)){let ilkY=null;requestAnimationFrame(()=>{lpBolGit(b);ilkY=scrollY});addEventListener('load',()=>setTimeout(()=>{if(ilkY==null||Math.abs(scrollY-ilkY)<10)lpBolGit(b)},60),{once:true})}}
   const ust=()=>document.body.classList.toggle('lp-ust',scrollY<300);ust();addEventListener('scroll',ust,{passive:true});
   const L=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let i=0;
   (function yukle(){if(i>=L.length){baglan();return}const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/'+L[i++];s.onload=yukle;s.onerror=()=>baglan();document.head.appendChild(s)})();

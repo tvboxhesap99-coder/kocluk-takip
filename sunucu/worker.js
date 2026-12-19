@@ -45,6 +45,14 @@ export default {
         if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
         return yanit(await mfaAc(env), 200, koken);
       }
+      if (yol === '/mfa-kapat') {
+        const kim = await kimlik(istek, env);
+        if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        const ak = await erisimAnahtari(env);
+        const r = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${env.PROJE}/accounts:update`, { method: 'POST', headers: { authorization: `Bearer ${ak}`, 'content-type': 'application/json' }, body: JSON.stringify({ localId: env.OGRETMEN_UID, mfa: { enrollments: [] } }) });
+        if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error((j.error && j.error.message) || ('Google hatası ' + r.status)); }
+        return yanit({ tamam: true }, 200, koken);
+      }
       if (yol === '/mfa-giris') {
         // Authenticator kodu doğrulandıktan sonra gelen oturum belirteci karşılığında tek kullanımlık giriş belirteci (yalnızca öğretmen)
         const t = (istek.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');

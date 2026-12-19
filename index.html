@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219180000">
+<meta name="surum" content="20261219190000">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1458,6 +1458,7 @@ function mfaHata(x){const m=String((x&&(x.kod||x.message))||x);
   if(/INVALID_MFA_PENDING_CREDENTIAL|SESSION_EXPIRED|MFA_ENROLLMENT_NOT_FOUND/.test(m))return 'Süre doldu. Şifreni yazıp yeniden giriş yap.';
   if(/INVALID_CODE|INVALID_VERIFICATION_CODE|MISSING_CODE|INVALID_TOTP|VERIFICATION_CODE/i.test(m))return 'Kod yanlış ya da süresi geçmiş. Uygulamadaki güncel kodu yaz.';
   if(/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED|requires-recent|USER_NOT_FOUND|INVALID_ID_TOKEN/i.test(m))return 'Güvenlik için çıkış yapıp yeniden giriş yap, sonra tekrar dene.';
+  if(/UNVERIFIED_EMAIL/.test(m))return 'Hesap hazırlanamadı. Sayfayı yenileyip tekrar dene.';
   if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m))return 'Kullanıcı adı ya da şifre hatalı.';
   if(/TOO_MANY_ATTEMPTS/.test(m))return 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.';
   return 'Bir sorun oldu ('+m+').'}
@@ -1499,7 +1500,7 @@ async function mfaKurBitir(){const kod=String(($('mfaKod')||{}).value||'').repla
     S.mfaKur=null;S.mfaMesaj='İki adımlı doğrulama açıldı. Bir sonraki girişinde kod sorulacak.';try{await auth.currentUser.reload()}catch(e){}ciz()}
   catch(x){durumYaz('mfaDurum',mfaHata(x))}}
 async function mfaKaldir(){const f=mfaFaktor();if(!f)return;if(!S.mfaKaldirOnay){S.mfaKaldirOnay=true;ciz();return}S.mfaKaldirOnay=false;
-  try{const t=await auth.currentUser.getIdToken(true);await itPost('v2/accounts/mfaEnrollment:withdraw',{idToken:t,mfaEnrollmentId:f.uid});S.mfaMesaj='İki adımlı doğrulama kapatıldı.';try{await auth.currentUser.reload()}catch(e){}}
+  try{await api('/mfa-kapat',{});S.mfaMesaj='İki adımlı doğrulama kapatıldı.';try{await auth.currentUser.reload()}catch(e){}}
   catch(x){S.mfaMesaj=mfaHata(x)}ciz()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mfa-dogrula],[data-mfa-kur],[data-mfa-onayla],[data-mfa-vazgec],[data-mfa-kaldir]');if(!b)return;
   if(b.dataset.mfaDogrula!==undefined)mfaGirisBitir();else if(b.dataset.mfaKur!==undefined)mfaKurBaslat();else if(b.dataset.mfaOnayla!==undefined)mfaKurBitir();

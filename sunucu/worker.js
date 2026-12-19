@@ -119,6 +119,12 @@ async function mfaAc(env) {
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((j.error && j.error.message) || ('Google hatası ' + r.status));
+  // İki adımlı doğrulama için e-posta "doğrulanmış" olmalı; öğretmen adresi bizim alan adımızda, posta almadığı için elle işaretlenir
+  const r2 = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${env.PROJE}/accounts:update`, {
+    method: 'POST', headers: { authorization: `Bearer ${ak}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ localId: env.OGRETMEN_UID, emailVerified: true })
+  });
+  if (!r2.ok) { const j2 = await r2.json().catch(() => ({})); throw new Error((j2.error && j2.error.message) || ('Google hatası ' + r2.status)); }
   return { tamam: true, mfa: j.mfa };
 }
 

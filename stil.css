@@ -1533,4 +1533,4 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 .lp-nav a{white-space:nowrap}@media(min-width:901px) and (max-width:1080px){.lp-nav{gap:12px;margin-left:4px}.lp-nav a{font-size:13.5px}}
 @media(min-width:901px) and (max-width:990px){.lp-nav{gap:9px;margin-left:0}.lp-nav a{font-size:12.5px}}
 /* Tanıtım sayfası: paragraflarda anahtar ifade vurgusu (az ve tek renk) */
-.vurgu{font-weight:700;color:light-dark(#0f766e,#5eead4)}
+.vurgu{font-weight:700;color:var(--ink)}

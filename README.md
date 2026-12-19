@@ -1,6 +1,6 @@
 # Koçluk Takip
 
-Mehmet Burak ARI · Eğitim koçluğu paneli.
+Koçluk Takip · Eğitim koçluğu paneli.
 
 - Öğretmen ve öğrenciler kullanıcı adı ve şifreyle girer.
 - Öğrenci yalnızca kendi sonuçlarını görür; hiçbir şeyi değiştiremez.

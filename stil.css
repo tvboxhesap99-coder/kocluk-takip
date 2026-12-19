@@ -1493,3 +1493,26 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 .rz-kart.kilitli .rz-bilgi b{color:light-dark(#334155,var(--ink))}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .note{color:light-dark(#3f4a5c,var(--ink))}
+
+/* Panel, telefon: üst çubuk sabit kalır, aşağı inince incelir (menü, ad, zil) */
+@media(max-width:900px){
+ header.band{position:sticky;top:0;z-index:40;transition:box-shadow .2s ease}
+ body.ust-kucuk header.band{padding-block:8px;box-shadow:0 6px 18px rgba(15,23,42,.10)}
+ body.ust-kucuk header.band .wrap>.row{grid-template-columns:44px minmax(0,1fr) auto;align-items:center}
+ body.ust-kucuk header.band .wrap>.row>.row{grid-column:auto;flex:none;width:auto}
+ body.ust-kucuk header.band #altbaslik,body.ust-kucuk header.band .wrap>.row>.row>:not(.zil-kap),body.ust-kucuk header.band #dersAc,body.ust-kucuk header.band #dersChips{display:none!important}
+ body.ust-kucuk header.band #baslik{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* "Önce bunlara çalışsın": telefonda her konu tek kart */
+@media(max-width:600px){
+ .oncelik-tablo tr{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto;column-gap:10px;row-gap:2px;align-items:center;padding-block:12px!important}
+ .oncelik-tablo td{padding:0!important;border:0}
+ .oncelik-tablo td::before{display:none!important}
+ .oncelik-tablo td[data-l="Sıra"]{grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--acc-bg,#e6f4f1);color:var(--acc,#0f766e);font-weight:700;font-size:13px;display:grid!important;place-items:center}
+ .oncelik-tablo td[data-l="Konu"]{grid-column:2;grid-row:1;line-height:1.3}
+ .oncelik-tablo td[data-l="Başarı"]{grid-column:3;grid-row:1;text-align:end}
+ .oncelik-tablo td[data-l="Ders"]{grid-column:2;grid-row:2;color:var(--mute);font-size:12.5px}
+ .oncelik-tablo td[data-l="Kayıp"]{grid-column:3;grid-row:2;color:var(--mute);font-size:12.5px;text-align:end;white-space:nowrap}
+ .oncelik-tablo td[data-l="Kayıp"]::after{content:" kayıp"}
+ .oncelik-tablo td[data-l="Hata türü"]{grid-column:2/4;grid-row:3;color:var(--mute);font-size:12.5px}
+}

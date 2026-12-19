@@ -1523,3 +1523,5 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 @media(min-width:360px) and (max-width:700px){.kaydir:has(.frekans-tablo)::before{display:none}}
 /* Panel alt bilgisi: bağlantılar parmakla rahat dokunulsun (en az 44 px) */
 @media(max-width:900px){.telif-bag{display:flex;margin:8px 0 0;gap:0 4px}.telif-bag a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}.telif-bag a:first-child{padding-left:0}}
+/* SSS artısı: yazı karakteri yerine çizgiyle çizilir, yuvarlağın tam ortasında durur */
+.lp-sss-liste summary::after{content:"";font-size:0;line-height:0;background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat,color-mix(in srgb,#1b9f8e 14%,transparent)}

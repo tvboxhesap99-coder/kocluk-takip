@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8">
+  <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KVKK Aydınlatma Metni · Koçluk Takip</title>
   <meta name="description" content="Koçluk Takip platformu 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni.">
@@ -20,6 +21,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--navy:#0d1b2e;--teal:#0f766e;--bg:#f3f6fb;--paper:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0}
+    html[data-theme="dark"]{--bg:#0b1220;--paper:#131d2f;--ink:#e7eef8;--muted:#94a3b8;--line:#243248;--teal:#14b8a6;--navy:#f1f5f9}
+    html[data-theme="dark"] p,html[data-theme="dark"] li{color:#cbd5e1}
+    html[data-theme="dark"] .eyebrow{background:rgba(20,184,166,.18);color:#5eead4}
+    html[data-theme="dark"] .uyari{background:#1b2840;border-left-color:#14b8a6}
+    .tema-dug{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;display:inline-grid;place-items:center;cursor:pointer;font-size:15px}
+    .tema-dug:hover{background:rgba(255,255,255,.12)}
+    .tema-dug::before{content:"☾"}
+    html[data-theme="dark"] .tema-dug::before{content:"☀"}
     *{box-sizing:border-box}
     body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
     .bar{position:sticky;top:0;z-index:30;background:rgba(13,27,46,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
@@ -53,9 +62,11 @@
       <a class="brand" href="./">Koçluk Takip</a>
       <nav class="nav" aria-label="Yasal sayfalar">
         <a class="gizle" href="./">Ana Sayfa</a>
+        <a class="gizle" href="sonuclar.html">Sınıf Sonuçları</a>
         <a href="kvkk.html" aria-current="page">KVKK</a>
         <a href="gizlilik.html">Gizlilik</a>
         <a href="kullanim-kosullari.html">Koşullar</a>
+        <button type="button" class="tema-dug" id="temaDug" title="Koyu / açık mod" aria-label="Koyu / açık mod"></button>
         <a class="btn" href="./">Siteye Dön</a>
       </nav>
     </div>
@@ -138,5 +149,6 @@
       <a href="kullanim-kosullari.html">Kullanım Koşulları</a>
     </nav>
   </footer>
+<script>document.getElementById('temaDug').addEventListener('click',function(){var r=document.documentElement,y=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=y;try{localStorage.setItem('kocluk_tema',y)}catch(e){}});</script>
 </body>
 </html>

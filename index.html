@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219194500">
+<meta name="surum" content="20261219200000">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1747,7 +1747,7 @@ document.addEventListener('click',e=>{
   const gd=e.target.closest('[data-gel-ders]');if(gd){S.gelDers=gd.dataset.gelDers;ciz();return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kullanici)girisPencere(false)});
-const lpGozcu='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add('gorundu');(S.lpGordu=S.lpGordu||new Set()).add(x.target.className.replace(/ (izleniyor|gorundu)/g,''));lpGozcu.unobserve(x.target)}},{threshold:.15}):null;
+const lpGozcu='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add('gorundu');(S.lpGordu=S.lpGordu||new Set()).add(x.target.className.replace(/ (izleniyor|gorundu)/g,''));lpGozcu.unobserve(x.target)}},{threshold:.02,rootMargin:'0px 0px 120px 0px'}):null;
 new MutationObserver(()=>{document.querySelectorAll('.lp-gor:not(.izleniyor)').forEach(el=>{el.classList.add('izleniyor');if(S.lpGordu&&S.lpGordu.has(el.className.replace(/ izleniyor/,'')))el.classList.add('gorundu');else if(lpGozcu)lpGozcu.observe(el);else el.classList.add('gorundu')});
   if(S.kullanici)document.documentElement.style.overflow=''}).observe(document.documentElement,{childList:true,subtree:true});
 

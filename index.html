@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219170000">
+<meta name="surum" content="20261219180000">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261219l">
+<link rel="stylesheet" href="stil.css?v=20261219m">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1450,6 +1450,61 @@ async function api(yol,veri){if(!AY.sunucu)throw new Error('Sunucu henüz kurulm
   const t=auth&&auth.currentUser?await auth.currentUser.getIdToken():'';
   const r=await fetch(AY.sunucu.replace(/\/$/,'')+yol,{method:'POST',headers:{'content-type':'application/json',...(t?{authorization:'Bearer '+t}:{})},body:JSON.stringify(veri)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.hata||('Sunucu hatası '+r.status));return j}
+// ---------- İki adımlı doğrulama (Authenticator / TOTP): yalnızca öğretmen hesabı ----------
+// Kurulum ve girişteki kod adımı Google'ın kimlik API'siyle yapılır; kod doğrulanınca sunucu tek kullanımlık giriş belirteci verir.
+async function itPost(yol,veri){const r=await fetch('https://identitytoolkit.googleapis.com/'+yol+'?key='+AY.firebase.apiKey,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(veri)});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((j.error&&j.error.message)||String(r.status));e.kod=e.message;throw e}return j}
+function mfaHata(x){const m=String((x&&(x.kod||x.message))||x);
+  if(/INVALID_MFA_PENDING_CREDENTIAL|SESSION_EXPIRED|MFA_ENROLLMENT_NOT_FOUND/.test(m))return 'Süre doldu. Şifreni yazıp yeniden giriş yap.';
+  if(/INVALID_CODE|INVALID_VERIFICATION_CODE|MISSING_CODE|INVALID_TOTP|VERIFICATION_CODE/i.test(m))return 'Kod yanlış ya da süresi geçmiş. Uygulamadaki güncel kodu yaz.';
+  if(/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED|requires-recent|USER_NOT_FOUND|INVALID_ID_TOKEN/i.test(m))return 'Güvenlik için çıkış yapıp yeniden giriş yap, sonra tekrar dene.';
+  if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m))return 'Kullanıcı adı ya da şifre hatalı.';
+  if(/TOO_MANY_ATTEMPTS/.test(m))return 'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.';
+  return 'Bir sorun oldu ('+m+').'}
+S.mfa=null;S.mfaKur=null;S.mfaMesaj='';S.mfaKaldirOnay=false;
+async function mfaGirisBaslat(kad,sifre){const k=$('mfaKutu');if(k)k.remove();
+  const j=await itPost('v1/accounts:signInWithPassword',{email:ePosta(kad),password:sifre,returnSecureToken:true});
+  const h=(j.mfaInfo||[]).find(x=>x.totpInfo)||(j.mfaInfo||[])[0];if(!j.mfaPendingCredential||!h)throw new Error('MFA bilgisi alınamadı');
+  S.mfa={kred:j.mfaPendingCredential,id:h.mfaEnrollmentId};
+  const d=$('girisDurum');if(d)d.insertAdjacentHTML('beforebegin',`<div class="mfa-kod" id="mfaKutu"><label for="gKod">Doğrulama kodu</label><p class="small" style="margin:0 0 6px">Telefonundaki Authenticator uygulamasında görünen 6 haneli kodu yaz.</p><div class="gk-alan"><input id="gKod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><button type="button" class="btn-teal" data-mfa-dogrula style="width:100%;margin-top:6px">Doğrula ve gir</button></div>`);
+  durumYaz('girisDurum','Şifre doğru. Şimdi doğrulama kodunu yaz.');setTimeout(()=>{const g=$('gKod');if(g)g.focus()},30)}
+async function mfaGirisBitir(){if(!S.mfa)return;const kod=String(($('gKod')||{}).value||'').replace(/\D/g,'');
+  if(kod.length!==6){durumYaz('girisDurum','Kod 6 rakamdan oluşur.');return}
+  durumYaz('girisDurum','Doğrulanıyor…');
+  try{const j=await itPost('v2/accounts/mfaSignIn:finalize',{mfaPendingCredential:S.mfa.kred,mfaEnrollmentId:S.mfa.id,totpVerificationInfo:{verificationCode:kod}});
+    const r=await fetch(AY.sunucu.replace(/\/$/,'')+'/mfa-giris',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+j.idToken},body:'{}'});
+    const k=await r.json().catch(()=>({}));if(!r.ok||!k.belirtec)throw new Error(k.hata||('Sunucu hatası '+r.status));
+    S.mfa=null;await auth.signInWithCustomToken(k.belirtec)}
+  catch(x){durumYaz('girisDurum',mfaHata(x))}}
+const mfaFaktor=()=>{const u=auth&&auth.currentUser;return (u&&u.multiFactor&&u.multiFactor.enrolledFactors||[])[0]||null};
+function qrYukle(){return window.qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=ok;s.onerror=()=>no(new Error('QR aracı yüklenemedi'));document.head.appendChild(s)})}
+function guvenlikKart(){const f=mfaFaktor(),k=S.mfaKur,msj=S.mfaMesaj?`<p class="small mfa-msj">${esc(S.mfaMesaj)}</p>`:'';
+  if(f)return `<section class="card mfa-kart"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0 0 4px">İki adımlı doğrulama <span class="tag t-teal">Açık</span></h2><p class="small" style="margin:0">Girişte şifrenden sonra Authenticator uygulamasındaki 6 haneli kod da isteniyor.</p></div><button type="button" data-mfa-kaldir>${S.mfaKaldirOnay?'Emin misin? Kapat':'Kapat'}</button></div>${msj}</section>`;
+  if(!k)return `<section class="card mfa-kart"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0 0 4px">İki adımlı doğrulama <span class="tag t-mid">Kapalı</span></h2><p class="small" style="margin:0">Açarsan şifren ele geçse bile telefonun olmadan hesabına girilemez.</p></div><button type="button" class="btn-teal" data-mfa-kur>Kur</button></div>${msj}</section>`;
+  return `<section class="card mfa-kart"><h2 style="margin-top:0">İki adımlı doğrulama kurulumu</h2>
+    <ol class="small mfa-adim"><li>Telefonuna <b>Google Authenticator</b> ya da <b>Microsoft Authenticator</b> uygulamasını kur.</li><li>Uygulamada <b>+</b> düğmesine bas, <b>QR kodu tara</b>yı seç ve aşağıdaki kodu okut.</li><li>Uygulamada <b>Koçluk Takip</b> adıyla çıkan 6 haneli kodu aşağıya yazıp onayla.</li></ol>
+    <div class="mfa-qr">${k.qr}</div>
+    <p class="small">QR okutamazsan bu anahtarı uygulamaya elle girebilirsin. <b>Bu anahtarı bir kâğıda yazıp sakla:</b> telefonunu kaybedersen yeni telefona bununla kurarsın.</p><p><code class="mfa-anahtar">${esc(k.anahtar)}</code></p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><input id="mfaKod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6 haneli kod" style="max-width:140px"><button type="button" class="btn-teal" data-mfa-onayla>Onayla</button><button type="button" data-mfa-vazgec>Vazgeç</button></div><p class="small" id="mfaDurum" role="status"></p></section>`}
+async function mfaKurBaslat(){S.mfaMesaj='Hazırlanıyor…';ciz();
+  try{await qrYukle();await api('/mfa-ac',{});const t=await auth.currentUser.getIdToken(true);
+    const i=(await itPost('v2/accounts/mfaEnrollment:start',{idToken:t,totpEnrollmentInfo:{}})).totpSessionInfo;
+    const uri='otpauth://totp/'+encodeURIComponent('Koçluk Takip:'+kadTemiz(AY.ogretmen||'burak'))+'?secret='+i.sharedSecretKey+'&issuer='+encodeURIComponent('Koçluk Takip')+'&algorithm=SHA1&digits='+(i.verificationCodeLength||6)+'&period='+(i.periodSec||30);
+    const q=qrcode(0,'M');q.addData(uri);q.make();
+    S.mfaKur={oturum:i.sessionInfo,anahtar:i.sharedSecretKey.replace(/(.{4})/g,'$1 ').trim(),qr:q.createSvgTag(5,2)};S.mfaMesaj=''}
+  catch(x){S.mfaKur=null;S.mfaMesaj=mfaHata(x)}ciz()}
+async function mfaKurBitir(){const kod=String(($('mfaKod')||{}).value||'').replace(/\D/g,'');if(kod.length!==6){durumYaz('mfaDurum','Kod 6 rakamdan oluşur.');return}
+  durumYaz('mfaDurum','Onaylanıyor…');
+  try{const t=await auth.currentUser.getIdToken();await itPost('v2/accounts/mfaEnrollment:finalize',{idToken:t,displayName:'Authenticator',totpVerificationInfo:{sessionInfo:S.mfaKur.oturum,verificationCode:kod}});
+    S.mfaKur=null;S.mfaMesaj='İki adımlı doğrulama açıldı. Bir sonraki girişinde kod sorulacak.';try{await auth.currentUser.reload()}catch(e){}ciz()}
+  catch(x){durumYaz('mfaDurum',mfaHata(x))}}
+async function mfaKaldir(){const f=mfaFaktor();if(!f)return;if(!S.mfaKaldirOnay){S.mfaKaldirOnay=true;ciz();return}S.mfaKaldirOnay=false;
+  try{const t=await auth.currentUser.getIdToken(true);await itPost('v2/accounts/mfaEnrollment:withdraw',{idToken:t,mfaEnrollmentId:f.uid});S.mfaMesaj='İki adımlı doğrulama kapatıldı.';try{await auth.currentUser.reload()}catch(e){}}
+  catch(x){S.mfaMesaj=mfaHata(x)}ciz()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mfa-dogrula],[data-mfa-kur],[data-mfa-onayla],[data-mfa-vazgec],[data-mfa-kaldir]');if(!b)return;
+  if(b.dataset.mfaDogrula!==undefined)mfaGirisBitir();else if(b.dataset.mfaKur!==undefined)mfaKurBaslat();else if(b.dataset.mfaOnayla!==undefined)mfaKurBitir();
+  else if(b.dataset.mfaVazgec!==undefined){S.mfaKur=null;S.mfaMesaj='';ciz()}else if(b.dataset.mfaKaldir!==undefined)mfaKaldir()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='mfaKod'){e.preventDefault();mfaKurBitir()}});
 async function onayla(uid,secim){const k=(S.dKul||[]).find(x=>x.id===uid);if(!k)return;const FV=firebase.firestore.FieldValue,veli=k.rol==='veli';let oid=secim;
   if(secim==='__yeni'){const ayni=S.ogr.find(o=>adNorm(o.ad)===adNorm(veli?k.ogrenciAd:k.ad));if(ayni&&!confirm(`"${ayni.ad}" adında bir öğrenci zaten var. Yine de yeni, boş bir kayıt açılsın mı?`))throw new Error('Vazgeçildi. Listeden var olan öğrenciyi seçin.');oid='o'+Date.now().toString(36);await fs.doc('ogrenciler/'+oid).set({ad:veli?k.ogrenciAd:k.ad,sinif:7,sube:veli?'':(k.sinif||''),dersler:['turkce'],olusturma:bugun})}
   await fs.doc('ogrenciler/'+oid).update(veli?{veliler:FV.arrayUnion(uid),veliKullanicilar:FV.arrayUnion(k.kad),erisenler:FV.arrayUnion(uid)}:{uid,kullanici:k.kad,erisenler:FV.arrayUnion(uid)});
@@ -1468,7 +1523,7 @@ function hesaplarSayfa(){
     return `<tr><td data-l="Durum"><span class="row" style="gap:7px;flex-wrap:nowrap">${durumNokta(h)}<span class="${cevrimici(h)?'cn-yazi':'small'}">${esc(sonGorulmeMetni(h))}</span></span></td><td data-l="Ad"><b>${esc(h.ad||'—')}</b></td><td data-l="Kullanıcı adı">@${esc(h.kad||'?')}</td><td data-l="Rol"><span class="tag ${h.rol==='veli'?'t-mid':'t-teal'}">${h.rol==='veli'?'Veli':'Öğrenci'}</span></td><td data-l="Öğrenci">${h.rol==='veli'?(()=>{const cc=S.ogr.filter(x=>(x.veliler||[]).includes(h.uid)),ccId=cc.map(x=>x.id),diger=S.ogr.filter(x=>!ccId.includes(x.id));return `${cc.map(x=>esc(x.ad)).join('<br>')||'—'}${diger.length?`<div class="row h-cocuk"><select aria-label="Çocuk ekle">${diger.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}</option>`).join('')}</select><button data-cekle="${esc(h.uid)}">+ Çocuk</button></div>`:''}`})():esc(o?o.ad:'—')}</td>
     <td data-l="İşlemler"><div class="row h-dug"><button data-hsif="${esc(h.uid)}"${sv?'':' disabled'}>Şifre değiştir</button><button data-hsfr="${esc(h.uid)}"${sv?'':' disabled'}>Sıfırla</button><button class="red" data-hsil="${esc(h.uid)}"${sv?'':' disabled'}>Sil</button></div>
     ${acik?`<form class="row h-form" data-uid="${esc(h.uid)}"><input type="text" class="h-yeni" placeholder="Yeni şifre (en az 6)" minlength="6" required autocomplete="off"><button class="btn-teal">Kaydet</button></form>`:''}${not?`<div class="h-not">${not}</div>`:''}</td></tr>`};
-  return `<div class="stackgap"><div class="k-kpis"><div class="kpi"><div class="l">Toplam hesap</div><div class="v">${L.length}</div><div class="s">${L.filter(h=>h.rol!=='veli').length} öğrenci · ${L.filter(h=>h.rol==='veli').length} veli</div></div><div class="kpi"><div class="l">Şu an çevrimiçi</div><div class="v up">${on}</div><div class="s">son 3 dakikada sitede</div></div><div class="kpi${b.length?' vurgu':''}"><div class="l">Bekleyen istek</div><div class="v">${b.length}</div><div class="s">${b.length?'onayınızı bekliyor':'hepsi yanıtlandı'}</div></div></div>
+  return `<div class="stackgap">${guvenlikKart()}<div class="k-kpis"><div class="kpi"><div class="l">Toplam hesap</div><div class="v">${L.length}</div><div class="s">${L.filter(h=>h.rol!=='veli').length} öğrenci · ${L.filter(h=>h.rol==='veli').length} veli</div></div><div class="kpi"><div class="l">Şu an çevrimiçi</div><div class="v up">${on}</div><div class="s">son 3 dakikada sitede</div></div><div class="kpi${b.length?' vurgu':''}"><div class="l">Bekleyen istek</div><div class="v">${b.length}</div><div class="s">${b.length?'onayınızı bekliyor':'hepsi yanıtlandı'}</div></div></div>
   ${yeniHesapKart()}
   <section class="card"><h2>Kayıtlı öğrenciye giriş hesabı ver</h2><form id="hesapForm" class="stackgap"><div class="row" role="radiogroup" aria-label="Hesap kimin için"><label class="row" style="gap:6px"><input type="radio" name="hTur" value="ogrenci" checked style="min-height:auto"> Öğrenci</label><label class="row" style="gap:6px"><input type="radio" name="hTur" value="veli" style="min-height:auto"> Veli</label></div><select id="hOgr" aria-label="Öğrenci" style="width:100%">${S.ogr.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}${x.kullanici?' · hesabı var: '+esc(x.kullanici):''}</option>`).join('')}</select><div class="row"><input id="hKad" required placeholder="Kullanıcı adı (ör. taha / taha.veli)" aria-label="Kullanıcı adı" autocomplete="off" style="flex:1"><input id="hSifre" required minlength="6" placeholder="Şifre (en az 6)" aria-label="Şifre" autocomplete="new-password" style="flex:1"></div><button type="submit" class="btn-teal">Hesabı oluştur</button><p class="small" id="hesapDurum">${S.hesapMesaj?`<b class="h-hazir">${esc(S.hesapMesaj)}</b><br>`:''}Öğrenci ve veli yalnızca o öğrencinin sonuçlarını görür, hiçbir şeyi değiştiremez. Veli ayrıca veli raporunu görür. Bir öğrenciye birden fazla veli hesabı açabilirsiniz. Şifreyi bir yere not edin.</p></form></section>
   ${b.length?`<section class="card"><h2>Bekleyen kayıt istekleri</h2><div class="istek-grid">${b.map(k=>istekKart(k,true)).join('')}</div></section>`:''}
@@ -2188,8 +2243,11 @@ document.addEventListener('submit',async e=>{
     const tur=girisTur(),ogrt=kadTemiz($('gKad').value)===kadTemiz(AY.ogretmen||'burak');
     if(tur==='ogretmen'&&!ogrt){durumYaz('girisDurum','Bu hesap öğretmen hesabı değil. Öğrenci ya da Veli sekmesinden giriş yapın.');return}
     if(tur!=='ogretmen'&&ogrt){durumYaz('girisDurum','Bu öğretmen hesabı. Öğretmen sekmesinden giriş yapın.');return}
+    if(S.mfa&&$('gKod')){mfaGirisBitir();return}
     S.bekTur=tur;durumYaz('girisDurum','Giriş yapılıyor…');
-    try{await girisYap($('gKad').value,$('gSifre').value)}catch(x){durumYaz('girisDurum',hataMetni(x))}}
+    try{await girisYap($('gKad').value,$('gSifre').value)}catch(x){
+      if(x&&x.code==='auth/multi-factor-auth-required'){try{await mfaGirisBaslat($('gKad').value,$('gSifre').value)}catch(y){durumYaz('girisDurum',mfaHata(y))}}
+      else durumYaz('girisDurum',hataMetni(x))}}
   if(e.target.id==='hesapForm'){e.preventDefault();if(S.rol!=='ogretmen')return;
     const oid=$('hOgr').value,kad=kadTemiz($('hKad').value),sifre=$('hSifre').value,o=S.ogr.find(x=>x.id===oid);
     if(!o||!kad){durumYaz('hesapDurum','Öğrenci ve kullanıcı adı seçin.');return}

@@ -40,6 +40,19 @@ export default {
         if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
         return yanit(await tasi(env, govde), 200, koken);
       }
+      if (yol === '/mfa-ac') {
+        const kim = await kimlik(istek, env);
+        if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        return yanit(await mfaAc(env), 200, koken);
+      }
+      if (yol === '/mfa-giris') {
+        // Authenticator kodu doğrulandıktan sonra gelen oturum belirteci karşılığında tek kullanımlık giriş belirteci (yalnızca öğretmen)
+        const t = (istek.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+        const r = t ? await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${env.FIREBASE_API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: t }) }) : null;
+        const u = r && r.ok ? ((await r.json()).users || [])[0] : null;
+        if (!u || u.localId !== env.OGRETMEN_UID || !(u.mfaInfo && u.mfaInfo.length)) return yanit({ hata: 'Bu işlem yapılamaz.' }, 403, koken);
+        return yanit({ belirtec: await ozelBelirtec(env, u.localId) }, 200, koken);
+      }
       return yanit({ hata: 'Bulunamadı.' }, 404, koken);
     } catch (e) {
       console.log('hata', yol, String(e && e.message || e));
@@ -83,6 +96,30 @@ async function erisimAnahtari(env) {
   if (!j.access_token) throw new Error('Google erişimi alınamadı: ' + (j.error_description || j.error || r.status));
   onbellek = { anahtar: j.access_token, bitis: Date.now() + (j.expires_in || 3600) * 1000 };
   return onbellek.anahtar;
+}
+
+// Firebase'e giriş için özel belirteç (custom token), hizmet hesabının anahtarıyla imzalanır
+async function ozelBelirtec(env, uid) {
+  const sa = JSON.parse(env.SA_JSON);
+  const simdi = Math.floor(Date.now() / 1000);
+  const bas = b64uMetin(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const yuk = b64uMetin(JSON.stringify({ iss: sa.client_email, sub: sa.client_email, aud: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat: simdi, exp: simdi + 300, uid }));
+  const pem = sa.private_key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+  const der = Uint8Array.from(atob(pem), c => c.charCodeAt(0));
+  const k = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const imza = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', k, new TextEncoder().encode(`${bas}.${yuk}`));
+  return `${bas}.${yuk}.${b64u(imza)}`;
+}
+// Projede Authenticator (TOTP) ile iki adımlı doğrulamayı açar
+async function mfaAc(env) {
+  const ak = await erisimAnahtari(env);
+  const r = await fetch(`https://identitytoolkit.googleapis.com/admin/v2/projects/${env.PROJE}/config?updateMask=mfa.providerConfigs`, {
+    method: 'PATCH', headers: { authorization: `Bearer ${ak}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ mfa: { providerConfigs: [{ state: 'ENABLED', totpProviderConfig: { adjacentIntervals: 3 } }] } })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.message) || ('Google hatası ' + r.status));
+  return { tamam: true, mfa: j.mfa };
 }
 
 async function yonetim(env, g) {

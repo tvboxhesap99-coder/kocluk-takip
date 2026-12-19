@@ -1528,3 +1528,5 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 /* "Önce bunlara çalışsın" toplam kayıp satırı */
 .oncelik-tablo tr.oncelik-top td{vertical-align:top}
 @media(max-width:600px){.oncelik-tablo tr.oncelik-top{grid-template-columns:minmax(0,1fr) auto!important;border-top:2px solid var(--line)}.oncelik-tablo tr.oncelik-top .ot-bos{display:none!important}.oncelik-tablo tr.oncelik-top .ot-ad{grid-column:1;grid-row:1}.oncelik-tablo tr.oncelik-top .ot-deger{grid-column:2;grid-row:1;text-align:end;white-space:nowrap}.oncelik-tablo tr.oncelik-top .ot-deger::after{content:none}}
+/* Raporlar listesi: seçili kartın solundaki dikey çizgi kaldırıldı; seçimi yalnızca etrafında dönen çizgi gösterir */
+.lp-liste button[aria-selected=true]::before{content:none!important;display:none!important}

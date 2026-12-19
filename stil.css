@@ -953,7 +953,7 @@ body.coz-acik{overflow:hidden}
 .lp-menu a:hover,.lp-menu a:focus-visible{color:#5eead4}
 @media(max-width:900px){.lp-menu-dug{display:inline-flex}.lp-menu{top:69px;max-height:calc(100vh - 69px)}}
 @media(min-width:901px){.lp-menu{display:none!important}}
-@media(max-width:420px){.lp-tema{display:none!important}}
+@media(max-width:420px){.lp-tema{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important}}
 /* Asistan düğmesi giriş bölümündeki etiketleri kapatmasın: sayfanın başında yalnızca simge */
 @media(min-width:901px){body.girissiz.lp-ust #sohbetAc span{display:none}body.girissiz.lp-ust #sohbetAc{padding:12px}}
 /* Telefonda rapor sekmeleri: devamı olduğunu göster */

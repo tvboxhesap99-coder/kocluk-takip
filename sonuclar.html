@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219170000">
+<meta name="surum" content="20261219191500">
 <title>Sınıf Sonuçları · Koçluk Takip</title>
 <meta name="description" content="Haftalık Türkçe denemelerinin cevap anahtarları, sınıf ortalamaları ve kodla sonuç sorgulama.">
 <link rel="canonical" href="https://kocluktakip.com.tr/sonuclar.html">
@@ -27,6 +28,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6fb;--paper:#fff;--ink:#1b2430;--mute:#5b6573;--line:#e3e8f0;--teal:#0f766e;--teal2:#14b8a6;--navy:#0f1b33;--gold:#eab308;--red:#dc2626}
+html[data-theme="dark"]{--bg:#0b1220;--paper:#131d2f;--kart:#131d2f;--ink:#e7eef8;--mute:#94a3b8;--line:#243248;--teal:#14b8a6;--teal2:#2dd4bf}
+html[data-theme="dark"] .sn-ust div,html[data-theme="dark"] .sinif .yol,html[data-theme="dark"] .oran .c,html[data-theme="dark"] .cevaplar .bo{background:#1b2840}
+html[data-theme="dark"] .ara input{background:#0f172a;color:var(--ink)}
+html[data-theme="dark"] .cevaplar .d{background:rgba(20,184,166,.16);border-color:rgba(45,212,191,.35)}
+html[data-theme="dark"] .cevaplar .y{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.35)}
+html[data-theme="dark"] .bilgi{background:rgba(20,184,166,.14);border-color:rgba(45,212,191,.35);color:#99f6e4}
+html[data-theme="dark"] .sampiyon,html[data-theme="dark"] .podyum div:first-child{background:#1e293b;border-color:#ca8a04}
+html[data-theme="dark"] .ilk3{border-bottom-color:#243248}
+.tema-dug{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;display:inline-grid;place-items:center;cursor:pointer;font-size:16px;transition:background-color .18s ease,border-color .18s ease}
+.tema-dug:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
+.tema-dug::before{content:"☾"}
+html[data-theme="dark"] .tema-dug::before{content:"☀"}
+@media(max-width:420px){.tema-dug{width:36px;height:36px}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}
 a{color:var(--teal)}
@@ -209,8 +223,8 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<header class="bar"><div class="ic"><a class="logo" href="./" aria-label="Koçluk Takip ana sayfa"><span id="logo"></span></a><nav class="bol" aria-label="Site bölümleri"><a href="./#biz">Biz kimiz?</a><a href="./#fark">Farkımız</a><a href="./#raporlar">Raporlar</a><a href="./#sss">SSS</a><a href="./#sor">Soru sor</a><a href="sonuclar.html" aria-current="page">Sınıf Sonuçları</a></nav><div class="sag"><a class="ana" href="./#giris">Giriş yap</a><button type="button" class="menu-dug" id="menuDug" aria-expanded="false" aria-controls="mmenu" aria-label="Menüyü aç"><span></span><span></span><span></span></button></div></div></header>
-<nav class="mmenu" id="mmenu" aria-label="Menü" hidden><a href="./#biz">Biz kimiz?</a><a href="./#fark">Farkımız</a><a href="./#raporlar">Raporlar</a><a href="./#sss">SSS</a><a href="./#sor">Soru sor</a><a href="sonuclar.html" aria-current="page">Sınıf Sonuçları</a></nav>
+<header class="bar"><div class="ic"><a class="logo" href="./" aria-label="Koçluk Takip ana sayfa"><span id="logo"></span></a><nav class="bol" aria-label="Site bölümleri"><a href="./#biz">Biz kimiz?</a><a href="./#fark">Farkımız</a><a href="./#raporlar">Raporlar</a><a href="./#surec">Süreç</a><a href="./#programlar">Programlar</a><a href="./#sss">SSS</a><a href="./#sor">Soru sor</a><a href="sonuclar.html" aria-current="page">Sınıf Sonuçları</a></nav><div class="sag"><button type="button" class="tema-dug" id="temaDug" title="Koyu / açık mod" aria-label="Koyu / açık mod"></button><a class="ana" href="./#giris">Giriş yap</a><button type="button" class="menu-dug" id="menuDug" aria-expanded="false" aria-controls="mmenu" aria-label="Menüyü aç"><span></span><span></span><span></span></button></div></div></header>
+<nav class="mmenu" id="mmenu" aria-label="Menü" hidden><a href="./#biz">Biz kimiz?</a><a href="./#fark">Farkımız</a><a href="./#raporlar">Raporlar</a><a href="./#surec">Süreç</a><a href="./#programlar">Programlar</a><a href="./#sss">SSS</a><a href="./#sor">Soru sor</a><a href="sonuclar.html" aria-current="page">Sınıf Sonuçları</a></nav>
 <section class="ust"><div class="ic"><h1>Sınıf Sonuçları</h1><p>Haftalık Türkçe denemesinin cevap anahtarı ve sonuçları. Sonuçlar, cevap anahtarı yayınlandıktan 24 saat sonra sınıf koduyla açılır.</p><div class="denemeler" id="denemeler"></div></div></section>
 <main><div class="ic" id="icerik" tabindex="-1"><div class="iskelet" aria-label="Sonuçlar yükleniyor" role="status"><div class="dort"><div class="s"></div><div class="s"></div><div class="s"></div><div class="s"></div></div><div class="s b"></div><div class="s b"></div></div></div></main>
 <section class="nasil" aria-labelledby="nasilBaslik"><div class="ic">
@@ -224,7 +238,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 <div class="hesap"><h3>Net nasıl hesaplanır?</h3><p>LGS'de olduğu gibi her 3 yanlış 1 doğruyu götürür: <b>net = doğru − yanlış ÷ 3</b>. Boş bırakılan soru neti etkilemez. Örneğin 16 doğru, 3 yanlış yapan öğrencinin neti 15'tir.</p>
 <p>"Haftanın şampiyon sınıfı" sınıfların net ortalamasına göre belirlenir. Sınava girmeyen öğrenci ortalamaya katılmaz.</p></div>
 </div></section>
-<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.19.12-1700</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
+<footer><div class="ic"><span>© 2026 Mehmet Burak ARI. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.19.12-1915</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
 
 <script src="ayar.js?v=5"></script>
 <script src="zirve-logo.js"></script>
@@ -398,7 +412,8 @@ function kodGoster(){
   el.innerHTML=`<div class="sn-ust"><div><b>${f2(o.net)}</b><span>Net (${o.d} D · ${o.y} Y · ${o.b} B)</span></div><div><b>${sL.findIndex(z=>Math.round(z.net*100)===Math.round(o.net*100))+1}/${sL.length}</b><span>${esc(o.sinif)} sınıf sırası</span></div><div><b>${i+1}/${x.liste.length}</b><span>Genel sıra</span></div><div><b style="color:${fark>=0?'var(--teal)':'var(--red)'}">${fark>=0?'+':''}${f2(fark)}</b><span>Sınıf ortalamasına göre</span></div></div>
    ${o.c!=null&&A?`<div class="cevaplar">${[...A].map((a,q)=>{const c=(o.c[q]||' ').toUpperCase(),bos=c===' '||c==='-'||c==='.';return `<div class="${bos?'bo':c===a?'d':'y'}">${q+1}<b>${bos?'–':esc(c)}</b>${!bos&&c!==a?`<small>Doğru: ${a}</small>`:''}</div>`}).join('')}</div>`:''}`;
 }
-document.addEventListener('click',e=>{const m=e.target.closest('#menuDug');if(m){const ac=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',ac);m.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');$('mmenu').hidden=!ac;return}
+document.addEventListener('click',e=>{const t=e.target.closest('#temaDug');if(t){const r=document.documentElement,y=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=y;try{localStorage.setItem('kocluk_tema',y)}catch(x){}return}
+  const m=e.target.closest('#menuDug');if(m){const ac=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',ac);m.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');$('mmenu').hidden=!ac;return}
   if(e.target.closest('[data-yildiz]')){yildizGosteri();return}
   const b=e.target.closest('[data-d]');if(b){sec=b.dataset.d;try{history.replaceState(null,'','#'+sec)}catch(x){}denemeCiz()}});
 document.addEventListener('submit',e=>{if(e.target.id==='araForm'){e.preventDefault();kodGoster()}if(e.target.id==='sinifForm'){e.preventDefault();kodAc($('sinifKod').value)}});

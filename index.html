@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219223200">
+<meta name="surum" content="20261219224200">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1784,6 +1784,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
     {d:'Fen',g:'Basınç Yeni Nesil Tarama',h:40,y:28,r:'1 hafta sonra'},
     {d:'İngilizce',g:'Ünite 3 Kelime & Diyalog',h:30,y:30,r:'1 ay sonra'}
   ];
+  const D_CIZ=[
+    {g:'Pazartesi',s:55,k:'25 dk kitap · Tekrar yapıldı',o:'onay'},
+    {g:'Salı',s:60,k:'20 dk kitap · Matematik 30 + Türkçe 30',o:'onay'},
+    {g:'Çarşamba',s:45,k:'30 dk kitap · Fen tarama',o:'onay'},
+    {g:'Perşembe',s:70,k:'25 dk kitap · Deneme analizi',o:'onay'},
+    {g:'Cuma',s:60,k:'30 dk kitap · Üslü İfadeler',o:'bek'},
+    {g:'Cumartesi',s:0,k:'Henüz giriş yapılmadı',o:'bos'},
+    {g:'Pazar',s:0,k:'Haftalık onay son günü',o:'bos'}
+  ];
   const DS={tab:'karne',ders:'Tümü',kf:'hepsi',rol:'veli'};
   const f=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
   function modalEl(){
@@ -1806,11 +1815,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
     }else if(DS.tab==='plan'){
       body=`<div class="demo-kart"><b>Haftalık Soru Hedefleri &amp; 3–7–30 Tekrar</b><div style="margin-top:10px">${D_PLAN.map(p=>{const or=Math.min(100,Math.round(p.y/p.h*100));return `<div class="demo-satir" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><b>${p.d} · ${p.g}</b><span class="small">${p.r}</span></div><div class="demo-bar"><i style="width:${or}%"></i></div><div class="small">${p.y} / ${p.h} soru (%${or})</div></div>`}).join('')}</div></div>
       <div class="demo-kart"><b>Haftanın Koç Notu</b><p class="small" style="margin:6px 0 0;line-height:1.6">"Deniz bu hafta Türkçe'de dikkat hatalarını yarıya indirdi ve 18 netle dönem rekorunu kırdı. Önümüzdeki hafta Matematik Üslü İfadeler konusunu 3–7–30 tekrar döngüsüne alıyoruz."</p></div>`;
+    }else if(DS.tab==='cizelge'){
+      const onayli=D_CIZ.filter(x=>x.o==='onay').length,topS=D_CIZ.reduce((a,x)=>a+(x.o==='bos'?0:x.s),0);
+      body=`<div class="demo-kart"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center"><b>Haftalık Günlük Çizelge (${onayli}/7 gün onaylı · ${topS} soru)</b><span class="small">Her Pazartesi yenilenir · Pazar'a kadar veli onaylar</span></div>
+      <div style="margin-top:10px">${D_CIZ.map((x,i)=>{
+        let sag='';
+        if(x.o==='onay')sag='<span class="demo-rozet" style="background:rgba(15,118,110,.16);color:#0f766e;border-color:rgba(15,118,110,.35)">✓ Veli Onaylı</span>';
+        else if(x.o==='bek')sag=DS.rol==='veli'?`<button type="button" class="lp-demo-btn" style="min-height:32px;padding:4px 12px;font-size:12px" data-dcz-onay="${i}">Onayla ✓</button>`:'<span class="demo-rozet">Veli onayı bekliyor (düzenlenebilir)</span>';
+        else sag=DS.rol==='ogrenci'&&i===5?`<button type="button" class="lp-demo-btn" style="min-height:32px;padding:4px 12px;font-size:12px" data-dcz-gir="${i}">+ Örnek giriş (+50 soru)</button>`:'<span class="small">—</span>';
+        return `<div class="demo-satir"><div><b style="font-size:14px">${x.g}</b> ${x.s?`<span class="small">· <b>${x.s} soru</b></span>`:''}<div class="small" style="margin-top:2px">${x.k}</div></div>${sag}</div>`;
+      }).join('')}</div></div>`;
     }else{
       body=`<div class="demo-kart"><b>80'ler Kulübü Hedefi · 76 / 80 net</b><div class="demo-bar" style="height:12px;margin:10px 0"><i style="width:95%;background:#eab308"></i></div><p class="small" style="margin:0">80 net barajına yalnızca <b>4 net</b> kaldı! Kazandığı rozetler: 🔥 3 Hafta Seri · 📈 +9,67 Artış · 🎯 Türkçe Zirve</p></div>`;
     }
-    $('demoIc').innerHTML=`<div class="demo-ust"><div><h2>Örnek Öğrenci Paneli <span class="demo-rozet">Girişsiz Canlı Demo</span></h2><p class="small" style="margin:3px 0 0">${DS.rol==='veli'?'Veli gözüyle: Çocuğunuzun karnesini, eksiklerini ve haftalık planını tek ekrandan izlersiniz.':'Öğrenci gözüyle: Hangi konuya kaç soru çözeceğini ve hedefine kalan neti takip edersin.'}</p></div><div class="demo-rol" role="group" aria-label="Görünüm"><button type="button" data-drol="veli" aria-pressed="${DS.rol==='veli'}">Veli Gözüyle</button><button type="button" data-drol="ogrenci" aria-pressed="${DS.rol==='ogrenci'}">Öğrenci Gözüyle</button></div></div>
-    <div class="demo-sekmeler" role="tablist">${[['karne','1. Sınav Karnesi'],['konular','2. Konu Analizi'],['plan','3. Haftalık Plan'],['rozet',"4. Rozetler & 80'ler"]].map(([k,ad])=>`<button type="button" role="tab" data-dtab="${k}" aria-selected="${DS.tab===k}">${ad}</button>`).join('')}</div>
+    $('demoIc').innerHTML=`<div class="demo-ust"><div><h2>Örnek Öğrenci Paneli <span class="demo-rozet">Girişsiz Canlı Demo</span></h2><p class="small" style="margin:3px 0 0">${DS.rol==='veli'?'Veli gözüyle: Çocuğunuzun karnesini, eksiklerini, günlük çizelgesini ve haftalık planını tek ekrandan izlersiniz.':'Öğrenci gözüyle: Hangi konuya kaç soru çözeceğini, günlük çizelgeni ve hedefine kalan neti takip edersin.'}</p></div><div class="demo-rol" role="group" aria-label="Görünüm"><button type="button" data-drol="veli" aria-pressed="${DS.rol==='veli'}">Veli Gözüyle</button><button type="button" data-drol="ogrenci" aria-pressed="${DS.rol==='ogrenci'}">Öğrenci Gözüyle</button></div></div>
+    <div class="demo-sekmeler" role="tablist">${[['karne','1. Sınav Karnesi'],['konular','2. Konu Analizi'],['plan','3. Haftalık Plan'],['rozet',"4. Rozetler & 80'ler"],['cizelge','5. Günlük Çizelge']].map(([k,ad])=>`<button type="button" role="tab" data-dtab="${k}" aria-selected="${DS.tab===k}">${ad}</button>`).join('')}</div>
     ${body}
     <div class="demo-alt"><span>Anonim örnek veri (8. Sınıf · Deniz Y.) · Gerçek panelde veriler öğrenciye özeldir.</span><button type="button" class="lp-ana" data-demo-sor>Ön görüşme ve bilgi al →</button></div>`;
   }
@@ -1823,6 +1842,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
     const d=e.target.closest('[data-dders]');if(d){DS.ders=d.dataset.dders;icerik();return}
     const k=e.target.closest('[data-dkf]');if(k){DS.kf=k.dataset.dkf;icerik();return}
     const r=e.target.closest('[data-drol]');if(r){DS.rol=r.dataset.drol;icerik();return}
+    const co=e.target.closest('[data-dcz-onay]');if(co){const x=D_CIZ[+co.dataset.dczOnay];if(x){x.o='onay';icerik()}return}
+    const cg=e.target.closest('[data-dcz-gir]');if(cg){const x=D_CIZ[+cg.dataset.dczGir];if(x){x.s=50;x.k='25 dk kitap · Hafta sonu taraması (örnek giriş)';x.o='bek';icerik()}return}
     if(e.target.closest('[data-demo-sor]')){demoKapat();const h=$('sor');if(h)window.scrollTo({top:h.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});return}
   });
 })();

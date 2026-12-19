@@ -1516,3 +1516,8 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
  .oncelik-tablo td[data-l="Kayıp"]::after{content:" kayıp"}
  .oncelik-tablo td[data-l="Hata türü"]{grid-column:2/4;grid-row:3;color:var(--mute);font-size:12.5px}
 }
+.lp-fark-ek{margin-top:22px}
+@media(max-width:560px){.lp-fark-ek{gap:12px}.lp-fark-ek .lp-kart{grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:16px}.lp-fark-ek .lp-ikon{grid-row:1/3;align-self:start}.lp-fark-ek .lp-kart b,.lp-fark-ek .lp-kart p{grid-column:2;margin:0}}
+/* Çeldirici analizi: telefonda tablo yana kaydırmadan sığar (Boş sütunu gizli, başlıklar kısa) */
+@media(max-width:600px){.frekans-tablo{font-size:12px}.frekans-tablo th,.frekans-tablo td{padding:7px 2px!important;white-space:nowrap}.frekans-tablo th{font-size:10px;letter-spacing:0!important}.frekans-tablo th:nth-child(8),.frekans-tablo td:nth-child(8){display:none}.frekans-tablo .fbar{min-width:0!important;width:auto!important;padding:3px 3px!important}.frekans-tablo .fbar span{font-size:11.5px}.frekans-tablo .hc{min-width:22px;padding:2px 4px}.frekans-tablo th:nth-child(2),.frekans-tablo th:last-child{font-size:0!important}.frekans-tablo th:nth-child(2)::after{content:"Cvp.";font-size:10px}.frekans-tablo th:last-child::after{content:"Çeld.";font-size:10px}}
+@media(min-width:360px) and (max-width:700px){.kaydir:has(.frekans-tablo)::before{display:none}}

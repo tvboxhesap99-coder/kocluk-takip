@@ -2240,15 +2240,17 @@ function lpRapSec(){return S.lpRapor!=null?S.lpRapor:(innerWidth<=900?Math.max(0
 const LP_DURAK=['biz','fark','raporlar','surec','programlar','sss','sor'];
 const LP_BAYRAK='<svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 21V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 4h11l-2.5 3.5L17 11H6z" fill="currentColor"/></svg>';
 
-// Fosforlu kalem: anahtar ifadeler göründüğü anda soldan sağa çizilir
+// Fosforlu kalem: ifade ekranın ortasına gelip yazı tamamen görünür olduğunda, o anda çizilir
 let lpFosGoz=null;
 function lpFosfor(){
   const el=[...document.querySelectorAll('.giris.lp .vurgu:not(.cizildi)')];if(!el.length)return;
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){el.forEach(e=>e.classList.add('cizildi'));return}
   if(lpFosGoz)lpFosGoz.disconnect();
-  lpFosGoz=new IntersectionObserver(gs=>{gs.forEach(g=>{if(!g.isIntersecting)return;const e=g.target;lpFosGoz.unobserve(e);
-    const kardes=[...e.parentElement.querySelectorAll('.vurgu')];const sira=Math.max(0,kardes.indexOf(e));
-    setTimeout(()=>e.classList.add('cizildi'),250+sira*450)})},{rootMargin:'0px 0px -18% 0px',threshold:1});
+  const bekle=e=>{clearTimeout(e._fos);e._fos=setTimeout(()=>{if(!e._gorunur)return;
+    const g=e.closest('.lp-gor');if(g&&(!g.classList.contains('gorundu')||+getComputedStyle(g).opacity<.97)){bekle(e);return}
+    const sira=Math.max(0,[...e.parentElement.querySelectorAll('.vurgu')].filter(x=>!x.classList.contains('cizildi')).indexOf(e));
+    e._fos=setTimeout(()=>{if(!e._gorunur)return;e.classList.add('cizildi');lpFosGoz.unobserve(e)},350+sira*500)},120)};
+  lpFosGoz=new IntersectionObserver(gs=>{gs.forEach(g=>{const e=g.target;e._gorunur=g.isIntersecting;if(g.isIntersecting)bekle(e);else clearTimeout(e._fos)})},{rootMargin:'-12% 0px -28% 0px',threshold:1});
   el.forEach(e=>lpFosGoz.observe(e));
 }
 let lpYolVeri=null;

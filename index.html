@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219201000">
+<meta name="surum" content="20261219201500">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -659,13 +659,19 @@ const kHead=(baslik,alt,sagUst,sagAlt)=>`<div class="k-head"><div class="row" st
 const kWho=(o,ders,sag='')=>{const ini=String(o.ad||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toLocaleUpperCase('tr');return `<div class="k-who" style="justify-content:space-between"><div class="row" style="gap:12px"><div class="k-av">${esc(ini)}</div><div><div style="font-weight:800;font-size:19px">${esc(o.ad)}</div><div class="row" style="gap:6px">${o.no?`<span class="k-pill">No ${esc(o.no)}</span>`:''}<span class="k-pill">${esc(o.sube||((o.sinif||7)+'. Sınıf'))}</span><span class="k-pill">${ders.map(d=>KISA2[d]||d).join(' · ')}</span></div></div></div>${sag}</div>`};
 function sutunGrafik(T,ort,etiket,hedef){
   const n=T.length;if(!n)return '';const ust=Math.max(Math.ceil(Math.max(...T.map(t=>t.soru||t.net))/10)*10||10,hedef?Math.ceil(hedef/10)*10:0);
-  const W=900,H=280,L=36,R=16,Tp=26,B=48,slot=(W-L-R)/n,bw=Math.min(58,slot*.55),y=v=>Tp+(1-Math.max(0,v)/ust)*(H-Tp-B);
+  const egik=n>=9;
+  const W=Math.max(900,egik?n*72+90:900),H=egik?314:280,L=egik?68:36,R=16,Tp=26,B=egik?82:48,slot=(W-L-R)/n,bw=Math.min(58,slot*.55),y=v=>Tp+(1-Math.max(0,v)/ust)*(H-Tp-B);
+  const maxKar=egik?16:Math.max(8,Math.floor((slot-8)/5.8));
   let g=`<defs><linearGradient id="g${etiket}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7cf6"/><stop offset="1" stop-color="#1e40af"/></linearGradient>${ALTIN_DEFS}</defs>`;const zI=zirveBul(T);
   for(let i=0;i<=5;i++){const v=ust*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${Math.round(v)}</text>`}
-  T.forEach((t,i)=>{const cx=L+slot*(i+.5),ad=String(t.d.ad||'Deneme');const z=i===zI;g+=sutunCiz(i,z,cx-bw/2,y(t.net),bw,y(0)-y(t.net),`url(#g${etiket})`,` opacity="${t.vurgu===false?.55:1}"`)+`<circle class="sutun-et" style="--i:${i}" cx="${cx}" cy="${y(t.net)+14}" r="4.5" fill="#fff" stroke="${z?'#b7791f':'#1e40af'}" stroke-width="2"/>${z?`<text class="sutun-et" style="--i:${i}" x="${cx}" y="${y(t.net)-22}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b7791f">★ En yüksek</text>`:''}<text class="sutun-et say" style="--i:${i}" x="${cx}" y="${y(t.net)-7}" text-anchor="middle" font-size="12" font-weight="800" fill="${z?'#a16207':'var(--ink)'}">${f1(t.net)}</text><text x="${cx}" y="${H-B+17}" text-anchor="middle" font-size="10" fill="var(--mute)">${esc(ad.length>16?ad.slice(0,15)+'…':ad)}</text><text x="${cx}" y="${H-B+31}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${trTarih(t.d.tarih)}</text>`});
+  T.forEach((t,i)=>{const cx=L+slot*(i+.5),ad=String(t.d.ad||'Deneme'),kisaAd=ad.length>maxKar?ad.slice(0,maxKar-1)+'…':ad,tar=trTarih(t.d.tarih);const z=i===zI;
+    const etiketEl=egik
+      ?`<g transform="translate(${cx} ${H-B+14}) rotate(-30)"><text x="0" y="0" text-anchor="end" font-size="10" fill="var(--mute)"><title>${esc(ad)} · ${tar}</title>${esc(kisaAd)}</text><text x="0" y="12" text-anchor="end" font-size="9" fill="var(--mute)" opacity=".8">${tar}</text></g>`
+      :`<text x="${cx}" y="${H-B+17}" text-anchor="middle" font-size="10" fill="var(--mute)"><title>${esc(ad)} · ${tar}</title>${esc(kisaAd)}</text><text x="${cx}" y="${H-B+31}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${tar}</text>`;
+    g+=sutunCiz(i,z,cx-bw/2,y(t.net),bw,y(0)-y(t.net),`url(#g${etiket})`,` opacity="${t.vurgu===false?.55:1}"`)+`<circle class="sutun-et" style="--i:${i}" cx="${cx}" cy="${y(t.net)+14}" r="4.5" fill="#fff" stroke="${z?'#b7791f':'#1e40af'}" stroke-width="2"/>${z?`<text class="sutun-et" style="--i:${i}" x="${cx}" y="${y(t.net)-22}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b7791f">★ En yüksek</text>`:''}<text class="sutun-et say" style="--i:${i}" x="${cx}" y="${y(t.net)-7}" text-anchor="middle" font-size="12" font-weight="800" fill="${z?'#a16207':'var(--ink)'}">${f1(t.net)}</text>${etiketEl}`});
   g+=`<line x1="${L}" x2="${W-R}" y1="${y(ort)}" y2="${y(ort)}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="7 5"/>`;
   if(hedef)g+=`<line class="sutun-et" x1="${L}" x2="${W-R}" y1="${y(hedef)}" y2="${y(hedef)}" stroke="#b7791f" stroke-width="2" stroke-dasharray="3 4"/><text class="sutun-et" x="${W-R}" y="${y(hedef)-6}" text-anchor="end" font-size="11" font-weight="800" fill="#b7791f">Hedef ${f1(hedef)}</text>`;
-  return `<div class="scroll"><svg class="ksvg" viewBox="0 0 ${W} ${H}" style="min-width:${Math.max(480,n*64)}px" role="img" aria-label="Deneme netleri">${g}</svg></div>`;
+  return `<div class="scroll"><svg class="ksvg" viewBox="0 0 ${W} ${H}" style="min-width:${Math.max(480,n*68)}px" role="img" aria-label="Deneme netleri">${g}</svg></div>`;
 }
 
 // ---------- SINAV KARNESİ (tek deneme) ----------

@@ -1056,7 +1056,7 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 }
 
 /* 4. KVKK onay kutusu ve footer yasal bağlantıları */
-.lp-onay{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px;font-size:13px;line-height:1.55;cursor:pointer;font-weight:400!important}
+.lp-sor-form .lp-onay,.lp-onay{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px!important;font-size:13px;line-height:1.55;cursor:pointer;font-weight:400!important}
 .lp-onay input[type="checkbox"]{width:20px!important;height:20px!important;min-width:20px;margin:2px 0 0!important;padding:0!important;accent-color:#0f766e;cursor:pointer;flex:none}
 .lp-onay a{color:light-dark(#0f766e,#5eead4);text-decoration:underline;font-weight:600}
 .lp-alt{align-items:center;gap:12px 24px}

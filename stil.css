@@ -1322,6 +1322,10 @@ body.ogr-sayfa #yeniOgr{display:none!important}
 .den-konu-satir input[type=number]{text-align:right}
 .arsiv-grup{margin-top:12px}
 .arsiv-grup h3{font-size:13.5px;color:var(--mute);margin:0 0 6px}
+.sb-cta{width:100%;background:light-dark(#0f766e,#14b8a6)!important;color:#fff!important;border-color:transparent!important;font-weight:700!important;justify-content:center}
+.sb-cta:hover{background:light-dark(#0b5f58,#0d9488)!important}
+.lp-guven-not{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.lp-guven-not::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;flex:none}
 @media(max-width:720px){
   .den-form-ust{grid-template-columns:1fr 1fr}
   .den-konu-satir{grid-template-columns:1fr 1fr 1fr;gap:6px}

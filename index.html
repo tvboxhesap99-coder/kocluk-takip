@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219193000">
+<meta name="surum" content="20261219194500">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261219o">
+<link rel="stylesheet" href="stil.css?v=20261219p">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1447,11 +1447,12 @@ function girisEkrani(){
 ${S.lpSoruTamam?`<div class="lp-sor-tamam"><b>Sorunuz bize ulaştı.</b><span>Teşekkürler! En kısa sürede yazdığınız iletişim bilgisinden size dönüş yapılacak.</span></div>`:`<form id="lpSorForm" class="lp-sor-form" autocomplete="on">
 <label>Adınız soyadınız<input id="lsAd" required maxlength="60" autocomplete="name"></label>
 <label>Kimsiniz?<select id="lsRol"><option value="veli">Veliyim</option><option value="ogrenci">Öğrenciyim</option><option value="diger">Diğer</option></select></label>
-<label class="tam">Telefon ya da e-posta <span class="small">(size dönebilmemiz için)</span><input id="lsIletisim" required maxlength="80" autocomplete="tel"></label>
-<label class="tam">Sorunuz<textarea id="lsSoru" required maxlength="1000" rows="4"></textarea></label>
+<label>Telefon ya da e-posta <span class="small">(size dönebilmemiz için)</span><input id="lsIletisim" required maxlength="80" autocomplete="tel"></label>
+<label>Öğrencinin sınıfı <span class="small">(isteğe bağlı)</span><select id="lsSinif"><option value="">Belirtmek istemiyorum</option><option value="5. sınıf">5. sınıf</option><option value="6. sınıf">6. sınıf</option><option value="7. sınıf">7. sınıf</option><option value="8. sınıf (LGS)">8. sınıf (LGS)</option></select></label>
+<label class="tam">Sorunuz<textarea id="lsSoru" required maxlength="980" rows="4"></textarea></label>
 <input id="lsWeb" class="lp-tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="tam lp-onay"><input type="checkbox" id="lsKvkk" required><span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; soruma dönüş yapılabilmesi amacıyla iletişim bilgilerimin işlenmesini kabul ediyorum.</span></label>
-<div class="tam row" style="gap:12px"><button class="lp-ana">Gönder</button><span class="small" id="lsDurum"></span></div></form>`}</div></section>
+<div class="tam row" style="gap:12px;align-items:center;flex-wrap:wrap"><button class="lp-ana">Gönder</button><span class="lp-guven-not">Genellikle aynı gün içinde dönüş yapıyoruz.</span><span class="small" id="lsDurum"></span></div></form>`}</div></section>
 <footer class="lp-alt"><div class="lp-alt-ust"><span class="telif-y">© 2026 Mehmet Burak ARI. Tüm hakları saklıdır.</span><span>Koçluk Takip · Öğrenci koçluğu platformu</span></div><div class="lp-sosyal" aria-label="Sosyal medya hesaplarımız"><a href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener" aria-label="Koçluk Takip Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0122 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8A5.8 5.8 0 012 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8A3.6 3.6 0 007.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6A3.6 3.6 0 0016.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>Instagram</a><a href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener" aria-label="Koçluk Takip YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.4-1.9.5-3.8.5-5.8s-.1-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a><a href="https://x.com/kocluktakip" target="_blank" rel="noopener" aria-label="Koçluk Takip X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a></div><nav class="lp-alt-bag" aria-label="Yasal ve kurumsal bağlantılar"><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a><a href="sonuclar.html">Sınıf Sonuçları</a></nav></footer>
 <div class="giris-modal" data-giris-kapat><div class="giris-sag" role="dialog" aria-modal="true" aria-label="Giriş"><button type="button" class="gm-kapat" data-giris-kapat aria-label="Kapat">×</button>${sag!==null?sag:`<form class="giris-kutu" id="girisForm" data-tur="${GT}"><div class="gk-marka" data-zl="giris"></div><h2 class="gk-hos">Koçluk Takip'e<br>Hoş Geldiniz</h2><p class="small gk-alt">${GTACIK[GT]}</p>
   <div class="g-sekme" role="tablist" aria-label="Giriş türü">${Object.keys(GTAD).map(k=>`<button type="button" role="tab" data-gtur="${k}" aria-selected="${k===GT}">${GTAD[k]}</button>`).join('')}</div>
@@ -1716,7 +1717,7 @@ function sohbetGorunum(){const r=sohbetRol(),var_=!!(AY&&AY.sunucu)&&!!r&&(r==='
 const mdBasit=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[-*•]\s+(.*)$/gm,'<span class="li">$1</span>').replace(/\n/g,'<br>').replace(/<\/span><br>(<br>)?/g,'</span>').replace(/(<br>){2,}/g,'<br><br>');
 function sohbetCiz(){const a=$('sohbetAkis');if(!a||!S.sohbet)return;a.innerHTML=S.sohbet.m.map(m=>`<div class="sm ${m.kim}">${m.kim==='bot'?mdBasit(m.metin):esc(m.metin)}</div>`).join('')+(S.sohbet.bekle?'<div class="sm bot yaziyor"><i></i><i></i><i></i></div>':'');a.scrollTop=a.scrollHeight;
   const p=$('sohbetPanel'),pd=$('polenDurum');if(p)p.classList.toggle('dusunuyor',!!S.sohbet.bekle);if(pd)pd.textContent=S.sohbet.bekle?'Duru düşünüyor…':'Koçluk Asistanı · yapay zekâ';
-  $('sohbetOneri').innerHTML=S.sohbet.m.length<=1?(S.sohbet.oneri||(S.sohbet.oneri=oneriSec(S.sohbet.rol))).map(q=>`<button type="button" data-soru="${esc(q)}">${esc(q)}</button>`).join(''):''}
+  $('sohbetOneri').innerHTML=S.sohbet.m.length<=1?(S.sohbet.oneri||(S.sohbet.oneri=oneriSec(S.sohbet.rol))).map(q=>`<button type="button" data-soru="${esc(q)}">${esc(q)}</button>`).join(''):(S.sohbet.rol==='misafir'&&!S.sohbet.bekle?'<button type="button" class="sb-cta" data-sohbet-sor>Ön görüşme ve bilgi formu →</button>':'')}
 async function sohbetGonder(t){t=String(t||'').trim();if(!S.sohbet)sohbetGorunum();if(!t||!S.sohbet||S.sohbet.bekle)return;S.sohbet.m.push({kim:'ben',metin:t});S.sohbet.bekle=true;sohbetCiz();
   try{const j=await api('/sohbet',{mesajlar:S.sohbet.m.slice(1),rol:S.sohbet.rol,baglam:S.sohbet.rol==='misafir'?'':sohbetBaglam()});S.sohbet.m.push({kim:'bot',metin:j.cevap||'…'})}
   catch(x){S.sohbet.m.push({kim:'bot',metin:'Şu an cevap veremiyorum. Biraz sonra tekrar dener misin?'})}
@@ -1724,6 +1725,7 @@ async function sohbetGonder(t){t=String(t||'').trim();if(!S.sohbet)sohbetGorunum
 document.addEventListener('click',e=>{const b=e.target.closest('#sohbet button');if(!b)return;const p=$('sohbetPanel');
   if(b.id==='sohbetAc'){p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){if(!S.sohbet)sohbetGorunum();if(S.sohbet&&S.sohbet.m.length<=1)S.sohbet.oneri=oneriSec(S.sohbet.rol);sohbetCiz();setTimeout(()=>$('sohbetGir').focus(),30)}}
   if(b.id==='sohbetKapat'){p.hidden=true;$('sohbetAc').setAttribute('aria-expanded','false')}
+  if('sohbetSor' in b.dataset){p.hidden=true;$('sohbetAc').setAttribute('aria-expanded','false');const s=$('sor');if(s){window.scrollTo({top:s.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});setTimeout(()=>{const el=$('lsAd');if(el)el.focus({preventScroll:true})},450)}return}
   if(b.dataset.soru)sohbetGonder(b.dataset.soru)});
 document.addEventListener('submit',e=>{if(e.target.id!=='sohbetForm')return;e.preventDefault();const i=$('sohbetGir');sohbetGonder(i.value);i.value=''});
 
@@ -1834,8 +1836,9 @@ document.addEventListener('keyup',e=>{if(!kisitli())return;if(e.key==='PrintScre
 // ---------- Ziyaretçi soruları ("Bize soru sor") ----------
 document.addEventListener('submit',async e=>{if(e.target.id!=='lpSorForm')return;e.preventDefault();if(!window.firebase||!fs){durumYaz('lsDurum','Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.');return}
   if($('lsWeb').value)return;if(!$('lsKvkk')?.checked)return durumYaz('lsDurum','Devam etmek için KVKK onay kutusunu işaretleyin.');const son=+(localStorage.getItem('kocluk_soru_son')||0);if(Date.now()-son<60000)return durumYaz('lsDurum','Az önce bir soru gönderdiniz; lütfen biraz bekleyin.');
-  const v={ad:$('lsAd').value.trim(),rol:$('lsRol').value,iletisim:$('lsIletisim').value.trim(),soru:$('lsSoru').value.trim(),durum:'yeni',olusturma:firebase.firestore.FieldValue.serverTimestamp()};
-  if(v.ad.length<2||v.iletisim.length<5||v.soru.length<5)return durumYaz('lsDurum','Lütfen bütün alanları doldurun.');
+  const hamSoru=$('lsSoru').value.trim(),sn=$('lsSinif')?$('lsSinif').value:'';
+  const v={ad:$('lsAd').value.trim(),rol:$('lsRol').value,iletisim:$('lsIletisim').value.trim(),soru:((sn?`[${sn}] `:'')+hamSoru).slice(0,1000),durum:'yeni',olusturma:firebase.firestore.FieldValue.serverTimestamp()};
+  if(v.ad.length<2||v.iletisim.length<5||hamSoru.length<5)return durumYaz('lsDurum','Lütfen bütün alanları doldurun.');
   const b=e.target.querySelector('button');b.disabled=true;durumYaz('lsDurum','Gönderiliyor…');
   try{await fs.collection('sorular').add(v);try{localStorage.setItem('kocluk_soru_son',String(Date.now()))}catch(x){}S.lpSoruTamam=true;const s=$('sor');if(s){const y=scrollY;ciz();scrollTo(0,y)}}
   catch(x){b.disabled=false;durumYaz('lsDurum','Gönderilemedi. Biraz sonra tekrar deneyin.')}});

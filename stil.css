@@ -1583,7 +1583,13 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 .lp-rehber-kart{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:22px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
 .lp-rehber-kart:hover{border-color:light-dark(#0f766e,#2dd4bf);transform:translateY(-2px);box-shadow:0 14px 32px rgba(15,27,51,.08)}
 .lp-rehber-kart.yeni{border-color:light-dark(rgba(217,119,6,.55),rgba(251,191,36,.5));box-shadow:0 12px 28px rgba(217,119,6,.1)}
-.lp-rehber-yeni{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff!important;box-shadow:0 4px 12px rgba(217,119,6,.32)}
+.lp-rehber-yeni{perspective:420px;display:inline-block;vertical-align:middle}
+.lp-rehber-flip{position:relative;display:block;width:116px;height:25px;transform-style:preserve-3d;animation:lpYeniFlip 4.4s ease-in-out infinite}
+.lp-rehber-flip span{position:absolute;inset:0;display:grid;place-items:center;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lp-rehber-flip .f1{background:linear-gradient(135deg,#0d1b2e,#0f766e);box-shadow:0 4px 12px rgba(15,118,110,.32)}
+.lp-rehber-flip .f2{background:linear-gradient(135deg,#d97706,#ea580c);box-shadow:0 4px 12px rgba(217,119,6,.34);transform:rotateX(180deg)}
+@keyframes lpYeniFlip{0%,38%{transform:rotateX(0)}50%,88%{transform:rotateX(180deg)}100%{transform:rotateX(360deg)}}
+@media(prefers-reduced-motion:reduce){.lp-rehber-flip{animation:none}}
 .lp-rehber-ust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;font-size:12px}
 .lp-rehber-ust .lp-rehber-etiket{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lp-rehber-ust .lp-rehber-kat{padding:3px 10px;border-radius:999px;font-weight:700;background:light-dark(rgba(15,118,110,.1),rgba(45,212,191,.15));color:light-dark(#0f766e,#5eead4)}

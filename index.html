@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261220g">
+<meta name="surum" content="20261220h">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1959,12 +1959,12 @@ const alintiTusu=e=>e.key==='PrintScreen'||((e.metaKey||e.key==='Meta'||e.key===
 document.addEventListener('keydown',e=>{if(kisitli()&&alintiTusu(e))bulaniklastir(1500)},true);
 document.addEventListener('keyup',e=>{if(!kisitli())return;if(e.key==='PrintScreen'){bulaniklastir(1500);try{navigator.clipboard&&navigator.clipboard.writeText('Koçluk Takip: bu içerik kişiye özeldir.').catch(()=>{})}catch(x){}}},true);
 
-// ---------- Güncelleme: sitenin yeni sürümü yayındaysa sayfa kendini yeniler ----------
+// ---------- Güncelleme: sitenin yeni sürümü yayındaysa sayfa kendini yeniler (aynı sürüm için en fazla 1 kez) ----------
 (function(){const benim=()=>document.querySelector('meta[name=surum]')?.content||'';let son=0;
   async function bak(){if(Date.now()-son<60000)return;son=Date.now();
     try{const t=await (await fetch(location.pathname+'?s='+Date.now(),{cache:'no-store'})).text();const m=t.match(/<meta name="surum" content="([^"]+)"/);
-      if(m&&m[1]!==benim()){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)return;location.reload()}}catch(x){}}
-  addEventListener('load',()=>setTimeout(bak,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,5*60000)})();
+      if(m&&m[1]!==benim()){const k='kt_yenile_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)return;location.reload()}}catch(x){}}
+  addEventListener('load',()=>setTimeout(bak,2500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,5*60000)})();
 
 // ---------- Ziyaretçi soruları ("Bize soru sor") ----------
 document.addEventListener('submit',async e=>{if(e.target.id!=='lpSorForm')return;e.preventDefault();if(!window.firebase||!fs){durumYaz('lsDurum','Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.');return}
@@ -2428,14 +2428,15 @@ function baglan(){
     S.rol=ogretmenEposta(u.email)?'ogretmen':'ogrenci';if(S.rol==='ogretmen'){try{localStorage.setItem('kt_ben','1')}catch(e){}ziyaretYukle(true)}
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
-    const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;ciz()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
+    let cizZ=null;const cizPlanla=()=>{clearTimeout(cizZ);cizZ=setTimeout(ciz,45)};
+    const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;cizPlanla()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;cizPlanla()}));
     if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('kutuphaneTest'),'dKut');dinle(fs.collection('sinifListe'),'dSL');dinle(fs.collection('sinifDeneme'),'dSD');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');skDinle();return}
     fs.doc('kullanicilar/'+u.uid).get().then(d=>{const k=d.exists?d.data():null;S.benimKul=k;
       if(k&&k.durum!=='onayli'){clearTimeout(zam);const veli=k.rol==='veli';S.bekTur=null;S.girisTur=k.rol;S.girisMesaj=k.durum==='reddedildi'?(veli?'Kayıt isteğiniz onaylanmadı. Öğretmenle görüşebilirsiniz.':'Kayıt isteğin onaylanmadı. Öğretmeninle görüşebilirsin.'):(veli?'Hesabınız henüz onaylanmadı. Öğretmen onayladığında giriş yapabilirsiniz.':'Hesabın henüz onaylanmadı. Öğretmenin onayladığında giriş yapabileceksin.');auth.signOut();return}
       ogrDinle()}).catch(()=>ogrDinle());
     function ogrDinle(){
     let bagliIds='',cocukDin=[];const parca={};
-    const cocukDinle=(q,k,cid)=>{const f=q.onSnapshot(sn=>{(parca[k]=parca[k]||{})[cid]=sn.docs.map(d=>({...d.data(),id:d.id}));S[k]=Object.values(parca[k]).flat();clearTimeout(zam);S.yuklendi=true;ciz()},err=>{clearTimeout(zam);if(err.code!=='permission-denied')S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()});cocukDin.push(f);dinleyiciler.push(f)};
+    const cocukDinle=(q,k,cid)=>{const f=q.onSnapshot(sn=>{(parca[k]=parca[k]||{})[cid]=sn.docs.map(d=>({...d.data(),id:d.id}));S[k]=Object.values(parca[k]).flat();clearTimeout(zam);S.yuklendi=true;cizPlanla()},err=>{clearTimeout(zam);if(err.code!=='permission-denied')S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;cizPlanla()});cocukDin.push(f);dinleyiciler.push(f)};
     dinleyiciler.push(fs.collection('ogrenciler').where('erisenler','array-contains',u.uid).onSnapshot(s=>{
       S.dOgr=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.silindi);
       if(!S.dOgr.length){clearTimeout(zam);S.hata='Bu hesaba bağlı öğrenci kaydı bulunamadı. Öğretmeninize haber verin.';S.yuklendi=true;ciz();return}

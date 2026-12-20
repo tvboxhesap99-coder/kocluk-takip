@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261220m">
+<meta name="surum" content="20261220n">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261220e">
+<link rel="stylesheet" href="stil.css?v=20261220f">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1135,7 +1135,7 @@ function ciz(){
   {const r=$('soruRozet');if(r){const y=(S.dSor||[]).filter(x=>x.durum==='yeni').length;r.hidden=!y;r.textContent=y}}
   cizBaslik();try{istekPanelCiz();sohbetGorunum();zilCiz()}catch(x){}
   document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');document.body.classList.toggle('cok-cocuk',S.rol==='veli'&&S.ogr.length>1);
-  if(!S.kullanici){const ilk=!S.girisCizildi;const statikVar=!!document.querySelector('.lp-statik');$('sayfa').innerHTML=girisEkrani();if(statikVar){const gg=document.querySelector('.giris.lp');if(gg){gg.classList.add('sakin');gg.querySelectorAll('.lp-gor').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*1.2)e.classList.add('gorundu')})}}if(window.zirveLogo)document.querySelectorAll('[data-zl="sabitYazi"]').forEach(e=>{if(!e.querySelector('svg'))zirveLogo(e,{oran:1,sabit:true})});setTimeout(()=>{try{lpYol()}catch(e){}try{lpFosfor()}catch(e){}},0);const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
+  if(!S.kullanici){const ilk=!S.girisCizildi;const statikVar=!!document.querySelector('.lp-statik');const eskiSahne=statikVar?document.querySelector('.lp-statik .vt-sahne'):null;$('sayfa').innerHTML=girisEkrani();if(eskiSahne){const yeniSahne=document.querySelector('.giris.lp .vt-sahne');if(yeniSahne)yeniSahne.replaceWith(eskiSahne)}if(statikVar){const gg=document.querySelector('.giris.lp');if(gg){gg.classList.add('sakin');gg.querySelectorAll('.lp-gor').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*1.2)e.classList.add('gorundu')})}}if(window.zirveLogo)document.querySelectorAll('[data-zl="sabitYazi"]').forEach(e=>{if(!e.querySelector('svg'))zirveLogo(e,{oran:1,sabit:true})});setTimeout(()=>{try{lpYol()}catch(e){}try{lpFosfor()}catch(e){}},0);const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
   let h=(location.hash||'#ozet').slice(1);if(h==='gelisim'){S.karneAlt='grafik';h='karne';try{history.replaceState(null,'','#karne')}catch(e){}}else if(h==='calisma'){S.etutAlt='takip';h='etutler';try{history.replaceState(null,'','#etutler')}catch(e){}}else if(h==='kodolustur'){h='sinifsonuc';try{history.replaceState(null,'','#sinifsonuc')}catch(e){}}if(salt()&&!(S.rol==='veli'?VELI_SEKME:OGR_SEKME).includes(h))h='ozet';
   const izinli=salt()?(S.rol==='veli'?VELI_SEKME:OGR_SEKME):null;
   {const nv=$('tabs');if(nv&&!nv.dataset.grp){let gi=0;for(const el of nv.children){if(el.classList.contains('grp'))gi++;else if(el.tagName==='A')el.classList.add('mg'+Math.max(1,gi))}nv.dataset.grp='1'}}

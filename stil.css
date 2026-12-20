@@ -1792,3 +1792,5 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 
 /* Statik önizlemeden canlı sayfaya geçişte vitrin kartlarının giriş animasyonu 2. kez oynamasın */
 .giris.lp.sakin .vt-f,.giris.lp.sakin .vt-ust,.giris.lp.sakin .vt-rozet,.giris.lp.sakin .lp-baslik,.giris.lp.sakin .lp-dug,.giris.lp.sakin .vt-balon{animation:none!important;opacity:1!important;transform:none!important}
+
+.lp-statik .vt-f,.lp-statik .vt-r1,.lp-statik .vt-r2{animation:none!important;opacity:1!important;transform:none!important}

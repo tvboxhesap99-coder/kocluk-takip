@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261220j">
+<meta name="surum" content="20261220k">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1135,7 +1135,7 @@ function ciz(){
   {const r=$('soruRozet');if(r){const y=(S.dSor||[]).filter(x=>x.durum==='yeni').length;r.hidden=!y;r.textContent=y}}
   cizBaslik();try{istekPanelCiz();sohbetGorunum();zilCiz()}catch(x){}
   document.body.classList.toggle('girissiz',!S.kullanici);document.body.classList.toggle('ogr-mod',salt());document.body.classList.toggle('veli-mod',S.rol==='veli');document.body.classList.toggle('cok-cocuk',S.rol==='veli'&&S.ogr.length>1);
-  if(!S.kullanici){const ilk=!S.girisCizildi;const statikVar=!!document.querySelector('.lp-statik');$('sayfa').innerHTML=girisEkrani();if(statikVar){const gg=document.querySelector('.giris.lp');if(gg)gg.classList.add('sakin')}setTimeout(()=>{try{lpYol()}catch(e){}try{lpFosfor()}catch(e){}},0);const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
+  if(!S.kullanici){const ilk=!S.girisCizildi;const statikVar=!!document.querySelector('.lp-statik');$('sayfa').innerHTML=girisEkrani();if(statikVar){const gg=document.querySelector('.giris.lp');if(gg){gg.classList.add('sakin');gg.querySelectorAll('.lp-gor').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*1.2)e.classList.add('gorundu')})}}if(window.zirveLogo)document.querySelectorAll('[data-zl="sabitYazi"]').forEach(e=>{if(!e.querySelector('svg'))zirveLogo(e,{oran:1,sabit:true})});setTimeout(()=>{try{lpYol()}catch(e){}try{lpFosfor()}catch(e){}},0);const g=document.querySelector('.giris');if(g&&g.querySelector('.giris-yan')){S.girisCizildi=true;if(ilk){sayacBaslat();oldurmaKoru()}else{g.classList.add('sakin');const el=g.querySelector('.sayac');if(el)el.textContent=(+el.dataset.hedef).toLocaleString('tr-TR',{minimumFractionDigits:2})}}return}
   let h=(location.hash||'#ozet').slice(1);if(h==='gelisim'){S.karneAlt='grafik';h='karne';try{history.replaceState(null,'','#karne')}catch(e){}}else if(h==='calisma'){S.etutAlt='takip';h='etutler';try{history.replaceState(null,'','#etutler')}catch(e){}}else if(h==='kodolustur'){h='sinifsonuc';try{history.replaceState(null,'','#sinifsonuc')}catch(e){}}if(salt()&&!(S.rol==='veli'?VELI_SEKME:OGR_SEKME).includes(h))h='ozet';
   const izinli=salt()?(S.rol==='veli'?VELI_SEKME:OGR_SEKME):null;
   {const nv=$('tabs');if(nv&&!nv.dataset.grp){let gi=0;for(const el of nv.children){if(el.classList.contains('grp'))gi++;else if(el.tagName==='A')el.classList.add('mg'+Math.max(1,gi))}nv.dataset.grp='1'}}
@@ -1959,12 +1959,12 @@ const alintiTusu=e=>e.key==='PrintScreen'||((e.metaKey||e.key==='Meta'||e.key===
 document.addEventListener('keydown',e=>{if(kisitli()&&alintiTusu(e))bulaniklastir(1500)},true);
 document.addEventListener('keyup',e=>{if(!kisitli())return;if(e.key==='PrintScreen'){bulaniklastir(1500);try{navigator.clipboard&&navigator.clipboard.writeText('Koçluk Takip: bu içerik kişiye özeldir.').catch(()=>{})}catch(x){}}},true);
 
-// ---------- Güncelleme: sitenin yeni sürümü yayındaysa sayfa kendini yeniler (aynı sürüm için en fazla 1 kez) ----------
-(function(){const benim=()=>document.querySelector('meta[name=surum]')?.content||'';let son=0;
-  async function bak(){if(Date.now()-son<60000)return;son=Date.now();
+// ---------- Güncelleme: uzun süre açık kalan sekmelerde yeni sürüm kontrolü ----------
+(function(){const benim=()=>document.querySelector('meta[name=surum]')?.content||'';let son=Date.now();
+  async function bak(){if(Date.now()-son<5*60000)return;son=Date.now();
     try{const t=await (await fetch(location.pathname+'?s='+Date.now(),{cache:'no-store'})).text();const m=t.match(/<meta name="surum" content="([^"]+)"/);
       if(m&&m[1]!==benim()){const k='kt_yenile_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)return;location.reload()}}catch(x){}}
-  addEventListener('load',()=>setTimeout(bak,2500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,5*60000)})();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,5*60000)})();
 
 // ---------- Ziyaretçi soruları ("Bize soru sor") ----------
 document.addEventListener('submit',async e=>{if(e.target.id!=='lpSorForm')return;e.preventDefault();if(!window.firebase||!fs){durumYaz('lsDurum','Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.');return}

@@ -21,8 +21,8 @@
     sorular: [],
     harita: new Map(),
     coz: null,
+    onizleId: null,
     saat: null,
-    otoPaketDenenen: new Set(),
     filtre: { ders: 'matematik', unite: '', kaynak: '', adet: 15, sureli: true },
     paketMod: 'karma',
     uretiliyor: false,
@@ -83,8 +83,9 @@
   }
 
   function ogrTestleri(o) {
+    const ogrt = C.S.rol === 'ogretmen';
     return (C.S.dKut || [])
-      .filter(x => x.ogrenci === o.id)
+      .filter(x => x.ogrenci === o.id && (ogrt || x.durum !== 'taslak'))
       .sort((a, b) => (C.msOf(b.olusturma) || 0) - (C.msOf(a.olusturma) || 0));
   }
 
@@ -279,7 +280,7 @@
         const id = `kt_${paketId}_${idx + 1}`;
         const konular = [...new Set(sec.map(q => q.k))].slice(0, 5);
         const sureDk = (tp.ders === 'matematik' || tp.ders === 'fen') ? 25 : 20;
-        bat.set(C.fs().doc('kutuphaneTest/' + id), {
+        const belge = {
           ogrenci: o.id,
           hafta,
           tur: 'paket',
@@ -298,12 +299,18 @@
           sonuc: null,
           planaIslendi: false,
           olusturma: firebase.firestore.FieldValue.serverTimestamp()
-        });
+        };
+        if (C.S.rol === 'ogretmen') belge.durum = 'taslak';
+        bat.set(C.fs().doc('kutuphaneTest/' + id), belge);
         olusan++;
       });
 
       if (olusan) await bat.commit();
-      K.mesaj = olusan ? `${olusan} testlik (15'er soruluk) yeni paketin hazır!` : 'Uygun soru bulunamadı.';
+      K.mesaj = olusan
+        ? (C.S.rol === 'ogretmen'
+          ? `${olusan} testlik taslak paket hazır! Soruları "Önizle" ile kontrol edip onayladığınızda öğrenciye açılır.`
+          : `${olusan} testlik (15'er soruluk) yeni paketin hazır!`)
+        : 'Uygun soru bulunamadı.';
     } catch (err) {
       K.mesaj = 'Paket hazırlanamadı: ' + C.hataMetni(err);
     } finally {
@@ -361,16 +368,17 @@
         planaIslendi: false,
         olusturma: firebase.firestore.FieldValue.serverTimestamp()
       };
+      if (C.S.rol === 'ogretmen') kayit.durum = 'taslak';
       await C.fs().doc('kutuphaneTest/' + id).set(kayit);
-      K.mesaj = '';
-      // Öğrenci ise testi hemen aç
+      K.mesaj = C.S.rol === 'ogretmen' ? 'Taslak test oluşturuldu. Soruları kontrol edip onaylayabilirsiniz.' : '';
+      const lokal = { ...kayit, id, olusturma: Date.now() };
+      if (!(C.S.dKut || []).some(x => x.id === id)) {
+        C.S.dKut = [lokal, ...(C.S.dKut || [])];
+      }
       if (C.S.rol === 'ogrenci') {
-        const lokal = { ...kayit, id, olusturma: Date.now() };
-        // Snapshot henüz gelmediyse geçici olarak ekle
-        if (!(C.S.dKut || []).some(x => x.id === id)) {
-          C.S.dKut = [lokal, ...(C.S.dKut || [])];
-        }
         ktCozAc(id, 'coz');
+      } else if (C.S.rol === 'ogretmen') {
+        ktOnizleAc(id);
       }
     } catch (err) {
       K.mesaj = 'Test başlatılamadı: ' + C.hataMetni(err);
@@ -454,6 +462,159 @@
       C.ciz();
     } catch (err) {
       alert('Plana işlenemedi: ' + C.hataMetni(err));
+    }
+  }
+
+  // ---------- ÖĞRETMEN ÖNİZLEME, SORU DEĞİŞTİRME VE ONAY ----------
+  function ktOnizleAc(testId) {
+    if (C.S.rol !== 'ogretmen') return;
+    if (!K.yuklendi) { bankYukle(); return; }
+    K.onizleId = testId;
+    let d = document.getElementById('ktOnizle');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'ktOnizle';
+      d.className = 'kt-onizle-modal';
+      d.setAttribute('role', 'dialog');
+      d.setAttribute('aria-modal', 'true');
+      document.body.appendChild(d);
+    }
+    document.body.classList.add('coz-acik');
+    ktOnizleCiz();
+  }
+
+  function ktOnizleKapat() {
+    K.onizleId = null;
+    const d = document.getElementById('ktOnizle');
+    if (d) d.remove();
+    if (!K.coz) document.body.classList.remove('coz-acik');
+  }
+
+  function ktOnizleCiz() {
+    const d = document.getElementById('ktOnizle');
+    if (!d || !K.onizleId) return;
+    const t = (C.S.dKut || []).find(x => x.id === K.onizleId);
+    if (!t) { ktOnizleKapat(); return; }
+    const taslak = t.durum === 'taslak';
+    const ids = t.soruIds || [];
+
+    const sorularHtml = ids.map((qid, idx) => {
+      const q = K.harita.get(qid);
+      if (!q) return `<div class="kt-oq"><p class="small">${idx + 1}. soru kütüphanede bulunamadı.</p></div>`;
+      return `<article class="kt-oq">
+        <div class="kt-oq-ust">
+          <div>
+            <b>${idx + 1}. soru</b>
+            <span class="small"> · ${C.esc(C.dersAdi(q.d))} · ${C.esc(q.k)} · ${C.esc(KAYNAK_AD[q.ky] || q.ky)}</span>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <span class="tag t-ok">Cevap: ${C.esc(q.a)}</span>
+            ${taslak ? `<button type="button" data-kt-degistir="${C.esc(t.id)}|${idx}" title="Havuzdan başka bir soruyla değiştir">↻ Değiştir</button><button type="button" class="baglanti" data-kt-cikar="${C.esc(t.id)}|${idx}">✕ Çıkar</button>` : ''}
+          </div>
+        </div>
+        <div class="kt-oq-govde">
+          ${ktSoruGovdeHtml(q)}
+          ${ktSiklarHtml(q, null, true, q.a)}
+        </div>
+      </article>`;
+    }).join('');
+
+    d.innerHTML = `<div class="kt-onizle-kutu">
+      <div class="kt-onizle-ust">
+        <div>
+          <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+            <b>${C.esc(t.baslik)}</b>
+            ${taslak ? '<span class="tag t-mid">Taslak · Öğrenci henüz görmüyor</span>' : '<span class="tag t-ok">Onaylı · Öğrenciye açık</span>'}
+          </div>
+          <span class="small">${ids.length} soru${t.sureDk ? ' · ' + t.sureDk + ' dk' : ' · Süresiz'} · Soruları kontrol edip beğenmediklerinizi değiştirebilirsiniz.</span>
+        </div>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          ${taslak ? `<button type="button" class="btn-teal" data-kt-onayla="${C.esc(t.id)}">✓ Onayla ve Öğrenciye Gönder</button>` : ''}
+          <button type="button" class="cz-kapat" data-kt-onizle-kapat aria-label="Kapat">✕</button>
+        </div>
+      </div>
+      <div class="kt-onizle-govde">${sorularHtml || '<p class="small">Bu testte soru kalmadı.</p>'}</div>
+      ${taslak ? `<div class="kt-onizle-alt"><span class="small">Kontrolünüz bittiyse testi öğrenciye açabilirsiniz.</span><button type="button" class="btn-teal" data-kt-onayla="${C.esc(t.id)}">✓ Onayla ve Öğrenciye Gönder</button></div>` : ''}
+    </div>`;
+  }
+
+  async function ktSoruDegistir(testId, idx) {
+    const t = (C.S.dKut || []).find(x => x.id === testId);
+    if (!t || t.durum !== 'taslak' || C.S.rol !== 'ogretmen') return;
+    const eskiId = (t.soruIds || [])[idx];
+    const eskiQ = K.harita.get(eskiId);
+    const mevcutSet = new Set(t.soruIds || []);
+    const ders = eskiQ ? eskiQ.d : (t.ders === 'karma' ? null : t.ders);
+    let adaylar = K.sorular.filter(q => (!ders || q.d === ders) && !mevcutSet.has(q.id));
+    if (eskiQ) {
+      const ayniKonu = adaylar.filter(q => q.k === eskiQ.k || q.u === eskiQ.u);
+      if (ayniKonu.length) adaylar = ayniKonu;
+    }
+    if (!adaylar.length) {
+      alert('Değiştirilebilecek başka uygun soru bulunamadı.');
+      return;
+    }
+    const yeniQ = adaylar[Math.floor(Math.random() * adaylar.length)];
+    const yeniIds = t.soruIds.slice();
+    yeniIds[idx] = yeniQ.id;
+    const konular = [...new Set(yeniIds.map(id => (K.harita.get(id) || {}).k).filter(Boolean))].slice(0, 5);
+    try {
+      await C.fs().doc('kutuphaneTest/' + testId).update({ soruIds: yeniIds, konular });
+      t.soruIds = yeniIds;
+      t.konular = konular;
+      ktOnizleCiz();
+      C.ciz();
+    } catch (err) {
+      alert('Soru değiştirilemedi: ' + C.hataMetni(err));
+    }
+  }
+
+  async function ktSoruCikar(testId, idx) {
+    const t = (C.S.dKut || []).find(x => x.id === testId);
+    if (!t || t.durum !== 'taslak' || C.S.rol !== 'ogretmen') return;
+    if ((t.soruIds || []).length <= 1) { alert('Testte en az 1 soru kalmalıdır.'); return; }
+    const yeniIds = t.soruIds.slice();
+    yeniIds.splice(idx, 1);
+    try {
+      await C.fs().doc('kutuphaneTest/' + testId).update({ soruIds: yeniIds });
+      t.soruIds = yeniIds;
+      ktOnizleCiz();
+      C.ciz();
+    } catch (err) {
+      alert('Soru çıkarılamadı: ' + C.hataMetni(err));
+    }
+  }
+
+  async function ktTestOnayla(testId) {
+    const t = (C.S.dKut || []).find(x => x.id === testId);
+    if (!t || C.S.rol !== 'ogretmen') return;
+    try {
+      await C.fs().doc('kutuphaneTest/' + testId).update({ durum: 'onayli' });
+      t.durum = 'onayli';
+      K.mesaj = `"${t.baslik}" onaylandı ve öğrenciye gönderildi.`;
+      ktOnizleKapat();
+      C.ciz();
+    } catch (err) {
+      alert('Onaylanamadı: ' + C.hataMetni(err));
+    }
+  }
+
+  async function ktPaketOnayla(paketId) {
+    if (C.S.rol !== 'ogretmen') return;
+    const taslaklar = (C.S.dKut || []).filter(x => x.paketId === paketId && x.durum === 'taslak');
+    if (!taslaklar.length) return;
+    if (!confirm(`${taslaklar.length} taslak test onaylanıp öğrenciye gönderilsin mi?`)) return;
+    try {
+      const bat = C.fs().batch();
+      for (const t of taslaklar) {
+        bat.update(C.fs().doc('kutuphaneTest/' + t.id), { durum: 'onayli' });
+      }
+      await bat.commit();
+      for (const t of taslaklar) t.durum = 'onayli';
+      K.mesaj = `${taslaklar.length} test onaylandı ve öğrenciye gönderildi!`;
+      C.ciz();
+    } catch (err) {
+      alert('Paket onaylanamadı: ' + C.hataMetni(err));
     }
   }
 
@@ -823,14 +984,7 @@
     const aktifPaket = enSonPaketId
       ? paketTestler.filter(x => x.paketId === enSonPaketId).sort((a, b) => (a.sira || 0) - (b.sira || 0))
       : [];
-
-    // Öğrenci bu hafta ilk kez açıyorsa otomatik 6×15 paket hazırla
-    const buHaftaPaketVar = paketTestler.some(x => x.hafta === buHafta);
-    const otoAnahtar = o.id + '_' + buHafta;
-    if (ogrMi && !buHaftaPaketVar && !K.uretiliyor && !K.otoPaketDenenen.has(otoAnahtar)) {
-      K.otoPaketDenenen.add(otoAnahtar);
-      setTimeout(() => paketOlustur(o, K.paketMod), 50);
-    }
+    const taslakPaketSay = aktifPaket.filter(x => x.durum === 'taslak').length;
 
     // İstatistik özeti
     const bitenler = tumTestler.filter(x => x.bitti);
@@ -871,23 +1025,29 @@
     // 6×15 Haftalık Akıllı Test Paketi Kartı
     const testKart = t => {
       const bit = !!t.bitti;
+      const taslak = t.durum === 'taslak';
       const r = bit ? (t.sonuc || ktSonucHesap(t)) : null;
-      const devam = !bit && (t.bas || Object.keys(t.cevap || {}).length > 0);
+      const devam = !bit && !taslak && (t.bas || Object.keys(t.cevap || {}).length > 0);
       const soruSay = (t.soruIds || []).length;
-      return `<div class="kt-tkart ${bit ? 'bitti' : (devam ? 'devam' : '')}">
+      return `<div class="kt-tkart ${bit ? 'bitti' : (taslak ? 'taslak' : (devam ? 'devam' : ''))}">
         <div class="row" style="justify-content:space-between;gap:6px;align-items:flex-start">
           <span class="tag t-gray">${t.tur === 'paket' ? `Test ${t.sira || ''}` : 'Serbest'} · ${C.esc(t.ders === 'karma' ? 'Karma' : C.dersAdi(t.ders))}</span>
-          ${bit ? `<span class="tag t-ok">✓ %${r.soru ? Math.round(r.d / r.soru * 100) : 0}</span>` : (devam ? '<span class="tag t-mid">Devam ediyor</span>' : `<span class="small">${soruSay} soru${t.sureDk ? ' · ' + t.sureDk + ' dk' : ''}</span>`)}
+          ${taslak ? '<span class="tag t-mid">Taslak</span>' : (bit ? `<span class="tag t-ok">✓ %${r.soru ? Math.round(r.d / r.soru * 100) : 0}</span>` : (devam ? '<span class="tag t-mid">Devam ediyor</span>' : `<span class="small">${soruSay} soru${t.sureDk ? ' · ' + t.sureDk + ' dk' : ''}</span>`))}
         </div>
         <h3 class="kt-tbas">${C.esc(t.baslik)}</h3>
         ${bit
           ? `<div class="et-sonuc"><i class="d">${r.d} D</i><i class="y">${r.y} Y</i><i class="b">${r.b} B</i><i>${C.f1(r.net)} net</i>${t.sure ? `<i>${C.etSure(t.sure)}</i>` : ''}</div>`
           : `<p class="small kt-tkonu">${C.esc((t.konular || []).slice(0, 3).join(' · '))}</p>`}
         <div class="row" style="gap:6px;margin-top:auto;padding-top:10px;flex-wrap:wrap">
-          ${bit
-            ? `<button type="button" class="baglanti" data-kt-incele="${C.esc(t.id)}">İncele</button>${ogrMi && !t.planaIslendi ? `<button type="button" class="baglanti" data-kt-plana="${C.esc(t.id)}">Plana işle</button>` : (t.planaIslendi ? '<span class="small" style="color:var(--ok)">✓ Planda</span>' : '')}`
-            : (ogrMi ? `<button type="button" class="btn-teal" data-kt-basla="${C.esc(t.id)}">${devam ? 'Devam Et' : 'Teste Başla'}</button>` : '<span class="small">Çözülmedi</span>')}
-          ${ogrtMi ? `<button type="button" class="baglanti" data-kt-sil="${C.esc(t.id)}" style="margin-left:auto">Sil</button>` : ''}
+          ${ogrtMi
+            ? `${taslak
+                ? `<button type="button" class="btn-teal" data-kt-onizle="${C.esc(t.id)}">Önizle &amp; Kontrol Et</button><button type="button" class="baglanti" data-kt-onayla="${C.esc(t.id)}">Onayla</button>`
+                : (bit
+                  ? `<button type="button" class="baglanti" data-kt-incele="${C.esc(t.id)}">Sonucu İncele</button>`
+                  : `<button type="button" class="baglanti" data-kt-onizle="${C.esc(t.id)}">Soruları Önizle</button>`)}<button type="button" class="baglanti" data-kt-sil="${C.esc(t.id)}" style="margin-left:auto">Sil</button>`
+            : (bit
+              ? `<button type="button" class="baglanti" data-kt-incele="${C.esc(t.id)}">İncele</button>${ogrMi && !t.planaIslendi ? `<button type="button" class="baglanti" data-kt-plana="${C.esc(t.id)}">Plana işle</button>` : (t.planaIslendi ? '<span class="small" style="color:var(--ok)">✓ Planda</span>' : '')}`
+              : (ogrMi ? `<button type="button" class="btn-teal" data-kt-basla="${C.esc(t.id)}">${devam ? 'Devam Et' : 'Teste Başla'}</button>` : '<span class="small">Çözülmedi</span>'))}
         </div>
       </div>`;
     };
@@ -896,19 +1056,20 @@
       <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
         <div>
           <h2 style="margin:0">Haftalık 6×15 Test Paketi</h2>
-          <p class="small" style="margin:4px 0 0">${aktifPaket.length ? `${C.trTarih(aktifPaket[0].hafta || buHafta)} haftası · ${aktifPaket.filter(x => x.bitti).length} / ${aktifPaket.length} test tamamlandı` : 'Öğrencinin eksiklerine ve haftalık planına göre 15 soruluk 6 test.'}</p>
+          <p class="small" style="margin:4px 0 0">${aktifPaket.length ? `${C.trTarih(aktifPaket[0].hafta || buHafta)} haftası · ${aktifPaket.filter(x => x.bitti).length} / ${aktifPaket.length} test tamamlandı${ogrtMi && taslakPaketSay ? ` · <b>${taslakPaketSay} taslak onay bekliyor</b>` : ''}` : (ogrtMi ? 'Öğrencinin eksiklerine ve haftalık planına göre 15 soruluk 6 taslak test hazırlayın; önizleyip onaylayınca öğrenciye açılır.' : 'Koçunuz bu haftanın 6×15 paketini onayladığında testler burada görünür. Aşağıdaki Serbest Kütüphane\'den hemen kendi testinizi de oluşturabilirsiniz.')}</p>
         </div>
-        ${!veliMi ? `<div class="row" style="gap:8px;flex-wrap:wrap">
+        ${ogrtMi ? `<div class="row" style="gap:8px;flex-wrap:wrap">
           <select id="ktPaketMod" aria-label="Paket dağılım modu">
             <option value="karma"${K.paketMod === 'karma' ? ' selected' : ''}>6 Ders · Eksik Ağırlıklı</option>
             <option value="eksik"${K.paketMod === 'eksik' ? ' selected' : ''}>Sadece En Zayıf Konular</option>
           </select>
-          <button type="button" class="btn-teal" data-kt-yeni-paket${K.uretiliyor ? ' disabled' : ''}>${K.uretiliyor ? 'Hazırlanıyor…' : (aktifPaket.length ? 'Yeni 6 Test Hazırla' : '6×15 Paketi Hazırla')}</button>
+          <button type="button" class="${taslakPaketSay ? '' : 'btn-teal'}" data-kt-yeni-paket${K.uretiliyor ? ' disabled' : ''}>${K.uretiliyor ? 'Hazırlanıyor…' : (aktifPaket.length ? 'Yeni 6 Taslak Hazırla' : '6×15 Taslak Paketi Hazırla')}</button>
+          ${taslakPaketSay ? `<button type="button" class="btn-teal" data-kt-paket-onayla="${C.esc(enSonPaketId)}">✓ ${taslakPaketSay} Testi Onayla ve Gönder</button>` : ''}
         </div>` : ''}
       </div>
       ${aktifPaket.length
         ? `<div class="kt-grid" style="margin-top:14px">${aktifPaket.map(testKart).join('')}</div>`
-        : `<p class="small" style="margin-top:12px">${K.uretiliyor ? '15 soruluk 6 testin hazırlanıyor…' : 'Henüz paket oluşturulmadı. Yukarıdaki düğmeden tek tıkla 6×15 test paketi oluşturabilirsin.'}</p>`}
+        : `<p class="small" style="margin-top:12px">${K.uretiliyor ? '15 soruluk 6 test hazırlanıyor…' : (ogrtMi ? 'Henüz paket oluşturulmadı. Yukarıdaki düğmeden taslak 6×15 paketi hazırlayıp soruları kontrol edebilirsiniz.' : 'Şu an atanmış haftalık paket yok. Aşağıdan kendi testini oluşturup hemen çözebilirsin.')}</p>`}
     </section>`;
 
     // Serbest Kütüphane Test Oluşturucu (Öğrenci ve Öğretmen için)
@@ -989,13 +1150,20 @@
     });
 
     document.addEventListener('click', async e => {
-      const b = e.target.closest('[data-kt-tekrar],[data-kt-yeni-paket],[data-kt-serbest],[data-kt-basla],[data-kt-incele],[data-kt-plana],[data-kt-sil],[data-kt-kapat],[data-kt-git],[data-kt-sik],[data-kt-arac],[data-kt-temizle],[data-kt-bitir]');
+      const b = e.target.closest('[data-kt-tekrar],[data-kt-yeni-paket],[data-kt-serbest],[data-kt-basla],[data-kt-incele],[data-kt-plana],[data-kt-sil],[data-kt-onizle],[data-kt-onizle-kapat],[data-kt-onayla],[data-kt-paket-onayla],[data-kt-degistir],[data-kt-cikar],[data-kt-kapat],[data-kt-git],[data-kt-sik],[data-kt-arac],[data-kt-temizle],[data-kt-bitir]');
+      if (!b && e.target && e.target.id === 'ktOnizle') { ktOnizleKapat(); return; }
       if (!b) return;
       const o = C.ogrenci();
 
       if (b.hasAttribute('data-kt-tekrar')) { K.hata = null; bankYukle(); C.ciz(); return; }
       if (b.hasAttribute('data-kt-yeni-paket') && o) { await paketOlustur(o, K.paketMod); return; }
       if (b.hasAttribute('data-kt-serbest') && o) { await serbestTestOlustur(o); return; }
+      if (b.dataset.ktOnizle) { ktOnizleAc(b.dataset.ktOnizle); return; }
+      if (b.hasAttribute('data-kt-onizle-kapat')) { ktOnizleKapat(); return; }
+      if (b.dataset.ktOnayla) { await ktTestOnayla(b.dataset.ktOnayla); return; }
+      if (b.dataset.ktPaketOnayla) { await ktPaketOnayla(b.dataset.ktPaketOnayla); return; }
+      if (b.dataset.ktDegistir) { const [tid, idx] = b.dataset.ktDegistir.split('|'); await ktSoruDegistir(tid, +idx); return; }
+      if (b.dataset.ktCikar) { const [tid, idx] = b.dataset.ktCikar.split('|'); await ktSoruCikar(tid, +idx); return; }
       if (b.dataset.ktBasla) { ktCozAc(b.dataset.ktBasla, 'coz'); return; }
       if (b.hasAttribute('data-kt-incele')) {
         const id = b.dataset.ktIncele;
@@ -1044,6 +1212,7 @@
     });
 
     addEventListener('keydown', e => {
+      if (K.onizleId && e.key === 'Escape') { e.preventDefault(); ktOnizleKapat(); return; }
       const c = K.coz;
       if (!c || c.mod === 'sonuc') return;
       if (e.target.matches('input,textarea,select')) return;
@@ -1067,7 +1236,7 @@
     kapat: ktCozKapat,
     sifirla() {
       ktCozKapat();
-      K.otoPaketDenenen.clear();
+      ktOnizleKapat();
       K.mesaj = '';
     }
   };

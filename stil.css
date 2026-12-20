@@ -626,8 +626,7 @@ a.lp-ana{display:inline-flex;align-items:center;justify-content:center;gap:6px;t
 @keyframes lpGec{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* hareket */
 @media(prefers-reduced-motion:no-preference){
- /* başlık ve düğmeler beklemeden görünür; yalnızca vurgulu kelimelerin rengi soldan sağa dolar */
- .vt-r1,.vt-r2{animation:vtRenk 1.1s .3s ease both}
+ /* başlık ve düğmeler beklemeden görünür */
  .vt-karne,.vt-tarayici,.vt-telefon{animation:vtSuz 7s 2s ease-in-out infinite}
  .vt-karne{animation-duration:8s}.vt-telefon{animation-duration:6s;animation-direction:reverse}
  .vt-kaydir{animation:vtKaydir 16s 2s ease-in-out infinite}

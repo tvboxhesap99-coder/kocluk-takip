@@ -198,6 +198,32 @@ service cloud.firestore {
         && !(resource.data.get('onay', {}).get('durum', '') in ['onayli', 'sifir'])
         && request.time < czHafta(resource.data.hafta) + duration.value(168, 'h'));
     }
+    // Kütüphane testleri: öğrenci kendi 6×15 paketini ve serbest testlerini oluşturup çözer; öğretmen ve veli görür.
+    // Test bitince cevap ve sonuç kilitlenir; yalnızca planaIslendi işareti güncellenebilir.
+    match /kutuphaneTest/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow delete: if ogretmen();
+      allow create: if ogretmen() || (
+        kendiOgrencisi(request.resource.data.ogrenci) && !veliMi(request.resource.data.ogrenci)
+        && request.resource.data.keys().hasOnly([
+          'ogrenci', 'hafta', 'tur', 'paketId', 'sira', 'baslik', 'ders', 'konular',
+          'mod', 'soruIds', 'sureDk', 'bas', 'cevap', 'bitti', 'sure', 'sonuc',
+          'planaIslendi', 'olusturma'
+        ])
+        && request.resource.data.soruIds is list && request.resource.data.soruIds.size() >= 1 && request.resource.data.soruIds.size() <= 40
+        && request.resource.data.baslik is string && request.resource.data.baslik.size() <= 140
+      );
+      allow update: if ogretmen() || (
+        kendiOgrencisi(resource.data.ogrenci) && !veliMi(resource.data.ogrenci)
+        && request.resource.data.ogrenci == resource.data.ogrenci
+        && (
+          (resource.data.get('bitti', null) == null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bas', 'cevap', 'bitti', 'sure', 'sonuc', 'planaIslendi']))
+          || (resource.data.get('bitti', null) != null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['planaIslendi']))
+        )
+      );
+    }
     match /{kol}/{id} {
       allow read: if kol in ['denemeler', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));

@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yayınlarımız · Koçluk Takip Yayınları</title>
-<meta name="description" content="Koçluk Takip Yayınları: Türkiye Yüzyılı Maarif Modeli'ne uyumlu 2.500'den fazla özgün soru, 3 seviyeli Basamak Serisi (Kavra, Geliştir, Zirve), İnfografik Görsel Okuma ve Öğreten Konu Anlatım kitapları.">
+<meta name="description" content="Koçluk Takip Yayınları: Türkiye Yüzyılı Maarif Modeli'ne uyumlu 2.500'den fazla özgün soru, 6 ayrı interaktif örnek kitap (Zirve, Öğreten, Tam İnfografik ve Basamak 1-2-3 Serisi).">
 <link rel="canonical" href="https://kocluktakip.com.tr/yayinlar.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,55 +21,71 @@
   .yy-marka b{color:#0f766e}
   .yy-tema{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
   .yy-tema svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .yy-wrap{max-width:1120px;margin:0 auto;padding:34px 24px 68px}
+  .yy-wrap{max-width:1160px;margin:0 auto;padding:34px 24px 68px}
 
-  /* 3D Flipbook Sahnesi */
-  .fb-alan{margin-top:24px;padding:28px 20px 22px;border-radius:22px;background:light-dark(linear-gradient(180deg,#eef3f8 0%,#e2eaf2 100%),linear-gradient(180deg,#111a2b 0%,#0b1220 100%));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-  .fb-ust-bilgi{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:0 6px}
-  .fb-ust-bilgi b{font-size:15px;color:var(--ink)}
-  .fb-ust-bilgi span{font-size:13px;color:var(--mute)}
-  .fb-sahne-kap{display:flex;justify-content:center;align-items:center;perspective:2200px;padding:6px 0 12px;overflow:hidden}
-  .fb-kitap{position:relative;width:min(840px,100%);aspect-ratio:420/297;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.645,.045,.355,1)}
+  /* 6 Kitaplık Raf */
+  .raf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+  .kitap-kart{display:flex;flex-direction:column;text-align:left;padding:0!important;border-radius:18px!important;background:var(--paper)!important;border:1px solid var(--line)!important;overflow:hidden;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .kitap-kart:hover{transform:translateY(-5px);box-shadow:0 20px 40px -20px rgba(15,23,42,.38);border-color:light-dark(rgba(15,118,110,.5),rgba(45,212,191,.5))!important}
+  .kk-vitrin{position:relative;padding:22px 24px 16px;background:light-dark(linear-gradient(180deg,#eef3f8 0%,#e2eaf2 100%),linear-gradient(180deg,#121c2e 0%,#0c1322 100%));display:flex;justify-content:center;align-items:center;perspective:900px}
+  .kk-kapak{width:176px;aspect-ratio:210/297;border-radius:3px 10px 10px 3px;overflow:hidden;box-shadow:-6px 10px 24px rgba(15,23,42,.28),inset 6px 0 10px rgba(0,0,0,.12);transform:rotateY(-10deg);transition:transform .3s ease;background:#fff}
+  .kitap-kart:hover .kk-kapak{transform:rotateY(-2deg) scale(1.03)}
+  .kk-kapak img{width:100%;height:100%;object-fit:cover;display:block}
+  .kk-rozet{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:11.5px;font-weight:700;backdrop-filter:blur(4px)}
+  .kk-bilgi{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .kk-seri{font-size:11.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#0f766e}
+  .kk-bilgi h2{margin:0;font-size:17px;line-height:1.3;color:var(--ink);border:0;padding:0}
+  .kk-bilgi p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.5}
+  .kk-aksiyon{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;color:#0f766e}
+
+  /* 3D Flipbook Modal */
+  .fb-modal{position:fixed;inset:0;z-index:9990;background:rgba(10,16,30,.84);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:14px}
+  .fb-pencere{background:var(--paper);border:1px solid var(--line);border-radius:20px;width:min(1040px,100%);max-height:95vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+  .fb-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .fb-ust b{display:block;font-size:16px;color:var(--ink)}
+  .fb-ust small{display:block;font-size:12.5px;color:var(--mute)}
+  .fb-ic{flex:1;overflow:auto;padding:18px 20px 16px;background:light-dark(linear-gradient(180deg,#eef3f8 0%,#e2eaf2 100%),linear-gradient(180deg,#111a2b 0%,#0b1220 100%))}
+
+  .fb-sahne-kap{display:flex;justify-content:center;align-items:center;perspective:2200px;padding:4px 0 10px;overflow:hidden}
+  .fb-kitap{position:relative;width:min(780px,100%);aspect-ratio:420/297;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.645,.045,.355,1)}
   .fb-kitap.kapak-kapali{transform:translateX(-25%)}
   .fb-kitap.arka-kapali{transform:translateX(25%)}
-  .fb-sirt{position:absolute;left:50%;top:0;bottom:0;width:28px;margin-left:-14px;background:linear-gradient(90deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.18) 50%,rgba(15,23,42,0) 100%);pointer-events:none;z-index:50;transition:opacity .35s ease}
+  .fb-sirt{position:absolute;left:50%;top:0;bottom:0;width:28px;margin-left:-14px;background:linear-gradient(90deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.2) 50%,rgba(15,23,42,0) 100%);pointer-events:none;z-index:50;transition:opacity .35s ease}
   .fb-kitap.kapak-kapali .fb-sirt,.fb-kitap.arka-kapali .fb-sirt{opacity:0}
-  .fb-yaprak{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.645,.045,.355,1);cursor:pointer}
+  .fb-yaprak{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.645,.045,.355,1);cursor:pointer}
   .fb-yaprak.cevrildi{transform:rotateY(-180deg)}
   .fb-yuz{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:0 12px 12px 0;overflow:hidden;box-shadow:0 14px 34px rgba(15,23,42,.22),inset 14px 0 24px -14px rgba(15,23,42,.22);border:1px solid rgba(15,23,42,.1)}
   .fb-yuz.arka{transform:rotateY(180deg);border-radius:12px 0 0 12px;box-shadow:0 14px 34px rgba(15,23,42,.22),inset -14px 0 24px -14px rgba(15,23,42,.22)}
   .fb-yuz img{width:100%;height:100%;object-fit:contain;background:#fff;display:block;user-select:none;-webkit-user-drag:none}
   .fb-yuz::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.07) 0%,rgba(0,0,0,0) 7%,rgba(255,255,255,.15) 94%,rgba(0,0,0,.05) 100%)}
   .fb-yuz.arka::after{background:linear-gradient(270deg,rgba(0,0,0,.07) 0%,rgba(0,0,0,0) 7%,rgba(255,255,255,.15) 94%,rgba(0,0,0,.05) 100%)}
-  .fb-kose{position:absolute;bottom:10px;right:10px;padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:11.5px;font-weight:700;backdrop-filter:blur(4px);pointer-events:none}
+  .fb-kose{position:absolute;bottom:10px;right:10px;padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;font-size:11px;font-weight:700;backdrop-filter:blur(4px);pointer-events:none}
   .fb-yuz.arka .fb-kose{right:auto;left:10px}
 
-  /* Kontroller */
-  .fb-kontrol{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .fb-btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .fb-kontrol{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .fb-btn{min-height:38px;padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
   .fb-btn:hover:not(:disabled){border-color:#0f766e;background:#0f766e;color:#fff}
-  .fb-btn:disabled{opacity:.45;cursor:default}
-  .fb-sayac{min-width:130px;text-align:center;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .fb-btn:disabled{opacity:.42;cursor:default}
+  .fb-sayac{min-width:130px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
 
-  /* Küçük sayfa şeridi */
-  .fb-serit{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-  .fb-mini{position:relative;width:54px;height:74px;padding:2px;border-radius:8px;border:2px solid transparent;background:var(--paper);cursor:pointer;overflow:hidden;transition:transform .15s ease,border-color .15s ease}
-  .fb-mini img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:5px;display:block}
-  .fb-mini span{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:5px;background:rgba(15,23,42,.78);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
-  .fb-mini:hover{transform:translateY(-2px)}
+  .fb-serit{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .fb-mini{position:relative;width:48px;height:66px;padding:2px;border-radius:7px;border:2px solid transparent;background:var(--paper);cursor:pointer;overflow:hidden;transition:transform .15s ease,border-color .15s ease}
+  .fb-mini img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:4px;display:block}
+  .fb-mini span{position:absolute;right:2px;bottom:2px;width:16px;height:16px;border-radius:4px;background:rgba(15,23,42,.78);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
   .fb-mini.aktif{border-color:#0f766e;box-shadow:0 4px 12px rgba(15,118,110,.3)}
 
-  /* Mobil tek sayfa modu */
   .fb-mobil{display:none}
+  @media(max-width:920px){.raf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:740px){
     .yy-bar{padding:12px 16px}.yy-wrap{padding:24px 16px 54px}.yy-marka{display:none}
     .fb-sahne-kap{display:none}
     .fb-mobil{display:block;perspective:1400px}
-    .fb-m-kart{position:relative;max-width:420px;margin:0 auto;aspect-ratio:210/297;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 16px 36px rgba(15,23,42,.22);border:1px solid var(--line);transition:transform .45s ease,opacity .3s ease}
+    .fb-m-kart{position:relative;max-width:380px;margin:0 auto;aspect-ratio:210/297;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 16px 36px rgba(15,23,42,.22);border:1px solid var(--line);transition:transform .4s ease,opacity .25s ease}
     .fb-m-kart.don-ileri{transform:rotateY(-24deg) scale(.97);opacity:.55}
     .fb-m-kart.don-geri{transform:rotateY(24deg) scale(.97);opacity:.55}
     .fb-m-kart img{width:100%;height:100%;object-fit:contain;display:block}
   }
+  @media(max-width:560px){.raf-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="girissiz">
@@ -90,44 +106,16 @@
   <div class="lp-yayin-ust">
     <div>
       <h1 class="lp-h2" style="margin-top:6px">Özgün Kitaplar ve Dijital Soru Kütüphanesi</h1>
-      <p class="lp-metin">Türkiye Yüzyılı Maarif Modeli'ne uyumlu <strong class="vurgu">2.500'den fazla özgün soru</strong>: 3 seviyeli Basamak Serisi (Kavra · Geliştir · Zirve), İnfografik Görsel Okuma fasikülleri ve Öğreten Konu Anlatım kitapları. Sayfalara tıklayarak veya ok tuşlarıyla kitapçığı çevirebilirsiniz.</p>
+      <p class="lp-metin">Türkiye Yüzyılı Maarif Modeli'ne uyumlu <strong class="vurgu">2.500'den fazla özgün soru</strong>. İncelemek istediğiniz kitabın üzerine tıklayın; her kitabın kendi 8 sayfalık 3D sayfa çevirmeli örneğini inceleyebilirsiniz.</p>
     </div>
     <div class="lp-yayin-sayilar">
       <div><b>2.500+</b><span>özgün soru</span></div>
-      <div><b>4 Seri</b><span>basılı &amp; dijital</span></div>
+      <div><b>6 Kitap</b><span>interaktif örnek</span></div>
       <div><b>6 Ders</b><span>tam müfredat</span></div>
     </div>
   </div>
 
-  <section class="fb-alan" aria-label="Örnek kitap önizlemesi">
-    <div class="fb-ust-bilgi">
-      <div>
-        <b id="fbBaslik">Örnek Tanıtım Kitapçığı</b>
-        <span id="fbAlt" style="display:block">Sağ sayfaya tıklayarak veya ok tuşlarıyla sayfaları çevirin.</span>
-      </div>
-      <button type="button" class="fb-btn" id="fbBuyut">Sayfayı Büyüt ⤢</button>
-    </div>
-
-    <!-- Masaüstü 3D Çift Sayfa Kitap -->
-    <div class="fb-sahne-kap">
-      <div class="fb-kitap kapak-kapali" id="fbKitap">
-        <div class="fb-sirt" aria-hidden="true"></div>
-      </div>
-    </div>
-
-    <!-- Mobil Tek Sayfa Görünümü -->
-    <div class="fb-mobil">
-      <div class="fb-m-kart" id="fbMobilKart"><img id="fbMobilImg" src="" alt="Örnek sayfa"></div>
-    </div>
-
-    <div class="fb-kontrol">
-      <button type="button" class="fb-btn" id="fbOnceki">← Önceki Sayfa</button>
-      <span class="fb-sayac" id="fbSayac">Kapak · 1 / 8</span>
-      <button type="button" class="fb-btn" id="fbSonraki">Sonraki Sayfa →</button>
-    </div>
-
-    <div class="fb-serit" id="fbSerit" aria-label="Sayfalara hızlı geçiş"></div>
-  </section>
+  <section class="raf-grid" id="rafGrid" aria-label="Koçluk Takip Yayınları kitaplığı"></section>
 
   <div class="lp-yayin-alt">
     <span>Koçluk öğrencilerimiz bu kaynakların tamamına paneldeki <b>Soru Kütüphanesi</b> üzerinden eksiklerine göre hazırlanan 15'er soruluk testlerle erişir.</span>
@@ -139,194 +127,304 @@
 </main>
 
 <script>
-const SAYFALAR = [
-  { img: 'basamak-kapak.png', kat: 'Kapak · Basamak Serisi', bas: 'Kavra · Geliştir · Zirve Soru Bankaları', acik: 'Temelden yeni nesile seviye kalibreli 6 ders tam set' },
-  { img: 'basamak-rehber.png', kat: 'Sayfa 2 · Seviye Rehberi', bas: 'Türkçe · Basamak 2 Çözüm Taktikleri', acik: 'Her seviyenin başında kazanım haritası ve çözüm stratejileri' },
-  { img: 'basamak-matematik.png', kat: 'Sayfa 3 · Matematik Testi', bas: 'Tam Sayılarla Çok Adımlı İşlemler', acik: 'Tablo ve günlük yaşam problemleriyle beceri temelli test' },
-  { img: 'infografik-kapak.png', kat: 'Sayfa 4 · İnfografik Serisi', bas: 'İnfografik & Görsel Okuma Soru Bankası', acik: '13 farklı infografik türüyle yeni nesil veri analizi' },
-  { img: 'infografik-harita.png', kat: 'Sayfa 5 · Türkçe İnfografik', bas: 'Radyal Harita ve Tablo Yorumlama', acik: 'Türkiye\'nin orman varlığı haritası ve çoklu veri kıyaslaması' },
-  { img: 'infografik-havacilik.png', kat: 'Sayfa 6 · Kronoloji İnfografiği', bas: 'Gökyüzüne Uzanan Yolculuk: Havacılığın Tarihi', acik: 'Görsel zaman çizelgesi ve çıkarım sorusu' },
-  { img: 'infografik-karsilastirma.png', kat: 'Sayfa 7 · Karşılaştırma Panosu', bas: 'Cumhuriyetin İlk Yıllarından Günümüze Eğitim', acik: '1927–2025 eğitim dönüşümü ve veri yorumlama' },
-  { img: 'ogreten-konu.png', kat: 'Sayfa 8 · Öğreten Seri', bas: 'Konu Anlatımı, Tablo ve Çözümlü Örnek', acik: 'Özet anlatım, uyarı kutuları ve adım adım örnek çözümler' }
+const KITAPLAR = [
+  {
+    id: 'zirve-tum',
+    seri: 'Zirve Serisi · Tam Baskı',
+    ad: '7. Sınıf Tüm Dersler Soru Bankası',
+    ozet: '6 ders tam baskı, ünite başı özet kartları ve bağlam temelli özgün sorular (486 sayfa).',
+    rozet: '8 Örnek Sayfa',
+    sayfaSay: 8
+  },
+  {
+    id: 'ogreten-konu',
+    seri: 'Öğreten Seri · Konu Anlatımlı',
+    ad: '7. Sınıf Tüm Dersler Konu Anlatım Kitabı',
+    ozet: '35 ünite için sade konu anlatımı, uyarı kutuları, çözümlü örnekler ve etkinlikler (378 sayfa).',
+    rozet: '8 Örnek Sayfa',
+    sayfaSay: 8
+  },
+  {
+    id: 'infografik',
+    seri: 'İnfografik & Görsel Okuma',
+    ad: '7. Sınıf Türkçe Tam İnfografik Soru Bankası',
+    ozet: 'Biyografiden radyal haritalara 44 özgün infografik ve 60 yeni nesil görsel okuma sorusu.',
+    rozet: '8 Örnek Sayfa',
+    sayfaSay: 8
+  },
+  {
+    id: 'basamak-kavra',
+    seri: 'Basamak 1 · ★☆☆ Temel Düzey',
+    ad: 'KAVRA · Tüm Dersler Soru Bankası',
+    ozet: 'Kazanımları adım adım pekiştiren, temel kavramları sağlamlaştıran 6 ders tam set.',
+    rozet: '8 Örnek Sayfa',
+    sayfaSay: 8
+  },
+  {
+    id: 'basamak-gelistir',
+    seri: 'Basamak 2 · ★★☆ Orta Düzey',
+    ad: 'GELİŞTİR · Tüm Dersler Soru Bankası',
+    ozet: 'Bağlam, çıkarım ve günlük yaşam problemleriyle beceri temelli orta düzey 6 ders seti.',
+    rozet: '8 Örnek Sayfa',
+    sayfaSay: 8
+  },
+  {
+    id: 'basamak-zirve',
+    seri: 'Basamak 3 · ★★★ İleri Düzey',
+    ad: 'ZİRVE · Tüm Dersler Soru Bankası',
+    ozet: 'Üst düzey muhakeme, grafik-tablo analizi ve yeni nesil sorularla 6 ders ileri seviye seti.',
+    rozet: '8 Örnek Sayfa',
+    sayfaSay: 8
+  }
 ];
 
-// 4 yaprak = 8 sayfa (her yaprak: ön yüz = 2*k, arka yüz = 2*k + 1)
-const YAPRAK_SAY = Math.ceil(SAYFALAR.length / 2);
-let cevrilen = 0;      // masaüstü: 0..YAPRAK_SAY
-let mobilIdx = 0;      // mobil: 0..SAYFALAR.length-1
-let modalIdx = null;
-
-const kitap = document.getElementById('fbKitap');
-const serit = document.getElementById('fbSerit');
-const mobilKart = document.getElementById('fbMobilKart');
-const mobilImg = document.getElementById('fbMobilImg');
-const mobMu = () => window.innerWidth <= 740;
-
-// 3D yaprakları DOM'a kur
-for (let k = 0; k < YAPRAK_SAY; k++) {
-  const on = SAYFALAR[k * 2];
-  const arka = SAYFALAR[k * 2 + 1];
-  const y = document.createElement('div');
-  y.className = 'fb-yaprak';
-  y.dataset.yaprak = k;
-  y.innerHTML = `
-    <div class="fb-yuz on">
-      <img src="img/yayinlar/${on.img}" alt="${on.bas}">
-      <span class="fb-kose">${k * 2 + 1} · Çevir →</span>
+const raf = document.getElementById('rafGrid');
+raf.innerHTML = KITAPLAR.map(k => `
+  <button type="button" class="kitap-kart" data-kitap-ac="${k.id}">
+    <div class="kk-vitrin">
+      <div class="kk-kapak"><img src="img/yayinlar/kitaplar/${k.id}/s1.webp" alt="${k.ad}" loading="lazy" decoding="async"></div>
+      <span class="kk-rozet">${k.rozet}</span>
     </div>
-    <div class="fb-yuz arka">
-      ${arka ? `<img src="img/yayinlar/${arka.img}" alt="${arka.bas}"><span class="fb-kose">← Geri · ${k * 2 + 2}</span>` : ''}
-    </div>`;
-  y.addEventListener('click', () => {
-    if (y.classList.contains('cevrildi')) {
-      if (cevrilen > k) { cevrilen = k; guncelle(); }
-    } else {
-      if (cevrilen <= k) { cevrilen = k + 1; guncelle(); }
-    }
-  });
-  kitap.appendChild(y);
-}
-
-// Alt küçük sayfa şeridi
-serit.innerHTML = SAYFALAR.map((s, i) => `
-  <button type="button" class="fb-mini" data-git-sayfa="${i}" title="${s.kat}: ${s.bas}">
-    <img src="img/yayinlar/${s.img}" alt="${s.bas}" loading="lazy">
-    <span>${i + 1}</span>
+    <div class="kk-bilgi">
+      <span class="kk-seri">${k.seri}</span>
+      <h2>${k.ad}</h2>
+      <p>${k.ozet}</p>
+      <div class="kk-aksiyon"><span>Kitabı aç ve sayfaları çevir</span><span aria-hidden="true">→</span></div>
+    </div>
   </button>`).join('');
 
-function guncelle(yon) {
-  // Masaüstü 3D yapraklar
-  kitap.classList.toggle('kapak-kapali', cevrilen === 0);
-  kitap.classList.toggle('arka-kapali', cevrilen === YAPRAK_SAY);
-  const yapraklar = kitap.querySelectorAll('.fb-yaprak');
-  yapraklar.forEach((y, k) => {
-    const cev = k < cevrilen;
-    y.classList.toggle('cevrildi', cev);
-    y.style.zIndex = cev ? (k + 1) : (YAPRAK_SAY - k + 10);
-  });
+// Aktif Flipbook durumu
+let aktifKitap = null;
+let cevrilen = 0;
+let mobilIdx = 0;
+let buyutIdx = null;
+const mobMu = () => window.innerWidth <= 740;
+const sayfaYol = (k, i) => `img/yayinlar/kitaplar/${k.id}/s${i + 1}.webp`;
 
-  // Aktif başlık ve sayaç
-  if (mobMu()) {
-    const s = SAYFALAR[mobilIdx];
-    document.getElementById('fbBaslik').textContent = `${s.kat} — ${s.bas}`;
-    document.getElementById('fbAlt').textContent = s.acik;
-    document.getElementById('fbSayac').textContent = `Sayfa ${mobilIdx + 1} / ${SAYFALAR.length}`;
-    document.getElementById('fbOnceki').disabled = mobilIdx <= 0;
-    document.getElementById('fbSonraki').disabled = mobilIdx >= SAYFALAR.length - 1;
-    if (yon) {
-      mobilKart.classList.add(yon > 0 ? 'don-ileri' : 'don-geri');
-      setTimeout(() => {
-        mobilImg.src = 'img/yayinlar/' + s.img;
-        mobilImg.alt = s.bas;
-        mobilKart.classList.remove('don-ileri', 'don-geri');
-      }, 170);
-    } else {
-      mobilImg.src = 'img/yayinlar/' + s.img;
-      mobilImg.alt = s.bas;
-    }
-  } else {
-    const solIdx = cevrilen > 0 ? cevrilen * 2 - 1 : null;
-    const sagIdx = cevrilen < YAPRAK_SAY ? cevrilen * 2 : null;
-    const aktif = SAYFALAR[sagIdx != null ? sagIdx : solIdx];
-    document.getElementById('fbBaslik').textContent = (solIdx != null && sagIdx != null)
-      ? `${SAYFALAR[solIdx].bas}  ·  ${SAYFALAR[sagIdx].bas}`
-      : `${aktif.kat} — ${aktif.bas}`;
-    document.getElementById('fbAlt').textContent = aktif.acik;
-    document.getElementById('fbSayac').textContent = cevrilen === 0
-      ? `Ön Kapak · 1 / ${SAYFALAR.length}`
-      : (cevrilen === YAPRAK_SAY
-        ? `Son Sayfa · ${SAYFALAR.length} / ${SAYFALAR.length}`
-        : `Sayfa ${solIdx + 1}–${sagIdx + 1} / ${SAYFALAR.length}`);
-    document.getElementById('fbOnceki').disabled = cevrilen <= 0;
-    document.getElementById('fbSonraki').disabled = cevrilen >= YAPRAK_SAY;
+function kitapAc(id) {
+  const k = KITAPLAR.find(x => x.id === id);
+  if (!k) return;
+  aktifKitap = k;
+  cevrilen = 0;
+  mobilIdx = 0;
+
+  let m = document.getElementById('fbModal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'fbModal';
+    m.className = 'fb-modal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    document.body.appendChild(m);
   }
 
-  // Küçük şerit vurgusu
+  const yaprakSay = Math.ceil(k.sayfaSay / 2);
+  let yapraklarHtml = '';
+  for (let y = 0; y < yaprakSay; y++) {
+    const onNo = y * 2 + 1;
+    const arkaNo = y * 2 + 2;
+    yapraklarHtml += `
+      <div class="fb-yaprak" data-yaprak="${y}">
+        <div class="fb-yuz on">
+          <img src="${sayfaYol(k, y * 2)}" alt="${k.ad} - Sayfa ${onNo}">
+          <span class="fb-kose">${onNo === 1 ? 'Kapak · Çevir →' : onNo + ' · Çevir →'}</span>
+        </div>
+        <div class="fb-yuz arka">
+          <img src="${sayfaYol(k, y * 2 + 1)}" alt="${k.ad} - Sayfa ${arkaNo}">
+          <span class="fb-kose">${arkaNo === k.sayfaSay ? '← Geri · Arka Kapak' : '← Geri · ' + arkaNo}</span>
+        </div>
+      </div>`;
+  }
+
+  const seritHtml = Array.from({ length: k.sayfaSay }, (_, i) => `
+    <button type="button" class="fb-mini" data-git-sayfa="${i}" title="Sayfa ${i + 1}">
+      <img src="${sayfaYol(k, i)}" alt="Sayfa ${i + 1}" loading="lazy">
+      <span>${i + 1}</span>
+    </button>`).join('');
+
+  m.innerHTML = `<div class="fb-pencere">
+    <div class="fb-ust">
+      <div>
+        <span class="kk-seri">${k.seri}</span>
+        <b>${k.ad}</b>
+        <small>Sayfalara tıklayarak veya klavye ok tuşlarıyla (← / →) çevirebilirsiniz.</small>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button type="button" class="fb-btn" id="fbBuyut">Yakınlaştır ⤢</button>
+        <button type="button" class="fb-btn" data-fb-kapat>✕ Kitaplığa Dön</button>
+      </div>
+    </div>
+    <div class="fb-ic">
+      <div class="fb-sahne-kap">
+        <div class="fb-kitap kapak-kapali" id="fbKitap">
+          <div class="fb-sirt" aria-hidden="true"></div>
+          ${yapraklarHtml}
+        </div>
+      </div>
+      <div class="fb-mobil">
+        <div class="fb-m-kart" id="fbMobilKart"><img id="fbMobilImg" src="${sayfaYol(k, 0)}" alt="${k.ad}"></div>
+      </div>
+      <div class="fb-kontrol">
+        <button type="button" class="fb-btn" id="fbOnceki">← Önceki Sayfa</button>
+        <span class="fb-sayac" id="fbSayac"></span>
+        <button type="button" class="fb-btn" id="fbSonraki">Sonraki Sayfa →</button>
+      </div>
+      <div class="fb-serit" id="fbSerit">${seritHtml}</div>
+    </div>
+  </div>`;
+
+  document.body.style.overflow = 'hidden';
+  fbGuncelle();
+}
+
+function kitapKapat() {
+  aktifKitap = null;
+  buyutKapat();
+  const m = document.getElementById('fbModal');
+  if (m) m.remove();
+  document.body.style.overflow = '';
+}
+
+function fbGuncelle(yon) {
+  if (!aktifKitap) return;
+  const k = aktifKitap;
+  const yaprakSay = Math.ceil(k.sayfaSay / 2);
+  const kitap = document.getElementById('fbKitap');
+  const serit = document.getElementById('fbSerit');
+  const mKart = document.getElementById('fbMobilKart');
+  const mImg = document.getElementById('fbMobilImg');
+  if (!kitap) return;
+
+  kitap.classList.toggle('kapak-kapali', cevrilen === 0);
+  kitap.classList.toggle('arka-kapali', cevrilen === yaprakSay);
+  kitap.querySelectorAll('.fb-yaprak').forEach((y, idx) => {
+    const cev = idx < cevrilen;
+    y.classList.toggle('cevrildi', cev);
+    y.style.zIndex = cev ? (idx + 1) : (yaprakSay - idx + 10);
+  });
+
+  if (mobMu()) {
+    document.getElementById('fbSayac').textContent = `Sayfa ${mobilIdx + 1} / ${k.sayfaSay}`;
+    document.getElementById('fbOnceki').disabled = mobilIdx <= 0;
+    document.getElementById('fbSonraki').disabled = mobilIdx >= k.sayfaSay - 1;
+    if (yon) {
+      mKart.classList.add(yon > 0 ? 'don-ileri' : 'don-geri');
+      setTimeout(() => { mImg.src = sayfaYol(k, mobilIdx); mKart.classList.remove('don-ileri', 'don-geri'); }, 150);
+    } else {
+      mImg.src = sayfaYol(k, mobilIdx);
+    }
+  } else {
+    document.getElementById('fbSayac').textContent = cevrilen === 0
+      ? `Ön Kapak · 1 / ${k.sayfaSay}`
+      : (cevrilen === yaprakSay
+        ? `Arka Kapak · ${k.sayfaSay} / ${k.sayfaSay}`
+        : `Sayfa ${cevrilen * 2}–${cevrilen * 2 + 1} / ${k.sayfaSay}`);
+    document.getElementById('fbOnceki').disabled = cevrilen <= 0;
+    document.getElementById('fbSonraki').disabled = cevrilen >= yaprakSay;
+  }
+
   const gorunen = new Set();
   if (mobMu()) gorunen.add(mobilIdx);
   else {
     if (cevrilen > 0) gorunen.add(cevrilen * 2 - 1);
-    if (cevrilen < YAPRAK_SAY) gorunen.add(cevrilen * 2);
+    if (cevrilen < yaprakSay) gorunen.add(cevrilen * 2);
   }
   serit.querySelectorAll('.fb-mini').forEach((b, i) => b.classList.toggle('aktif', gorunen.has(i)));
 }
 
-function ileri() {
-  if (mobMu()) { if (mobilIdx < SAYFALAR.length - 1) { mobilIdx++; guncelle(1); } }
-  else { if (cevrilen < YAPRAK_SAY) { cevrilen++; guncelle(); } }
+function fbIleri() {
+  if (!aktifKitap) return;
+  const yaprakSay = Math.ceil(aktifKitap.sayfaSay / 2);
+  if (mobMu()) { if (mobilIdx < aktifKitap.sayfaSay - 1) { mobilIdx++; fbGuncelle(1); } }
+  else { if (cevrilen < yaprakSay) { cevrilen++; fbGuncelle(); } }
 }
-function geri() {
-  if (mobMu()) { if (mobilIdx > 0) { mobilIdx--; guncelle(-1); } }
-  else { if (cevrilen > 0) { cevrilen--; guncelle(); } }
+function fbGeri() {
+  if (!aktifKitap) return;
+  if (mobMu()) { if (mobilIdx > 0) { mobilIdx--; fbGuncelle(-1); } }
+  else { if (cevrilen > 0) { cevrilen--; fbGuncelle(); } }
 }
 
-document.getElementById('fbSonraki').onclick = ileri;
-document.getElementById('fbOnceki').onclick = geri;
-mobilKart.onclick = () => modalAc(mobilIdx);
-
-serit.addEventListener('click', e => {
-  const b = e.target.closest('[data-git-sayfa]');
-  if (!b) return;
-  const i = +b.dataset.gitSayfa || 0;
-  if (mobMu()) { const y = i > mobilIdx ? 1 : -1; mobilIdx = i; guncelle(y); }
-  else { cevrilen = Math.ceil(i / 2); guncelle(); }
-});
-
-// Tam ekran büyütme (Lightbox)
-function modalAc(idx) {
-  modalIdx = ((idx % SAYFALAR.length) + SAYFALAR.length) % SAYFALAR.length;
-  const s = SAYFALAR[modalIdx];
+// Yakınlaştırma (Lightbox)
+function buyutAc(idx) {
+  if (!aktifKitap) return;
+  const n = aktifKitap.sayfaSay;
+  buyutIdx = ((idx % n) + n) % n;
   let m = document.getElementById('ykModal');
   if (!m) {
     m = document.createElement('div');
     m.id = 'ykModal';
     m.className = 'yk-modal';
+    m.style.zIndex = '9999';
     m.setAttribute('role', 'dialog');
     m.setAttribute('aria-modal', 'true');
     document.body.appendChild(m);
   }
   m.innerHTML = `<div class="yk-kutu">
     <div class="yk-ust">
-      <div><span class="lp-yk-kat">${s.kat}</span><b>${s.bas}</b></div>
+      <div><span class="lp-yk-kat">${aktifKitap.seri}</span><b>${aktifKitap.ad} · Sayfa ${buyutIdx + 1}</b></div>
       <div class="row" style="gap:6px">
-        <button type="button" data-git="-1" aria-label="Önceki sayfa">←</button>
-        <span class="small">${modalIdx + 1} / ${SAYFALAR.length}</span>
-        <button type="button" data-git="1" aria-label="Sonraki sayfa">→</button>
-        <button type="button" data-kapat aria-label="Kapat">✕</button>
+        <button type="button" data-by-git="-1" aria-label="Önceki sayfa">←</button>
+        <span class="small">${buyutIdx + 1} / ${n}</span>
+        <button type="button" data-by-git="1" aria-label="Sonraki sayfa">→</button>
+        <button type="button" data-by-kapat aria-label="Kapat">✕</button>
       </div>
     </div>
-    <div class="yk-govde"><img src="img/yayinlar/${s.img}" alt="${s.bas}"></div>
-    <p class="small yk-alt">${s.acik}</p>
+    <div class="yk-govde"><img src="${sayfaYol(aktifKitap, buyutIdx)}" alt="${aktifKitap.ad} - Sayfa ${buyutIdx + 1}"></div>
   </div>`;
-  document.body.style.overflow = 'hidden';
 }
-function modalKapat() {
-  modalIdx = null;
+function buyutKapat() {
+  buyutIdx = null;
   const m = document.getElementById('ykModal');
   if (m) m.remove();
-  document.body.style.overflow = '';
 }
 
-document.getElementById('fbBuyut').onclick = () => {
-  const idx = mobMu() ? mobilIdx : (cevrilen < YAPRAK_SAY ? cevrilen * 2 : SAYFALAR.length - 1);
-  modalAc(idx);
-};
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-kapat]') || e.target.id === 'ykModal') { modalKapat(); return; }
-  const g = e.target.closest('[data-git]');
-  if (g && modalIdx != null) { modalAc(modalIdx + (+g.dataset.git || 0)); }
-});
-addEventListener('keydown', e => {
-  if (modalIdx != null) {
-    if (e.key === 'Escape') modalKapat();
-    else if (e.key === 'ArrowLeft') modalAc(modalIdx - 1);
-    else if (e.key === 'ArrowRight') modalAc(modalIdx + 1);
+  const ka = e.target.closest('[data-kitap-ac]');
+  if (ka) { kitapAc(ka.dataset.kitapAc); return; }
+
+  if (e.target.closest('[data-by-kapat]') || e.target.id === 'ykModal') { buyutKapat(); return; }
+  const bg = e.target.closest('[data-by-git]');
+  if (bg && buyutIdx != null) { buyutAc(buyutIdx + (+bg.dataset.byGit || 0)); return; }
+
+  if (!aktifKitap) return;
+  if (e.target.closest('[data-fb-kapat]') || e.target.id === 'fbModal') { kitapKapat(); return; }
+  if (e.target.id === 'fbSonraki') { fbIleri(); return; }
+  if (e.target.id === 'fbOnceki') { fbGeri(); return; }
+  if (e.target.id === 'fbBuyut') {
+    const yaprakSay = Math.ceil(aktifKitap.sayfaSay / 2);
+    const idx = mobMu() ? mobilIdx : (cevrilen < yaprakSay ? cevrilen * 2 : aktifKitap.sayfaSay - 1);
+    buyutAc(idx);
     return;
   }
-  if (e.key === 'ArrowRight') ileri();
-  else if (e.key === 'ArrowLeft') geri();
+  if (e.target.closest('#fbMobilKart')) { buyutAc(mobilIdx); return; }
+  const y = e.target.closest('.fb-yaprak');
+  if (y) {
+    const k = +y.dataset.yaprak;
+    if (y.classList.contains('cevrildi')) { if (cevrilen > k) { cevrilen = k; fbGuncelle(); } }
+    else { if (cevrilen <= k) { cevrilen = k + 1; fbGuncelle(); } }
+    return;
+  }
+  const gs = e.target.closest('[data-git-sayfa]');
+  if (gs) {
+    const i = +gs.dataset.gitSayfa || 0;
+    if (mobMu()) { const yon = i > mobilIdx ? 1 : -1; mobilIdx = i; fbGuncelle(yon); }
+    else { cevrilen = Math.ceil(i / 2); fbGuncelle(); }
+  }
 });
-addEventListener('resize', () => guncelle());
+
+addEventListener('keydown', e => {
+  if (buyutIdx != null) {
+    if (e.key === 'Escape') buyutKapat();
+    else if (e.key === 'ArrowLeft') buyutAc(buyutIdx - 1);
+    else if (e.key === 'ArrowRight') buyutAc(buyutIdx + 1);
+    return;
+  }
+  if (!aktifKitap) return;
+  if (e.key === 'Escape') kitapKapat();
+  else if (e.key === 'ArrowRight') fbIleri();
+  else if (e.key === 'ArrowLeft') fbGeri();
+});
+addEventListener('resize', () => fbGuncelle());
 
 // Tema düğmesi
 const td = document.getElementById('yyTema');
@@ -343,7 +441,6 @@ td.onclick = () => {
   temaCiz();
 };
 temaCiz();
-guncelle();
 </script>
 </body>
 </html>

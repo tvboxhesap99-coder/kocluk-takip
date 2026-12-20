@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="kurumsal" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yayınlarımız · Koçluk Takip Yayınları</title>
+<meta name="description" content="Koçluk Takip Yayınları: Türkiye Yüzyılı Maarif Modeli'ne uyumlu 2.595 özgün soru, 3 seviyeli Basamak Serisi (Kavra, Geliştir, Zirve), İnfografik Görsel Okuma ve Öğreten Konu Anlatım kitapları.">
+<link rel="canonical" href="https://kocluktakip.com.tr/yayinlar.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css?v=20261220d">
+<style>
+  body{margin:0;background:var(--bg);color:var(--ink)}
+  .yy-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .yy-geri{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+  .yy-geri:hover{color:#0f766e}
+  .yy-wrap{max-width:1160px;margin:0 auto;padding:38px 24px 72px}
+  .yy-filtre{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+  .yy-filtre button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--mute);font-size:13px;font-weight:700;cursor:pointer}
+  .yy-filtre button[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#fff}
+  @media(max-width:600px){.yy-bar{padding:12px 16px}.yy-wrap{padding:26px 16px 56px}}
+</style>
+</head>
+<body>
+<header class="yy-bar">
+  <a class="yy-geri" href="index.html">← Ana sayfaya dön</a>
+  <div class="row" style="gap:10px">
+    <button type="button" class="tema-dug" id="yyTema" title="Koyu / açık mod" aria-label="Koyu / açık mod"></button>
+    <a class="lp-ana" href="index.html#sor" style="padding:8px 16px;font-size:13.5px;min-height:36px">Bilgi al →</a>
+  </div>
+</header>
+
+<main class="yy-wrap">
+  <p class="lp-ust-yazi">Koçluk Takip Yayınları</p>
+  <div class="lp-yayin-ust">
+    <div>
+      <h1 class="lp-h2" style="margin-top:6px">Özgün Kitaplar ve Dijital Soru Kütüphanesi</h1>
+      <p class="lp-metin">Türkiye Yüzyılı Maarif Modeli'ne uyumlu <strong class="vurgu">2.595 özgün soru</strong>: 3 seviyeli Basamak Serisi (Kavra · Geliştir · Zirve), İnfografik Görsel Okuma fasikülleri ve Öğreten Konu Anlatım kitapları. Herhangi bir sayfaya tıklayarak tam boy inceleyebilirsiniz.</p>
+    </div>
+    <div class="lp-yayin-sayilar">
+      <div><b>2.595</b><span>özgün soru</span></div>
+      <div><b>4 Seri</b><span>basılı &amp; dijital</span></div>
+      <div><b>6 Ders</b><span>tam müfredat</span></div>
+    </div>
+  </div>
+
+  <div class="yy-filtre" role="group" aria-label="Seriye göre filtrele">
+    <button type="button" data-filtre="tumu" aria-pressed="true">Tümü (6)</button>
+    <button type="button" data-filtre="basamak" aria-pressed="false">Basamak Serisi</button>
+    <button type="button" data-filtre="infografik" aria-pressed="false">İnfografik Serisi</button>
+    <button type="button" data-filtre="ogreten" aria-pressed="false">Öğreten Konu Anlatım</button>
+  </div>
+
+  <div class="lp-yayin-galeri" id="yyGaleri"></div>
+
+  <div class="lp-yayin-alt">
+    <span>Koçluk öğrencilerimiz bu kaynakların tamamına paneldeki <b>Soru Kütüphanesi</b> üzerinden eksiklerine göre hazırlanan 15'er soruluk testlerle erişir.</span>
+    <a class="lp-prog-btn-ikinci" href="index.html#sor">Yayınlar hakkında bilgi al <span aria-hidden="true">→</span></a>
+  </div>
+</main>
+
+<script>
+const YAYINLAR = [
+  { img: 'basamak-kapak.png', grup: 'basamak', kat: 'Basamak Serisi · 3 Seviye', bas: 'Kavra · Geliştir · Zirve Soru Bankaları', acik: 'Temelden yeni nesile seviye kalibreli 6 ders tam set' },
+  { img: 'infografik-kapak.png', grup: 'infografik', kat: 'İnfografik Serisi', bas: 'İnfografik & Görsel Okuma Soru Bankası', acik: '13 farklı infografik türüyle yeni nesil veri analizi' },
+  { img: 'infografik-harita.png', grup: 'infografik', kat: 'Örnek Sayfa · Türkçe', bas: 'Radyal Harita ve Tablo Yorumlama', acik: 'Bölgesel dağılım grafiği ve çoklu veri kıyaslaması' },
+  { img: 'infografik-karsilastirma.png', grup: 'infografik', kat: 'Örnek Sayfa · Türkçe', bas: 'Tarihsel Karşılaştırma Panosu', acik: '1927–2025 eğitim dönüşümü ve çıkarım sorusu' },
+  { img: 'basamak-matematik.png', grup: 'basamak', kat: 'Örnek Sayfa · Matematik', bas: 'Tam Sayılarla Çok Adımlı İşlemler', acik: 'Tablo ve günlük yaşam problemleriyle beceri temelli test' },
+  { img: 'ogreten-konu.png', grup: 'ogreten', kat: 'Örnek Sayfa · Öğreten Seri', bas: 'Konu Anlatımı, Tablo ve Çözümlü Örnek', acik: 'Özet anlatım, uyarı kutuları ve adım adım örnek çözümler' }
+];
+
+let aktifGrup = 'tumu';
+let aktifIdx = null;
+const galeri = document.getElementById('yyGaleri');
+
+function ciz() {
+  const L = YAYINLAR.map((y, i) => ({ ...y, i })).filter(y => aktifGrup === 'tumu' || y.grup === aktifGrup);
+  galeri.innerHTML = L.map(y => `
+    <button type="button" class="lp-ykart" data-ac="${y.i}">
+      <figure>
+        <img src="img/yayinlar/${y.img}" alt="${y.bas}" loading="lazy" decoding="async">
+        <span class="lp-yk-buyut" aria-hidden="true">İncele ⤢</span>
+      </figure>
+      <div class="lp-yk-alt">
+        <span class="lp-yk-kat">${y.kat}</span>
+        <b>${y.bas}</b>
+        <small>${y.acik}</small>
+      </div>
+    </button>`).join('');
+}
+
+function ac(idx) {
+  aktifIdx = ((idx % YAYINLAR.length) + YAYINLAR.length) % YAYINLAR.length;
+  const y = YAYINLAR[aktifIdx];
+  let m = document.getElementById('ykModal');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'ykModal';
+    m.className = 'yk-modal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    document.body.appendChild(m);
+  }
+  m.innerHTML = `<div class="yk-kutu">
+    <div class="yk-ust">
+      <div><span class="lp-yk-kat">${y.kat}</span><b>${y.bas}</b></div>
+      <div class="row" style="gap:6px">
+        <button type="button" data-git="-1" aria-label="Önceki sayfa">←</button>
+        <span class="small">${aktifIdx + 1} / ${YAYINLAR.length}</span>
+        <button type="button" data-git="1" aria-label="Sonraki sayfa">→</button>
+        <button type="button" data-kapat aria-label="Kapat">✕</button>
+      </div>
+    </div>
+    <div class="yk-govde"><img src="img/yayinlar/${y.img}" alt="${y.bas}"></div>
+    <p class="small yk-alt">${y.acik}</p>
+  </div>`;
+  document.body.style.overflow = 'hidden';
+}
+
+function kapat() {
+  aktifIdx = null;
+  const m = document.getElementById('ykModal');
+  if (m) m.remove();
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-filtre]');
+  if (f) {
+    aktifGrup = f.dataset.filtre;
+    document.querySelectorAll('[data-filtre]').forEach(b => b.setAttribute('aria-pressed', String(b === f)));
+    ciz();
+    return;
+  }
+  const a = e.target.closest('[data-ac]');
+  if (a) { ac(+a.dataset.ac || 0); return; }
+  if (e.target.closest('[data-kapat]') || e.target.id === 'ykModal') { kapat(); return; }
+  const g = e.target.closest('[data-git]');
+  if (g && aktifIdx != null) { ac(aktifIdx + (+g.dataset.git || 0)); return; }
+});
+
+addEventListener('keydown', e => {
+  if (aktifIdx == null) return;
+  if (e.key === 'Escape') kapat();
+  else if (e.key === 'ArrowLeft') ac(aktifIdx - 1);
+  else if (e.key === 'ArrowRight') ac(aktifIdx + 1);
+});
+
+// Tema düğmesi
+const td = document.getElementById('yyTema');
+function temaCiz() {
+  const koyu = document.documentElement.dataset.theme === 'dark';
+  td.innerHTML = koyu
+    ? '<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg>';
+}
+td.onclick = () => {
+  const yeni = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = yeni;
+  try { localStorage.setItem('kocluk_tema', yeni); } catch {}
+  temaCiz();
+};
+temaCiz();
+ciz();
+</script>
+</body>
+</html>

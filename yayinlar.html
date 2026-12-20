@@ -13,9 +13,12 @@
 <link rel="stylesheet" href="stil.css?v=20261220d">
 <style>
   body{margin:0;background:var(--bg);color:var(--ink)}
-  .yy-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .yy-geri{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
-  .yy-geri:hover{color:#0f766e}
+  .yy-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .yy-sol{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .yy-geri{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none;transition:border-color .15s ease,background .15s ease,color .15s ease}
+  .yy-geri:hover{border-color:#0f766e;background:#0f766e;color:#fff}
+  .yy-marka{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;letter-spacing:-.2px}
+  .yy-marka b{color:#0f766e}
   .yy-wrap{max-width:1160px;margin:0 auto;padding:38px 24px 72px}
   .yy-filtre{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
   .yy-filtre button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--mute);font-size:13px;font-weight:700;cursor:pointer}
@@ -25,10 +28,14 @@
 </head>
 <body>
 <header class="yy-bar">
-  <a class="yy-geri" href="index.html">← Ana sayfaya dön</a>
-  <div class="row" style="gap:10px">
+  <div class="yy-sol">
+    <a class="yy-geri" href="./">← Ana Sayfa</a>
+    <a class="yy-marka" href="./"><b>Koçluk</b> Takip</a>
+  </div>
+  <div class="row" style="gap:8px">
     <button type="button" class="tema-dug" id="yyTema" title="Koyu / açık mod" aria-label="Koyu / açık mod"></button>
-    <a class="lp-ana" href="index.html#sor" style="padding:8px 16px;font-size:13.5px;min-height:36px">Bilgi al →</a>
+    <a class="yy-geri" href="./#giris">Giriş yap</a>
+    <a class="lp-ana" href="./#sor" style="padding:8px 16px;font-size:13.5px;min-height:38px">Bilgi al →</a>
   </div>
 </header>
 
@@ -57,7 +64,10 @@
 
   <div class="lp-yayin-alt">
     <span>Koçluk öğrencilerimiz bu kaynakların tamamına paneldeki <b>Soru Kütüphanesi</b> üzerinden eksiklerine göre hazırlanan 15'er soruluk testlerle erişir.</span>
-    <a class="lp-prog-btn-ikinci" href="index.html#sor">Yayınlar hakkında bilgi al <span aria-hidden="true">→</span></a>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <a class="yy-geri" href="./">← Ana sayfaya dön</a>
+      <a class="lp-prog-btn-ikinci" href="./#sor">Yayınlar hakkında bilgi al <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </main>
 

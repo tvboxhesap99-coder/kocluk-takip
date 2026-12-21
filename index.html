@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261221b">
+<meta name="surum" content="20261221c">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1789,7 +1789,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 // ---------- Yapay zekâ sohbeti ----------
 function sohbetBaglam(){const o=ogrenci();if(!o)return '';const ks=konuIstat(o).sort((a,b)=>a.basari-b.basari);const dn=denemeler(o),ders=secDers(o);
   const satirlar=[`Öğrenci: ${o.ad} · ${o.sinif?o.sinif+'. sınıf'+(+o.sinif===8?' (LGS yılı)':''):'sınıfı belirtilmemiş'}${o.hedef?' · hedef: '+o.hedef:''}`,`Takip edilen dersler: ${ders.map(dersAd).join(', ')}`];
-  for(const d of dn.slice(-6)){const r=dersNetleri(d,ders);satirlar.push(`Deneme ${trTarih(d.tarih)} ${d.ad||''}: `+r.map(x=>`${dersAd(x.k)} ${f1(x.net)}/${x.soru} net (${x.d}D ${x.y}Y ${x.b}B)`).join('; '))}
+  // Toplam netler ve özet: model tarihleri/toplamları kendisi çıkarmasın, hazır versin (21.12.2026 düzeltmesi)
+  const tops=dn.map(d=>{const r=dersNetleri(d,ders);return {d,r,net:r.reduce((a,x)=>a+x.net,0),soru:r.reduce((a,x)=>a+x.soru,0)}});
+  if(tops.length){const son=tops[tops.length-1],onc=tops[tops.length-2],enY=tops.reduce((a,b)=>b.net>a.net?b:a),enD=tops.reduce((a,b)=>b.net<a.net?b:a),ort=tops.reduce((a,b)=>a+b.net,0)/tops.length,isr=x=>(x>0?'+':'')+f1(x);
+    satirlar.push(`ÖZET (kesin bilgi, buna göre konuş): Toplam ${tops.length} deneme işlendi. EN SON DENEME: ${trTarih(son.d.tarih)} ${son.d.ad||''}, toplam ${f1(son.net)}/${son.soru} net`+(onc?`; bir önceki deneme (${trTarih(onc.d.tarih)}) ${f1(onc.net)} net, fark ${isr(son.net-onc.net)} net`:'')+`. En yüksek: ${f1(enY.net)} net (${trTarih(enY.d.tarih)}). En düşük: ${f1(enD.net)} net (${trTarih(enD.d.tarih)}). Tüm denemelerin ortalaması: ${f1(ort)} net. "Son deneme" denince yalnızca ${trTarih(son.d.tarih)} tarihli denemeyi kastet; tarih ve rakamları yalnızca bu verilerden al, tahmin etme.`);
+    satirlar.push('Denemeler eskiden yeniye (son 6, en alttaki en yeni):')}
+  for(const t of tops.slice(-6)){const d=t.d;satirlar.push(`Deneme ${trTarih(d.tarih)} ${d.ad||''} · TOPLAM ${f1(t.net)}/${t.soru} net: `+t.r.map(x=>`${dersAd(x.k)} ${f1(x.net)}/${x.soru} net (${x.d}D ${x.y}Y ${x.b}B)`).join('; '))}
   if(ks.length)satirlar.push('Konu başarıları (son 3 deneme, zayıftan güçlüye): '+ks.slice(0,18).map(k=>`${k.konu} (${dersAd(k.ders)}) %${Math.round(k.basari*100)}`).join('; '));
   const cl=calismalar(o).slice(0,8);if(cl.length)satirlar.push('Verilen çalışmalar: '+cl.map(c=>`${c.konu||''} ${c.paket||''} [${c.durum==='tamamlandi'?'bitti':'devam'}]`).join('; '));
   return satirlar.join('\n')}

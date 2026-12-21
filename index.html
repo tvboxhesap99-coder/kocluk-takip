@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261221c">
+<meta name="surum" content="20261221d">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261221b">
+<link rel="stylesheet" href="stil.css?v=20261221c">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -815,6 +815,12 @@ function programKart(o){
 }
 S.ppSayfa=S.ppSayfa||{};S.ppVeri=S.ppVeri||{};
 function ppHtml(id){const L=S.ppSayfa[id];if(L==='hata')return '<p class="small">Program açılamadı. Sayfayı yenileyip tekrar deneyin.</p>';return L?L.map((u,i)=>`<img src="${u}" alt="Program sayfa ${i+1}" draggable="false" class="pp-sayfa">`).join(''):'<p class="small">Program yükleniyor…</p>'}
+// Program sayfaları: dokununca tam ekran, yakınlaştırılabilir görünüm (21.12.2026)
+document.addEventListener('click',e=>{const a=e.target.closest('#ppAlan');if(!a||e.target.closest('button'))return;const L=S.ppSayfa[a.dataset.pp];if(!Array.isArray(L)||!L.length)return;
+  let v=$('ppBuyuk');if(!v){v=document.createElement('div');v.id='ppBuyuk';v.setAttribute('role','dialog');v.setAttribute('aria-label','Çalışma programı');document.body.appendChild(v)}
+  v.innerHTML=`<div class="ppb-ust"><b>Çalışma programı</b><span class="small">İki parmakla büyütüp kaydırabilirsiniz</span><button type="button" id="ppbKapat" aria-label="Kapat">✕</button></div><div class="ppb-alan">${L.map((u,k)=>`<img src="${u}" alt="Program sayfa ${k+1}" draggable="false" class="ppb-sayfa">`).join('')}</div>`;v.hidden=false;document.body.classList.add('ppb-acik')});
+document.addEventListener('click',e=>{if(e.target.closest('#ppbKapat')){const v=$('ppBuyuk');if(v)v.hidden=true;document.body.classList.remove('ppb-acik')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const v=$('ppBuyuk');if(v&&!v.hidden){v.hidden=true;document.body.classList.remove('ppb-acik')}}});
 let ppJs=null;
 function ppKutuphane(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(ppJs)return ppJs;ppJs=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{ppJs=null;no(new Error('pdf.js yüklenemedi'))};document.head.appendChild(sc)});return ppJs}
 async function ppVeriAl(id){if(S.ppVeri[id])return S.ppVeri[id];const sn=await fs.doc('programPdfVeri/'+id).get();if(!sn.exists)throw new Error('yok');const v=sn.data().veri;S.ppVeri[id]=v;return v}
@@ -967,14 +973,14 @@ function rozetSayfa(o){
    ${og.length?`<div class="rz-ogrt">${og.map(x=>{const t=OGRT_ROZET[x.tur]||OGRT_ROZET.ozel;return `<div class="rz-kart">${madalya(t.ikon,+x.sev||1,62)}<div class="rz-bilgi"><b>${esc(x.baslik||t.ad)}</b><span class="rz-sev s${+x.sev||1}">${SEV_AD[+x.sev||1]}</span>${x.not?`<p>${esc(x.not)}</p>`:''}<small>${trTarih(x.tarih)}</small>${ogrt?` <button type="button" class="baglanti" data-rz-sil="${esc(x.id)}">Kaldır</button>`:''}</div></div>`}).join('')}</div>`:'<p class="small">Henüz öğretmen rozeti yok.</p>'}
    ${ogrt?`<form id="rzForm" class="rz-form"><select id="rzTur" aria-label="Rozet türü">${Object.entries(OGRT_ROZET).map(([k,v])=>`<option value="${k}">${v.ad}</option>`).join('')}</select><input id="rzBaslik" placeholder="Rozet adı (Özel rozet için)" maxlength="40" hidden><select id="rzSev" aria-label="Rozet seviyesi"><option value="1">Bronz</option><option value="2">Gümüş</option><option value="3" selected>Altın</option></select><input id="rzNot" placeholder="Kısa not (isteğe bağlı), örn. Kasım ayının en çok soru çözeni" maxlength="140"><button class="btn-teal">Rozet ver</button><span class="small" id="rzDurum"></span></form>`:''}</section>`:''}
   ${gruplar.map(g=>`<section class="card"><h2>${g}</h2><div class="rz-izgara">${R.filter(r=>r.grup===g).map(kart).join('')}</div></section>`).join('')}
-  <section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Sınıf vitrini · ${esc(ogrGrup(o))}</h2><span class="small">Sıralama rozet puanına göre: Altın 3, Gümüş 2, Bronz 1</span></div>
+  ${S.rol!=='ogretmen'&&(vit.toplam||vit.length)<2?'':`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Sınıf vitrini · ${esc(ogrGrup(o))}</h2><span class="small">Sıralama rozet puanına göre: Altın 3, Gümüş 2, Bronz 1</span></div>
    ${vit.length&&S.rol==='veli'?(()=>{const b=vit.find(v=>v.ogrenci===o.id);return `<p class="rz-veli-sira">${!b?'Sınıf sıralaması henüz hazır değil.':`${esc(o.ad.split(' ')[0])}, ${esc(ogrGrup(o))} grubundaki ${vit.toplam} öğrenci arasında rozet puanında <b>${b.sira}. sırada</b>.`}</p><p class="small">Diğer öğrencilerin adları velilere gösterilmez.</p>`})():''}
    ${S.rol==='veli'?'':vit.length?`<ol class="rz-vitrin">${vit.filter(v=>S.rol!=='ogrenci'||v.sira<=3||v.ogrenci===o.id).map((v,j,A)=>`${j>0&&A[j-1].sira!==v.sira-1?'<li class="rz-bosluk" aria-hidden="true">…</li>':''}<li class="${v.ogrenci===o.id?'ben':''}" value="${v.sira}"><span class="rz-sira">${v.sira}</span><span class="rz-ad">${esc(v.ad)}${n80Isaret(v.n80)}${v.ogrenci===o.id?' <small>(sen)</small>'.replace('(sen)',ben?'(sen)':'(seçili)'):''}</span><span class="rz-mini">${(v.son||[]).map(x=>madalya(x.ikon,x.sev,26)).join('')}</span><span class="rz-say"><span class="rz-nokta s3"></span>${v.altin}<span class="rz-nokta s2"></span>${v.gumus}<span class="rz-nokta s1"></span>${v.bronz}</span><b class="rz-puan">${v.puan}</b></li>`).join('')}</ol>`:`<p class="small">${S.rol==='ogretmen'?'Bu grupta öğrenci yok.':'Vitrin hazırlanıyor; öğretmenin paneli açtığında güncellenir.'}</p>`}
    ${S.rol==='ogrenci'&&vit.toplam>3?'<p class="small" style="margin:10px 0 0">Vitrinde ilk 3 ve senin sıran görünür.</p>':''}
-   ${ogrt?'<p class="small" style="margin:10px 0 0">Öğrenciler vitrinde yalnızca ilk 3 öğrenciyi ve kendi sırasını görür (ad, soyadın baş harfi ve rozet sayıları); diğer öğrencilerin adları onların cihazına hiç gönderilmez. Veliler sadece kendi çocuğunun sırasını görür. Netler görünmez. Vitrin şubeye göre, şube girilmemişse sınıfa göre gruplanır.</p>':''}</section>`;
+   ${ogrt?'<p class="small" style="margin:10px 0 0">Öğrenciler vitrinde yalnızca ilk 3 öğrenciyi ve kendi sırasını görür (ad, soyadın baş harfi ve rozet sayıları); diğer öğrencilerin adları onların cihazına hiç gönderilmez. Veliler sadece kendi çocuğunun sırasını görür. Netler görünmez. Vitrin şubeye göre, şube girilmemişse sınıfa göre gruplanır.</p>':''}</section>`}`;
 }
 function rozetSerit(o){const K=kazanilanlar(o);if(!K.length)return '';const son=K.slice(-6).reverse();
-  return `<a class="card rz-serit" href="#rozetler"><div><b>Rozetler</b><small>${K.length} rozet · ${K.reduce((s,x)=>s+x.sev,0)} puan</small></div><div class="rz-mini">${son.map(x=>`<span title="${esc(x.ad)} · ${SEV_AD[x.sev]}">${madalya(x.ikon,x.sev,34)}</span>`).join('')}</div><span class="rz-git">Tümü →</span></a>`}
+  return `<a class="card rz-serit" href="#rozetler"><div><b>Rozetler</b><small>${new Set(K.map(x=>x.ad)).size} rozet · ${K.reduce((s,x)=>s+x.sev,0)} puan</small></div><div class="rz-mini">${son.map(x=>`<span title="${esc(x.ad)} · ${SEV_AD[x.sev]}">${madalya(x.ikon,x.sev,34)}</span>`).join('')}</div><span class="rz-git">Tümü →</span></a>`}
 // öğretmen paneli açıkken vitrin ve grup alanını güncel tut
 let vitrinZam=null;
 function vitrinEsitle(){if(S.rol!=='ogretmen'||!fs||!S.yuklendi)return;clearTimeout(vitrinZam);vitrinZam=setTimeout(async()=>{
@@ -1136,7 +1142,7 @@ function denFormHesapla(){
 }
 function karneBirlesik(o){
   const alt=S.karneAlt==='grafik'?'grafik':'dosya';
-  const ustBar=`<div class="row noprint" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><div class="alt-sekme" style="margin-bottom:0" role="tablist" aria-label="Tüm denemeler görünümleri"><button type="button" role="tab" data-karne-alt="dosya" aria-selected="${alt==='dosya'}">Gelişim Dosyası (PDF)</button><button type="button" role="tab" data-karne-alt="grafik" aria-selected="${alt==='grafik'}">İlerleme Grafiği &amp; Denemeler</button></div>${S.rol==='ogretmen'?'<button type="button" class="btn-teal" data-den-ekle>+ Yeni deneme ekle</button>':''}</div>`;
+  const ustBar=`<div class="row noprint" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><div class="alt-sekme" style="margin-bottom:0" role="tablist" aria-label="Tüm denemeler görünümleri"><button type="button" role="tab" data-karne-alt="dosya" aria-selected="${alt==='dosya'}">${S.rol==='ogretmen'?'Gelişim Dosyası (PDF)':'Gelişim Dosyası'}</button><button type="button" role="tab" data-karne-alt="grafik" aria-selected="${alt==='grafik'}">İlerleme Grafiği &amp; Denemeler</button></div>${S.rol==='ogretmen'?'<button type="button" class="btn-teal" data-den-ekle>+ Yeni deneme ekle</button>':''}</div>`;
   const formHtml=S.rol==='ogretmen'&&S.denForm?denemeFormKart(o):'';
   return ustBar+formHtml+(alt==='grafik'?gelisim(o):karne(o));
 }
@@ -2440,8 +2446,10 @@ function okunanlar(){const k='kocluk_okundu_'+(S.kullanici&&S.kullanici.uid);try
 function okunduYaz(set){try{localStorage.setItem('kocluk_okundu_'+(S.kullanici&&S.kullanici.uid),JSON.stringify([...set].slice(-500)))}catch(x){}}
 function zilCiz(){const say=$('zilSay'),pan=$('zilPanel');if(!say||!S.kullanici||!S.yuklendi)return;const L=bildirimler();let ok=okunanlar();
   if(!ok){ok=new Set(L.filter(x=>Date.now()-x.zaman>7*864e5).map(x=>x.id));okunduYaz(ok)}
-  const yeni=L.filter(x=>!ok.has(x.id));say.hidden=!yeni.length;say.textContent=yeni.length>9?'9+':yeni.length;
-  if(!pan.hidden)pan.innerHTML=`<div class="zp-bas"><b>Bildirimler</b>${yeni.length?'<button type="button" class="baglanti" id="zilHepsi">Tümünü okundu say</button>':''}</div>${L.length?L.map(x=>`<button type="button" class="zp-oge${ok.has(x.id)?'':' yeni'}" data-bil="${esc(x.id)}"><span>${x.metin}</span><small>${x.zaman?new Date(x.zaman).toLocaleDateString('tr-TR',{day:'numeric',month:'long'}):''}</small></button>`).join(''):'<p class="small" style="padding:12px 14px;margin:0">Henüz bildirim yok.</p>'}`}
+  const ilkK='kocluk_ilk_'+(S.kullanici&&S.kullanici.uid);let ilk=0;try{ilk=+localStorage.getItem(ilkK)||0;if(!ilk){ilk=Date.now();localStorage.setItem(ilkK,String(ilk))}}catch(x){}
+  const esik=S.rol==='ogretmen'?0:ilk-3*864e5;
+  const yeni=L.filter(x=>!ok.has(x.id)&&x.zaman>=esik);say.hidden=!yeni.length;say.textContent=yeni.length>9?'9+':yeni.length;
+  if(!pan.hidden)pan.innerHTML=`<div class="zp-bas"><b>Bildirimler</b>${yeni.length?'<button type="button" class="baglanti" id="zilHepsi">Tümünü okundu say</button>':''}</div>${L.length?L.map(x=>`<button type="button" class="zp-oge${ok.has(x.id)||x.zaman<esik?'':' yeni'}" data-bil="${esc(x.id)}"><span>${x.metin}</span><small>${x.zaman?new Date(x.zaman).toLocaleDateString('tr-TR',{day:'numeric',month:'long'}):''}</small></button>`).join(''):'<p class="small" style="padding:12px 14px;margin:0">Henüz bildirim yok.</p>'}`}
 document.addEventListener('click',e=>{const pan=$('zilPanel');if(!pan)return;
   const d=e.target.closest('#zilDug');if(d){pan.hidden=!pan.hidden;d.setAttribute('aria-expanded',String(!pan.hidden));zilCiz();return}
   if(e.target.closest('#zilHepsi')){const ok=okunanlar()||new Set();for(const x of bildirimler())ok.add(x.id);okunduYaz(ok);zilCiz();return}

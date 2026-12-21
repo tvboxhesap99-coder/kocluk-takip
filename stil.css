@@ -1805,3 +1805,20 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
  .giris-modal input,.giris-modal select,#sohbetForm input,.yh-form input,.yh-form select,.yh-form textarea{font-size:16px!important}
  .giris-modal .giris-sag{max-width:100%;overflow-x:hidden}
 }
+
+/* Küçük düzeltmeler (21.12.2026, 2) */
+.bk-ust>div{min-width:0;flex:1}
+.bk-ust>.tag{flex-shrink:0;white-space:nowrap}
+.cz-toplam span{overflow-wrap:anywhere}
+@media (max-width:600px){body.sohbet-var main{padding-bottom:84px}}
+.pp-alan{cursor:zoom-in}
+.pp-alan::after{content:"Büyütmek için sayfaya dokunun";font-size:12.5px;color:var(--mute);text-align:center}
+#ppBuyuk{position:fixed;inset:0;z-index:120;background:rgba(8,15,28,.92);display:flex;flex-direction:column}
+#ppBuyuk[hidden]{display:none}
+.ppb-ust{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--paper);color:var(--ink)}
+.ppb-ust .small{flex:1;color:var(--mute)}
+.ppb-ust button{min-height:40px;width:40px;padding:0}
+.ppb-alan{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:grid;gap:12px;align-content:start;justify-items:center}
+.ppb-sayfa{width:min(1400px,240vw);max-width:none;height:auto;background:#fff;border-radius:6px;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+@media (min-width:900px){.ppb-sayfa{width:min(1200px,96vw)}}
+body.ppb-acik{overflow:hidden}

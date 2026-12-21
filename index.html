@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261221d">
+<meta name="surum" content="20261221e">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -478,7 +478,10 @@ function veliDurumKart(o){
   if(dn.length){const son=dn[dn.length-1],sn=top(son),onc=dn.length>1?top(dn[dn.length-2]):null;
     cumle=`Son denemede (${trTarih(son.tarih)}) <b>${f1(sn)} net</b> yaptı${onc==null?'':`; bir önceki denemeye göre <b>${sn-onc>=0?'+':''}${f1(sn-onc)}</b>`}.`;
     const hn=+o.hedefNet||0;if(hn)cumle+=sn>=hn?` Hedefi olan ${f1(hn)} neti yakaladı.`:` Hedefe <b>${f1(hn-sn)} net</b> kaldı.`;
-    if(dn.length>=3){const s3=dn.slice(-3).map(top),eg=s3[2]-s3[0];cumle+=eg>=2?' Son 3 denemede yükselişte.':eg<=-2?' Son 3 denemede düşüşte; koçla konuşmakta fayda var.':' Son 3 denemede aynı seviyede.'}}
+    if(dn.length>=3){const s3=dn.slice(-3).map(top),[a,b,c]=s3,eg=c-a,sal=Math.max(...s3)-Math.min(...s3),dizi=s3.map(f1).join(' → ');
+      if(sal>=10&&b<a&&b<c)cumle+=` Son 3 denemede dalgalı: ${dizi}; son denemede toparlandı.`;
+      else if(sal>=10&&b>a&&b>c)cumle+=` Son 3 denemede dalgalı: ${dizi}; son denemede geriledi.`;
+      else cumle+=eg>=2?' Son 3 denemede yükselişte.':eg<=-2?' Son 3 denemede düşüşte; koçla konuşmakta fayda var.':' Son 3 denemede aynı seviyede.'}}
   else cumle=`${ad} için henüz deneme sonucu girilmedi.`;
   const notlar=(S.dNot||[]).filter(n=>n.ogrenci===o.id&&n.metin).sort((a,b)=>String(b.hafta).localeCompare(String(a.hafta)));const nt=notlar[0];
   return `<section class="card vd-kart"><span class="bk-etiket">Durum</span><p class="vd-cumle">${ad}: ${cumle}</p>

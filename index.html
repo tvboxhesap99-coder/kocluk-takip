@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261220u">
+<meta name="surum" content="20261221a">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261220h">
+<link rel="stylesheet" href="stil.css?v=20261221a">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -797,6 +797,49 @@ function koclukPlan(o){
   <p class="small" style="margin-top:10px">Bir haftaya tıklayınca planı yukarıda açılır.</p>
   <div class="gz-row scroll">${haftalar.map(kart).join('')}</div></details>`;
 }
+
+// ===== Haftalık çalışma programı (PDF) · öğrenci görür, veli görür ve indirir, koç yükler =====
+const PP_SINIR=750*1024;
+function ppDoc(o,h){return (S.dPpdf||[]).find(x=>x.ogrenci===o.id&&x.hafta===h)}
+function programKart(o){
+  const h=S.hafta||buHafta,d=ppDoc(o,h),rol=S.rol,ogrt=rol==='ogretmen';
+  const diger=(S.dPpdf||[]).filter(x=>x.ogrenci===o.id&&x.hafta!==h).sort((a,b)=>a.hafta<b.hafta?1:-1).slice(0,8);
+  if(!d&&!ogrt&&!diger.length)return '';
+  const baslik=`<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2 style="margin:0">Haftalık Çalışma Programı · ${trTarih(h).slice(0,5)}–${trTarih(gunEkle(h,6)).slice(0,5)}</h2><p class="small" style="margin:4px 0 0">${d?esc(d.baslik||d.ad||'Program')+(ogrt?` · ${Math.round((d.boyut||0)/1024)} KB`:''):'Bu hafta için program yüklenmedi.'}</p></div>
+   <div class="row" style="gap:8px">${d&&rol!=='ogrenci'?`<button class="btn-teal" data-pp-indir="${esc(d.id)}">PDF olarak indir</button>`:''}${d&&ogrt?`<button class="red" data-pp-sil="${esc(d.id)}">Sil</button>`:''}</div></div>`;
+  const yukle=ogrt?`<div class="row pp-yukle" style="gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap"><label class="btn-teal" style="cursor:pointer">${d?'Programı değiştir':'PDF yükle'}<input type="file" accept="application/pdf,.pdf" id="ppDosya" hidden></label><span class="small" id="ppDurum">Öğrenci yalnızca görür, veli görür ve indirir. En çok 750 KB.</span></div>`:'';
+  const alan=d?`<div class="pp-alan" id="ppAlan" data-pp="${esc(d.id)}">${ppHtml(d.id)}</div>`:'';
+  const gecmis=diger.length?`<div class="small" style="margin-top:10px">Diğer haftalar: ${diger.map(x=>`<button class="pp-hafta" data-hafta-git="${x.hafta}">${trTarih(x.hafta).slice(0,5)}</button>`).join(' ')}</div>`:'';
+  if(d)setTimeout(()=>ppYukle(d.id),0);
+  return `<section class="card pp-kart" style="margin-bottom:16px">${baslik}${yukle}${alan}${gecmis}</section>`;
+}
+S.ppSayfa=S.ppSayfa||{};S.ppVeri=S.ppVeri||{};
+function ppHtml(id){const L=S.ppSayfa[id];if(L==='hata')return '<p class="small">Program açılamadı. Sayfayı yenileyip tekrar deneyin.</p>';return L?L.map((u,i)=>`<img src="${u}" alt="Program sayfa ${i+1}" draggable="false" class="pp-sayfa">`).join(''):'<p class="small">Program yükleniyor…</p>'}
+let ppJs=null;
+function ppKutuphane(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(ppJs)return ppJs;ppJs=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{ppJs=null;no(new Error('pdf.js yüklenemedi'))};document.head.appendChild(sc)});return ppJs}
+async function ppVeriAl(id){if(S.ppVeri[id])return S.ppVeri[id];const sn=await fs.doc('programPdfVeri/'+id).get();if(!sn.exists)throw new Error('yok');const v=sn.data().veri;S.ppVeri[id]=v;return v}
+const ppByte=b64=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function ppYukle(id){if(S.ppSayfa[id]||S['ppIs'+id])return;S['ppIs'+id]=1;
+  try{const [lib,v]=await Promise.all([ppKutuphane(),ppVeriAl(id)]);const pdf=await lib.getDocument({data:ppByte(v)}).promise;const L=[];
+    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;L.push(c.toDataURL('image/jpeg',.9))}
+    S.ppSayfa[id]=L}catch(x){console.warn('program',x);S.ppSayfa[id]='hata'}finally{delete S['ppIs'+id]}
+  const a=document.querySelector(`#ppAlan[data-pp="${id}"]`);if(a)a.innerHTML=ppHtml(id)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-pp-indir],[data-pp-sil],[data-hafta-git]');if(!b)return;
+  if(b.dataset.haftaGit){S.hafta=b.dataset.haftaGit;ciz();return}
+  if(b.dataset.ppIndir!=null&&(S.rol==='veli'||S.rol==='ogretmen')){const id=b.dataset.ppIndir,d=(S.dPpdf||[]).find(x=>x.id===id);b.disabled=true;
+    try{const v=await ppVeriAl(id);const url=URL.createObjectURL(new Blob([ppByte(v)],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=(d&&d.ad)||'Haftalik_Program.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}catch(x){alert('İndirilemedi: '+hataMetni(x))}finally{b.disabled=false}return}
+  if(b.dataset.ppSil!=null&&S.rol==='ogretmen'){const id=b.dataset.ppSil;if(!confirm('Bu haftanın programı siteden silinsin mi? Öğrenci ve veli artık göremez.'))return;b.disabled=true;
+    try{const bt=fs.batch();bt.delete(fs.doc('programPdf/'+id));bt.delete(fs.doc('programPdfVeri/'+id));await bt.commit();delete S.ppSayfa[id];delete S.ppVeri[id]}catch(x){alert(hataMetni(x));b.disabled=false}return}
+});
+document.addEventListener('change',async e=>{if(!e.target||e.target.id!=='ppDosya'||S.rol!=='ogretmen')return;const f=e.target.files&&e.target.files[0];if(!f)return;const o=ogrenci(),h=S.hafta||buHafta;
+  if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){durumYaz('ppDurum','Yalnızca PDF yüklenebilir.');return}
+  if(f.size>PP_SINIR){durumYaz('ppDurum','Dosya çok büyük ('+Math.round(f.size/1024)+' KB). En çok 750 KB olabilir.');return}
+  durumYaz('ppDurum','Yükleniyor…');
+  try{const buf=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));const v=btoa(s);
+    const id=o.id+'_'+h,FV=firebase.firestore.FieldValue,bt=fs.batch();
+    bt.set(fs.doc('programPdfVeri/'+id),{ogrenci:o.id,hafta:h,veri:v});
+    bt.set(fs.doc('programPdf/'+id),{ogrenci:o.id,hafta:h,ad:f.name.slice(0,120),baslik:f.name.replace(/\.pdf$/i,'').replace(/_/g,' ').slice(0,120),boyut:f.size,yukleme:FV.serverTimestamp()});
+    await bt.commit();delete S.ppSayfa[id];S.ppVeri[id]=v;durumYaz('ppDurum','Yüklendi.')}catch(x){durumYaz('ppDurum','Yüklenemedi: '+hataMetni(x))}});
 function planOku(){const m={};for(const tr of document.querySelectorAll('#planTablo [data-key]')){const x={};for(const i of tr.querySelectorAll('input.pin'))x[i.dataset.f]=i.value===''?null:+i.value;m[tr.dataset.key]=x}return m}
 function planCanliGuncelle(){
   const rows=document.querySelectorAll('#planTablo [data-key]');if(!rows.length)return;
@@ -1103,7 +1146,7 @@ function etutBirlesik(o){
   const ustBar=`<div class="alt-sekme noprint" role="tablist" aria-label="Çalışmalar ve Tekrar görünümleri"><button type="button" role="tab" data-etut-alt="etut" aria-selected="${alt==='etut'}">Kazanım Çalışmaları</button><button type="button" role="tab" data-etut-alt="takip" aria-selected="${alt==='takip'}">Verilen Çalışmalar &amp; Tekrar</button></div>`;
   return ustBar+(alt==='takip'?calisma(o):etutSayfa(o));
 }
-const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:koclukPlan,cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):''};
+const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:o=>programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):''};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
 const HAREKET=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAYANLAR=new Set();
@@ -1387,7 +1430,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-czh]
 function czVeliUyari(o){if(S.rol!=='veli'||!o)return '';const gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7;if(gun<5)return '';const h=czBuHafta(),simdi=Date.now();
   const n=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor').length;return n?`<div class="note cz-uyari">Bu haftanın <b>${n} günü</b> onayınızı bekliyor. Pazar 23.59'a kadar onaylanmayan günler yapılmadı sayılır. <a href="#cizelge">Günlük çizelgeyi aç</a></div>`:''}
 
-const KOL=[['ogrenciler','dOgr'],['denemeler','dDen'],['calismalar','dCal'],['soruTakip','dSoru'],['notlar','dNot'],['soruGiris','dGir'],['rozetler','dRoz'],['cizelgeGun','dCzG'],['cizelgeHafta','dCzH']];
+const KOL=[['ogrenciler','dOgr'],['denemeler','dDen'],['calismalar','dCal'],['soruTakip','dSoru'],['notlar','dNot'],['soruGiris','dGir'],['rozetler','dRoz'],['cizelgeGun','dCzG'],['cizelgeHafta','dCzH'],['programPdf','dPpdf']];
 const HATA={'auth/invalid-credential':'Kullanıcı adı ya da şifre yanlış.','auth/wrong-password':'Kullanıcı adı ya da şifre yanlış.','auth/user-not-found':'Kullanıcı adı ya da şifre yanlış.','auth/invalid-email':'Kullanıcı adında yalnızca harf, rakam, nokta ve tire kullanın.','auth/email-already-in-use':'Bu kullanıcı adı zaten alınmış.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/too-many-requests':'Çok fazla deneme yapıldı; birkaç dakika sonra tekrar deneyin.','auth/network-request-failed':'İnternet bağlantısı yok gibi görünüyor.'};
 const hataMetni=e=>HATA[e&&e.code]||('Bir sorun oldu ('+((e&&e.code)||(e&&e.message)||'bilinmiyor')+').');
 let auth=null,fs=null,dinleyiciler=[];

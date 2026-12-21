@@ -164,6 +164,15 @@ service cloud.firestore {
     function czGecerli(d) {
       return d.hafta is string && d.hafta.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && d.gun is int && d.gun >= 0 && d.gun <= 6;
     }
+    // Haftalık çalışma programı PDF'i: öğretmen yükler; öğrenci ve veli okur (indirme düğmesi yalnızca velide)
+    match /programPdf/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow write: if ogretmen();
+    }
+    match /programPdfVeri/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow write: if ogretmen();
+    }
     match /cizelgeHafta/{id} {
       allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
       allow write: if ogretmen();

@@ -1791,3 +1791,8 @@ body:not(.girissiz) #sayfa{padding-bottom:88px}
 .giris.lp.sakin .vt-f,.giris.lp.sakin .vt-ust,.giris.lp.sakin .vt-rozet,.giris.lp.sakin .lp-baslik,.giris.lp.sakin .lp-dug,.giris.lp.sakin .vt-balon{animation:none!important;opacity:1!important;transform:none!important}
 
 .lp-statik .vt-f,.lp-statik .vt-r1,.lp-statik .vt-r2{animation:none!important;opacity:1!important;transform:none!important}
+/* Haftalık çalışma programı (PDF) */
+.pp-alan{margin-top:12px;display:grid;gap:12px}
+.pp-sayfa{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);-webkit-user-drag:none;user-select:none;pointer-events:none}
+.pp-hafta{padding:3px 9px;font-size:12px}
+.pp-yukle label.btn-teal{display:inline-flex;align-items:center}

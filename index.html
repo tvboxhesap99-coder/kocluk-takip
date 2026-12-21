@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261221g">
+<meta name="surum" content="20261222a">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -1560,7 +1560,7 @@ ${S.lpSoruTamam?`<div class="lp-sor-tamam"><b>Sorunuz bize ulaştı.</b><span>Te
   <p class="small" id="girisDurum" role="status">${esc(S.girisMesaj||'')}</p>
   <p class="gk-unut">${GT==='ogretmen'?'':(GT==='veli'?'Şifrenizi mi unuttunuz? Öğretmene başvurun, sıfırlasın.':'Şifreni mi unuttun? Öğretmenine söyle, sıfırlasın.')}</p>
   ${GT==='ogretmen'?'':`<p class="kayit-ac">${GT==='veli'?'Hesabınız yok mu?':'Hesabın yok mu?'} <button type="button" class="baglanti" id="kayitAc">Kayıt ol</button></p><p class="gk-demo"><button type="button" class="baglanti" data-demo-ac>Girişsiz örnek paneli incele →</button></p>`}
-  ${GT==='ogretmen'?'':'<!--'}<details class="small"><summary>Öğretmen hesabını ilk kez oluştur</summary><p>Yalnızca ilk kurulumda bir kez: kullanıcı adı <b>${esc(AY.ogretmen||'burak')}</b> olarak yazıp bir şifre belirleyin, sonra bu düğmeye basın.</p><button type="button" id="ilkHesap">Öğretmen hesabını oluştur</button></details>${GT==='ogretmen'?'':'-->'}</form>`}</div></div></div>`;
+  </form>`}</div></div></div>`;
 }
 function durumYaz(id,t){const d=$(id);if(d)d.textContent=t}
 
@@ -1910,8 +1910,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
       body=`<div class="demo-kart"><b>Haftalık Soru Hedefleri &amp; 3–7–30 Tekrar</b><div style="margin-top:10px">${D_PLAN.map(p=>{const or=Math.min(100,Math.round(p.y/p.h*100));return `<div class="demo-satir" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><b>${p.d} · ${p.g}</b><span class="small">${p.r}</span></div><div class="demo-bar"><i style="width:${or}%"></i></div><div class="small">${p.y} / ${p.h} soru (%${or})</div></div>`}).join('')}</div></div>
       <div class="demo-kart"><b>Haftanın Koç Notu</b><p class="small" style="margin:6px 0 0;line-height:1.6">"Deniz bu hafta Türkçe'de dikkat hatalarını yarıya indirdi ve 18 netle dönem rekorunu kırdı. Önümüzdeki hafta Matematik Üslü İfadeler konusunu 3–7–30 tekrar döngüsüne alıyoruz."</p></div>`;
     }else if(DS.tab==='cizelge'){
-      const onayli=D_CIZ.filter(x=>x.o==='onay').length,topS=D_CIZ.reduce((a,x)=>a+(x.o==='bos'?0:x.s),0);
-      body=`<div class="demo-kart"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center"><b>Haftalık Günlük Çizelge (${onayli}/7 gün onaylı · ${topS} soru)</b><span class="small">Her Pazartesi yenilenir · Pazar'a kadar veli onaylar</span></div>
+      const onayli=D_CIZ.filter(x=>x.o==='onay').length,topS=D_CIZ.reduce((a,x)=>a+(x.o==='onay'?x.s:0),0);
+      body=`<div class="demo-kart"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center"><b>Haftalık Günlük Çizelge (${onayli}/7 gün onaylı · onaylı ${topS} soru)</b><span class="small">Her Pazartesi yenilenir · Pazar'a kadar veli onaylar</span></div>
       <div style="margin-top:10px">${D_CIZ.map((x,i)=>{
         let sag='';
         if(x.o==='onay')sag='<span class="demo-rozet" style="background:rgba(15,118,110,.16);color:#0f766e;border-color:rgba(15,118,110,.35)">✓ Veli Onaylı</span>';

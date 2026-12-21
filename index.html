@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261222a">
+<meta name="surum" content="20261222b">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261221c">
+<link rel="stylesheet" href="stil.css?v=20261222b">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -1814,7 +1814,7 @@ function sohbetBaglam(){const o=ogrenci();if(!o)return '';const ks=konuIstat(o).
 function sohbetRol(){return !S.kullanici?'misafir':S.rol==='veli'?'veli':S.rol==='ogrenci'?'ogrenci':null}
 const ONERI={misafir:['Bu site ne işe yarıyor?','Nasıl kayıt olurum?','Koçluk süreci nasıl işliyor?','Hangi sınıflara koçluk veriliyor?','Veli olarak neleri görebilirim?','Öğrenci bilgileri güvende mi?','Ön görüşme için ne yapmalıyım?',"80'ler Kulübü nedir?"],ogrenci:['Hangi konulara çalışmalıyım?','Son denememi yorumlar mısın?','Bu hafta için plan önerir misin?','Netlerim artıyor mu, düşüyor mu?','En güçlü olduğum ders hangisi?','En çok hangi konuda hata yapıyorum?','Hedefime ne kadar kaldı?','Boş bıraktığım soruları nasıl azaltırım?','Bugün 1 saatim var, neye çalışayım?','Verilen çalışmalardan hangileri bitmedi?'],veli:['Çocuğumun durumu nasıl?','Evde nasıl destek olabilirim?','En çok hangi derste zorlanıyor?','Son deneme nasıl geçti?','Önceki denemelere göre ilerliyor mu?','Güçlü olduğu yönler neler?','Öncelikle hangi konular kapanmalı?','Hedefine ulaşması için ne yapmalı?','Ödevlerini (verilen çalışmaları) bitiriyor mu?','Onu nasıl motive edebilirim?']};
 const oneriSec=r=>{const a=(ONERI[r]||[]).slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,4)};
-const SELAM={misafir:'Merhaba! Ben Duru, Koçluk Takip asistanıyım. Site ya da kayıt hakkında sorabilirsin.',ogrenci:'Merhaba! Ben Duru. Deneme sonuçlarını biliyorum; neye çalışacağını, nerede zorlandığını birlikte konuşabiliriz.',veli:'Merhaba! Ben Duru. Çocuğunuzun deneme sonuçlarını biliyorum; durumu ve nasıl destek olabileceğinizi konuşabiliriz.'};
+const SELAM={misafir:'Merhaba! Ben Duru, Koçluk Takip asistanıyım. Site ya da kayıt hakkında sorabilirsiniz.',ogrenci:'Merhaba! Ben Duru. Deneme sonuçlarını biliyorum; neye çalışacağını, nerede zorlandığını birlikte konuşabiliriz.',veli:'Merhaba! Ben Duru. Çocuğunuzun deneme sonuçlarını biliyorum; durumu ve nasıl destek olabileceğinizi konuşabiliriz.'};
 const POLEN_SVG=`<svg class="polen-svg polen-govde" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="polen-kanat-sol" cx="16" cy="15" rx="7.5" ry="5" fill="#e0f2fe" fill-opacity=".92" stroke="#bae6fd" stroke-width="1.2"/><ellipse class="polen-kanat-sag" cx="32" cy="15" rx="7.5" ry="5" fill="#e0f2fe" fill-opacity=".92" stroke="#bae6fd" stroke-width="1.2"/><g class="polen-anten" stroke="#fde047" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M20 17 Q17 10 14 10"/><path d="M28 17 Q31 10 34 10"/><circle cx="14" cy="10" r="1.8" fill="#fde047" stroke="none"/><circle cx="34" cy="10" r="1.8" fill="#fde047" stroke="none"/></g><ellipse cx="24" cy="27" rx="13" ry="11.5" fill="#facc15" stroke="#0d1b2e" stroke-width="2"/><path d="M12.2 28.5 Q24 31.8 35.8 28.5" fill="none" stroke="#0d1b2e" stroke-width="3.2" stroke-linecap="round"/><path d="M14.5 34 Q24 36.8 33.5 34" fill="none" stroke="#0d1b2e" stroke-width="2.8" stroke-linecap="round"/><g class="polen-goz"><circle cx="19.5" cy="23.5" r="2.2" fill="#0d1b2e"/><circle cx="28.5" cy="23.5" r="2.2" fill="#0d1b2e"/><circle cx="20.2" cy="22.8" r=".7" fill="#fff"/><circle cx="29.2" cy="22.8" r=".7" fill="#fff"/></g><ellipse cx="15.8" cy="25.8" rx="1.9" ry="1.1" fill="#f97316" opacity=".65"/><ellipse cx="32.2" cy="25.8" rx="1.9" ry="1.1" fill="#f97316" opacity=".65"/><path d="M21.8 25.8 Q24 27.8 26.2 25.8" fill="none" stroke="#0d1b2e" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 function sohbetKur(){if($('sohbet'))return;const d=document.createElement('div');d.id='sohbet';d.innerHTML=`<button id="sohbetAc" aria-label="Asistana sor" aria-expanded="false" aria-controls="sohbetPanel"><i class="polen-uc">${POLEN_SVG}</i><span>Asistana sor</span></button>
   <section id="sohbetPanel" hidden aria-label="Duru Koçluk Asistanı"><header><div class="sb-av">${POLEN_SVG}</div><div><b>Duru</b><small id="polenDurum">Koçluk Asistanı · yapay zekâ</small></div><button id="sohbetKapat" aria-label="Kapat">✕</button></header><div id="sohbetAkis" aria-live="polite"></div><div id="sohbetOneri"></div><form id="sohbetForm"><input id="sohbetGir" placeholder="Duru'ya bir soru yaz…" autocomplete="off" maxlength="600"><button aria-label="Gönder">➤</button></form></section>`;document.body.appendChild(d)}
@@ -1866,14 +1866,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
     {ad:'D6',t:'18.12',n:{Tümü:76,Türkçe:18,Matematik:15.67,Fen:17.33,İnkılap:9,Din:8.67,İngilizce:7.33}}
   ];
   const D_KONU=[
-    {d:'Matematik',k:'Üslü İfadeler',t:'bilgi',y:4,o:'Konu özeti + 40 soru (bu haftanın planına eklendi)'},
-    {d:'Türkçe',k:'Sözel Mantık ve Muhakeme',t:'dikkat',y:3,o:'Bilgi eksiği yok; soru kökünü altını çizerek okuma pratiği'},
-    {d:'Fen',k:'Basınç (Katı–Sıvı–Gaz)',t:'bilgi',y:3,o:'Deney tabanlı 25 soru + 3 gün sonra tekrar kontrolü'},
-    {d:'Matematik',k:'Kareköklü İfadeler',t:'dikkat',y:2,o:'İşlem sağlaması: son adımda yaklaşık değer kontrolü'},
-    {d:'Türkçe',k:'Paragrafta Ana Düşünce',t:'guclu',y:0,o:'Son 3 denemede %95+ başarı — düzenli ritim korunuyor'}
+    {d:'Matematik',k:'Üslü İfadeler',t:'eksik',b:42,o:'Konu özeti + 40 soru (bu haftanın planına eklendi)'},
+    {d:'Fen',k:'Basınç (Katı–Sıvı–Gaz)',t:'eksik',b:50,o:'Deney tabanlı 25 soru + 3 gün sonra tekrar kontrolü'},
+    {d:'Türkçe',k:'Sözel Mantık ve Muhakeme',t:'gelis',b:63,o:'Soru kökünü altını çizerek okuma pratiği'},
+    {d:'Matematik',k:'Kareköklü İfadeler',t:'gelis',b:68,o:'İşlem sağlaması: son adımda yaklaşık değer kontrolü'},
+    {d:'Türkçe',k:'Paragrafta Ana Düşünce',t:'guclu',b:95,o:'Son 3 denemede %95 başarı; düzenli ritim korunuyor'}
   ];
   const D_PLAN=[
-    {d:'Matematik',g:'Üslü İfadeler (Bilgi Eksiği)',h:60,y:45,r:'3 gün sonra'},
+    {d:'Matematik',g:'Üslü İfadeler',h:60,y:45,r:'3 gün sonra'},
     {d:'Türkçe',g:'Paragraf + Sözel Mantık',h:80,y:80,r:'Tamamlandı'},
     {d:'Fen',g:'Basınç Yeni Nesil Tarama',h:40,y:28,r:'1 hafta sonra'},
     {d:'İngilizce',g:'Ünite 3 Kelime & Diyalog',h:30,y:30,r:'1 ay sonra'}
@@ -1903,9 +1903,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
       body=`<div class="demo-kpi"><div><span>Son Deneme (${d})</span><b>${f(son)} / ${mx}</b></div><div><span>İlk Denemeye Göre</span><b style="color:#0f766e">${fark>=0?'+':''}${f(fark)}</b></div><div><span>6 Deneme Ort.</span><b>${f(ort)}</b></div><div><span>En Yüksek</span><b style="color:#d97706">★ ${f(zir)}</b></div></div>
       <div class="demo-kart"><b>Sınavlara Göre Net (${d})</b><div class="demo-cips">${D_DERS.map(x=>`<button type="button" data-dders="${x}" aria-pressed="${x===d}">${x}</button>`).join('')}</div><div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:440px;height:auto;display:block"><line x1="${pL}" y1="${oY}" x2="${W-pR}" y2="${oY}" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${W-pR}" y="${oY-5}" text-anchor="end" font-size="11" fill="#14b8a6" font-weight="700">Ort: ${f(ort)}</text>${bars}</svg></div></div>`;
     }else if(DS.tab==='konular'){
-      const L=D_KONU.filter(x=>DS.kf==='hepsi'||x.t===DS.kf);
-      const et={bilgi:'Bilgi Eksiği',dikkat:'Dikkat Hatası',guclu:'Güçlü Konu'};
-      body=`<div class="demo-kart"><b>Konu Bazlı Hata Ayrımı</b><div class="demo-cips">${[['hepsi','Tümü'],['bilgi','Bilgi Eksiği'],['dikkat','Dikkat Hatası'],['guclu','Güçlü']].map(([k,ad])=>`<button type="button" data-dkf="${k}" aria-pressed="${DS.kf===k}">${ad}</button>`).join('')}</div>${L.map(x=>`<div class="demo-satir"><div><b style="font-size:14px">${x.d} · ${x.k}</b> <span class="demo-rozet">${et[x.t]}</span><div class="small" style="margin-top:3px">${x.o}</div></div><span class="small"><b>${x.y}</b> yanlış</span></div>`).join('')}</div>`;
+      const kut=[['eksik','Eksik','#d2482c'],['gelis','Geliştirilmeli','#b98a00'],['guclu','Güçlü','#23845a']];
+      body=`<div class="demo-kart"><b>Konu Haritası</b><p class="small" style="margin:4px 0 0">Son 3 denemedeki başarıya göre konular üç kutuda.</p>${kut.map(([k,ad,r])=>{const L=D_KONU.filter(x=>x.t===k);return `<div class="demo-kutu" style="border-left:4px solid ${r}"><b style="color:${r}">${ad} <span class="small">(${L.length})</span></b>${L.map(x=>`<div class="demo-satir"><div><b style="font-size:14px">${x.d} · ${x.k}</b><div class="small" style="margin-top:3px">${x.o}</div></div><span class="small"><b>%${x.b}</b></span></div>`).join('')}</div>`}).join('')}</div>`;
     }else if(DS.tab==='plan'){
       body=`<div class="demo-kart"><b>Haftalık Soru Hedefleri &amp; 3–7–30 Tekrar</b><div style="margin-top:10px">${D_PLAN.map(p=>{const or=Math.min(100,Math.round(p.y/p.h*100));return `<div class="demo-satir" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13.5px"><b>${p.d} · ${p.g}</b><span class="small">${p.r}</span></div><div class="demo-bar"><i style="width:${or}%"></i></div><div class="small">${p.y} / ${p.h} soru (%${or})</div></div>`}).join('')}</div></div>
       <div class="demo-kart"><b>Haftanın Koç Notu</b><p class="small" style="margin:6px 0 0;line-height:1.6">"Deniz bu hafta Türkçe'de dikkat hatalarını yarıya indirdi ve 18 netle dönem rekorunu kırdı. Önümüzdeki hafta Matematik Üslü İfadeler konusunu 3–7–30 tekrar döngüsüne alıyoruz."</p></div>`;
@@ -1915,10 +1914,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
       <div style="margin-top:10px">${D_CIZ.map((x,i)=>{
         let sag='';
         if(x.o==='onay')sag='<span class="demo-rozet" style="background:rgba(15,118,110,.16);color:#0f766e;border-color:rgba(15,118,110,.35)">✓ Veli Onaylı</span>';
-        else if(x.o==='bek')sag=DS.rol==='veli'?`<button type="button" class="lp-demo-btn" style="min-height:32px;padding:4px 12px;font-size:12px" data-dcz-onay="${i}">Onayla ✓</button>`:'<span class="demo-rozet">Veli onayı bekliyor (düzenlenebilir)</span>';
+        else if(x.o==='bek')sag=DS.rol==='veli'?`<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="lp-demo-btn" style="min-height:32px;padding:4px 12px;font-size:12px" data-dcz-onay="${i}">Onayla ✓</button><button type="button" class="lp-demo-btn demo-btn-ikinci" style="min-height:32px;padding:4px 12px;font-size:12px" data-dcz-duz="${i}">Düzelt</button></span>`:'<span class="demo-rozet">Veli onayı bekliyor (düzenlenebilir)</span>';
+        else if(x.o==='duz')sag=`<span class="demo-rozet" style="background:rgba(210,72,44,.12);color:#b4381f;border-color:rgba(210,72,44,.35)">${DS.rol==='veli'?'Düzeltmeye gönderildi':'Veli düzeltme istedi'}</span>`;
         else sag=DS.rol==='ogrenci'&&i===5?`<button type="button" class="lp-demo-btn" style="min-height:32px;padding:4px 12px;font-size:12px" data-dcz-gir="${i}">+ Örnek giriş (+50 soru)</button>`:'<span class="small">—</span>';
         return `<div class="demo-satir"><div><b style="font-size:14px">${x.g}</b> ${x.s?`<span class="small">· <b>${x.s} soru</b></span>`:''}<div class="small" style="margin-top:2px">${x.k}</div></div>${sag}</div>`;
-      }).join('')}</div></div>`;
+      }).join('')}</div>${DS.rol==='veli'&&D_CIZ.some(x=>x.o==='bek')?`<div style="margin-top:10px"><button type="button" class="lp-demo-btn" data-dcz-hepsi>Girilen ${D_CIZ.filter(x=>x.o==='bek').length} günün hepsini onayla</button></div>`:''}</div>`;
     }else{
       body=`<div class="demo-kart"><b>80'ler Kulübü Hedefi · 76 / 80 net</b><div class="demo-bar" style="height:12px;margin:10px 0"><i style="width:95%;background:#eab308"></i></div><p class="small" style="margin:0">80 net barajına yalnızca <b>4 net</b> kaldı! Kazandığı rozetler: 🔥 3 Hafta Seri · 📈 +9,67 Artış · 🎯 Türkçe Zirve</p></div>`;
     }
@@ -1926,6 +1926,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
     <div class="demo-sekmeler" role="tablist">${[['karne','1. Sınav Karnesi'],['konular','2. Konu Analizi'],['plan','3. Haftalık Plan'],['rozet',"4. Rozetler & 80'ler"],['cizelge','5. Günlük Çizelge']].map(([k,ad])=>`<button type="button" role="tab" data-dtab="${k}" aria-selected="${DS.tab===k}">${ad}</button>`).join('')}</div>
     ${body}
     <div class="demo-alt"><span>Anonim örnek veri (8. Sınıf · Deniz Y.) · Gerçek panelde veriler öğrenciye özeldir.</span><button type="button" class="lp-ana" data-demo-sor>Ön görüşme ve bilgi al →</button></div>`;
+    const sec=document.querySelector('#demoIc .demo-sekmeler [aria-selected="true"]');if(sec){const sr=sec.parentElement;sr.scrollLeft=Math.max(0,sec.offsetLeft-(sr.clientWidth-sec.offsetWidth)/2)}
   }
   window.demoAc=function(){girisPencere(false);const m=modalEl();icerik();m.classList.add('acik');document.documentElement.style.overflow='hidden'};
   window.demoKapat=function(){const m=$('demoModal');if(m&&m.classList.contains('acik')){m.classList.remove('acik');document.documentElement.style.overflow=''}};
@@ -1936,6 +1937,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.girisAcik&&!S.kul
     const d=e.target.closest('[data-dders]');if(d){DS.ders=d.dataset.dders;icerik();return}
     const k=e.target.closest('[data-dkf]');if(k){DS.kf=k.dataset.dkf;icerik();return}
     const r=e.target.closest('[data-drol]');if(r){DS.rol=r.dataset.drol;icerik();return}
+    if(e.target.closest('[data-dcz-hepsi]')){D_CIZ.forEach(x=>{if(x.o==='bek')x.o='onay'});icerik();return}
+    const cd=e.target.closest('[data-dcz-duz]');if(cd){const x=D_CIZ[+cd.dataset.dczDuz];if(x){x.o='duz';x.k+=' · Veli notu: Kitap süresini kontrol edelim';icerik()}return}
     const co=e.target.closest('[data-dcz-onay]');if(co){const x=D_CIZ[+co.dataset.dczOnay];if(x){x.o='onay';icerik()}return}
     const cg=e.target.closest('[data-dcz-gir]');if(cg){const x=D_CIZ[+cg.dataset.dczGir];if(x){x.s=50;x.k='25 dk kitap · Hafta sonu taraması (örnek giriş)';x.o='bek';icerik()}return}
     if(e.target.closest('[data-demo-sor]')){demoKapat();const h=$('sor');if(h)window.scrollTo({top:h.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});return}

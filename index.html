@@ -2,9 +2,9 @@
 <html lang="tr" data-tema="kurumsal" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
+<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1"){document.documentElement.classList.add("kt-oturum");["app","auth","firestore"].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="https://www.gstatic.com/firebasejs/10.12.2/firebase-"+a+"-compat.js";document.head.appendChild(l)})}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261222i">
+<meta name="surum" content="20261222j">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -2543,9 +2543,12 @@ function ziyaretKart(){const Z=S.dZiy;if(!Z)return `<section class="card zy"><h2
    <div class="zy-sayi"><div><b>${v(0)}</b><span>bugün</span><small>ana sayfa ${v(0,'ana')} · sonuçlar ${v(0,'sonuc')}</small></div><div><b>${v(1)}</b><span>dün</span></div><div><b>${top(7)}</b><span>son 7 gün</span></div><div><b>${top(30)}</b><span>son 30 gün</span></div></div>
    <svg class="zy-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Son 14 günün ziyaretçi sayıları">${bar}</svg>
    <p class="small" style="margin:6px 0 0">Bir tarayıcıdan gün içinde yapılan ziyaretler bir kez sayılır. Senin ziyaretlerin sayılmaz. Bu kartı yalnızca sen görürsün.</p></section>`}
+// Sitede Google vb. açılır pencereyle giriş yok. Firebase mobilde bunun için gizli bir sayfa yükleyip oturumu bekletiyor; o hazırlığı kapatıyoruz.
+function pencereliGirisKapat(app){try{const p=(app.container||app._delegate.container).getProvider('auth');if(p.isInitialized())return;const asil=p.initialize.bind(p);
+  p.initialize=a=>asil({...a,options:{...(a&&a.options),popupRedirectResolver:undefined}})}catch(e){}}
 function baglan(){
   if(!AY.firebase||!window.firebase){S.kurulumEksik=true;S.authHazir=true;S.yuklendi=true;ciz();return}
-  firebase.initializeApp(AY.firebase);auth=firebase.auth();fs=firebase.firestore();ziyaretSay('ana');
+  pencereliGirisKapat(firebase.initializeApp(AY.firebase));auth=firebase.auth();fs=firebase.firestore();ziyaretSay('ana');
   try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
@@ -2558,13 +2561,16 @@ function baglan(){
     let cizZ=null;const cizPlanla=()=>{clearTimeout(cizZ);cizZ=setTimeout(ciz,45)};
     const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;cizPlanla()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;cizPlanla()}));
     if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('kutuphaneTest'),'dKut');dinle(fs.collection('sinifListe'),'dSL');dinle(fs.collection('sinifDeneme'),'dSD');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');skDinle();S.yedekler=null;setTimeout(yedekListe,2500);return}
-    fs.doc('kullanicilar/'+u.uid).get().then(d=>{const k=d.exists?d.data():null;S.benimKul=k;
-      if(k&&k.durum!=='onayli'){clearTimeout(zam);const veli=k.rol==='veli';S.bekTur=null;S.girisTur=k.rol;S.girisMesaj=k.durum==='reddedildi'?(veli?'Kayıt isteğiniz onaylanmadı. Öğretmenle görüşebilirsiniz.':'Kayıt isteğin onaylanmadı. Öğretmeninle görüşebilirsin.'):(veli?'Hesabınız henüz onaylanmadı. Öğretmen onayladığında giriş yapabilirsiniz.':'Hesabın henüz onaylanmadı. Öğretmenin onayladığında giriş yapabileceksin.');auth.signOut();return}
-      ogrDinle()}).catch(()=>ogrDinle());
+    // Hesap ve öğrenci kaydı aynı anda istenir; öğrenci kaydı, hesabın onaylı olduğu anlaşılmadan işlenmez.
+    const hesapTamam=fs.doc('kullanicilar/'+u.uid).get().then(d=>{if(S.kullanici!==u)return false;const k=d.exists?d.data():null;S.benimKul=k;
+      if(k&&k.durum!=='onayli'){clearTimeout(zam);const veli=k.rol==='veli';S.bekTur=null;S.girisTur=k.rol;S.girisMesaj=k.durum==='reddedildi'?(veli?'Kayıt isteğiniz onaylanmadı. Öğretmenle görüşebilirsiniz.':'Kayıt isteğin onaylanmadı. Öğretmeninle görüşebilirsin.'):(veli?'Hesabınız henüz onaylanmadı. Öğretmen onayladığında giriş yapabilirsiniz.':'Hesabın henüz onaylanmadı. Öğretmenin onayladığında giriş yapabileceksin.');auth.signOut();return false}
+      return true}).catch(()=>true);
+    const sirayla=f=>x=>hesapTamam.then(ok=>{if(ok&&S.kullanici===u)f(x)});
+    ogrDinle();
     function ogrDinle(){
     let bagliIds='',cocukDin=[];const parca={};
     const cocukDinle=(q,k,cid)=>{const f=q.onSnapshot(sn=>{(parca[k]=parca[k]||{})[cid]=sn.docs.map(d=>({...d.data(),id:d.id}));S[k]=Object.values(parca[k]).flat();clearTimeout(zam);S.yuklendi=true;cizPlanla()},err=>{clearTimeout(zam);if(err.code!=='permission-denied')S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;cizPlanla()});cocukDin.push(f);dinleyiciler.push(f)};
-    dinleyiciler.push(fs.collection('ogrenciler').where('erisenler','array-contains',u.uid).onSnapshot(s=>{
+    dinleyiciler.push(fs.collection('ogrenciler').where('erisenler','array-contains',u.uid).onSnapshot(sirayla(s=>{
       S.dOgr=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.silindi);
       if(!S.dOgr.length){clearTimeout(zam);S.hata='Bu hesaba bağlı öğrenci kaydı bulunamadı. Öğretmeninize haber verin.';S.yuklendi=true;ciz();return}
       const veli=S.dOgr.some(x=>(x.veliler||[]).includes(u.uid));S.rol=veli?'veli':'ogrenci';
@@ -2587,7 +2593,7 @@ function baglan(){
         // vitrinde yalnızca kendi kaydı okunur (sırası, mevcut ve ilk 3 bu kaydın içinde)
         for(const cid of ids){const ref=fs.doc('vitrin/'+cid);cocukDinle({onSnapshot:(ok,er)=>ref.onSnapshot(d=>ok({docs:d.exists?[d]:[]}),er)},'dVit','v_'+cid)}}
       clearTimeout(zam);S.yuklendi=true;ciz();
-    },err=>{clearTimeout(zam);S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()}));
+    }),sirayla(err=>{clearTimeout(zam);S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;ciz()})));
     }
   });
 }
@@ -2725,8 +2731,10 @@ function lpYolGuncelle(){
   if(window.KT_Bildirim)KT_Bildirim.init({S,fs:()=>fs,api,ciz,esc,hataMetni,vapid:AY.vapid});
   if(window.KT_Yanlis)KT_Yanlis.init({S,fs:()=>fs,ciz,ogrenci,etutleri,etIl,etAnahtar,etSorular,etMetin,dersAdi,trTarih,gunEkle,haftaBas,czBugun,hataMetni,esc,testKapat:()=>{if(S.coz)cozKapat();KT_Kutuphane.kapat()}});
   if(window.KT_Kutuphane)KT_Kutuphane.init({api,S,fs:()=>fs,ciz,ogrenci,konuIstat,haftaKaydi,planKalemleri,girdiUygula,secDers,buHafta:()=>buHafta,trTarih,dersAdi,etNorm,etBenzer,etSure,hataMetni,f1,msOf,esc});
-  const L=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let i=0;
-  (function yukle(){if(i>=L.length){baglan();return}const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/'+L[i++];s.onload=yukle;s.onerror=()=>baglan();document.head.appendChild(s)})();
+  // Üç dosya aynı anda iner, async=false sayesinde yine sırayla çalışır.
+  const L=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let kalan=L.length,basladi=false;
+  const basla=()=>{if(basladi)return;basladi=true;baglan()};
+  for(const ad of L){const s=document.createElement('script');s.async=false;s.src='https://www.gstatic.com/firebasejs/10.12.2/'+ad;s.onload=()=>{if(!--kalan)basla()};s.onerror=basla;document.head.appendChild(s)}
 })();
 
 }

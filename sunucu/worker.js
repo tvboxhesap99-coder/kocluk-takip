@@ -25,6 +25,12 @@ export default {
     try { govde = await istek.json(); } catch { return yanit({ hata: 'Geçersiz istek.' }, 400, koken); }
     try {
       if (yol === '/sohbet') return yanit(await sohbet(istek, env, govde), 200, koken);
+      if (yol === '/kutuphane-bitir') {
+        const kim = await kimlik(istek, env);
+        if (!kim) return yanit({ hata: 'Önce giriş yapmalısın.' }, 403, koken);
+        const s = await kutuphaneBitir(env, govde, kim.uid);
+        return yanit(s, s.hata ? 403 : 200, koken);
+      }
       if (yol === '/test-uret') {
         const kim = await kimlik(istek, env);
         if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
@@ -199,6 +205,42 @@ async function gunlukSay(env, anahtar) {
 async function ozet(metin) {
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(metin));
   return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---- Kütüphane testi: test bittiyse cevap anahtarını ve sonucu test kaydına yazar, isteyene döndürür ----
+const fsCoz = v => !v ? null : 'stringValue' in v ? v.stringValue : 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? v.doubleValue : 'booleanValue' in v ? v.booleanValue
+  : 'arrayValue' in v ? (v.arrayValue.values || []).map(fsCoz) : 'mapValue' in v ? Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, fsCoz(x)])) : null;
+let anahtarBellek = null, anahtarZaman = 0;
+async function kutuphaneBitir(env, g, uid) {
+  const id = String(g.test || '');
+  if (!/^[A-Za-z0-9_-]{4,80}$/.test(id)) return { hata: 'Geçersiz test.' };
+  const ak = await erisimAnahtari(env);
+  const kok = `https://firestore.googleapis.com/v1/projects/${env.PROJE}/databases/(default)/documents/`;
+  const oku = async y => { const r = await fetch(kok + y, { headers: { authorization: `Bearer ${ak}` } }); if (r.status === 404) return null; if (!r.ok) throw new Error('Kayıt okunamadı: ' + r.status); return fsCoz({ mapValue: await r.json() }); };
+  const t = await oku('kutuphaneTest/' + id);
+  if (!t) return { hata: 'Test bulunamadı.' };
+  if (uid !== env.OGRETMEN_UID) {
+    const o = await oku('ogrenciler/' + encodeURIComponent(t.ogrenci));
+    if (!o || !(o.erisenler || []).includes(uid)) return { hata: 'Bu teste erişimin yok.' };
+  }
+  if (!t.bitti) return { hata: 'Test henüz bitmedi.' };
+  if (t.anahtar && t.anahtar.length) return { anahtar: t.anahtar, sonuc: t.sonuc };
+  if (!anahtarBellek || Date.now() - anahtarZaman > 600000) {
+    const a = await oku('kutuphaneAnahtar/7');
+    if (!a) throw new Error('Cevap anahtarı bulunamadı.');
+    anahtarBellek = JSON.parse(a.cevap); anahtarZaman = Date.now();
+  }
+  const ids = t.soruIds || [], cv = t.cevap || {}, anahtar = ids.map(x => anahtarBellek[x] || '');
+  let d = 0, y = 0, b = 0;
+  anahtar.forEach((a, i) => { const v = cv[i]; if (!v) b++; else if (v === a) d++; else y++; });
+  const net = Math.round((d - y / 3) * 100) / 100, sonuc = { d, y, b, soru: ids.length, net };
+  const tam = n => ({ integerValue: String(n) });
+  const r = await fetch(`${kok}kutuphaneTest/${id}?updateMask.fieldPaths=anahtar&updateMask.fieldPaths=sonuc&currentDocument.exists=true`, {
+    method: 'PATCH', headers: { authorization: `Bearer ${ak}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ fields: { anahtar: { arrayValue: { values: anahtar.map(a => ({ stringValue: a })) } }, sonuc: { mapValue: { fields: { d: tam(d), y: tam(y), b: tam(b), soru: tam(ids.length), net: { doubleValue: net } } } } } })
+  });
+  if (!r.ok) throw new Error('Sonuç yazılamadı: ' + r.status);
+  return { anahtar, sonuc };
 }
 
 // ---- Yapay zekâ sohbeti (Google Gemini) ----

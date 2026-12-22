@@ -33,11 +33,21 @@
     if (K.yuklendi || K.yukleniyor) return;
     K.yukleniyor = true;
     K.hata = null;
-    const v = (document.querySelector('meta[name=surum]') || {}).content || '1';
-    fetch('kutuphane-7.json?v=' + encodeURIComponent(v))
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(j => {
-        K.sorular = Array.isArray(j.sorular) ? j.sorular : [];
+    if (!C.fs()) { K.yukleniyor = false; return; }
+    // Sorular girişin arkasında (Firestore) durur ve cevap içermez. Cevap anahtarını yalnızca öğretmen okur;
+    // öğrenci ve veli, test bittikten sonra sunucunun teste yazdığı anahtarı görür.
+    const ogrt = C.S.rol === 'ogretmen';
+    Promise.all([
+      C.fs().collection('kutuphaneSoru').get(),
+      ogrt ? C.fs().doc('kutuphaneAnahtar/7').get() : null
+    ])
+      .then(([sn, an]) => {
+        const L = sn.docs.map(x => x.data()).sort((a, b) => a.sira - b.sira);
+        if (!L.length) throw new Error('soru bulunamadı');
+        const sorular = L.flatMap(x => JSON.parse(x.veri));
+        const cvp = an && an.exists ? JSON.parse(an.data().cevap) : {};
+        if (ogrt) for (const q of sorular) q.a = cvp[q.id];
+        K.sorular = sorular;
         K.harita = new Map(K.sorular.map(q => [q.id, q]));
         K.yuklendi = true;
         K.yukleniyor = false;
@@ -48,6 +58,22 @@
         K.hata = 'Kütüphane soruları yüklenemedi: ' + (err && err.message ? err.message : err);
         if (C) C.ciz();
       });
+  }
+
+  // Biten testin anahtarını ve sonucunu sunucudan al (sunucu bunları test kaydına da yazar)
+  const istenen = new Map();
+  function anahtarAl(t, zorla) {
+    if (!t || !t.bitti || t.anahtar) return Promise.resolve(!!(t && t.anahtar));
+    if (istenen.has(t.id) && !zorla) return istenen.get(t.id);
+    const is = C.api('/kutuphane-bitir', { test: t.id })
+      .then(r => {
+        const g = (C.S.dKut || []).find(x => x.id === t.id) || t;
+        for (const x of new Set([t, g])) { x.anahtar = r.anahtar; x.sonuc = r.sonuc; }
+        return true;
+      })
+      .catch(() => false);
+    istenen.set(t.id, is);
+    return is;
   }
 
   function fmtZengin(str) {
@@ -96,9 +122,8 @@
       const z = t.bitti || C.msOf(t.olusturma) || 0;
       const cv = t.cevap || {};
       (t.soruIds || []).forEach((qid, idx) => {
-        const q = K.harita.get(qid);
         const sec = cv[idx];
-        const dogruMu = !!(q && sec && sec === q.a);
+        const dogruMu = !!(t.anahtar && sec && sec === t.anahtar[idx]);
         const eski = m.get(qid);
         if (!eski || z >= eski.zaman) {
           m.set(qid, { dogruMu, zaman: z, bitti: !!t.bitti });
@@ -394,6 +419,7 @@
     const t = (C.S.dKut || []).find(x => x.id === testId);
     if (!o || !t || !t.bitti || t.planaIslendi || C.S.rol !== 'ogrenci') return;
 
+    if (!(await anahtarAl(t, true))) { alert('Sonuç henüz hesaplanamadı. Biraz sonra tekrar dene.'); return; }
     const h = t.hafta || C.buHafta();
     const kayit = C.haftaKaydi(o, h);
     const kal = kayit ? kayit.kalemler : C.girdiUygula(o, h, C.planKalemleri(o));
@@ -425,7 +451,7 @@
       if (!enIyiKey) return;
       eklenen[enIyiKey] = eklenen[enIyiKey] || { c: 0, d: 0 };
       eklenen[enIyiKey].c += 1;
-      if (cv[idx] && cv[idx] === q.a) eklenen[enIyiKey].d += 1;
+      if (cv[idx] && cv[idx] === t.anahtar[idx]) eklenen[enIyiKey].d += 1;
     });
 
     const eslesenKeys = Object.keys(eklenen);
@@ -756,10 +782,9 @@
     const c = cev || t.cevap || {};
     let d = 0, y = 0, b = 0;
     ids.forEach((qid, idx) => {
-      const q = K.harita.get(qid);
       const v = c[idx];
       if (!v) b++;
-      else if (q && v === q.a) d++;
+      else if (t.anahtar && v === t.anahtar[idx]) d++;
       else y++;
     });
     return { d, y, b, soru: ids.length, net: Math.round((d - y / 3) * 100) / 100 };
@@ -771,6 +796,16 @@
     const t = (C.S.dKut || []).find(x => x.id === c.id);
     if (!t) { ktCozKapat(); return; }
 
+    if ((c.mod === 'sonuc' || c.mod === 'incele') && !t.anahtar) {
+      const olmadi = c.olmadi;
+      d.innerHTML = `<div class="cz-ust"><div><span class="small">Kütüphane</span><b>${C.esc(t.baslik)}</b></div><button type="button" class="cz-kapat" data-kt-kapat aria-label="Kapat">✕</button></div>
+        <div class="cz-sonuc"><p>${olmadi ? 'Cevapların kaydedildi ama sonuç şu an hesaplanamadı. İnternetini kontrol edip tekrar dene.' : 'Sonuç hesaplanıyor…'}</p>${olmadi ? '<button type="button" class="btn-teal" data-kt-hesapla>Tekrar dene</button>' : ''}</div>`;
+      if (!olmadi && !c.bekle) {
+        c.bekle = true;
+        anahtarAl(t, true).then(ok => { c.bekle = false; if (!ok) c.olmadi = true; if (K.coz === c) ktCozCiz(); });
+      }
+      return;
+    }
     if (c.mod === 'sonuc') {
       const r = t.sonuc || ktSonucHesap(t, c.cevap);
       const ogrMi = C.S.rol === 'ogrenci';
@@ -796,7 +831,7 @@
     const ids = t.soruIds || [];
     const q = K.harita.get(ids[c.i]);
     const inc = c.mod === 'incele';
-    const dg = q ? q.a : null;
+    const dg = inc && t.anahtar ? t.anahtar[c.i] : null;
     const k = !inc ? ktKalan() : null;
 
     d.innerHTML = `<div class="cz-ust">
@@ -807,7 +842,7 @@
       <div class="cz-numaralar">${ids.map((qid, i) => {
         const v = c.cevap[i];
         const qq = K.harita.get(qid);
-        const r = inc && qq ? (v === qq.a ? 'dogru' : (v ? 'yanlis' : 'bos')) : '';
+        const r = inc && qq ? (v === t.anahtar[i] ? 'dogru' : (v ? 'yanlis' : 'bos')) : '';
         return `<button type="button" data-kt-git="${i}" class="${i === c.i ? 'simdi' : ''} ${v ? 'dolu' : ''} ${r}">${i + 1}</button>`;
       }).join('')}</div>
       <div class="cz-govde">
@@ -856,20 +891,17 @@
     const sure = c.bas
       ? Math.min((t.sureDk ? t.sureDk * 60 : 7200), Math.max(1, Math.round((Date.now() - c.bas) / 1000)))
       : null;
-    const sonuc = ktSonucHesap(t, c.cevap);
     const bitti = Date.now();
 
     try {
       await C.fs().doc('kutuphaneTest/' + c.id).update({
         cevap: c.cevap,
         bitti,
-        sure,
-        sonuc
+        sure
       });
       t.cevap = { ...c.cevap };
       t.bitti = bitti;
       t.sure = sure;
-      t.sonuc = sonuc;
     } catch (err) {
       c.bitiyor = false;
       alert('Sonuç kaydedilemedi: ' + C.hataMetni(err));
@@ -989,6 +1021,8 @@
     // İstatistik özeti
     const bitenler = tumTestler.filter(x => x.bitti);
     let topSoru = 0, topDogru = 0;
+    // Anahtarı henüz yazılmamış eski testleri tamamla
+    for (const t of bitenler) if (!t.anahtar && !istenen.has(t.id)) anahtarAl(t).then(ok => { if (ok && !K.coz) C.ciz(); });
     for (const t of bitenler) {
       const r = t.sonuc || ktSonucHesap(t);
       topSoru += r.soru || 0;
@@ -1150,7 +1184,7 @@
     });
 
     document.addEventListener('click', async e => {
-      const b = e.target.closest('[data-kt-tekrar],[data-kt-yeni-paket],[data-kt-serbest],[data-kt-basla],[data-kt-incele],[data-kt-plana],[data-kt-sil],[data-kt-onizle],[data-kt-onizle-kapat],[data-kt-onayla],[data-kt-paket-onayla],[data-kt-degistir],[data-kt-cikar],[data-kt-kapat],[data-kt-git],[data-kt-sik],[data-kt-arac],[data-kt-temizle],[data-kt-bitir]');
+      const b = e.target.closest('[data-kt-tekrar],[data-kt-hesapla],[data-kt-yeni-paket],[data-kt-serbest],[data-kt-basla],[data-kt-incele],[data-kt-plana],[data-kt-sil],[data-kt-onizle],[data-kt-onizle-kapat],[data-kt-onayla],[data-kt-paket-onayla],[data-kt-degistir],[data-kt-cikar],[data-kt-kapat],[data-kt-git],[data-kt-sik],[data-kt-arac],[data-kt-temizle],[data-kt-bitir]');
       if (!b && e.target && e.target.id === 'ktOnizle') { ktOnizleKapat(); return; }
       if (!b) return;
       const o = C.ogrenci();
@@ -1180,6 +1214,7 @@
 
       if (!K.coz) return;
       const c = K.coz;
+      if (b.hasAttribute('data-kt-hesapla')) { c.olmadi = false; ktCozCiz(); return; }
       if (b.hasAttribute('data-kt-kapat')) {
         const t = (C.S.dKut || []).find(x => x.id === c.id);
         if (c.mod === 'coz' && t && t.sureDk && !confirm('Test kapatılsa da süre işlemeye devam eder. Kapatılsın mı?')) return;
@@ -1238,6 +1273,7 @@
       ktCozKapat();
       ktOnizleKapat();
       K.mesaj = '';
+      K.sorular = []; K.harita = new Map(); K.yuklendi = false; istenen.clear();
     }
   };
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261222d">
+<meta name="surum" content="20261222e">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -103,7 +103,7 @@
 
 <script src="ayar.js?v=5"></script>
 <script src="zirve-logo.js?v=2"></script>
-<script src="kutuphane.js?v=3"></script>
+<script src="kutuphane.js?v=4"></script>
 <script>
 /* data-zl taşıyan kutulara zirve logosunu yerleştir */
 (function(){
@@ -2676,7 +2676,7 @@ function lpYolGuncelle(){
   addEventListener('hashchange',()=>{if(location.hash==='#giris'&&!S.kullanici)girisPencere(true);else if(!S.kullanici){const b=location.hash.slice(1);if(LP_BOL.test(b))lpBolGit(b)}});
   if(!oturum){const b=(location.hash||'').slice(1);if(b==='giris')S.girisAcik=true;S.onIzleme=true;S.lpOnCizim=true;ciz();if(b==='giris')requestAnimationFrame(()=>girisPencere(true));else if(b&&LP_BOL.test(b)){let ilkY=null;requestAnimationFrame(()=>{lpBolGit(b);ilkY=scrollY});addEventListener('load',()=>setTimeout(()=>{if(ilkY==null||Math.abs(scrollY-ilkY)<10)lpBolGit(b)},60),{once:true})}}
   const ust=()=>document.body.classList.toggle('lp-ust',scrollY<300);ust();addEventListener('scroll',ust,{passive:true});
-  if(window.KT_Kutuphane)KT_Kutuphane.init({S,fs:()=>fs,ciz,ogrenci,konuIstat,haftaKaydi,planKalemleri,girdiUygula,secDers,buHafta:()=>buHafta,trTarih,dersAdi,etNorm,etBenzer,etSure,hataMetni,f1,msOf,esc});
+  if(window.KT_Kutuphane)KT_Kutuphane.init({api,S,fs:()=>fs,ciz,ogrenci,konuIstat,haftaKaydi,planKalemleri,girdiUygula,secDers,buHafta:()=>buHafta,trTarih,dersAdi,etNorm,etBenzer,etSure,hataMetni,f1,msOf,esc});
   const L=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let i=0;
   (function yukle(){if(i>=L.length){baglan();return}const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/'+L[i++];s.onload=yukle;s.onerror=()=>baglan();document.head.appendChild(s)})();
 })();

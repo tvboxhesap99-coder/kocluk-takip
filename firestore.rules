@@ -233,6 +233,16 @@ service cloud.firestore {
         )
       );
     }
+    // Kütüphane soruları: yalnızca onaylı hesaplar okur, cevap içermez. Cevap anahtarını yalnızca öğretmen (ve sunucu) okur.
+    match /kutuphaneSoru/{id} {
+      allow read: if ogretmen() || (request.auth != null
+        && exists(/databases/$(database)/documents/kullanicilar/$(request.auth.uid))
+        && get(/databases/$(database)/documents/kullanicilar/$(request.auth.uid)).data.get('durum', '') == 'onayli');
+      allow write: if ogretmen();
+    }
+    match /kutuphaneAnahtar/{id} {
+      allow read, write: if ogretmen();
+    }
     match /{kol}/{id} {
       allow read: if kol in ['denemeler', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));

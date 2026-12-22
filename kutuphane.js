@@ -615,7 +615,7 @@
     const t = (C.S.dKut || []).find(x => x.id === testId);
     if (!t || C.S.rol !== 'ogretmen') return;
     try {
-      await C.fs().doc('kutuphaneTest/' + testId).update({ durum: 'onayli' });
+      await C.fs().doc('kutuphaneTest/' + testId).update({ durum: 'onayli', onay: firebase.firestore.FieldValue.serverTimestamp() });
       t.durum = 'onayli';
       K.mesaj = `"${t.baslik}" onaylandı ve öğrenciye gönderildi.`;
       ktOnizleKapat();
@@ -633,7 +633,7 @@
     try {
       const bat = C.fs().batch();
       for (const t of taslaklar) {
-        bat.update(C.fs().doc('kutuphaneTest/' + t.id), { durum: 'onayli' });
+        bat.update(C.fs().doc('kutuphaneTest/' + t.id), { durum: 'onayli', onay: firebase.firestore.FieldValue.serverTimestamp() });
       }
       await bat.commit();
       for (const t of taslaklar) t.durum = 'onayli';

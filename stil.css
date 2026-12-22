@@ -1849,3 +1849,15 @@ body.ppb-acik{overflow:hidden}
 .gy-mer li{border-radius:8px 8px 3px 3px;background:light-dark(#e6ebf2,#263247);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-weight:800;font-size:13px;color:light-dark(#4b5768,#b4c0d0);position:relative}
 .gy-mer .ok{background:light-dark(#23845a,#1f7a52);color:#fff}.gy-mer .sira{background:repeating-linear-gradient(135deg,light-dark(#cfe9dc,#1c4433) 0 7px,light-dark(#e3f4ec,#143024) 7px 14px);color:light-dark(#14593b,#a9e6cb);outline:2px solid var(--ok);outline-offset:-2px}
 .rz-puan small{font-size:12px;font-weight:600;color:var(--mute)}
+
+/* Telefon bildirimleri */
+.bld-adim{list-style:none;margin:0;padding:0;display:grid;gap:4px}.bld-adim li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.bld-adim li:first-child{border-top:0}
+.bld-ik{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:light-dark(#e8eff8,#22304a);color:light-dark(#1f3a5f,#a9c6ec)}.bld-ik svg,.bld-zil svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bld-adim small{color:var(--mute);font-size:12.5px;font-weight:700}.bld-adim p{margin:1px 0 0;font-size:15px;line-height:1.5}
+#bldKilavuz{scroll-margin-top:84px}
+.bld-ne{margin:0;padding-left:20px;display:grid;gap:4px}.bld-sorun{border-top:1px solid var(--line);padding:10px 0}.bld-sorun summary{cursor:pointer;font-weight:700}.bld-sorun p{margin:6px 0 0}
+.bld-duyuru{position:fixed;inset:0;z-index:92;display:grid;place-items:center;padding:18px;background:rgba(8,15,28,.6)}
+.bld-kutu{width:min(420px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--paper);border-radius:20px;padding:24px 22px 18px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.bld-kutu h2{border:0;padding:0;margin:12px 0 6px;font-size:21px}.bld-kutu p{margin:0 0 10px}.bld-zil{width:60px;height:60px;border-radius:50%;display:inline-grid;place-items:center;background:light-dark(#e3f4ec,#143024);color:light-dark(#14593b,#7fdcb0)}.bld-zil svg{width:30px;height:30px}
+.bld-dug{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:14px}.bld-dug .btn-teal{flex:1 1 100%}.bld-dug>button:not(.btn-teal):not(.baglanti){flex:1 1 100%}
+.zp-tel{display:block;padding:11px 14px;border-top:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink)}

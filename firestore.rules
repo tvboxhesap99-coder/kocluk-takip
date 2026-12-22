@@ -243,6 +243,15 @@ service cloud.firestore {
     match /kutuphaneAnahtar/{id} {
       allow read, write: if ogretmen();
     }
+    // Bildirim aboneliği: herkes yalnızca kendi cihazını kaydeder ve siler; adresleri yalnızca sunucu okur
+    match /bildirimAbone/{id} {
+      allow create, update: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'endpoint', 'p256dh', 'auth', 'cihaz', 'guncelleme'])
+        && request.resource.data.endpoint is string && request.resource.data.endpoint.size() <= 1000 && request.resource.data.endpoint.matches('https://.*')
+        && request.resource.data.p256dh is string && request.resource.data.p256dh.size() <= 120
+        && request.resource.data.auth is string && request.resource.data.auth.size() <= 60;
+      allow delete: if ogretmen() || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
     // Yanlış defteri: öğrenci nedenini seçer ve tekrar sonucunu yazar; veli ve öğretmen okur
     match /yanlisDefteri/{id} {
       allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);

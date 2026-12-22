@@ -11,5 +11,6 @@ window.KOCLUK_AYAR={
   ogretmen:'burak', // öğretmenin kullanıcı adı
   alan:'hesap.kocluktakip.com.tr', // kullanıcı adlarının arka plandaki e-posta uzantısı (alan adı bize ait)
   eskiAlan:'kocluk-takip.app', // geçiş dönemi: eski uzantıyla da giriş denenir
+  vapid:'BAT6qi1Q_CWVieMElaHJNx7n4mUYdlPGw1rdoioFnKarDGq6vnwuK8S1zV6cfmqV65fvw930Ufe3Hvbsp0HiLLk', // bildirimlerin açık anahtarı (gizli değildir)
   sunucu:'https://kocluk-api.tvboxhesap99.workers.dev' // şifre işlemleri ve yapay zekâ sohbeti (Cloudflare)
 };

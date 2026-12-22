@@ -13,8 +13,14 @@ const yanit = (veri, durum = 200, koken = '*') => new Response(durum === 204 ? n
 const VARSAYILAN = { FIREBASE_API_KEY: 'AIzaSyD3f6awezfWIZKcRLPlnAk5m0JxVfPwXnc', PROJE: 'kocluk-takip-2766f', OGRETMEN_UID: 'ZCcQfvceenWT4VJDoLW6XD95ru52', ESKI_ALAN: 'kocluk-takip.app', YENI_ALAN: 'hesap.kocluktakip.com.tr', IZINLI_KOKENLER: 'https://kocluktakip.com.tr,https://www.kocluktakip.com.tr' };
 
 export default {
-  // Her gece 03.30'da (Türkiye) otomatik yedek
-  async scheduled(olay, ortam) { await yedekAl({ ...VARSAYILAN, ...ortam }); },
+  // Her gece 03.30'da (Türkiye) otomatik yedek.
+  // Bildirimler: 10.00-21.00 arası saat başı yenilikler; 16.00 dünün çizelgesi, 20.30 akşam hatırlatması, Pazar 19.00 veli özeti
+  async scheduled(olay, ortam) {
+    const env = { ...VARSAYILAN, ...ortam };
+    if (olay.cron === '30 0 * * *') { await yedekAl(env); return; }
+    const t = new Date(olay.scheduledTime + 3 * 3600e3), saat = t.getUTCHours();
+    await bildirimTuru(env, olay.scheduledTime, olay.cron === '30 17 * * *' ? 'aksam' : saat === 16 ? 'oglen' : saat === 19 && t.getUTCDay() === 0 ? 'pazar' : 'saatlik');
+  },
   async fetch(istek, ortam) {
     const env = { ...VARSAYILAN, ...ortam };
     const izinli = (env.IZINLI_KOKENLER || 'https://kocluktakip.com.tr').split(',').map(s => s.trim());
@@ -37,6 +43,11 @@ export default {
         const kim = await kimlik(istek, env);
         if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
         return yanit(await testUret(env, govde), 200, koken);
+      }
+      if (yol === '/bildirim') {
+        const kim = await kimlik(istek, env);
+        if (!kim) return yanit({ hata: 'Önce giriş yapmalısın.' }, 403, koken);
+        return yanit(await bildirimDene(env, kim.uid), 200, koken);
       }
       if (yol === '/yedek') {
         const kim = await kimlik(istek, env);
@@ -223,9 +234,137 @@ async function ozet(metin) {
   return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// ---- Telefon bildirimleri (Web Push, RFC 8291 + VAPID) ----
+// Abonelikler Firestore'da bildirimAbone/{adres özeti} altında durur. Özel anahtar VAPID_OZEL gizlisindedir.
+const b64coz = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const birlestir = (...p) => { const c = new Uint8Array(p.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of p) { c.set(x, i); i += x.length; } return c; };
+async function hkdf(tuz, gizli, bilgi, uzunluk) {
+  const k = await crypto.subtle.importKey('raw', gizli, 'HKDF', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: tuz, info: bilgi }, k, uzunluk * 8));
+}
+async function pushSifrele(metin, p256dh, auth) {
+  const e = new TextEncoder(), alici = b64coz(p256dh), giz = b64coz(auth), tuz = crypto.getRandomValues(new Uint8Array(16));
+  const cift = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const bizim = new Uint8Array(await crypto.subtle.exportKey('raw', cift.publicKey));
+  const aliciK = await crypto.subtle.importKey('raw', alici, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const ortak = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: aliciK }, cift.privateKey, 256));
+  const ikm = await hkdf(giz, ortak, birlestir(e.encode('WebPush: info\0'), alici, bizim), 32);
+  const cek = await hkdf(tuz, ikm, e.encode('Content-Encoding: aes128gcm\0'), 16), nonce = await hkdf(tuz, ikm, e.encode('Content-Encoding: nonce\0'), 12);
+  const k = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);
+  const sifreli = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, k, birlestir(e.encode(metin), new Uint8Array([2]))));
+  return birlestir(tuz, new Uint8Array([0, 0, 16, 0, bizim.length]), bizim, sifreli);
+}
+async function vapidBaslik(env, adres) {
+  const j = JSON.parse(env.VAPID_OZEL), acik = b64u(birlestir(new Uint8Array([4]), b64coz(j.x), b64coz(j.y)));
+  const k = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: j.x, y: j.y, d: j.d }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const g = b64uMetin(JSON.stringify({ typ: 'JWT', alg: 'ES256' })) + '.' + b64uMetin(JSON.stringify({ aud: new URL(adres).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:iletisim@kocluktakip.com.tr' }));
+  const imza = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k, new TextEncoder().encode(g));
+  return `vapid t=${g}.${b64u(imza)}, k=${acik}`;
+}
+// Yalnızca bilinen tarayıcı bildirim sunucularına istek gönderilir
+const pushAdresi = a => { try { const u = new URL(a); return u.protocol === 'https:' && (/^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com)$/.test(u.hostname) || /\.(push\.apple\.com|notify\.windows\.com|push\.services\.mozilla\.com)$/.test(u.hostname)); } catch { return false; } };
+async function pushGonder(env, a, ileti) {
+  if (!pushAdresi(a.endpoint)) return 0;
+  const r = await fetch(a.endpoint, { method: 'POST', headers: { authorization: await vapidBaslik(env, a.endpoint), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '43200', urgency: 'normal' }, body: await pushSifrele(JSON.stringify(ileti), a.p256dh, a.auth) });
+  return r.status;
+}
+const fsKok = env => `https://firestore.googleapis.com/v1/projects/${env.PROJE}/databases/(default)/documents`;
+async function fsListe(env, ak, kol, alanlar) {
+  const L = []; let sayfa = '';
+  do {
+    const r = await fetch(`${fsKok(env)}/${kol}?pageSize=300${alanlar.map(a => '&mask.fieldPaths=' + a).join('')}${sayfa ? '&pageToken=' + encodeURIComponent(sayfa) : ''}`, { headers: { authorization: `Bearer ${ak}` } });
+    if (!r.ok) throw new Error(kol + ' okunamadı: ' + r.status);
+    const j = await r.json(); sayfa = j.nextPageToken || '';
+    for (const d of j.documents || []) L.push({ ...fsCoz({ mapValue: d }), id: d.name.split('/').pop(), _ilk: Date.parse(d.createTime), _son: Date.parse(d.updateTime) });
+  } while (sayfa);
+  return L;
+}
+const msDeger = v => typeof v === 'number' ? v : v ? Date.parse(v) || 0 : 0;
+async function aboneSil(env, ak, id) { await fetch(`${fsKok(env)}/bildirimAbone/${id}`, { method: 'DELETE', headers: { authorization: `Bearer ${ak}` } }); }
+
+// Bir turda kime ne gideceğini hesaplar (ağ isteği yapmaz; sınanabilir)
+function bildirimHesapla(V, simdi, onceki, tur) {
+  const T = new Date(simdi + 3 * 3600e3), gunEkle = (t, n) => new Date(Date.parse(t + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const bugun = T.toISOString().slice(0, 10), g = (T.getUTCDay() + 6) % 7, hafta = gunEkle(bugun, -g), icinde = t => t > onceki && t <= simdi, L = [];
+  const ogr = V.ogrenciler.filter(o => !o.silindi), ilkAd = o => String(o.ad || 'Öğrenci').split(' ')[0];
+  const veli = (o, baslik, metin, git) => { for (const u of o.veliler || []) L.push({ uid: u, baslik, metin, git, etiket: git + o.id }); };
+  const ogrenci = (o, baslik, metin, git) => { for (const u of (o.erisenler || []).filter(u => !(o.veliler || []).includes(u))) L.push({ uid: u, baslik, metin, git, etiket: git + o.id }); };
+  const koc = (baslik, metin, git) => L.push({ uid: V.ogretmen, baslik, metin, git, etiket: git });
+  const program = (o, h) => { const p = (V.cizelgeHafta || []).filter(x => x.ogrenci === o.id && x.hafta <= h && x.program).sort((a, b) => a.hafta < b.hafta ? 1 : -1)[0]; return p ? p.program : null; };
+  const gunDoc = (o, h, i) => (V.cizelgeGun || []).find(x => x.ogrenci === o.id && x.hafta === h && x.gun === i);
+  const gunProg = (o, h, i) => { const p = program(o, h), d = p && p[i]; return d && (d.e || []).length ? d : null; };
+  for (const o of ogr) {
+    const kendi = x => x.ogrenci === o.id, yeniD = (V.denemeler || []).filter(x => kendi(x) && !x.silindi && icinde(x._ilk));
+    if (yeniD.length) { const ad = yeniD.length > 1 ? `${yeniD.length} yeni deneme karnesi hazır.` : `${yeniD[0].ad || 'Son deneme'} karnesi hazır.`; ogrenci(o, 'Yeni deneme karnesi', ad, '#sinav'); veli(o, 'Yeni deneme karnesi', `${ilkAd(o)}: ${ad}`, '#sinav'); }
+    const nt = (V.notlar || []).filter(x => kendi(x) && x.metin && icinde(x._son));
+    if (nt.some(x => x.ogrPaylas)) ogrenci(o, 'Koçundan not var', 'Bu haftanın notunu okuyabilirsin.', '#plan');
+    if (nt.some(x => x.veliPaylas)) veli(o, 'Koç notu', `${ilkAd(o)} için yeni bir koç notu var.`, '#ozet');
+    if ((V.programPdf || []).some(x => kendi(x) && icinde(x._son))) { ogrenci(o, 'Haftalık programın hazır', 'Yeni çalışma programını inceleyebilirsin.', '#plan'); veli(o, 'Haftalık program hazır', `${ilkAd(o)} için yeni çalışma programı yüklendi.`, '#plan'); }
+    const et = (V.etutler || []).filter(x => kendi(x) && !x.silindi && x.durum === 'onayli' && icinde(msDeger(x.onay)));
+    if (et.length) ogrenci(o, 'Yeni kazanım çalışması', et.length > 1 ? `${et.length} yeni çalışman var.` : `${et[0].konu} çalışman hazır.`, '#etutler');
+    const kt = (V.kutuphaneTest || []).filter(x => kendi(x) && x.durum === 'onayli' && icinde(msDeger(x.onay)));
+    if (kt.length) ogrenci(o, 'Yeni testin var', `Kütüphanede ${kt.length} yeni test seni bekliyor.`, '#kutuphane');
+    const duz = (V.cizelgeGun || []).filter(x => kendi(x) && x.onay && ['duzelt', 'sifir'].includes(x.onay.durum) && icinde(msDeger(x.onay.zaman)));
+    if (duz.length) ogrenci(o, 'Çizelgende düzeltme var', duz.length > 1 ? `${duz.length} günü yeniden gözden geçirmen istendi.` : 'Bir günü yeniden gözden geçirmen istendi.', '#cizelge');
+    const dun = gunEkle(bugun, -1), dg = (g + 6) % 7, dh = gunEkle(dun, -dg);
+    if (tur === 'oglen' && gunProg(o, dh, dg) && !gunDoc(o, dh, dg)) ogrenci(o, 'Dünün çizelgesi boş kaldı', 'Bugün 17.00\'ye kadar girebilirsin.', '#cizelge');
+    if (tur === 'aksam') {
+      const bos = gunProg(o, hafta, g) && !gunDoc(o, hafta, g), n = tekrarSay(V, o, bugun);
+      if (bos || n) ogrenci(o, bos ? 'Bugünün çizelgesini doldur' : 'Tekrar zamanı', bos ? (n ? `2 dakikanı ayır. Yanlış defterinde de ${n} tekrar sorusu var.` : 'Yatmadan önce 2 dakikanı ayırman yeterli.') : `Yanlış defterinde bugün ${n} tekrar sorusu var.`, bos ? '#cizelge' : '#yanlis');
+    }
+    if ((tur === 'aksam' && g === 5) || tur === 'pazar') {
+      const D = [0, 1, 2, 3, 4, 5, 6].map(i => ({ d: gunDoc(o, hafta, i), p: gunProg(o, hafta, i) })), bek = D.filter(x => x.d && !(x.d.onay && ['onayli', 'sifir', 'duzelt'].includes(x.d.onay.durum))).length;
+      const plan = D.reduce((n, x) => n + (x.p ? x.p.e.length : 0), 0), yap = D.reduce((n, x) => n + (x.d && !(x.d.onay && x.d.onay.durum === 'sifir') ? Object.values((x.d.giris && x.d.giris.e) || {}).reduce((k, v) => k + (v && v.d === 'tam' ? 1 : v && v.d === 'yarim' ? .5 : 0), 0) : 0), 0);
+      if (tur === 'pazar' && plan) veli(o, 'Haftanın özeti', `${ilkAd(o)} bu hafta ${String(yap).replace('.', ',')} / ${plan} etüt yaptı.${bek ? ` ${bek} gün onayınızı bekliyor, son saat 23.59.` : ''}`, '#cizelge');
+      else if (tur === 'aksam' && bek) veli(o, 'Onayınız bekleniyor', `${ilkAd(o)} için ${bek} gün onay bekliyor. Son saat yarın 23.59.`, '#cizelge');
+    }
+    const bitE = (V.etutler || []).filter(kendi).flatMap(x => Object.values(x.ilerleme || {})).filter(i => i && icinde(msDeger(i.bitti))).length, bitK = (V.kutuphaneTest || []).filter(x => kendi(x) && icinde(msDeger(x.bitti))).length;
+    if (bitE + bitK) koc('Test bitirildi', `${o.ad}: ${bitE + bitK} test bitirdi.`, bitK ? '#kutuphane' : '#etutler');
+  }
+  const ys = (V.sorular || []).filter(x => x.durum === 'yeni' && icinde(x._ilk)).length, yk = (V.kullanicilar || []).filter(x => x.durum === 'bekliyor' && icinde(x._ilk)).length;
+  if (ys) koc('Siteden yeni soru', `${ys} yeni soru geldi.`, '#sorular');
+  if (yk) koc('Yeni kayıt isteği', `${yk} kişi hesap onayı bekliyor.`, '#hesaplar');
+  return L;
+}
+// Yanlış defterinde bugün tekrar edilecek soru sayısı (yanlis.js ile aynı kural)
+function tekrarSay(V, o, bugun) {
+  const kayit = ((V.yanlisDefteri || []).find(x => x.id === o.id) || {}).kayit || {}, ilk = new Map(), ekle = (k, t) => ilk.set(k, Math.min(ilk.get(k) || Infinity, t));
+  for (const t of V.kutuphaneTest || []) if (t.ogrenci === o.id && t.bitti && t.anahtar) (t.soruIds || []).forEach((id, i) => { if (t.anahtar[i] && (t.cevap || {})[i] !== t.anahtar[i]) ekle('k_' + id, +t.bitti); });
+  for (const e of V.etutler || []) if (e.ogrenci === o.id && !e.silindi && e.durum === 'onayli') for (const s of ['kolay', 'orta', 'zor']) {
+    const il = (e.ilerleme || {})[s], a = il && il.bitti && (V.etutAnahtar || []).find(x => x.id === e.id + '_' + s);
+    if (a) (a.liste || []).forEach((q, i) => { if (q && q.dogru && (il.cevap || {})[i] !== q.dogru) ekle(`e_${e.id}_${s}_${i}`, +il.bitti); });
+  }
+  let n = 0;
+  for (const [k, t] of ilk) { const r = kayit[k] || {}; if ((+r.a || 0) < 3 && (r.s || new Date(t + 3 * 3600e3 + 3 * 864e5).toISOString().slice(0, 10)) <= bugun) n++; }
+  return n;
+}
+async function bildirimTuru(env, simdi, tur) {
+  const ak = await erisimAnahtari(env), abone = await fsListe(env, ak, 'bildirimAbone', ['uid', 'endpoint', 'p256dh', 'auth']);
+  if (!abone.length) return { abone: 0 };
+  const kayitli = +(await env.YEDEK.get('bildirim/son')) || 0, onceki = Math.max(kayitli, simdi - 14 * 3600e3) || simdi - 3600e3;
+  await env.YEDEK.put('bildirim/son', String(simdi));
+  const V = { ogretmen: env.OGRETMEN_UID }, oku = [['ogrenciler', ['ad', 'erisenler', 'veliler', 'silindi']], ['denemeler', ['ogrenci', 'ad', 'silindi']], ['notlar', ['ogrenci', 'metin', 'ogrPaylas', 'veliPaylas']], ['programPdf', ['ogrenci']],
+    ['etutler', ['ogrenci', 'konu', 'durum', 'onay', 'ilerleme', 'silindi']], ['cizelgeHafta', ['ogrenci', 'hafta', 'program']], ['cizelgeGun', ['ogrenci', 'hafta', 'gun', 'onay', 'giris']], ['sorular', ['durum']], ['kullanicilar', ['durum']],
+    ['kutuphaneTest', ['ogrenci', 'durum', 'onay', 'bitti', ...(tur === 'aksam' ? ['soruIds', 'cevap', 'anahtar'] : [])]], ...(tur === 'aksam' ? [['yanlisDefteri', ['kayit']], ['etutAnahtar', ['liste']]] : [])];
+  await Promise.all(oku.map(async ([k, a]) => { V[k] = await fsListe(env, ak, k, a); }));
+  const L = bildirimHesapla(V, simdi, onceki, tur), sonuc = { abone: abone.length, ileti: L.length, gitti: 0, silindi: 0, hata: 0 };
+  for (const x of L) for (const a of abone.filter(a => a.uid === x.uid && !a.oldu)) {
+    try { const s = await pushGonder(env, a, x); if (s === 404 || s === 410) { a.oldu = true; sonuc.silindi++; await aboneSil(env, ak, a.id); } else if (s >= 200 && s < 300) sonuc.gitti++; else { sonuc.hata++; console.log('push', s); } } catch (e) { sonuc.hata++; console.log('push', String(e && e.message || e)); }
+  }
+  console.log('bildirim', tur, JSON.stringify(sonuc));
+  return sonuc;
+}
+// Kişinin kendi cihazlarına deneme bildirimi
+async function bildirimDene(env, uid) {
+  const ak = await erisimAnahtari(env), L = (await fsListe(env, ak, 'bildirimAbone', ['uid', 'endpoint', 'p256dh', 'auth'])).filter(a => a.uid === uid).slice(0, 10);
+  let gitti = 0; const durum = [];
+  for (const a of L) { const s = await pushGonder(env, a, { baslik: 'Koçluk Takip', metin: 'Bildirimler bu cihazda çalışıyor.', git: '#bildirim', etiket: 'deneme' }); durum.push(s); if (s === 404 || s === 410) await aboneSil(env, ak, a.id); else if (s >= 200 && s < 300) gitti++; }
+  return { cihaz: L.length, gitti, durum };
+}
+
 // ---- Otomatik yedek: bütün Firestore koleksiyonları olduğu gibi Cloudflare KV'ye kopyalanır ----
 // Günlük yedek 35 gün, ayın ilk günü alınan yedek 180 gün saklanır; süresi dolan kendiliğinden silinir.
-const YEDEK_DISI = ['sohbetSayac'];
+const YEDEK_DISI = ['sohbetSayac', 'bildirimAbone'];
 async function yedekAl(env) {
   const simdi = Date.now(), gun = new Date(simdi + 3 * 3600e3).toISOString().slice(0, 10);
   const omur = (gun.endsWith('-01') ? 180 : 35) * 86400;

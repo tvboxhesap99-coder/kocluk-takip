@@ -31,6 +31,8 @@
 
   function bankYukle() {
     if (K.yuklendi || K.yukleniyor) return;
+    // Hatadan sonra 30 saniye beklenir; yoksa sayfa her çizimde yeniden yüklemeye çalışır. "Tekrar dene" düğmesi hatayı temizleyip beklemeden dener.
+    if (K.hata && Date.now() - K.hataAn < 30000) return;
     K.yukleniyor = true;
     K.hata = null;
     if (!C.fs()) { K.yukleniyor = false; return; }
@@ -55,6 +57,7 @@
       })
       .catch(err => {
         K.yukleniyor = false;
+        K.hataAn = Date.now();
         K.hata = 'Kütüphane soruları yüklenemedi: ' + (err && err.message ? err.message : err);
         if (C) C.ciz();
       });

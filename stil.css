@@ -1861,3 +1861,14 @@ body.ppb-acik{overflow:hidden}
 .bld-kutu h2{border:0;padding:0;margin:12px 0 6px;font-size:21px}.bld-kutu p{margin:0 0 10px}.bld-zil{width:60px;height:60px;border-radius:50%;display:inline-grid;place-items:center;background:light-dark(#e3f4ec,#143024);color:light-dark(#14593b,#7fdcb0)}.bld-zil svg{width:30px;height:30px}
 .bld-dug{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:14px}.bld-dug .btn-teal{flex:1 1 100%}.bld-dug>button:not(.btn-teal):not(.baglanti){flex:1 1 100%}
 .zp-tel{display:block;padding:11px 14px;border-top:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink)}
+
+/* Bağlantı uyarısı ve hata kaydı */
+.gk-baglanti{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin:10px 0 4px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.45;color:light-dark(#7a2e0e,#fcd9b6);background:light-dark(#fef4e6,#3a2a17);border:1px solid light-dark(#f5c78e,#6b4a1f)}
+.gk-baglanti[hidden]{display:none}
+.gk-baglanti button{min-height:40px;padding:0 14px}
+.gk-kopuk{margin:15vh auto 0;text-align:center}
+.hk-liste{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.hk-liste li{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start;padding:12px 0 0;border-top:1px solid var(--line)}
+.hk-liste li>div{display:grid;gap:4px;flex:1 1 260px;min-width:0}
+.hk-liste code{font-size:13px;overflow-wrap:anywhere;white-space:normal}
+.hk-dug{display:flex;gap:14px}.hk-dug button{min-height:36px}

@@ -141,6 +141,26 @@ service cloud.firestore {
         && request.resource.data.get('ana', 0) + request.resource.data.get('sonuc', 0)
            == resource.data.get('ana', 0) + resource.data.get('sonuc', 0) + 1;
     }
+    // Hata kaydı: giriş yapan kişi kendi adına günde en çok 10 kısa kayıt ekler; değiştiremez, okuyamaz. Yalnızca öğretmen okur ve siler.
+    match /hataKaydi/{id} {
+      allow read, delete: if ogretmen();
+      allow create: if request.auth != null && hataGecerli(id, request.resource.data);
+    }
+    function hataGecerli(id, d) {
+      return d.keys().hasOnly(['uid', 'rol', 'sayfa', 'mesaj', 'yer', 'cihaz', 'surum', 'gun', 'zaman'])
+        && d.uid == request.auth.uid
+        && d.gun is string && d.gun.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && id.matches('^[A-Za-z0-9]+_[0-9-]{10}_[0-9]$')
+        && id.split('_')[0] == d.uid && id.split('_')[1] == d.gun
+        && request.time >= czHafta(d.gun) && request.time < czHafta(d.gun) + duration.value(25, 'h')
+        && d.zaman == request.time
+        && d.mesaj is string && d.mesaj.size() <= 300
+        && d.rol is string && d.rol.size() <= 20
+        && d.sayfa is string && d.sayfa.size() <= 40
+        && d.yer is string && d.yer.size() <= 80
+        && d.cihaz is string && d.cihaz.size() <= 80
+        && d.surum is string && d.surum.size() <= 20;
+    }
     match /sonucKodAyar/{id} {
       allow read, write: if ogretmen();
     }

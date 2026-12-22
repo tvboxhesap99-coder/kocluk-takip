@@ -438,8 +438,8 @@
     const mevcutDoc = (C.S.dGir || []).find(x => x.ogrenci === o.id && x.hafta === h);
     const yeniGirdi = JSON.parse(JSON.stringify((mevcutDoc && mevcutDoc.girdi) || {}));
     for (const pk of eslesenKeys) {
-      const oncekiC = Number((yeniGirdi[pk] && yeniGirdi[pk].cozulen) ?? (kal[pk] && kal[pk].cozulen) ?? 0) || 0;
-      const oncekiD = Number((yeniGirdi[pk] && yeniGirdi[pk].dogru) ?? (kal[pk] && kal[pk].dogru) ?? 0) || 0;
+      const oncekiC = Number((yeniGirdi[pk] && yeniGirdi[pk].cozulen) ?? (kal[pk] && ('hamC' in kal[pk] ? kal[pk].hamC : kal[pk].cozulen)) ?? 0) || 0;
+      const oncekiD = Number((yeniGirdi[pk] && yeniGirdi[pk].dogru) ?? (kal[pk] && ('hamD' in kal[pk] ? kal[pk].hamD : kal[pk].dogru)) ?? 0) || 0;
       yeniGirdi[pk] = {
         cozulen: oncekiC + eklenen[pk].c,
         dogru: oncekiD + eklenen[pk].d

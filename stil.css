@@ -1232,6 +1232,8 @@ header.band #baslik{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;li
 .cz-ad{font-weight:600;font-size:14px;line-height:1.35}
 .cz-gir,.cz-oku{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cz-gir select{min-height:40px;flex:1 1 130px}
+.cz-gir select.cz-konu{flex:1 1 100%;min-width:0;max-width:100%}
+@media(max-width:560px){.cz-gir select{flex:1 1 100%}}
 .cz-sayi{display:inline-flex;align-items:center;gap:6px;font-size:13px}
 .cz-sayi input{width:76px;min-height:40px}
 .cz-sabit{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 0;border-top:1px dashed var(--line,#e5e7eb);margin-top:4px}

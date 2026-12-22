@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261222c">
+<meta name="surum" content="20261222d">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261222b">
+<link rel="stylesheet" href="stil.css?v=20261222d">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -103,7 +103,7 @@
 
 <script src="ayar.js?v=5"></script>
 <script src="zirve-logo.js?v=2"></script>
-<script src="kutuphane.js?v=2"></script>
+<script src="kutuphane.js?v=3"></script>
 <script>
 /* data-zl taşıyan kutulara zirve logosunu yerleştir */
 (function(){
@@ -415,6 +415,16 @@ function veli(o){
 document.addEventListener('input',e=>{if(e.target.id==='ogrAra'){const q=e.target.value.trim().toLocaleLowerCase('tr');S.ogrAra=q;for(const li of document.querySelectorAll('.ogr-liste>li'))li.hidden=!!q&&!li.dataset.ara.includes(q)}});
 
 // ---------- Bugün: koçun günlük iş listesi (tüm öğrenciler) ----------
+// Erken uyarı: yalnızca aynı soru sayılı denemeler birbiriyle karşılaştırılır
+function riskler(o){const L=[],dn=denemeler(o),s3=dn.slice(-3);
+  if(s3.length===3){const soru=d=>Object.values(d.dersler||{}).reduce((t,x)=>t+(+x.soru||0),0),n=s3.map(denTopNet);
+    if(s3.every(d=>soru(d)===soru(s3[0]))&&n[0]>n[1]&&n[1]>n[2]&&n[0]-n[2]>=2)L.push({b:'son 3 denemede düşüyor',a:`Netler: ${n.map(f1).join(' → ')}.`,l:'karne'})}
+  const ders=secDers(o),son={};for(const d of dn)for(const k of d.konular||[])if(ders.includes(k.ders)&&+k.soru>0)(son[k.ders+'|'+k.konu]=son[k.ders+'|'+k.konu]||[]).push((+k.d)/(+k.soru));
+  const takili=Object.entries(son).filter(([,v])=>v.length>=3&&v.slice(-3).every(x=>x<.5)).map(([k])=>k.split('|')[1]);
+  if(takili.length)L.push({b:`${takili.length} konu 3 denemedir %50'nin altında`,a:takili.slice(0,3).join(', ')+(takili.length>3?' ve diğerleri':'')+'.',l:'konular'});
+  const hs=hesapListesi().filter(x=>x.rol!=='veli'&&x.durum==='onayli'&&(x.ogrenci===o.id||(o.erisenler||[]).includes(x.uid))),z=Math.max(0,...hs.map(x=>msOf(x.sonGorulme)||0)),gun=z?Math.floor((Date.now()-z)/864e5):0;
+  if(gun>=3)L.push({b:`${gun} gündür siteye girmedi`,a:'Bir mesajla hatırlatmak iyi olabilir.',l:'ozet'});
+  return L}
 function bugunListe(){
   const simdi=Date.now(),h=czBuHafta(),gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7,L=[];
   const ekle=(oncelik,baslik,aciklama,link,ogr)=>L.push({oncelik,baslik,aciklama,link,ogr});
@@ -422,8 +432,14 @@ function bugunListe(){
     if(!czProgram(o,h))continue;let bek=0,duz=0,eksik=0;
     for(let g=0;g<7;g++){const d=czDurum(o,h,g,simdi);if(d.k==='bekliyor')bek++;else if(d.k==='duzelt'||d.k==='sifir')duz++;else if(d.k==='girilmedi')eksik++}
     if(eksik)ekle(1,`${o.ad}: ${eksik} gün çizelge girilmedi`,'Giriş süresi dolan günler boş kaldı.','cizelge',o.id);
-    if(bek)ekle(gun>=5?1:2,`${o.ad}: ${bek} gün veli onayı bekliyor`,gun>=5?'Pazar 23.59\'a kadar onaylanmazsa yapılmadı sayılır. İstersen sen de onaylayabilirsin.':'Veli henüz onaylamadı.','cizelge',o.id);
+    if(bek)ekle(gun>=5?1:2,`${o.ad}: ${bek} gün veli onayı bekliyor`,gun>=5?'Pazar 23.59\'dan sonra veli onaylayamaz; kararı sen verirsin.':'Veli henüz onaylamadı.','cizelge',o.id);
     if(duz)ekle(3,`${o.ad}: ${duz} gün düzeltmede`,'Düzeltme ya da baştan giriş istendi; öğrencinin girmesi bekleniyor.','cizelge',o.id);
+  }
+  const gh=gunEkle(h,-7);
+  for(const o of S.ogr){
+    const on=[0,1,2,3,4,5,6].filter(g=>czDurum(o,gh,g,simdi).k==='onaysiz').length;
+    if(on)ekle(1,`${o.ad}: geçen haftadan ${on} gün onaysız`,'Veli onaylamadı. Günlük çizelgede ◀ ile geçen haftaya geçip onayla ya da reddet.','cizelge',o.id);
+    for(const r of riskler(o))ekle(1,`${o.ad}: ${r.b}`,r.a,r.l,o.id);
   }
   const yeniSoru=(S.dSor||[]).filter(x=>x.durum==='yeni');if(yeniSoru.length)ekle(1,`${yeniSoru.length} yeni soru geldi`,'Sitedeki "Soru sor" formundan.','sorular');
   const ist=typeof bekleyenler==='function'?bekleyenler():[];if(ist.length)ekle(1,`${ist.length} kayıt isteği onay bekliyor`,'Öğrenci veya veli hesap açmak istiyor.','hesaplar');
@@ -463,7 +479,7 @@ function veliOnayKart(o){
   const simdi=Date.now(),g=czBugunGun(),G=[0,1,2,3,4,5,6].map(x=>({g:x,du:czDurum(o,h,x,simdi),d:czGunDoc(o,h,x),pr:czGunProg(o,h,x)}));
   const bek=G.filter(x=>x.du.k==='bekliyor'),duz=G.filter(x=>x.du.k==='duzelt'),bu=G[g];
   const bugunYazi=bu.du.k==='acik'?`${o.ad.split(' ')[0]} bugünün (${CZ_GUN[g]}) çalışmasını henüz girmedi.`:bu.du.k==='bekliyor'||bu.du.k==='onayli'?`${o.ad.split(' ')[0]} bugünün çalışmasını girdi.`:'';
-  const pazar=g>=5?' Pazar 23.59\'a kadar onaylanmayan günler yapılmadı sayılır.':'';
+  const pazar=g>=5?' Onay için son saat Pazar 23.59. Onaylanmayan günler "onaysız" görünür, kararı koç verir.':'';
   if(!bek.length)return `<section class="card bk-kart"><div class="bk-ust"><div><span class="bk-etiket">Bu hafta</span><h2>Onayınızı bekleyen gün yok</h2></div><span class="tag t-ok">Tamam</span></div><p class="small" style="margin:6px 0 0">${bugunYazi}${duz.length?` ${duz.map(x=>CZ_GUN[x.g]).join(', ')} düzeltmede, öğrencinin düzeltmesi bekleniyor.`:''}</p><div class="row" style="margin-top:10px"><a class="baglanti" href="#cizelge">Günlük çizelgeyi aç</a></div></section>`;
   return `<section class="card bk-kart bk-veli"><div class="bk-ust"><div><span class="bk-etiket">Onayınızı bekliyor</span><h2>${bek.length} gün</h2></div></div>
    <ul class="bk-liste">${bek.map(x=>{const y=x.pr.e.reduce((t,_,i)=>t+czDeger((x.d.giris&&x.d.giris.e&&x.d.giris.e[i]||{}).d),0);return `<li><b>${CZ_GUN[x.g]}</b> · ${czSay(y)}/${x.pr.e.length} etüt yapıldı</li>`}).join('')}</ul>
@@ -762,13 +778,23 @@ function planKalemleri(o){
 }
 function haftaKaydiHam(o,h){return S.dSoru.find(x=>x.ogrenci===o.id&&x.hafta===h)}
 // öğrencinin kendi girdiği çözülen/doğru sayıları öğretmenin planının üstüne yazılır
-function girdiUygula(o,h,kal){const g=(S.dGir||[]).find(x=>x.ogrenci===o.id&&x.hafta===h);if(!g||!g.girdi)return kal;const y={};for(const k in kal){const e=g.girdi[k];y[k]=e?{...kal[k],cozulen:e.cozulen??kal[k].cozulen,dogru:e.dogru??kal[k].dogru}:kal[k]}return y}
+// Günlük çizelgeye yazılan sorular haftalık plana kendiliğinden geçer. Aynı konu hem elle/Kütüphane'den hem çizelgeden geldiyse
+// iki kez sayılmasın diye büyük olan alınır. Eşleşme: öğrencinin seçtiği konu, seçmediyse etüt adındaki konu.
+const CZ_DERS=[['turkce','türkçe'],['matematik','matematik'],['fen','fen'],['sosyal','sosyal'],['din','din'],['ingilizce','ingilizce']];
+function czDers(a){const t=etNorm(a).replace(/i\u0307/g,'i');const w=t.split(' ')[0]||'';const x=CZ_DERS.find(([,b])=>w===b);return x?x[0]:null}
+function czPlanKonusu(a,kal){const ders=czDers(a);if(!ders)return null;let en=null,puan=0;for(const k in kal){if(kal[k].ders!==ders)continue;const p=etBenzer(a,kal[k].konu);if(p>puan){puan=p;en=k}}return puan>=.6?en:null}
+function czPlanSayim(o,h,kal){const m={};let disi=0;for(let g=0;g<7;g++){const d=czGunDoc(o,h,g);if(!d||(d.onay&&d.onay.durum==='sifir'))continue;const pr=d.program||czGunProg(o,h,g),e=(d.giris&&d.giris.e)||{};
+  (pr.e||[]).forEach((x,i)=>{const v=e[i]||{},s=+v.s||0;if(!v.d||s<=0||czDeneme(x.a))return;const k=v.pk&&kal[v.pk]?v.pk:v.pk==='-'?null:czPlanKonusu(x.a,kal);if(!k){disi+=s;return}
+    const r=m[k]=m[k]||{c:0,d:null};r.c+=s;if(v.dg!=null&&v.dg!=='')r.d=(r.d||0)+(+v.dg||0)})}return{m,disi}}
+function girdiUygula(o,h,kal){const y=girdiElle(o,h,kal),{m}=czPlanSayim(o,h,kal||{});if(!Object.keys(m).length)return y;const z={...y};
+  for(const k in m){const x=z[k];if(m[k].c>(+x.cozulen||0))z[k]={...x,hamC:x.cozulen??null,hamD:x.dogru??null,cozulen:m[k].c,dogru:m[k].d??x.dogru??null}}return z}
+function girdiElle(o,h,kal){const g=(S.dGir||[]).find(x=>x.ogrenci===o.id&&x.hafta===h);if(!g||!g.girdi)return kal;const y={};for(const k in kal){const e=g.girdi[k];y[k]=e?{...kal[k],cozulen:e.cozulen??kal[k].cozulen,dogru:e.dogru??kal[k].dogru}:kal[k]}return y}
 function haftaKaydi(o,h){const k=haftaKaydiHam(o,h);return k?{...k,kalemler:girdiUygula(o,h,k.kalemler)}:k}
 function koclukPlan(o){
   const dn=denemeler(o);if(!dn.length)return '<div class="card empty">Deneme işlenince öncelikli konular ve haftalık soru hedefleri burada oluşur.</div>';
   const h=S.hafta||buHafta,kayit=haftaKaydi(o,h),otom=!kayit,kal=kayit?kayit.kalemler:girdiUygula(o,h,planKalemleri(o));
-  const ro=salt(),ogrGir=S.rol==='ogrenci';
-  const L=Object.entries(kal);const topH=L.reduce((s,[,x])=>s+(+x.hedef||0),0),topC=L.reduce((s,[,x])=>s+(+x.cozulen||0),0),topD=L.reduce((s,[,x])=>s+(+x.dogru||0),0);
+  const ro=salt(),czVar=!!czProgram(o,h),ogrGir=S.rol==='ogrenci'&&!czVar,czSay2=czVar?czPlanSayim(o,h,kal):{disi:0};
+  const L=Object.entries(kal);const topH=L.reduce((s,[,x])=>s+(+x.hedef||0),0),topC=L.reduce((s,[,x])=>s+(+x.cozulen||0),0),topD=L.reduce((s,[,x])=>s+(+x.dogru||0),0),topDC=L.reduce((s,[,x])=>s+(x.dogru!=null&&x.dogru!==''?(+x.cozulen||0):0),0);
   const tamSay=L.filter(([,x])=>x.cozulen!=null&&x.cozulen!==''&&+x.hedef>0&&+x.cozulen>=+x.hedef).length;
   const topOran=topH?Math.min(100,Math.round(topC/topH*100)):0;
   const durumEt=x=>x.cozulen==null||x.cozulen===''?'<span class="tag t-gray">Girilmedi</span>':(+x.cozulen>=+x.hedef?'<span class="tag t-ok">✓ Tamamlandı</span>':'<span class="tag t-mid">Devam ediyor</span>');
@@ -782,15 +808,16 @@ function koclukPlan(o){
     ${d.map(x=>`<div class="gz-d">${esc(x.ad||'Deneme')} · ${f1(toplamNet(x,secDers(o)).net)} net</div>`).join('')}
     ${c.map(x=>`<div class="gz-c">Paket: ${esc(x.konu)}</div>`).join('')}
     ${nt&&nt.metin?`<div class="gz-n">${!ro&&(nt.ogrPaylas||nt.veliPaylas)?'👁 ':''}✎ ${esc(nt.metin.slice(0,70))}${nt.metin.length>70?'…':''}</div>`:''}</button>`};
-  const son8=haftalar.slice(-8).map(t=>{const k=haftaKaydi(o,t),ks=k?Object.values(k.kalemler):[];return{t,h:ks.reduce((s,x)=>s+(+x.hedef||0),0),c:ks.reduce((s,x)=>s+(+x.cozulen||0),0),d:ks.reduce((s,x)=>s+(+x.dogru||0),0)}});
+  const son8=haftalar.slice(-8).map(t=>{const k=haftaKaydi(o,t)||((S.dCzG||[]).some(x=>x.ogrenci===o.id&&x.hafta===t)?{kalemler:girdiUygula(o,t,planKalemleri(o))}:null),ks=k?Object.values(k.kalemler):[];return{t,h:ks.reduce((s,x)=>s+(+x.hedef||0),0),c:ks.reduce((s,x)=>s+(+x.cozulen||0),0),d:ks.reduce((s,x)=>s+(+x.dogru||0),0)}});
   const mx=Math.max(10,...son8.map(x=>Math.max(x.h,x.c)));const GW=560,GH=200,gl=34,gb=30,sl=(GW-gl-10)/son8.length,gy=v=>12+(1-v/mx)*(GH-12-gb);
   let gr='';for(let i=0;i<=4;i++){const v=mx*i/4;gr+=`<line x1="${gl}" x2="${GW-10}" y1="${gy(v)}" y2="${gy(v)}" stroke="var(--line)"/><text x="${gl-5}" y="${gy(v)+4}" text-anchor="end" font-size="10" fill="var(--mute)">${Math.round(v)}</text>`}
-  son8.forEach((x,i)=>{const cx=gl+sl*(i+.5),w=Math.min(18,sl*.3);gr+=`<rect class="sutun" style="--i:${i}" x="${cx-w-1}" y="${gy(x.h)}" width="${w}" height="${gy(0)-gy(x.h)}" rx="3" fill="#cbd5e1"/><rect class="sutun" style="--i:${i}" x="${cx+1}" y="${gy(x.c)}" width="${w}" height="${gy(0)-gy(x.c)}" rx="3" fill="#0d9488"/><text x="${cx}" y="${GH-gb+15}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${trTarih(x.t).slice(0,5)}</text>${x.c?`<text x="${cx}" y="${GH-gb+26}" text-anchor="middle" font-size="9" fill="var(--ok)">%${Math.round(x.d/x.c*100)}</text>`:''}`});
-  const aciklama=ro?(ogrGir?'Çözdüğün ve doğru yaptığın soru sayısını girip <b>Kaydet</b>\'e bas; ilerlemen anında güncellenir.':'Bu haftanın çalışma hedefleri ve gerçekleşme durumu.'):(otom?'<span class="tag t-teal">Otomatik</span> Son 3 denemeden üretildi · Kaydedince bu haftaya sabitlenir.':'<span class="tag t-ok">Kayıtlı</span> Hedef, çözülen ve doğru sayılarını düzenleyip kaydedebilirsiniz.');
+  son8.forEach((x,i)=>{const cx=gl+sl*(i+.5),w=Math.min(18,sl*.3);gr+=`<rect class="sutun" style="--i:${i}" x="${cx-w-1}" y="${gy(x.h)}" width="${w}" height="${gy(0)-gy(x.h)}" rx="3" fill="#cbd5e1"/><rect class="sutun" style="--i:${i}" x="${cx+1}" y="${gy(x.c)}" width="${w}" height="${gy(0)-gy(x.c)}" rx="3" fill="#0d9488"/><text x="${cx}" y="${GH-gb+15}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${trTarih(x.t).slice(0,5)}</text>${x.d?`<text x="${cx}" y="${GH-gb+26}" text-anchor="middle" font-size="9" fill="var(--ok)">%${Math.round(x.d/x.c*100)}</text>`:''}`});
+  const aciklama=ro?(ogrGir?'Çözdüğün ve doğru yaptığın soru sayısını girip <b>Kaydet</b>\'e bas; ilerlemen anında güncellenir.':S.rol==='ogrenci'?'Çözdüğün soruları <a href="#cizelge">Günlük çizelgeye</a> yazman yeterli; buraya kendiliğinden geçer.':'Bu haftanın çalışma hedefleri ve gerçekleşme durumu. Sayılar günlük çizelgeden gelir.'):(otom?'<span class="tag t-teal">Otomatik</span> Son 3 denemeden üretildi · Kaydedince bu haftaya sabitlenir.':'<span class="tag t-ok">Kayıtlı</span> Hedef, çözülen ve doğru sayılarını düzenleyip kaydedebilirsiniz.');
   return `<section class="card pl-ana"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Haftalık Plan · ${trTarih(h)} – ${trTarih(gunEkle(h,6))}</h2><p class="small" style="margin:4px 0 0">${aciklama}</p></div><div class="row" style="gap:6px"><button data-hgit="-7" aria-label="Önceki hafta">◀ Önceki</button><button data-hgit="0" class="pl-bu">Bu hafta</button><button data-hgit="7" aria-label="Sonraki hafta">Sonraki ▶</button></div></div>
-   ${L.length?`<div class="pl-ozet"><div class="pl-kpi"><div><span>Çözülen / Hedef</span><b id="plKpiSoru">${topC} / ${topH} <small>(%${topOran})</small></b></div><div><span>Tamamlanan Konu</span><b id="plKpiTam" style="color:var(--ok)">${tamSay} / ${L.length}</b></div><div><span>Doğruluk</span><b id="plKpiDog">${topC?`%${Math.round(topD/topC*100)}`:'—'}</b></div></div><div class="pl-bar-yol"><i id="plKpiBar" style="width:${topOran}%"></i></div></div>
+   ${L.length?`<div class="pl-ozet"><div class="pl-kpi"><div><span>Çözülen / Hedef</span><b id="plKpiSoru">${topC} / ${topH} <small>(%${topOran})</small></b></div><div><span>Tamamlanan Konu</span><b id="plKpiTam" style="color:var(--ok)">${tamSay} / ${L.length}</b></div><div><span>Doğruluk</span><b id="plKpiDog">${topDC?`%${Math.round(topD/topDC*100)}`:'—'}</b></div></div><div class="pl-bar-yol"><i id="plKpiBar" style="width:${topOran}%"></i></div></div>
    <div class="pl-liste" id="planTablo">${L.map(([key,x])=>{const or=+x.hedef?Math.min(100,Math.round((+x.cozulen||0)/(+x.hedef)*100)):0;return `<div class="pl-satir" data-key="${esc(key)}" data-hedef="${+x.hedef||0}"><div class="pl-sol"><div class="pl-baslik"><span class="tag ${SEV[x.seviye].cls}">${SEV[x.seviye].ad}</span><b>${esc(x.konu)}</b><span class="small">· ${esc(dersAd(x.ders))} (%${Math.round(x.basari*100)})</span></div><div class="pl-iler"><div class="pl-bar-yol"><i class="pl-sbar" style="width:${or}%;background:${or>=100?'var(--ok)':'#f59e0b'}"></i></div><span class="small pl-soran">%${or}</span></div></div><div class="pl-giris"><label><span>Hedef</span>${ro?`<b>${esc(x.hedef??'–')}</b>`:`<input class="pin" data-f="hedef" type="number" min="0" value="${x.hedef??''}" aria-label="${esc(x.konu)} hedef soru">`}</label><label><span>Çözülen</span>${ro&&!ogrGir?`<b>${esc(x.cozulen??'–')}</b>`:`<input class="pin" data-f="cozulen" type="number" min="0" value="${x.cozulen??''}" placeholder="—" aria-label="${esc(x.konu)} çözülen soru">`}</label><label><span>Doğru</span>${ro&&!ogrGir?`<b>${esc(x.dogru??'–')}</b>`:`<input class="pin" data-f="dogru" type="number" min="0" value="${x.dogru??''}" placeholder="—" aria-label="${esc(x.konu)} doğru soru">`}</label></div><div class="pl-durum">${durumEt(x)}</div></div>`}).join('')}</div>
    ${ro?(ogrGir?'<div class="row" style="margin-top:14px"><button id="ogrGirKaydet" class="btn-teal">Çözdüklerimi Kaydet</button><span class="small" id="planDurum"></span></div>':''):`<div class="row" style="margin-top:14px"><button id="planKaydet" class="btn-teal">${otom?'Planı bu haftaya kaydet':'Değişiklikleri kaydet'}</button>${otom?'':'<button id="planYenile">Son denemeye göre yenile</button>'}<span class="small" id="planDurum"></span></div>`}`:'<p>Öncelikli konu yok; seçili derslerde bütün konular %85 üzerinde.</p>'}
+   ${czSay2.disi?`<p class="small" style="margin:12px 0 0">Bunlara ek olarak plandaki konuların dışında <b>${czSay2.disi} soru</b> çözüldü (güncel konu ve tekrar etütleri).</p>`:''}
   </section>
   <div class="plan-alt-grid" style="margin-top:16px">
    <section class="card${salt()&&!topC?' salt-gizli':''}"><h2>Soru Takibi</h2><svg class="ksvg" viewBox="0 0 ${GW} ${GH}" role="img" aria-label="Hafta hafta hedef ve çözülen soru">${gr}</svg><div class="row small" style="gap:14px"><span><span class="dot" style="background:#cbd5e1"></span>Hedef</span><span><span class="dot" style="background:#0d9488"></span>Çözülen</span><span class="up">% doğru oranı</span></div></section>
@@ -852,11 +879,11 @@ document.addEventListener('change',async e=>{if(!e.target||e.target.id!=='ppDosy
 function planOku(){const m={};for(const tr of document.querySelectorAll('#planTablo [data-key]')){const x={};for(const i of tr.querySelectorAll('input.pin'))x[i.dataset.f]=i.value===''?null:+i.value;m[tr.dataset.key]=x}return m}
 function planCanliGuncelle(){
   const rows=document.querySelectorAll('#planTablo [data-key]');if(!rows.length)return;
-  let topH=0,topC=0,topD=0,tam=0;
+  let topH=0,topC=0,topD=0,topDC=0,tam=0;
   for(const r of rows){
     const hEl=r.querySelector('input[data-f="hedef"]'),cEl=r.querySelector('input[data-f="cozulen"]'),dEl=r.querySelector('input[data-f="dogru"]');
     const h=hEl?(+hEl.value||0):(+r.dataset.hedef||0),cRaw=cEl?cEl.value:'',c=cRaw===''?0:(+cRaw||0),d=dEl?(+dEl.value||0):0;
-    topH+=h;topC+=c;topD+=d;if(cRaw!==''&&h>0&&c>=h)tam++;
+    topH+=h;topC+=c;topD+=d;if(dEl&&dEl.value!=='')topDC+=c;if(cRaw!==''&&h>0&&c>=h)tam++;
     const or=h?Math.min(100,Math.round(c/h*100)):0;
     const sb=r.querySelector('.pl-sbar');if(sb){sb.style.width=or+'%';sb.style.background=or>=100?'var(--ok)':'#f59e0b'}
     const so=r.querySelector('.pl-soran');if(so)so.textContent='%'+or;
@@ -865,7 +892,7 @@ function planCanliGuncelle(){
   const topOr=topH?Math.min(100,Math.round(topC/topH*100)):0;
   if($('plKpiSoru'))$('plKpiSoru').innerHTML=`${topC} / ${topH} <small>(%${topOr})</small>`;
   if($('plKpiTam'))$('plKpiTam').textContent=`${tam} / ${rows.length}`;
-  if($('plKpiDog'))$('plKpiDog').textContent=topC?`%${Math.round(topD/topC*100)}`:'—';
+  if($('plKpiDog'))$('plKpiDog').textContent=topDC?`%${Math.round(topD/topDC*100)}`:'—';
   if($('plKpiBar'))$('plKpiBar').style.width=topOr+'%';
 }
 // Öğrencinin ve velinin görebileceği sayfalar (Aralık 2026)
@@ -903,7 +930,7 @@ const ROZETLER=[
 const OGRT_ROZET={ayin:{ad:'Ayın Öğrencisi',ikon:'tac'},azim:{ad:'Azim',ikon:'alev'},gelisim:{ad:'Büyük Gelişim',ikon:'ok'},ornek:{ad:'Örnek Davranış',ikon:'kalp'},ozel:{ad:'Özel Rozet',ikon:'yildiz'}};
 const denTopNet=d=>Object.values(d.dersler||{}).reduce((s,x)=>s+net(x.d,x.y),0);
 function haftaOzetleri(o){
-  const hs=new Set([...S.dSoru.filter(x=>x.ogrenci===o.id).map(x=>x.hafta),...(S.dGir||[]).filter(x=>x.ogrenci===o.id).map(x=>x.hafta)]);
+  const hs=new Set([...S.dSoru.filter(x=>x.ogrenci===o.id).map(x=>x.hafta),...(S.dGir||[]).filter(x=>x.ogrenci===o.id).map(x=>x.hafta),...(S.dCzG||[]).filter(x=>x.ogrenci===o.id).map(x=>x.hafta)]);
   return [...hs].filter(Boolean).sort().map(h=>{const k=haftaKaydi(o,h),kal=k?k.kalemler:girdiUygula(o,h,planKalemleri(o)),L=Object.values(kal||{});
     return{hafta:h,hedef:L.reduce((s,x)=>s+(+x.hedef||0),0),cozulen:L.reduce((s,x)=>s+(+x.cozulen||0),0)}});
 }
@@ -1299,9 +1326,9 @@ if(b.dataset.konuMod){S.konuMod=b.dataset.konuMod;ciz();return}
     b.disabled=true;$('planDurum').textContent='Kaydediliyor…';
     try{await fs.doc('soruGiris/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,girdi,guncelleme:firebase.firestore.FieldValue.serverTimestamp()});const dd=$('planDurum');if(dd)dd.textContent='Kaydedildi. Öğretmenin görecek.'}
     catch(x){const dd=$('planDurum');if(dd)dd.textContent='Kaydedilemedi: '+x.message}finally{b.disabled=false}return}
-  if(b.id==='planKaydet'&&o){const h=S.hafta||buHafta,k=haftaKaydi(o,h),base=k?k.kalemler:planKalemleri(o),oku=planOku(),kal={};for(const key in base)kal[key]={...base[key],...(oku[key]||{})};
+  if(b.id==='planKaydet'&&o){const h=S.hafta||buHafta,k=haftaKaydi(o,h),base=k?k.kalemler:planKalemleri(o),oku=planOku(),kal={};for(const key in base){const b0=base[key],v={...b0,...(oku[key]||{})};if('hamC' in b0){if(v.cozulen===b0.cozulen)v.cozulen=b0.hamC;if(v.dogru===b0.dogru)v.dogru=b0.hamD;delete v.hamC;delete v.hamD}kal[key]=v}
     yaz(db=>db.doc('soruTakip/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,kalemler:kal,guncelleme:bugun})).then(()=>{const d=$('planDurum');if(d)d.textContent='Kaydedildi.'})}
-  if(b.id==='planYenile'&&o){const h=S.hafta||buHafta,k=haftaKaydi(o,h),yeni=planKalemleri(o);for(const key in yeni)if(k&&k.kalemler[key]){yeni[key].cozulen=k.kalemler[key].cozulen;yeni[key].dogru=k.kalemler[key].dogru}
+  if(b.id==='planYenile'&&o){const h=S.hafta||buHafta,k=haftaKaydi(o,h),yeni=planKalemleri(o);for(const key in yeni)if(k&&k.kalemler[key]){const e=k.kalemler[key],hm='hamC' in e;yeni[key].cozulen=(hm?e.hamC:e.cozulen)??null;yeni[key].dogru=(hm?e.hamD:e.dogru)??null}
     yaz(db=>db.doc('soruTakip/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,kalemler:yeni,guncelleme:bugun}))}
   if(b.id==='notKaydet'&&o){const h=S.hafta||buHafta,m=$('kocNot').value.trim();yaz(db=>db.doc('notlar/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,metin:m,tarih:bugun,ogrPaylas:!!($('notOgr')&&$('notOgr').checked),veliPaylas:!!($('notVeli')&&$('notVeli').checked)})).then(()=>{const d=$('notDurum');if(d)d.textContent='Kaydedildi.'})}
   if(b.id==='yazdir'){pdfKaydet(b);return}
@@ -1318,7 +1345,7 @@ const ogretmenEposta=e=>e===ePosta(AY.ogretmen||'burak')||(!!ESKI_ALAN&&e===kadT
 async function girisYap(kad,sifre){try{return await auth.signInWithEmailAndPassword(ePosta(kad),sifre)}catch(x){if(!ESKI_ALAN||!/user-not-found|invalid-credential|invalid-login-credentials|wrong-password/.test(String(x&&x.code)))throw x;try{return await auth.signInWithEmailAndPassword(kadTemiz(kad)+'@'+ESKI_ALAN,sifre)}catch(y){throw x}}}
 // ---------- GÜNLÜK ÇİZELGE: öğrenci her gün girer, veli Pazar'a kadar onaylar (Aralık 2026) ----------
 // Kurallar: öğrenci bir günü ertesi gün 17.00'ye kadar girer/düzeltir; veli onaylayınca gün kilitlenir; veli "düzelt" derse öğrenci Pazar sonuna kadar düzeltebilir;
-// Pazar 23.59'a kadar onaylanmayan gün yapılmadı sayılır; öğretmen istediği zaman onaylayabilir. Saatler Türkiye saatidir.
+// Pazar 23.59'a kadar onaylanmayan gün "onaysız" kalır, silinmez; öğretmen istediği zaman onaylayabilir. Saatler Türkiye saatidir.
 // Taha'nın kâğıt çizelgesinden alınan ilk program (koç düzenleyebilir)
 const CZ_ORNEK=[['MATEMATİK güncel konu','FEN güncel konu'],['TÜRKÇE güncel konu','MATEMATİK eksik konu: Rasyonel sayılarda sıralama'],['SOSYAL güncel konu','FEN güncel konu'],
  ['MATEMATİK kursta işlenen konu','TÜRKÇE paket: Üst Düzey Çıkarım, anlatım (Madde 1–4)','İNGİLİZCE güncel ünite'],['MATEMATİK güncel konu','FEN eksik konu: İş ve Enerji','TÜRKÇE güncel konu','İNGİLİZCE eksik konu: Okuma-anlama'],
@@ -1338,7 +1365,7 @@ function czDurum(o,h,g,simdi){
   const d=czGunDoc(o,h,g),on=d&&d.onay&&d.onay.durum,bitti=simdi>=czHaftaSon(h);
   if(simdi<czGunBas(h,g))return{k:'gelecek',ad:'Henüz gelmedi',cls:'t-gray'};
   if(on==='onayli')return{k:'onayli',ad:d.onay.kim==='ogretmen'?'Koç onayladı':'Veli onayladı',cls:'t-ok'};
-  if(bitti)return d&&on!=='sifir'?{k:'onaysiz',ad:'Veli onaylamadı · yapılmadı sayıldı',cls:'t-bad'}:{k:'girilmedi',ad:'Girilmedi · yapılmadı sayıldı',cls:'t-bad'};
+  if(bitti)return d&&on!=='sifir'?{k:'onaysiz',ad:'Onaysız · koçun kararını bekliyor',cls:'t-mid'}:{k:'girilmedi',ad:'Girilmedi · yapılmadı sayıldı',cls:'t-bad'};
   if(on==='duzelt')return{k:'duzelt',ad:'Düzeltme istendi',cls:'t-mid'};
   if(on==='sifir')return{k:'sifir',ad:'Koç reddetti · yeniden girilecek',cls:'t-mid'};
   if(d)return{k:'bekliyor',ad:'Veli onayı bekliyor',cls:'t-teal'};
@@ -1348,14 +1375,15 @@ function czDurum(o,h,g,simdi){
 function czToplam(o,h){const t={soru:0,par:0,sy:0,dk:0,kel:0,kelGun:0,gun:0};for(let g=0;g<7;g++){const d=czGunDoc(o,h,g);if(!d||!d.onay||d.onay.durum!=='onayli')continue;const pr=d.program||czGunProg(o,h,g),gi=d.giris||{};t.gun++;
   pr.e.forEach((x,i)=>{const v=(gi.e||{})[i]||{};if(v.d&&!czDeneme(x.a)&&+v.s>0)t.soru+=+v.s});const p=gi.p||{};if(p.v&&+p.s>0)t.par+=+p.s;const k=gi.kt||{};if(k.v){if(+k.sy>0)t.sy+=+k.sy;if(+k.dk>0)t.dk+=+k.dk}if(pr.k&&gi.k){t.kel+=+pr.k;t.kelGun++}}return t}
 function czOzet(o,h){let plan=0,yap=0,bek=0;for(let g=0;g<7;g++){const pr=czGunProg(o,h,g),d=czGunDoc(o,h,g);plan+=pr.e.length;
-  if(d){const s=pr.e.reduce((t,_,i)=>t+czDeger((d.giris&&d.giris.e&&d.giris.e[i]||{}).d),0);if(d.onay&&d.onay.durum==='onayli')yap+=s;else bek+=s}}
-  const oran=plan?yap/plan:0;return{plan,yap,bek,oran,etiket:!plan?'':oran>=16/18?'Harika':oran>=13/18?'İyi':'Programı koçunla konuşalım'}}
+  if(d){const s=pr.e.reduce((t,_,i)=>t+czDeger((d.giris&&d.giris.e&&d.giris.e[i]||{}).d),0);if(d.onay&&d.onay.durum==='onayli')yap+=s;else if(!(d.onay&&d.onay.durum==='sifir'))bek+=s}}
+  const oran=plan?yap/plan:0,harika=Math.ceil(plan*16/18-1e-9),iyi=Math.ceil(plan*13/18-1e-9),bitti=Date.now()>=czHaftaSon(h);return{plan,yap,bek,oran,harika,iyi,etiket:!plan?'':yap>=harika?'Harika':bitti&&bek>0?'Onaysız gün var':yap>=iyi?'İyi':'Programı koçunla konuşalım',cls:yap>=harika?'t-ok':yap>=iyi?'t-teal':'t-mid'}}
 const czSay=v=>String(Math.round(v*10)/10).replace('.',',');
 function czGirisForm(o,h,g,d,pr){
   const t=(S.czTaslak||{})[h+'_'+g],gi=t||(d&&d.giris)||{},e=gi.e||{};
-  const sat=pr.e.map((x,i)=>{const v=e[i]||{},net=czDeneme(x.a);return `<div class="cz-et"><div class="cz-ad">${esc(x.a)}</div><div class="cz-gir">
+  const pk0=haftaKaydi(o,h),kal=pk0?pk0.kalemler:planKalemleri(o);
+  const sat=pr.e.map((x,i)=>{const v=e[i]||{},net=czDeneme(x.a),ders=net?null:czDers(x.a),oto=net?null:czPlanKonusu(x.a,kal),sec=ders&&!oto?Object.keys(kal).filter(k=>kal[k].ders===ders):[];return `<div class="cz-et"><div class="cz-ad">${esc(x.a)}</div><div class="cz-gir">
     <select data-czf="e.${i}.d" data-g="${g}" data-korun aria-label="${esc(x.a)} durumu"><option value=""${!v.d?' selected':''}>Yapmadım</option><option value="yarim"${v.d==='yarim'?' selected':''}>Yarım kaldı</option><option value="tam"${v.d==='tam'?' selected':''}>Yaptım</option></select>
-    <label class="cz-sayi">${net?'Net':'Soru'} <input type="number" min="0" max="${net?100:500}" step="${net?'0.01':'1'}" inputmode="decimal" data-czf="e.${i}.s" data-g="${g}" data-korun value="${v.s??''}"></label></div></div>`}).join('');
+    <label class="cz-sayi">${net?'Net':'Soru'} <input type="number" min="0" max="${net?100:500}" step="${net?'0.01':'1'}" inputmode="decimal" data-czf="e.${i}.s" data-g="${g}" data-korun value="${v.s??''}"></label>${net?'':`<label class="cz-sayi">Doğru <input type="number" min="0" max="500" inputmode="numeric" data-czf="e.${i}.dg" data-g="${g}" data-korun value="${v.dg??''}"></label>`}${sec.length?`<select class="cz-konu" data-czf="e.${i}.pk" data-g="${g}" data-korun aria-label="${esc(x.a)}: plandaki konu"><option value="">Güncel konu (planda yok)</option>${sec.map(k=>`<option value="${esc(k)}"${v.pk===k?' selected':''}>Plandan: ${esc(kal[k].konu)}</option>`).join('')}</select>`:''}</div></div>`}).join('');
   const p=gi.p||{},k=gi.kt||{};
   return `${sat}<div class="cz-sabit">
    ${pr.p?`<label class="cz-cb"><input type="checkbox" data-czf="p.v" data-g="${g}" data-korun${p.v?' checked':''}> Paragraf</label><label class="cz-sayi">Soru <input type="number" min="0" max="200" inputmode="numeric" data-czf="p.s" data-g="${g}" data-korun value="${p.s??''}"></label>`:''}
@@ -1364,7 +1392,7 @@ function czGirisForm(o,h,g,d,pr){
   <div class="row" style="margin-top:10px;gap:10px"><button class="btn-teal" data-cz-kaydet="${g}">Kaydet</button><span class="small" id="czDurum${g}">${t?'Kaydedilmemiş değişiklik var.':''}</span></div>`;
 }
 function czGirisOku(gi,pr){
-  const e=(gi&&gi.e)||{},sat=pr.e.map((x,i)=>{const v=e[i]||{},net=czDeneme(x.a);return `<div class="cz-et"><div class="cz-ad">${esc(x.a)}</div><div class="cz-oku"><span class="tag ${v.d==='tam'?'t-ok':v.d==='yarim'?'t-mid':'t-gray'}">${v.d==='tam'?'Yaptı':v.d==='yarim'?'Yarım':'Yapmadı'}</span>${v.s!=null&&v.s!==''?`<span class="small">${net?'Net':'Soru'}: <b>${esc(v.s)}</b></span>`:''}</div></div>`}).join('');
+  const e=(gi&&gi.e)||{},sat=pr.e.map((x,i)=>{const v=e[i]||{},net=czDeneme(x.a);return `<div class="cz-et"><div class="cz-ad">${esc(x.a)}</div><div class="cz-oku"><span class="tag ${v.d==='tam'?'t-ok':v.d==='yarim'?'t-mid':'t-gray'}">${v.d==='tam'?'Yaptı':v.d==='yarim'?'Yarım':'Yapmadı'}</span>${v.s!=null&&v.s!==''?`<span class="small">${net?'Net':'Soru'}: <b>${esc(v.s)}</b>${!net&&v.dg!=null&&v.dg!==''?` · Doğru: <b>${esc(v.dg)}</b>`:''}</span>`:''}</div></div>`}).join('');
   const p=(gi&&gi.p)||{},k=(gi&&gi.kt)||{},ek=[];
   if(pr.p)ek.push(`Paragraf: <b>${p.v?(p.s!=null&&p.s!==''?esc(p.s)+' soru':'✓'):'—'}</b>`);if(pr.k)ek.push(`İngilizce ${pr.k} kelime: <b>${gi&&gi.k?'✓ yaptı':'yapmadı'}</b>`);if(pr.kt)ek.push(`Kitap: <b>${k.v?([k.sy!=null&&k.sy!==''?esc(k.sy)+' sayfa':'',k.dk!=null&&k.dk!==''?esc(k.dk)+' dk':''].filter(Boolean).join(', ')||'✓'):'—'}</b>`);
   return sat+(ek.length?`<div class="small cz-ekler">${ek.join(' · ')}</div>`:'')+(gi&&gi.z?`<div class="small">Zorlandığı konu: <b>${esc(gi.z)}</b></div>`:'');
@@ -1373,8 +1401,8 @@ function cizelgeSayfa(o){
   const simdi=Date.now(),bu=czBuHafta(),h=S.czHafta||bu,rol=S.rol,hd=czHaftaDoc(o,h),prog=czProgram(o,h),oz=czOzet(o,h);
   const nav=`<div class="row" style="gap:6px"><button data-czh="-7" aria-label="Önceki hafta">◀</button><button data-czh="0">Bu hafta</button><button data-czh="7" aria-label="Sonraki hafta"${h>=bu&&rol!=='ogretmen'?' disabled':''}>▶</button></div>`;
   const ust=`<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Günlük Çizelge · ${trTarih(h)} – ${trTarih(gunEkle(h,6))}</h2>${nav}</div>
-   <p class="small">${rol==='ogrenci'?'Her akşam yatmadan önce 2 dakikanı ayır. Bir günü ertesi gün 17.00\'ye kadar girebilir ve düzeltebilirsin. Velin onaylayınca o gün kilitlenir.':rol==='veli'?'Öğrencinin girdiği günleri kontrol edip onaylayın. Pazar 23.59\'a kadar onaylanmayan günler yapılmadı sayılır. Yanlış gördüğünüz günü not yazarak düzeltmeye gönderebilirsiniz.':'Öğrenci her günü ertesi gün 17.00\'ye kadar girer, veli Pazar 23.59\'a kadar onaylar. Onaylanmayan günleri sen de onaylayabilirsin.'}</p>
-   ${oz.plan?`<div class="cz-ozet"><div class="cz-halka" style="--o:${Math.round(oz.oran*100)}"><span>%${Math.round(oz.oran*100)}</span></div><div><b>${czSay(oz.yap)}</b><span>/ ${oz.plan} etüt onaylı</span></div>${oz.bek?`<div><b>${czSay(oz.bek)}</b><span>onay bekliyor</span></div>`:''}<div>${simdi>=czHaftaSon(h)?`<span class="tag ${oz.oran>=16/18?'t-ok':oz.oran>=13/18?'t-teal':'t-mid'}">Hafta sonucu: ${oz.etiket}</span>`:'<span class="small">Hafta sürüyor · 16–18 harika, 13–15 iyi</span>'}</div></div><div class="track"><div class="fill" style="width:${Math.round(oz.oran*100)}%;background:var(--teal)"></div></div>${(()=>{const t=czToplam(o,h);return `<div class="cz-toplam"><div class="ct-soru"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></i><b>${t.soru}</b><span>etüt sorusu</span></div><div class="ct-par"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></svg></i><b>${t.par}</b><span>paragraf sorusu</span></div><div class="ct-kitap"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1zM12 6.5V20"/></svg></i><b>${t.sy}</b><span>kitap sayfası${t.dk?` · ${t.dk} dk`:''}</span></div><div class="ct-kel"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l4.5-12h1L14 18M5.7 14h6.6M15.5 11.5c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.7V18m0-3.5c-1 .1-5.4-.3-5.4 1.8 0 1 .8 1.7 2 1.7 1.8 0 3.4-1.2 3.4-3.5"/></svg></i><b>${t.kelGun}/7</b><span>gün İngilizce kelime${t.kel?` · ${t.kel} kelime`:''}</span></div></div><p class="small" style="margin:6px 0 0">Bu haftanın toplamları; yalnızca veli ya da koç onaylı günler sayılır.</p>`})()}`:''}
+   <p class="small">${rol==='ogrenci'?'Her akşam yatmadan önce 2 dakikanı ayır. Bir günü ertesi gün 17.00\'ye kadar girebilir ve düzeltebilirsin. Velin onaylayınca o gün kilitlenir.':rol==='veli'?'Öğrencinin girdiği günleri kontrol edip onaylayın. Onay için son saat Pazar 23.59. Onaylanmayan günler "onaysız" görünür, kararı koç verir. Yanlış gördüğünüz günü not yazarak düzeltmeye gönderebilirsiniz.':'Öğrenci her günü ertesi gün 17.00\'ye kadar girer, veli Pazar 23.59\'a kadar onaylar. Onaysız kalan günlerin kararını sen verirsin.'}</p>
+   ${oz.plan?`<div class="cz-ozet"><div class="cz-halka" style="--o:${Math.round(oz.oran*100)}"><span>%${Math.round(oz.oran*100)}</span></div><div><b>${czSay(oz.yap)}</b><span>/ ${oz.plan} etüt onaylı</span></div>${oz.bek?`<div><b>${czSay(oz.bek)}</b><span>${simdi>=czHaftaSon(h)?'onaysız':'onay bekliyor'}</span></div>`:''}<div>${simdi>=czHaftaSon(h)?`<span class="tag ${oz.cls}">Hafta sonucu: ${oz.etiket}</span>`:`<span class="small">Hafta sürüyor${oz.harika>oz.iyi?` · ${oz.harika}${oz.harika<oz.plan?'–'+oz.plan:''} harika, ${oz.iyi}${oz.iyi<oz.harika-1?'–'+(oz.harika-1):''} iyi`:''}</span>`}</div></div><div class="track"><div class="fill" style="width:${Math.round(oz.oran*100)}%;background:var(--teal)"></div></div>${(()=>{const t=czToplam(o,h);return `<div class="cz-toplam"><div class="ct-soru"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></i><b>${t.soru}</b><span>etüt sorusu</span></div><div class="ct-par"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></svg></i><b>${t.par}</b><span>paragraf sorusu</span></div><div class="ct-kitap"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1zM12 6.5V20"/></svg></i><b>${t.sy}</b><span>kitap sayfası${t.dk?` · ${t.dk} dk`:''}</span></div><div class="ct-kel"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l4.5-12h1L14 18M5.7 14h6.6M15.5 11.5c.6-1 1.6-1.5 2.8-1.5 1.7 0 2.7 1 2.7 2.7V18m0-3.5c-1 .1-5.4-.3-5.4 1.8 0 1 .8 1.7 2 1.7 1.8 0 3.4-1.2 3.4-3.5"/></svg></i><b>${t.kelGun}/7</b><span>gün İngilizce kelime${t.kel?` · ${t.kel} kelime`:''}</span></div></div><p class="small" style="margin:6px 0 0">Bu haftanın toplamları; yalnızca veli ya da koç onaylı günler sayılır.</p>`})()}`:''}
    ${rol==='veli'&&h===bu?(()=>{const bek=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor');return bek.length?`<div class="row" style="margin-top:12px;gap:10px"><button class="btn-teal" id="czTopluOnay">${bek.length>1?`Girilen ${bek.length} günün hepsini onayla`:'Girilen günü onayla'}</button></div>`:''})():''}
   </section>`;
   if(!prog)return ust+`<div class="card empty">${rol==='ogretmen'?'Bu öğrencinin henüz programı yok. Aşağıdan haftalık programı gir.':'Koçun bu hafta için programı henüz girmedi.'}</div>`+(rol==='ogretmen'?czProgEditor(o,h,null):'');
@@ -1417,7 +1445,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-czh]
   if(b.dataset.czh!=null){const v=+b.dataset.czh;S.czHafta=v===0?bu:gunEkle(h,v);if(S.rol!=='ogretmen'&&S.czHafta>bu)S.czHafta=bu;ciz();return}
   if(b.dataset.czgit){S.czHafta=b.dataset.czgit;ciz();return}
   if(b.dataset.czKaydet!=null&&S.rol==='ogrenci'){const g=+b.dataset.czKaydet,key=h+'_'+g,d=czGunDoc(o,h,g),pr=czGunProg(o,h,g);const gi=(S.czTaslak||{})[key]||(d&&d.giris)||{};
-    const temiz={e:{}};for(const i in (gi.e||{})){if(+i>=pr.e.length)continue;const x=gi.e[i]||{};const s=x.s==null||x.s===''?null:Math.max(0,+x.s);temiz.e[i]={d:x.d==='tam'||x.d==='yarim'?x.d:null,s:isFinite(s)?s:null}}
+    const temiz={e:{}};for(const i in (gi.e||{})){if(+i>=pr.e.length)continue;const x=gi.e[i]||{};const s=x.s==null||x.s===''?null:Math.max(0,+x.s);const dg=x.dg==null||x.dg===''||!isFinite(+x.dg)?null:Math.max(0,+x.dg);if(dg!=null&&(s==null||dg>s)){durumYaz('czDurum'+g,'"'+pr.e[i].a+'": doğru sayısı çözülen soru sayısından fazla olamaz.');return}
+      if(!x.d&&s>0){durumYaz('czDurum'+g,'"'+pr.e[i].a+'": soru yazdın ama "Yaptım" ya da "Yarım kaldı" seçmedin.');return}
+      temiz.e[i]={d:x.d==='tam'||x.d==='yarim'?x.d:null,s:isFinite(s)?s:null};if(dg!=null)temiz.e[i].dg=dg;if(x.pk)temiz.e[i].pk=String(x.pk).slice(0,160)}
     if(pr.p)temiz.p={v:!!(gi.p&&gi.p.v),s:gi.p&&gi.p.s!=null&&gi.p.s!==''?Math.max(0,+gi.p.s):null};if(pr.k)temiz.k=!!gi.k;if(pr.kt){const sa=x=>gi.kt&&gi.kt[x]!=null&&gi.kt[x]!==''&&isFinite(+gi.kt[x])?Math.max(0,+gi.kt[x]):null;temiz.kt={v:!!(gi.kt&&gi.kt.v),dk:sa('dk'),sy:sa('sy')}}temiz.z=String(gi.z||'').slice(0,80);
     const veri={ogrenci:o.id,hafta:h,gun:g,giris:temiz,program:pr,guncelleme:FVz.serverTimestamp()};    b.disabled=true;durumYaz('czDurum'+g,'Kaydediliyor…');
     try{await fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+g).set(veri);if(S.czTaslak)delete S.czTaslak[key];durumYaz('czDurum'+g,'Kaydedildi. Velin onaylayacak.');}catch(x){durumYaz('czDurum'+g,'Kaydedilemedi: '+(x.code==='permission-denied'?'bu günün giriş süresi dolmuş olabilir.':x.message))}finally{b.disabled=false}return}
@@ -1437,7 +1467,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-czh]
 });
 // Cumartesi ve Pazar veliye: onay bekleyen gün varsa uyarı
 function czVeliUyari(o){if(S.rol!=='veli'||!o)return '';const gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7;if(gun<5)return '';const h=czBuHafta(),simdi=Date.now();
-  const n=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor').length;return n?`<div class="note cz-uyari">Bu haftanın <b>${n} günü</b> onayınızı bekliyor. Pazar 23.59'a kadar onaylanmayan günler yapılmadı sayılır. <a href="#cizelge">Günlük çizelgeyi aç</a></div>`:''}
+  const n=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor').length;return n?`<div class="note cz-uyari">Bu haftanın <b>${n} günü</b> onayınızı bekliyor. Onay için son saat Pazar 23.59. <a href="#cizelge">Günlük çizelgeyi aç</a></div>`:''}
 
 const KOL=[['ogrenciler','dOgr'],['denemeler','dDen'],['calismalar','dCal'],['soruTakip','dSoru'],['notlar','dNot'],['soruGiris','dGir'],['rozetler','dRoz'],['cizelgeGun','dCzG'],['cizelgeHafta','dCzH'],['programPdf','dPpdf']];
 const HATA={'auth/invalid-credential':'Kullanıcı adı ya da şifre yanlış.','auth/wrong-password':'Kullanıcı adı ya da şifre yanlış.','auth/user-not-found':'Kullanıcı adı ya da şifre yanlış.','auth/invalid-email':'Kullanıcı adında yalnızca harf, rakam, nokta ve tire kullanın.','auth/email-already-in-use':'Bu kullanıcı adı zaten alınmış.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/too-many-requests':'Çok fazla deneme yapıldı; birkaç dakika sonra tekrar deneyin.','auth/network-request-failed':'İnternet bağlantısı yok gibi görünüyor.'};

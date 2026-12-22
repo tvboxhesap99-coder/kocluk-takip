@@ -39,6 +39,7 @@
   function oneri(x) {
     if (x.durum === 'artti') return x.b >= .8 ? 'Arada tekrar yeterli.' : 'Aynı yöntemle devam et.';
     if (x.durum === 'korundu') return 'Arada tekrar yeterli.';
+    if (x.durum === 'ayni' && x.b >= .8) return 'Başarı zaten yüksek; arada tekrar yeterli.';
     if (x.durum === 'ayni' || x.durum === 'dustu') return x.coz >= 60 ? 'Çok soru çözülmüş ama başarı artmamış; konu anlatımına dön.' : 'Konu anlatımını yeniden ver, soru sayısını artır.';
     return '';
   }
@@ -73,7 +74,7 @@
     const ort = A => A.reduce((t, x) => t + x.fark, 0) / A.length;
     return { L, olculen, disarida: [...disarida], fark: olculen.length >= 3 && diger.length >= 3 ? [ort(olculen), ort(diger), diger.length] : null };
   }
-  const isaretli = f => (f >= 0 ? '+' : '−') + Math.abs(Math.round(f * 100));
+  const isaretli = f => { const p = Math.round(f * 100); return p ? (p > 0 ? '+' : '−') + Math.abs(p) : '0'; };
   const yuzde = (x, y) => x.soru ? `<b>${C.pct(y)}</b> <span class="small">${x.d}/${x.soru} soru</span>` : '—';
   const etiket = x => { const [ad, cls] = DURUM[x.durum]; return `<span class="tag ${cls}">${ad}</span>`; };
 

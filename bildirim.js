@@ -59,24 +59,34 @@
   // ---------- Kılavuz ----------
   const ik = {
     menu: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>', paylas: '<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 11H5v10h14V11h-2"/></svg>',
+    nokta: '<svg viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.4"/></svg>', indir: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>',
     ekle: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>', dugme: '<svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="3"/></svg>',
     zil: '<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 003.4 0"/></svg>', onay: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', dag: '<svg viewBox="0 0 24 24"><path d="M3 19l6-10 3 4 2-3 7 9z"/></svg>', giris: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>'
   };
-  // [simge, öğrenci metni, veli metni]
-  const ADIM = {
+  // Siteyi uygulama gibi yükleme: [simge, öğrenci metni, veli metni]
+  const YUKLE = {
     iphone: [
       ['dag', 'Siteyi <b>Safari</b>\'de aç: kocluktakip.com.tr', 'Siteyi <b>Safari</b>\'de açın: kocluktakip.com.tr'],
       ['menu', 'Adresin yanındaki <b>menü düğmesine</b> (üç çizgi ya da üç nokta) dokun. Ekranın altında Paylaş simgesini görüyorsan bu adımı geç.', 'Adresin yanındaki <b>menü düğmesine</b> (üç çizgi ya da üç nokta) dokunun. Ekranın altında Paylaş simgesini görüyorsanız bu adımı geçin.'],
       ['paylas', '<b>Paylaş</b>\'a dokun.', '<b>Paylaş</b>\'a dokunun.'],
       ['ekle', 'Listeyi aşağı kaydır, <b>Ana Ekrana Ekle</b>\'ye dokun. Görünmüyorsa önce "Daha Fazla" seçeneğine bak.', 'Listeyi aşağı kaydırın, <b>Ana Ekrana Ekle</b>\'ye dokunun. Görünmüyorsa önce "Daha Fazla" seçeneğine bakın.'],
-      ['dugme', '<b>Web uygulaması olarak aç</b> seçeneği varsa açık kalsın, sonra <b>Ekle</b>\'ye dokun.', '<b>Web uygulaması olarak aç</b> seçeneği varsa açık kalsın, sonra <b>Ekle</b>\'ye dokunun.'],
+      ['dugme', '<b>Web uygulaması olarak aç</b> seçeneği varsa açık kalsın, sonra <b>Ekle</b>\'ye dokun.', '<b>Web uygulaması olarak aç</b> seçeneği varsa açık kalsın, sonra <b>Ekle</b>\'ye dokunun.']],
+    android: [
+      ['dag', 'Siteyi <b>Chrome</b>\'da aç: kocluktakip.com.tr', 'Siteyi <b>Chrome</b>\'da açın: kocluktakip.com.tr'],
+      ['nokta', 'Sağ üstteki <b>üç noktaya</b> dokun.', 'Sağ üstteki <b>üç noktaya</b> dokunun.'],
+      ['ekle', '<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b> yazan satıra dokun.', '<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b> yazan satıra dokunun.'],
+      ['indir', 'İki seçenek çıkarsa kısayolu değil, <b>Yükle</b>\'yi seç.', 'İki seçenek çıkarsa kısayolu değil, <b>Yükle</b>\'yi seçin.'],
+      ['giris', 'Ana ekrandaki ya da uygulama listesindeki <b>Koçluk Takip</b> simgesinden gir.', 'Ana ekrandaki ya da uygulama listesindeki <b>Koçluk Takip</b> simgesinden girin.']]
+  };
+  // Bildirim açma: [simge, öğrenci metni, veli metni]
+  const ADIM = {
+    iphone: [
       ['giris', 'Ana ekrandaki <b>Koçluk Takip</b> simgesinden gir ve bir kez daha giriş yap.', 'Ana ekrandaki <b>Koçluk Takip</b> simgesinden girin ve bir kez daha giriş yapın.'],
       ['zil', '<b>Bildirimleri aç</b>\'a bas, çıkan pencerede <b>İzin Ver</b>\'i seç.', '<b>Bildirimleri aç</b>\'a basın, çıkan pencerede <b>İzin Ver</b>\'i seçin.']],
     android: [
-      ['dag', 'Siteyi <b>Chrome</b> ya da <b>Samsung İnternet</b> ile aç ve giriş yap.', 'Siteyi <b>Chrome</b> ya da <b>Samsung İnternet</b> ile açın ve giriş yapın.'],
+      ['dag', '<b>Koçluk Takip</b> simgesinden gir ya da siteyi <b>Chrome</b> veya <b>Samsung İnternet</b> ile aç, sonra giriş yap.', '<b>Koçluk Takip</b> simgesinden girin ya da siteyi <b>Chrome</b> veya <b>Samsung İnternet</b> ile açın, sonra giriş yapın.'],
       ['zil', 'Bu sayfadaki <b>Bildirimleri aç</b> düğmesine bas.', 'Bu sayfadaki <b>Bildirimleri aç</b> düğmesine basın.'],
-      ['onay', 'Çıkan pencerede <b>İzin ver</b>\'i seç.', 'Çıkan pencerede <b>İzin ver</b>\'i seçin.'],
-      ['ekle', 'İstersen tarayıcı menüsünden <b>Ana ekrana ekle</b>\'yi seç; site telefonunda uygulama gibi durur. Bildirim için şart değil.', 'İsterseniz tarayıcı menüsünden <b>Ana ekrana ekle</b>\'yi seçin; site telefonunuzda uygulama gibi durur. Bildirim için şart değildir.']],
+      ['onay', 'Çıkan pencerede <b>İzin ver</b>\'i seç.', 'Çıkan pencerede <b>İzin ver</b>\'i seçin.']],
     bilgisayar: [
       ['dag', 'Siteyi <b>Chrome</b>, <b>Edge</b>, <b>Firefox</b> ya da Mac\'te <b>Safari</b> ile aç ve giriş yap.', 'Siteyi <b>Chrome</b>, <b>Edge</b>, <b>Firefox</b> ya da Mac\'te <b>Safari</b> ile açın ve giriş yapın.'],
       ['zil', 'Bu sayfadaki <b>Bildirimleri aç</b> düğmesine bas.', 'Bu sayfadaki <b>Bildirimleri aç</b> düğmesine basın.'],
@@ -92,11 +102,13 @@
     veli: ['Yeni deneme karnesi, haftalık program ya da koç notu geldiğinde', 'Cumartesi akşamı, onayınızı bekleyen gün varsa', 'Pazar 19.00\'da haftanın özeti'],
     ogretmen: ['Siteden yeni soru ya da kayıt isteği geldiğinde', 'Öğrenci bir testi bitirdiğinde']
   };
+  const liste = (L, i) => `<ol class="bld-adim">${L.map((a, n) => `<li><span class="bld-ik" aria-hidden="true">${ik[a[0]]}</span><div><small>${n + 1}. adım</small><p>${a[i]}</p></div></li>`).join('')}</ol>`;
   function kilavuz() {
     const s = Y.sekme || cihaz, ad = { iphone: 'iPhone / iPad', android: 'Android', bilgisayar: 'Bilgisayar' }, i = ogr() || C.S.rol === 'ogretmen' ? 1 : 2;
     return `<section class="card" id="bldKilavuz" style="margin-top:16px"><h2>Adım adım kılavuz</h2><div class="alt-sekme" role="tablist" aria-label="Cihaz türü">${Object.entries(ad).map(([k, a]) => `<button type="button" role="tab" data-bld-sekme="${k}" aria-selected="${k === s}">${a}</button>`).join('')}</div>
       ${s === cihaz ? '' : `<p class="small" style="margin:0 0 6px">Şu an ${{ iphone: 'bir iPhone ya da iPad', android: 'bir Android cihaz', bilgisayar: 'bir bilgisayar' }[cihaz]} ${ogr() || i === 1 ? 'kullanıyorsun' : 'kullanıyorsunuz'}.</p>`}
-      <ol class="bld-adim">${ADIM[s].map((a, n) => `<li><span class="bld-ik" aria-hidden="true">${ik[a[0]]}</span><div><small>${n + 1}. adım</small><p>${a[i]}</p></div></li>`).join('')}</ol>
+      ${YUKLE[s] ? `<h3 style="margin:14px 0 4px">Siteyi uygulama gibi yükleme</h3><p class="small" style="margin:0 0 4px">${s === cihaz && anaEkran() ? (i === 1 ? 'Şu an uygulamadan girdin, bu bölümü geçebilirsin.' : 'Şu an uygulamadan girdiniz, bu bölümü geçebilirsiniz.') : 'Site tam ekran açılır, simgesi ana ekranda durur. ' + (s === 'iphone' ? 'iPhone ve iPad\'de bildirim için bu bölüm şarttır.' : 'Bildirim için şart değildir.')}</p>${liste(YUKLE[s], i)}<h3 style="margin:18px 0 4px">Bildirimleri açma</h3>` : ''}
+      ${liste(ADIM[s], i)}
       <h3 style="margin:16px 0 6px">Olmadıysa</h3>${SORUN[s].map(([a, b]) => `<details class="bld-sorun"><summary>${a}</summary><p>${b}</p></details>`).join('')}</section>`;
   }
   function sayfa() {

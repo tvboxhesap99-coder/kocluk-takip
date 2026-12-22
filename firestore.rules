@@ -243,6 +243,15 @@ service cloud.firestore {
     match /kutuphaneAnahtar/{id} {
       allow read, write: if ogretmen();
     }
+    // Yanlış defteri: öğrenci nedenini seçer ve tekrar sonucunu yazar; veli ve öğretmen okur
+    match /yanlisDefteri/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow delete: if ogretmen();
+      allow create, update: if ogretmen() || (
+        id == request.resource.data.ogrenci && kendiOgrencisi(id) && !veliMi(id)
+        && request.resource.data.keys().hasOnly(['ogrenci', 'kayit', 'guncelleme'])
+        && request.resource.data.kayit is map && request.resource.data.kayit.size() <= 4000);
+    }
     match /{kol}/{id} {
       allow read: if kol in ['denemeler', 'soruTakip']
         && (ogretmen() || kendiOgrencisi(resource.data.ogrenci));

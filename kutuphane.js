@@ -821,6 +821,7 @@
           <p>${r.d === r.soru ? 'Harika, hepsi doğru!' : r.net >= r.soru * 0.7 ? 'Çok iyi gidiyorsun!' : r.net >= r.soru * 0.4 ? 'İyi bir çalışma; yanlış bıraktığın sorulara mutlaka göz at.' : 'Bu konuları biraz daha pekiştirebilirsin; yanlışlarını incele.'}</p>
           <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap">
             <button type="button" data-kt-incele>Cevapları İncele</button>
+            ${ogrMi && r.d < r.soru && window.KT_Yanlis && window.KT_Yanlis.nedensiz(C.ogrenci(), t.id) ? `<button type="button" class="btn-teal" data-yd-neden="${C.esc(t.id)}">Yanlışlarının nedenini seç</button>` : ''}
             ${ogrMi && !t.planaIslendi ? `<button type="button" class="btn-teal" data-kt-plana="${C.esc(t.id)}">Haftalık Plan'a Yansıt</button>` : (t.planaIslendi ? '<span class="tag t-ok">✓ Haftalık Plan\'a işlendi</span>' : '')}
             <button type="button" data-kt-kapat>Kütüphaneye Dön</button>
           </div>
@@ -1268,6 +1269,12 @@
       olaylariBagla();
     },
     sayfa,
+    yukle: bankYukle,
+    hazir: () => K.yuklendi,
+    soru: id => K.harita.get(id),
+    govde: q => ktSoruGovdeHtml(q),
+    siklar: (q, sec, bak, dg) => ktSiklarHtml(q, sec, bak, dg),
+    kapat: () => { if (K.coz) ktCozKapat(); },
     kapat: ktCozKapat,
     sifirla() {
       ktCozKapat();

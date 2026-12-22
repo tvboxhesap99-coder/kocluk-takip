@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261222e">
+<meta name="surum" content="20261222f">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261222d">
+<link rel="stylesheet" href="stil.css?v=20261222f">
 </head>
 <body>
 <script>try{if(localStorage.getItem("kt_oturum")!=="1")document.body.classList.add("girissiz")}catch(e){document.body.classList.add("girissiz")}</script>
@@ -56,7 +56,7 @@
   <div class="row chips" id="dersChips" role="group" aria-label="Takip edilecek dersler"></div>
 </div></header>
 <nav class="tabs scroll" id="tabs">
-  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Öğrenci Koçluğu</small></span></div><span class="grp">Genel</span><a href="#bugun" class="yonetim"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5l2.5 2.5L16 12"/></svg>Bugün<span class="say-rozet" id="bugunRozet" hidden></span></a><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Son deneme karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Tüm denemeler</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Çeldirici analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı</a><a href="#cizelge"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14.5 8.5H17M14.5 14.5H17"/></svg>Günlük çizelge<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#etutler"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Kazanım çalışmaları<span class="yeni">YENİ</span></a><a href="#kutuphane"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v18H6.5A2.5 2.5 0 014 18.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/><path d="M9 7h7M9 11h5"/></svg>Kütüphane<span class="yeni">YENİ</span></a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#banka" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Soru bankası</a><a href="#sinifsonuc" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sınıf denemeleri</a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
+  <div class="brand"><i class="zl-ikon" data-zl="sabit"></i><span>Koçluk Takip<small>Öğrenci Koçluğu</small></span></div><span class="grp">Genel</span><a href="#bugun" class="yonetim"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5l2.5 2.5L16 12"/></svg>Bugün<span class="say-rozet" id="bugunRozet" hidden></span></a><a href="#ozet"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Genel bakış</a><a href="#ogrenciler"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Öğrenciler</a><span class="grp">Ölçme Değerlendirme</span><a href="#sinav"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Son deneme karnesi<span class="yeni">YENİ</span></a><a href="#karne"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Tüm denemeler</a><a href="#konular"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Konu analizi</a><a href="#frekans"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Çeldirici analizi<span class="yeni">YENİ</span></a><a href="#sinif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg>Sınıf analizi</a><span class="grp">Koçluk</span><a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koçluk planı</a><a href="#cizelge"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14.5 8.5H17M14.5 14.5H17"/></svg>Günlük çizelge<span class="yeni">YENİ</span></a><a href="#rozetler"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Rozetler<span class="yeni">YENİ</span></a><a href="#etutler"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>Kazanım çalışmaları<span class="yeni">YENİ</span></a><a href="#kutuphane"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v18H6.5A2.5 2.5 0 014 18.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/><path d="M9 7h7M9 11h5"/></svg>Kütüphane<span class="yeni">YENİ</span></a><a href="#yanlis"><svg viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8.5 3v18M12 9l4 4M16 9l-4 4"/></svg>Yanlış defteri<span class="yeni">YENİ</span></a><a href="#veli"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/></svg>Veli raporu</a><span class="grp yonetim">Yönetim</span><a href="#sorular" class="yonetim"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.7 7.1L4 20l1-4.7A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 16.5v.01"/></svg>Gelen sorular<span class="say-rozet" id="soruRozet" hidden></span></a><a href="#banka" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>Soru bankası</a><a href="#sinifsonuc" class="yonetim"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sınıf denemeleri</a><a href="#hesaplar" class="yonetim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M17 8.5l1.6 1.6L21.5 7"/></svg>Hesaplar<span class="say-rozet" id="hesapRozet" hidden></span></a><div class="istek-panel yonetim" id="istekPanel"></div>
 </nav>
 <main class="band"><div class="wrap" id="sayfa"><!-- İlk açılışta hemen görünsün diye girisEkrani() çıktısının üst kısmının durağan kopyası; o şablon değişirse bunu da güncelle --><div class="giris lp lp-statik"><a class="lp-atla" href="#icerik" data-lp-git="icerik">İçeriğe geç</a>
 <header class="lp-bar"><a class="lp-logo" href="#" data-lp-ust="" aria-label="Koçluk Takip, sayfa başına dön"><span data-zl="sabitYazi" class="zl">
@@ -103,7 +103,8 @@
 
 <script src="ayar.js?v=5"></script>
 <script src="zirve-logo.js?v=2"></script>
-<script src="kutuphane.js?v=4"></script>
+<script src="kutuphane.js?v=5"></script>
+<script src="yanlis.js?v=1"></script>
 <script>
 /* data-zl taşıyan kutulara zirve logosunu yerleştir */
 (function(){
@@ -423,6 +424,7 @@ function riskler(o){const L=[],dn=denemeler(o),s3=dn.slice(-3);
   const takili=Object.entries(son).filter(([,v])=>v.length>=3&&v.slice(-3).every(x=>x<.5)).map(([k])=>k.split('|')[1]);
   if(takili.length)L.push({b:`${takili.length} konu 3 denemedir %50'nin altında`,a:takili.slice(0,3).join(', ')+(takili.length>3?' ve diğerleri':'')+'.',l:'konular'});
   const hs=hesapListesi().filter(x=>x.rol!=='veli'&&x.durum==='onayli'&&(x.ogrenci===o.id||(o.erisenler||[]).includes(x.uid))),z=Math.max(0,...hs.map(x=>msOf(x.sonGorulme)||0)),gun=z?Math.floor((Date.now()-z)/864e5):0;
+  const yb=window.KT_Yanlis?KT_Yanlis.bekleyen(o):0;if(yb>=10)L.push({b:`yanlış defterinde ${yb} tekrar birikti`,a:'Tekrar günü gelen sorular çözülmemiş.',l:'yanlis'});
   if(gun>=3)L.push({b:`${gun} gündür siteye girmedi`,a:'Bir mesajla hatırlatmak iyi olabilir.',l:'ozet'});
   return L}
 function bugunListe(){
@@ -509,8 +511,8 @@ function kisayolKart(){
   return `<nav class="kisayol" aria-label="Diğer sayfalar">${L.map(([h,a])=>`<a href="#${h}">${a} →</a>`).join('')}</nav>`;
 }
 // Öğrenci ve velinin menüsü; diğer sayfalar kısayollardan açılır
-const OGR_MENU={ozet:'Bugün',cizelge:'Günlük çizelge',sinav:'Denemelerim',plan:'Haftalık planım',etutler:'Çalışmalarım',kutuphane:'Kütüphane'};
-const VELI_MENU={ozet:'Genel bakış',cizelge:'Günlük çizelge',sinav:'Son deneme',karne:'Tüm denemeler',plan:'Haftalık plan'};
+const OGR_MENU={ozet:'Bugün',cizelge:'Günlük çizelge',sinav:'Denemelerim',plan:'Haftalık planım',etutler:'Çalışmalarım',kutuphane:'Kütüphane',yanlis:'Yanlış defterim'};
+const VELI_MENU={ozet:'Genel bakış',cizelge:'Günlük çizelge',sinav:'Son deneme',karne:'Tüm denemeler',plan:'Haftalık plan',yanlis:'Yanlış özeti'};
 const ROZ_VELI={'Kendi en yüksek toplam netini geç.':'Kendi en yüksek toplam netini geçmesi.','Üst üste denemelerde netini artır.':'Üst üste denemelerde netini artırması.','Bir derste (en az 5 soru) hiç yanlış ve boş bırakmadan bitir.':'Bir dersi (en az 5 soru) hiç yanlış ve boş bırakmadan bitirmesi.','Hedef netine yaklaş: %80, %90 ve hedefin kendisi.':'Hedef netine yaklaşması: %80, %90 ve hedefin kendisi.','Deneme sayını artır.':'Girdiği deneme sayısı.','Koçluk planındaki haftalık soru hedefini tamamla.':'Koçluk planındaki haftalık soru hedefini tamamlaması.','Ara vermeden her hafta soru çöz ve gir.':'Ara vermeden her hafta soru çözüp girmesi.','Koçluk planına girdiğin toplam çözülen soru.':'Koçluk planına girdiği toplam çözülen soru.','Zayıf olduğun bir konuyu (%50 altı) sonraki denemede %80 üstüne çıkar.':'Zayıf olduğu bir konuyu (%50 altı) sonraki denemede %80 üstüne çıkarması.','Bir konuda üst üste 3 denemede %80 ve üstü yap.':'Bir konuda üst üste 3 denemede %80 ve üstü yapması.'};
 function arsivKart(){
   const silOgr=silinenler(S.fOgr,S.dOgr),silDen=silinenler(S.fDen,S.dDen).sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||''));
@@ -896,7 +898,7 @@ function planCanliGuncelle(){
   if($('plKpiBar'))$('plKpiBar').style.width=topOr+'%';
 }
 // Öğrencinin ve velinin görebileceği sayfalar (Aralık 2026)
-const OGR_SEKME=['ozet','cizelge','sinav','karne','plan','etutler','kutuphane','rozetler'];const VELI_SEKME=['ozet','cizelge','sinav','karne','plan','etutler','kutuphane','rozetler'];
+const OGR_SEKME=['ozet','cizelge','sinav','karne','plan','etutler','kutuphane','yanlis','rozetler'];const VELI_SEKME=['ozet','cizelge','sinav','karne','plan','etutler','kutuphane','yanlis','rozetler'];
 const salt=()=>S.rol==='ogrenci'||S.rol==='veli';
 
 // ---------- ROZETLER: deneme, düzenli çalışma, konu ustalığı ve öğretmen rozetleri ----------
@@ -1182,7 +1184,7 @@ function etutBirlesik(o){
   const ustBar=`<div class="alt-sekme noprint" role="tablist" aria-label="Çalışmalar ve Tekrar görünümleri"><button type="button" role="tab" data-etut-alt="etut" aria-selected="${alt==='etut'}">Kazanım Çalışmaları</button><button type="button" role="tab" data-etut-alt="takip" aria-selected="${alt==='takip'}">Verilen Çalışmalar &amp; Tekrar</button></div>`;
   return ustBar+(alt==='takip'?calisma(o):etutSayfa(o));
 }
-const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:o=>programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):''};
+const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular,gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:o=>programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):''};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
 const HAREKET=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAYANLAR=new Set();
@@ -1469,7 +1471,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-czh]
 function czVeliUyari(o){if(S.rol!=='veli'||!o)return '';const gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7;if(gun<5)return '';const h=czBuHafta(),simdi=Date.now();
   const n=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor').length;return n?`<div class="note cz-uyari">Bu haftanın <b>${n} günü</b> onayınızı bekliyor. Onay için son saat Pazar 23.59. <a href="#cizelge">Günlük çizelgeyi aç</a></div>`:''}
 
-const KOL=[['ogrenciler','dOgr'],['denemeler','dDen'],['calismalar','dCal'],['soruTakip','dSoru'],['notlar','dNot'],['soruGiris','dGir'],['rozetler','dRoz'],['cizelgeGun','dCzG'],['cizelgeHafta','dCzH'],['programPdf','dPpdf']];
+const KOL=[['ogrenciler','dOgr'],['denemeler','dDen'],['calismalar','dCal'],['soruTakip','dSoru'],['notlar','dNot'],['soruGiris','dGir'],['rozetler','dRoz'],['cizelgeGun','dCzG'],['cizelgeHafta','dCzH'],['programPdf','dPpdf'],['yanlisDefteri','dYan']];
 const HATA={'auth/invalid-credential':'Kullanıcı adı ya da şifre yanlış.','auth/wrong-password':'Kullanıcı adı ya da şifre yanlış.','auth/user-not-found':'Kullanıcı adı ya da şifre yanlış.','auth/invalid-email':'Kullanıcı adında yalnızca harf, rakam, nokta ve tire kullanın.','auth/email-already-in-use':'Bu kullanıcı adı zaten alınmış.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/too-many-requests':'Çok fazla deneme yapıldı; birkaç dakika sonra tekrar deneyin.','auth/network-request-failed':'İnternet bağlantısı yok gibi görünüyor.'};
 const hataMetni=e=>HATA[e&&e.code]||('Bir sorun oldu ('+((e&&e.code)||(e&&e.message)||'bilinmiyor')+').');
 let auth=null,fs=null,dinleyiciler=[];
@@ -2249,7 +2251,7 @@ function cozSonucCiz(et){const c=S.coz,d=$('cozucu'),r=etSonuc(et,c.sev),il=etIl
   d.innerHTML=`<div class="cz-ust"><div><span class="small">${esc(dersAdi(et.ders))} · ${esc(et.konu)}</span><b>${ET_SEV.find(x=>x[0]===c.sev)[1]} bitti</b></div><button type="button" class="cz-kapat" data-cz-kapat aria-label="Kapat">✕</button></div>
    <div class="cz-sonuc">${r?`<div class="cz-skor"><div><b>${r.d}</b><span>Doğru</span></div><div><b>${r.y}</b><span>Yanlış</span></div><div><b>${r.b}</b><span>Boş</span></div><div><b>${f1(r.net)}</b><span>Net</span></div>${il.sure?`<div><b>${etSure(il.sure)}</b><span>Süre</span></div>`:''}</div>
      <p>${r.d===r.soru?'Harika, hepsi doğru!':r.net>=r.soru*.7?'Çok iyi gidiyorsun.':r.net>=r.soru*.4?'Fena değil; yanlışlarının çözümlerine mutlaka bak.':'Bu konuya biraz daha çalışmalısın; çözümleri dikkatle incele.'}</p>`:'<p>Sonuç hesaplanıyor…</p>'}
-   <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" data-cz-incele>Cevapları ve çözümleri incele</button>${sira?`<button type="button" class="btn-teal" data-cz-sonraki="${sira}">Sıradaki: ${ET_SEV.find(x=>x[0]===sira)[1]}</button>`:'<button type="button" class="btn-teal" data-cz-kapat>Tamam</button>'}</div></div>`}
+   <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" data-cz-incele>Cevapları ve çözümleri incele</button>${S.rol==='ogrenci'&&r&&r.d<r.soru&&c.sev!=='cikmis'&&KT_Yanlis.nedensiz(ogrenci(),et.id)?`<button type="button" data-yd-neden="${esc(et.id)}">Yanlışlarının nedenini seç</button>`:''}${sira?`<button type="button" class="btn-teal" data-cz-sonraki="${sira}">Sıradaki: ${ET_SEV.find(x=>x[0]===sira)[1]}</button>`:'<button type="button" class="btn-teal" data-cz-kapat>Tamam</button>'}</div></div>`}
 async function cozBitir(sureDoldu){const c=S.coz;if(!c||c.bitiyor)return;const et=(S.dEtut||[]).find(x=>x.id===c.id),Q=etSorular(et,c.sev);
   if(!sureDoldu){const bos=Q.length-Object.keys(c.cevap).filter(k=>c.cevap[k]).length;if(c.sev==='cikmis'&&bos){alert('Bitirmek için bütün soruları kontrol et. '+bos+' soru kaldı.');return}if(bos&&!confirm(bos+' soru boş. Testi bitirmek istediğine emin misin?'))return;if(!bos&&!confirm('Testi bitirip sonucunu görmek istiyor musun?'))return}
   c.bitiyor=true;cizimSakla();clearInterval(S.cozSaat);
@@ -2518,7 +2520,7 @@ function baglan(){
   try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
-    for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dKut=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();if(window.KT_Kutuphane)KT_Kutuphane.sifirla();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
+    for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dKut=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();if(window.KT_Yanlis)KT_Yanlis.sifirla();if(window.KT_Kutuphane)KT_Kutuphane.sifirla();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
     S.authHazir=true;S.onIzleme=false;S.kullanici=u||null;S.hata=null;S.db=null;try{u?localStorage.setItem('kt_oturum','1'):localStorage.removeItem('kt_oturum')}catch(e){}
     if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&document.querySelector('.giris.lp')){S.lpOnCizim=false;sohbetGorunum();return}const girisIstek=location.hash==='#giris';if(girisIstek)S.girisAcik=true;S.lpOnCizim=false;ciz();if(girisIstek)requestAnimationFrame(()=>girisPencere(true));return}
     S.rol=ogretmenEposta(u.email)?'ogretmen':'ogrenci';if(S.rol==='ogretmen'){try{localStorage.setItem('kt_ben','1')}catch(e){}ziyaretYukle(true)}
@@ -2593,7 +2595,7 @@ document.addEventListener('click',async e=>{
     try{await auth.createUserWithEmailAndPassword(ePosta(kad),$('gSifre').value)}catch(x){durumYaz('girisDurum',hataMetni(x))}}
 });
 // ---------- Yedek al: öğretmenin elindeki tüm koleksiyonlar tek JSON dosyasına ----------
-const YEDEK_EK=[['sinifListe','dSL'],['sinifDeneme','dSD'],['etutler','dEtut'],['etutAnahtar','dEtA'],['soruBankasi','dBank'],['sorular','dSor'],['fasikulTalep','dFas']];
+const YEDEK_EK=[['sinifListe','dSL'],['sinifDeneme','dSD'],['etutler','dEtut'],['etutAnahtar','dEtA'],['soruBankasi','dBank'],['sorular','dSor'],['fasikulTalep','dFas'],['kutuphaneTest','dKut']];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yedek-al]');if(!b||S.rol!=='ogretmen')return;
   try{const duz=y=>Array.isArray(y)?y.map(duz):y&&typeof y==='object'?(typeof y.toMillis==='function'?{__ts:y.toMillis()}:Object.fromEntries(Object.entries(y).map(([k,w])=>[k,duz(w)]))):y;
     const v={surum:1,alindi:new Date().toISOString()};let n=0;for(const [c,k] of [...KOL,...YEDEK_EK]){v[c]=duz(S[k]||[]);n+=v[c].length}
@@ -2676,6 +2678,7 @@ function lpYolGuncelle(){
   addEventListener('hashchange',()=>{if(location.hash==='#giris'&&!S.kullanici)girisPencere(true);else if(!S.kullanici){const b=location.hash.slice(1);if(LP_BOL.test(b))lpBolGit(b)}});
   if(!oturum){const b=(location.hash||'').slice(1);if(b==='giris')S.girisAcik=true;S.onIzleme=true;S.lpOnCizim=true;ciz();if(b==='giris')requestAnimationFrame(()=>girisPencere(true));else if(b&&LP_BOL.test(b)){let ilkY=null;requestAnimationFrame(()=>{lpBolGit(b);ilkY=scrollY});addEventListener('load',()=>setTimeout(()=>{if(ilkY==null||Math.abs(scrollY-ilkY)<10)lpBolGit(b)},60),{once:true})}}
   const ust=()=>document.body.classList.toggle('lp-ust',scrollY<300);ust();addEventListener('scroll',ust,{passive:true});
+  if(window.KT_Yanlis)KT_Yanlis.init({S,fs:()=>fs,ciz,ogrenci,etutleri,etIl,etAnahtar,etSorular,etMetin,dersAdi,trTarih,gunEkle,haftaBas,czBugun,hataMetni,esc,testKapat:()=>{if(S.coz)cozKapat();KT_Kutuphane.kapat()}});
   if(window.KT_Kutuphane)KT_Kutuphane.init({api,S,fs:()=>fs,ciz,ogrenci,konuIstat,haftaKaydi,planKalemleri,girdiUygula,secDers,buHafta:()=>buHafta,trTarih,dersAdi,etNorm,etBenzer,etSure,hataMetni,f1,msOf,esc});
   const L=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let i=0;
   (function yukle(){if(i>=L.length){baglan();return}const s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.12.2/'+L[i++];s.onload=yukle;s.onerror=()=>baglan();document.head.appendChild(s)})();

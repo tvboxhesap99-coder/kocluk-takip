@@ -14,6 +14,10 @@
   for (let i = 0; i < 4; i++) V['denemeler/d' + i] = { ogrenci: 'o1', ad: 'Örnek Deneme-' + (i + 1), tarih: gun(40 - i * 10), dersler: { turkce: { soru: 20, d: 12 + i, y: 5 - i, b: 3 }, matematik: { soru: 20, d: 10 + i, y: 6, b: 4 - i } }, konular: [{ ders: 'turkce', konu: 'Paragrafta Anlam', soru: 8, d: 4 + i, y: 4 - i, b: 0 }, { ders: 'matematik', konu: 'Rasyonel Sayılar', soru: 5, d: 2, y: 2, b: 1 }] };
   V[`hataKaydi/${U.ogrenci[0]}_${gun(1)}_0`] = { uid: U.ogrenci[0], rol: 'ogrenci', sayfa: '#cizelge', mesaj: 'TypeError: örnek hata <b>metni</b>', yer: 'index.html:12', cihaz: 'Android · Chrome 143', surum: 'test', gun: gun(1), zaman: TS(Date.now() - 864e5) };
   V['hataKaydi/x_2020-01-01_0'] = { uid: 'x', mesaj: 'eski kayıt', yer: '', gun: '2020-01-01', cihaz: '', sayfa: '', surum: '', rol: '' };
+  const pztOf = t => { const d = new Date(t + 'T12:00:00'); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toLocaleDateString('sv-SE'); };
+  V['calismalar/c1'] = { ogrenci: 'o1', ders: 'turkce', konu: 'Paragrafta Anlam', tarih: gun(25), durum: 'tamamlandi' };
+  V['calismalar/c2'] = { ogrenci: 'o1', ders: 'turkce', konu: 'Söz Sanatları', tarih: gun(5), durum: 'calisiyor' };
+  V['soruTakip/t1'] = { ogrenci: 'o1', hafta: pztOf(gun(23)), kalemler: { 'matematik|Rasyonel Sayılar': { ders: 'matematik', konu: 'Rasyonel Sayılar', seviye: 'kritik', hedef: 40, cozulen: 70, dogru: 40 } } };
   V['kutuphaneSoru/p1'] = { sira: 1, veri: JSON.stringify(Array.from({ length: 30 }, (_, i) => ({ id: 's' + i, ders: i % 2 ? 'turkce' : 'matematik', unite: 'Ünite 1', konu: 'Örnek konu', kaynak: 'basamak', soru: 'Örnek soru ' + (i + 1), metin: 'Örnek soru ' + (i + 1), siklar: ['A', 'B', 'C', 'D'], s: ['A', 'B', 'C', 'D'] }))) };
   V['kutuphaneAnahtar/7'] = { cevap: JSON.stringify(Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['s' + i, 'A']))) };
   if (localStorage.getItem('sahte_kutuphane_yok')) delete V['kutuphaneSoru/p1'];

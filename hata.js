@@ -42,9 +42,9 @@
     gonderiliyor = true;
     try {
       const uid = C.S.kullanici.uid, bugun = gunu();
-      kuyruk = kuyruk.filter(x => x.gun === bugun);
+      kuyruk = kuyruk.filter(x => x.gun >= gunu(Date.now() - 7 * 864e5)); // bekleyen kayıt girişten sonra, o günün tarihiyle gider
       while (kuyruk.length) {
-        const v = { ...kuyruk[0], uid, rol: C.S.rol || '', zaman: firebase.firestore.FieldValue.serverTimestamp() };
+        const v = { ...kuyruk[0], gun: bugun, uid, rol: C.S.rol || '', zaman: firebase.firestore.FieldValue.serverTimestamp() };
         let oldu = false;
         // Aynı kişinin ikinci cihazı aynı numarayı kullanmış olabilir; dolu numara reddedilir, sıradaki denenir.
         for (let i = 0; i < 10 && !oldu; i++) try { await C.fs().doc(`hataKaydi/${uid}_${bugun}_${i}`).set(v); oldu = true; } catch (x) { if (x.code !== 'permission-denied') throw x; }

@@ -1933,3 +1933,7 @@ body.ppb-acik{overflow:hidden}
 .hk-liste li>div{display:grid;gap:4px;flex:1 1 260px;min-width:0}
 .hk-liste code{font-size:13px;overflow-wrap:anywhere;white-space:normal}
 .hk-dug{display:flex;gap:14px}.hk-dug button{min-height:36px}
+
+/* İşe yaradı mı? */
+.ek-kart{margin-top:16px}.ek-kiyas{margin:0 0 4px}.ek-tablo{margin-top:12px}.ek-tablo td{vertical-align:top}
+.ek-nasil{margin-top:12px}.ek-nasil summary{cursor:pointer;font-weight:600;font-size:14px}.ek-nasil p{margin:8px 0 0}

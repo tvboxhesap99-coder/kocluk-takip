@@ -64,6 +64,9 @@ class Ekran:
             if not d.count() or not d.first.is_visible():
                 break
             d.first.click(); self.p.wait_for_timeout(400)
+        d = self.p.get_by_role('button', name='Daha sonra')
+        if d.count() and d.first.is_visible():
+            d.first.click(); self.p.wait_for_timeout(400)
 
     def cek(self, ad):
         if CIKTI:
@@ -129,6 +132,25 @@ with sync_playwright() as pw:
                     e.p.evaluate('h=>{location.hash=h}', h); e.p.wait_for_timeout(250)
                     kontrol(f'{h} öğretmene özel ({ad})', 'Ece' not in e.p.locator('#sayfa').inner_text() and h not in L)
             e.c.close()
+
+    print('İşe yaradı mı?')
+    for boy, ad in ((PC, 'bilgisayar'), (TEL, 'telefon')):
+        e = Ekran(b, boy, rol='ogretmen'); e.git('#konular'); e.p.wait_for_timeout(3500); e.pencereKapat()
+        t = e.p.locator('.ek-kart').inner_text() if e.p.locator('.ek-kart').count() else ''
+        # Elle hesap: Paragrafta Anlam önce 9/16, sonra 13/16; Rasyonel Sayılar önce 4/10, sonra 4/10
+        kontrol(f'artan ve değişmeyen konu doğru ({ad})', all(x in t for x in ('%56', '9/16', '%81', '13/16', 'Arttı', '4/10', 'Belirgin değişim yok', '70 soru')) and not e.js, t[:500] + str(e.js))
+        if e.p.locator('.ek-kart').count():
+            e.p.locator('.ek-kart').scroll_into_view_if_needed(); e.p.evaluate("document.querySelector('.ek-kart').scrollIntoView({block:'start'});scrollBy(0,-90)"); e.p.wait_for_timeout(300); e.cek('4-ise-yaradi-mi-' + ad)
+        e.c.close()
+    e = Ekran(b, TEL, rol='veli'); e.git('#konular'); e.p.wait_for_timeout(1500)
+    kontrol('veli bu kartı görmüyor', e.p.locator('.ek-kart').count() == 0); e.c.close()
+
+    print('Oturum')
+    e = Ekran(b, TEL); e.c.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('kt_oturum','1')}"); e.git(); e.p.wait_for_timeout(1200)
+    kontrol('beklenmedik kapanma kaydediliyor', 'kendiliğinden' in (e.p.evaluate("localStorage.getItem('kt_hata_bekleyen')") or '')); e.c.close()
+    e = Ekran(b, PC); e.c.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('sahte_rol','ogrenci');localStorage.setItem('kt_oturum','1')}")
+    e.git(); e.p.wait_for_timeout(1500); e.pencereKapat(); e.p.locator('#cikis').click(); e.p.wait_for_timeout(1500); e.git(); e.p.wait_for_timeout(1000)
+    kontrol('"Çıkış" ile kapanan kaydedilmiyor', e.p.locator('.giris.lp').count() == 1 and not e.p.evaluate("localStorage.getItem('kt_hata_bekleyen')")); e.c.close()
 
     print('Kütüphane yüklenemezse')
     e = Ekran(b, TEL, rol='ogrenci'); e.c.add_init_script("localStorage.setItem('sahte_kutuphane_yok','1')")

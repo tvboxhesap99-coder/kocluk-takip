@@ -169,5 +169,5 @@
     });
     document.addEventListener('keydown', e => { if (Y.coz && e.key === 'Escape') { e.preventDefault(); kapat(); } });
   }
-  window.KT_Yanlis = { init(ctx) { C = ctx; olaylar(); }, sayfa, bugunKart, sifirla() { kapat(true); }, bekleyen: o => sayilar(o).bekleyen.length, nedensiz: (o, t) => sayilar(o).nedensiz.filter(x => !t || x.test === t).length };
+  window.KT_Yanlis = { init(ctx) { C = ctx; olaylar(); }, sayfa, bugunKart, sifirla() { kapat(true); }, ogrenilen: o => C && C.S.yuklendi ? liste(o).filter(x => x.bitti).map(x => (x.gecmis[x.gecmis.length - 1] || {}).g || x.sonraki).sort() : [], bekleyen: o => sayilar(o).bekleyen.length, nedensiz: (o, t) => sayilar(o).nedensiz.filter(x => !t || x.test === t).length };
 })();

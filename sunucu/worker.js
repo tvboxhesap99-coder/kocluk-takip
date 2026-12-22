@@ -13,6 +13,8 @@ const yanit = (veri, durum = 200, koken = '*') => new Response(durum === 204 ? n
 const VARSAYILAN = { FIREBASE_API_KEY: 'AIzaSyD3f6awezfWIZKcRLPlnAk5m0JxVfPwXnc', PROJE: 'kocluk-takip-2766f', OGRETMEN_UID: 'ZCcQfvceenWT4VJDoLW6XD95ru52', ESKI_ALAN: 'kocluk-takip.app', YENI_ALAN: 'hesap.kocluktakip.com.tr', IZINLI_KOKENLER: 'https://kocluktakip.com.tr,https://www.kocluktakip.com.tr' };
 
 export default {
+  // Her gece 03.30'da (Türkiye) otomatik yedek
+  async scheduled(olay, ortam) { await yedekAl({ ...VARSAYILAN, ...ortam }); },
   async fetch(istek, ortam) {
     const env = { ...VARSAYILAN, ...ortam };
     const izinli = (env.IZINLI_KOKENLER || 'https://kocluktakip.com.tr').split(',').map(s => s.trim());
@@ -35,6 +37,20 @@ export default {
         const kim = await kimlik(istek, env);
         if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
         return yanit(await testUret(env, govde), 200, koken);
+      }
+      if (yol === '/yedek') {
+        const kim = await kimlik(istek, env);
+        if (!kim || kim.uid !== env.OGRETMEN_UID) return yanit({ hata: 'Bu işlem yalnızca öğretmene açık.' }, 403, koken);
+        if (govde.islem === 'simdi') return yanit(await yedekAl(env), 200, koken);
+        if (govde.islem === 'oku') {
+          const k = String(govde.anahtar || '');
+          const v = /^parca\/\d{4}-\d{2}-\d{2}\/[A-Za-z0-9_-]+\/\d+$/.test(k) ? await env.YEDEK.get(k, 'stream') : null;
+          if (!v) return yanit({ hata: 'Yedek parçası bulunamadı.' }, 404, koken);
+          return new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': koken, 'vary': 'origin' } });
+        }
+        const l = await env.YEDEK.list({ prefix: 'ozet/' });
+        const tum = await Promise.all(l.keys.map(k => k.name).sort().reverse().slice(0, 45).map(n => env.YEDEK.get(n, 'json')));
+        return yanit({ yedekler: tum.filter(Boolean) }, 200, koken);
       }
       if (yol === '/yonetim') {
         const kim = await kimlik(istek, env);
@@ -205,6 +221,38 @@ async function gunlukSay(env, anahtar) {
 async function ozet(metin) {
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(metin));
   return [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ---- Otomatik yedek: bütün Firestore koleksiyonları olduğu gibi Cloudflare KV'ye kopyalanır ----
+// Günlük yedek 35 gün, ayın ilk günü alınan yedek 180 gün saklanır; süresi dolan kendiliğinden silinir.
+const YEDEK_DISI = ['sohbetSayac'];
+async function yedekAl(env) {
+  const simdi = Date.now(), gun = new Date(simdi + 3 * 3600e3).toISOString().slice(0, 10);
+  const omur = (gun.endsWith('-01') ? 180 : 35) * 86400;
+  const ak = await erisimAnahtari(env), kok = `https://firestore.googleapis.com/v1/projects/${env.PROJE}/databases/(default)/documents`;
+  const bas = { authorization: `Bearer ${ak}` }, parcalar = [], hatalar = [];
+  let boyut = 0;
+  const kr = await fetch(kok + ':listCollectionIds', { method: 'POST', headers: { ...bas, 'content-type': 'application/json' }, body: '{"pageSize":100}' });
+  if (!kr.ok) throw new Error('Koleksiyonlar okunamadı: ' + kr.status);
+  const kollar = ((await kr.json()).collectionIds || []).filter(k => !YEDEK_DISI.includes(k));
+  for (const kol of kollar) {
+    let sayfa = '', no = 0;
+    do {
+      const r = await fetch(`${kok}/${kol}?pageSize=300${sayfa ? '&pageToken=' + encodeURIComponent(sayfa) : ''}`, { headers: bas });
+      if (!r.ok) { hatalar.push(`${kol}: ${r.status}`); break; }
+      const veri = await r.arrayBuffer();
+      const son = new TextDecoder().decode(veri.slice(Math.max(0, veri.byteLength - 3000)));
+      sayfa = (son.match(/"nextPageToken":\s*"([^"]+)"\s*}\s*$/) || [])[1] || '';
+      const anahtar = `parca/${gun}/${kol}/${no++}`;
+      await env.YEDEK.put(anahtar, veri, { expirationTtl: omur });
+      parcalar.push(anahtar); boyut += veri.byteLength;
+    } while (sayfa && no < 40);
+    if (sayfa) hatalar.push(kol + ': tamamı alınamadı');
+  }
+  const ozet = { gun, zaman: simdi, parcalar, boyut, hatalar };
+  await env.YEDEK.put('ozet/' + gun, JSON.stringify(ozet), { expirationTtl: omur });
+  if (hatalar.length) console.log('yedek hata', hatalar.join(', '));
+  return ozet;
 }
 
 // ---- Kütüphane testi: test bittiyse cevap anahtarını ve sonucu test kaydına yazar, isteyene döndürür ----

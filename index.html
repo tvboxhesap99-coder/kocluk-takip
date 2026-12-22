@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1")document.documentElement.classList.add("kt-oturum")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261222f">
+<meta name="surum" content="20261222g">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -449,6 +449,7 @@ function bugunListe(){
   for(const f of (S.dFas||[]).filter(x=>x.durum!=='hazir')){const o=S.ogr.find(x=>x.id===f.ogrenci);if(o)ekle(2,`${o.ad}: "${f.konu}" için konu anlatımı istedi`,'Öğrenci Kazanım çalışmalarından istedi.','etutler',o.id)}
   const sinir=gunEkle(czBugun(),-14);for(const d of (S.dSD||[]).filter(x=>String(x.tarih||'')>=sinir&&!skYayinda(x.id)))ekle(2,`"${d.ad}" sınıf denemesi yayınlanmadı`,'Sınıf Sonuçları sayfasında henüz görünmüyor.','sinifsonuc');
   if(!skAyar())ekle(3,'Bu haftanın sonuç kodu hazırlanıyor','Sınıf denemeleri sayfasında görünecek.','sinifsonuc');
+  {const y=(S.yedekler||[])[0];if(S.yedekler&&(!y||simdi-y.zaman>2*864e5||(y.hatalar||[]).length))ekle(1,'Otomatik yedekte sorun var',!y?'Henüz yedek alınmamış.':(y.hatalar||[]).length?'Son yedek eksik alındı.':`Son yedek: ${trTarih(y.gun)}.`,'ogrenciler')}
   L.sort((a,b)=>a.oncelik-b.oncelik);return L}
 function bugunSayfa(){const L=bugunListe(),gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7;
   const ad=['','Önce bunlar','Bu hafta içinde','Bilgi için'];
@@ -527,10 +528,11 @@ function ogrenciler(){
   return `<div class="grid2"><section class="card"><h2>Öğrenciler <span class="small">(${S.ogr.length})</span></h2>${S.ogr.length>5?`<input type="search" id="ogrAra" placeholder="Öğrenci ara" aria-label="Öğrenci ara" data-korun value="${esc(S.ogrAra||'')}" style="width:100%;margin-bottom:8px">`:''}${S.ogr.length?`<ul class="plain ogr-liste">${S.ogr.map(x=>`<li style="flex-wrap:wrap" data-ara="${esc(String(x.ad).toLocaleLowerCase('tr'))}"${S.ogrAra&&!String(x.ad).toLocaleLowerCase('tr').includes(S.ogrAra)?' hidden':''}><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a>${n80Isaret(n80Say(x))} <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span><br>${durum(x)}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}${(x.veliKullanicilar||[]).map(v=>`<span class="tag t-gray" title="Velinin giriş adı">veli: ${esc(v)}</span>`).join('')}<button type="button" data-ogr-duz="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Düzenle</button><button type="button" data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span>${S.ogrDuz===x.id?`<form class="ogr-duz-satir" data-ogr-kaydet="${esc(x.id)}"><input name="ad" required value="${esc(x.ad)}" placeholder="Ad Soyad" style="flex:1;min-width:150px"><select name="sinif">${[5,6,7,8].map(s=>`<option value="${s}"${(+x.sinif||7)===s?' selected':''}>${s}. sınıf</option>`).join('')}</select><input name="hedef" value="${esc(x.hedef||'')}" placeholder="Hedef (isteğe bağlı)" style="flex:1;min-width:130px"><button type="submit" class="btn-teal">Kaydet</button><button type="button" data-ogr-duz-iptal>Vazgeç</button></form>`:''}</li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}</section>
   <section class="card"><h2>Öğrenci ekle</h2><form id="ogrForm" class="stackgap"><input id="fAd" required placeholder="Ad Soyad" aria-label="Ad Soyad" style="width:100%"><div class="row"><select id="fSinif" aria-label="Sınıf" style="width:auto">${[5,6,7,8].map(s=>`<option value="${s}"${s===7?' selected':''}>${s}. sınıf${s===8?' (LGS)':''}</option>`).join('')}</select><input id="fHedef" placeholder="Hedef (isteğe bağlı)" aria-label="Hedef" style="flex:1"></div><button type="submit" class="btn-teal">Ekle ve panelini aç</button><p class="small">Eklenen öğrencinin paneli hemen açılır. Türkçe seçili gelir; diğer dersleri üstteki düğmelerden açarsınız. Bir öğrencinin adına tıklayınca paneli açılır.</p></form><p class="small" id="silOnay"></p></section></div>
   ${arsivKart()}
-  <details class="card katla-kart"><summary>Yedek al / geri yükle</summary>
-   <p class="small" style="margin-top:10px"><b>Yedek al:</b> Tüm öğrenciler, denemeler, planlar, çizelgeler, rozetler, sınıf listeleri ve sınıf denemeleri tek bir dosyaya iner. Ayda bir, önemli bir silmeden önce de mutlaka alın; dosyayı bilgisayarınızda ya da Drive'da saklayın.</p>
-   <button type="button" class="btn-teal" data-yedek-al>Yedeği indir</button> <span class="small" id="yedekDurum"></span>
-   <p class="small" style="margin-top:14px"><b>Geri yükle:</b> Daha önce indirilen yedek dosyasını seçin. Aynı kayıtlar varsa üzerine yazılır, başka bir şey silinmez. Giriş hesapları yedeğe girmez.</p><input type="file" id="iceAktar" accept=".json,application/json"><p class="small" id="iceDurum"></p></details>`;
+  <details class="card katla-kart" id="yedekKart"${S.yedekAcik?' open':''}><summary>Yedekler <span class="small">${yedekOzetYazi()}</span></summary>
+   <p class="small" style="margin-top:10px"><b>Otomatik yedek:</b> Her gece 03.30'da bütün kayıtlar, Kütüphane soruları ve cevap anahtarı ayrı bir yere kopyalanır. Günlük yedekler 35 gün, ayın ilk günü alınan yedek 180 gün saklanır. Bilgisayarının açık olması gerekmez.</p>
+   ${(S.yedekler||[]).length?`<div class="row" style="gap:8px;margin-top:8px"><select id="yedekSec" aria-label="Yedek tarihi" style="flex:1 1 200px">${S.yedekler.map(y=>`<option value="${esc(y.gun)}">${trTarih(y.gun)} · ${f1(y.boyut/1048576)} MB${y.hatalar&&y.hatalar.length?' · eksik':''}</option>`).join('')}</select><button type="button" data-yedek-indir>İndir</button><button type="button" data-yedek-don>Seçili yedeğe dön</button></div>`:`<p class="small">${S.yedekHata?esc(S.yedekHata):'Yedek listesi yükleniyor…'}</p>`}
+   <div class="row" style="gap:10px;margin-top:10px"><button type="button" class="btn-teal" data-yedek-simdi>Şimdi yedek al</button><span class="small" id="yedekDurum" role="status"></span></div>
+   <p class="small" style="margin-top:14px"><b>Dosyadan geri yükle:</b> İndirdiğin yedek dosyasını seç. Aynı kayıtların üzerine yazılır, sonradan eklenenler silinmez. Giriş hesapları ve şifreler geri yüklenmez.</p><input type="file" id="iceAktar" accept=".json,application/json" aria-label="Yedek dosyası" style="width:100%;max-width:100%"><p class="small" id="iceDurum" role="status"></p></details>`;
 }
 
 function sinif(o){
@@ -2528,7 +2530,7 @@ function baglan(){
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
     let cizZ=null;const cizPlanla=()=>{clearTimeout(cizZ);cizZ=setTimeout(ciz,45)};
     const dinle=(q,k)=>dinleyiciler.push(q.onSnapshot(s=>{S[k]=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(zam);S.yuklendi=true;cizPlanla()},err=>{clearTimeout(zam);S.hata=err.code==='permission-denied'?'Bu bilgilere erişim izniniz yok.':'Veri okunamadı ('+err.code+').';S.yuklendi=true;cizPlanla()}));
-    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('kutuphaneTest'),'dKut');dinle(fs.collection('sinifListe'),'dSL');dinle(fs.collection('sinifDeneme'),'dSD');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');skDinle();return}
+    if(S.rol==='ogretmen'){for(const [c,k] of KOL)dinle(fs.collection(c),k);dinle(fs.collection('kullanicilar'),'dKul');dinle(fs.collection('vitrin'),'dVit');dinle(fs.collection('sorular'),'dSor');dinle(fs.collection('etutler'),'dEtut');dinle(fs.collection('kutuphaneTest'),'dKut');dinle(fs.collection('sinifListe'),'dSL');dinle(fs.collection('sinifDeneme'),'dSD');dinle(fs.collection('etutAnahtar'),'dEtA');dinle(fs.collection('soruBankasi'),'dBank');dinle(fs.collection('fasikulTalep'),'dFas');skDinle();S.yedekler=null;setTimeout(yedekListe,2500);return}
     fs.doc('kullanicilar/'+u.uid).get().then(d=>{const k=d.exists?d.data():null;S.benimKul=k;
       if(k&&k.durum!=='onayli'){clearTimeout(zam);const veli=k.rol==='veli';S.bekTur=null;S.girisTur=k.rol;S.girisMesaj=k.durum==='reddedildi'?(veli?'Kayıt isteğiniz onaylanmadı. Öğretmenle görüşebilirsiniz.':'Kayıt isteğin onaylanmadı. Öğretmeninle görüşebilirsin.'):(veli?'Hesabınız henüz onaylanmadı. Öğretmen onayladığında giriş yapabilirsiniz.':'Hesabın henüz onaylanmadı. Öğretmenin onayladığında giriş yapabileceksin.');auth.signOut();return}
       ogrDinle()}).catch(()=>ogrDinle());
@@ -2596,19 +2598,34 @@ document.addEventListener('click',async e=>{
 });
 // ---------- Yedek al: öğretmenin elindeki tüm koleksiyonlar tek JSON dosyasına ----------
 const YEDEK_EK=[['sinifListe','dSL'],['sinifDeneme','dSD'],['etutler','dEtut'],['etutAnahtar','dEtA'],['soruBankasi','dBank'],['sorular','dSor'],['fasikulTalep','dFas'],['kutuphaneTest','dKut']];
-document.addEventListener('click',e=>{const b=e.target.closest('[data-yedek-al]');if(!b||S.rol!=='ogretmen')return;
-  try{const duz=y=>Array.isArray(y)?y.map(duz):y&&typeof y==='object'?(typeof y.toMillis==='function'?{__ts:y.toMillis()}:Object.fromEntries(Object.entries(y).map(([k,w])=>[k,duz(w)]))):y;
-    const v={surum:1,alindi:new Date().toISOString()};let n=0;for(const [c,k] of [...KOL,...YEDEK_EK]){v[c]=duz(S[k]||[]);n+=v[c].length}
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,1)],{type:'application/json'}));a.download='kocluk-yedek-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-    durumYaz('yedekDurum',n+' kayıt indirildi.')}catch(x){durumYaz('yedekDurum','İndirilemedi: '+hataMetni(x))}});
+const YEDEK_GERI=[...KOL.map(k=>k[0]),...YEDEK_EK.map(k=>k[0]),'programPdfVeri','kutuphaneSoru','kutuphaneAnahtar'];
+function yedekOzetYazi(){const y=(S.yedekler||[])[0];return y?`(son: ${new Date(y.zaman).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace('/','.')})`:''}
+async function yedekListe(){if(S.rol!=='ogretmen'||!AY.sunucu)return;try{S.yedekler=(await api('/yedek',{islem:'liste'})).yedekler||[];S.yedekHata=S.yedekler.length?'':'Henüz otomatik yedek yok.'}catch(x){S.yedekHata='Yedek listesi alınamadı: '+x.message}
+  if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))ciz()}
+// Sunucudaki yedek parçalarını tek bir yedek dosyasına çevirir
+const yedekDeger=v=>'mapValue' in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,yedekDeger(x)])):'arrayValue' in v?(v.arrayValue.values||[]).map(yedekDeger):'integerValue' in v?+v.integerValue:'timestampValue' in v?{__ts:Date.parse(v.timestampValue)}:'nullValue' in v?null:Object.values(v)[0];
+async function yedekTopla(gun){const y=(S.yedekler||[]).find(x=>x.gun===gun);if(!y)throw new Error('Yedek bulunamadı.');const v={surum:2,alindi:new Date(y.zaman).toISOString()};let n=0;
+  for(const [i,a] of y.parcalar.entries()){durumYaz('yedekDurum',`Hazırlanıyor… ${i+1}/${y.parcalar.length}`);const kol=a.split('/')[2],j=await api('/yedek',{islem:'oku',anahtar:a});
+    const L=(j.documents||[]).map(d=>({id:decodeURIComponent(d.name.split('/').pop()),...yedekDeger({mapValue:{fields:d.fields||{}}})}));v[kol]=[...(v[kol]||[]),...L];n+=L.length}
+  return{v,n}}
+// Yedekteki kayıtları veritabanına yazar (büyük kayıtlar için parça parça)
+async function yedekGeri(v){let n=0,batch=fs.batch(),say=0,boy=0;
+  const canlan=y=>Array.isArray(y)?y.map(canlan):y&&typeof y==='object'?('__ts' in y&&Object.keys(y).length===1?firebase.firestore.Timestamp.fromMillis(y.__ts):Object.fromEntries(Object.entries(y).map(([k,w])=>[k,canlan(w)]))):y;
+  for(const c of YEDEK_GERI)for(const x of (v[c]||[])){if(!x||!x.id)continue;const b=JSON.stringify(x).length*2;if(say&&(say>=400||boy+b>6e6)){await batch.commit();batch=fs.batch();say=0;boy=0}const {id,...veri}=canlan(x);batch.set(fs.doc(c+'/'+id),veri);n++;say++;boy+=b}
+  if(say)await batch.commit();return n}
+document.addEventListener('toggle',e=>{if(e.target.id==='yedekKart')S.yedekAcik=e.target.open},true);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-yedek-simdi],[data-yedek-indir],[data-yedek-don]');if(!b||S.rol!=='ogretmen')return;const gun=($('yedekSec')||{}).value;
+  if('yedekDon' in b.dataset&&!confirm(`${trTarih(gun)} tarihli yedekteki kayıtlar bugünkülerin üzerine yazılacak. O günden sonra aynı kayıtlarda yaptığın değişiklikler kaybolur. Devam edilsin mi?`))return;
+  b.disabled=true;try{
+    if('yedekSimdi' in b.dataset){durumYaz('yedekDurum','Yedek alınıyor…');const o=await api('/yedek',{islem:'simdi'});await yedekListe();durumYaz('yedekDurum',o.hatalar&&o.hatalar.length?'Yedek eksik alındı: '+o.hatalar.join(', '):'Yedek alındı.');}
+    else{const {v,n}=await yedekTopla(gun);
+      if('yedekIndir' in b.dataset){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v)],{type:'application/json'}));a.download='kocluk-yedek-'+gun+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);durumYaz('yedekDurum',n+' kayıt indirildi.')}
+      else{durumYaz('yedekDurum','Geri yükleniyor…');const m=await yedekGeri(v);durumYaz('yedekDurum',m+' kayıt geri yüklendi.')}}
+  }catch(x){durumYaz('yedekDurum','Olmadı: '+hataMetni(x))}finally{b.disabled=false}});
 document.addEventListener('change',async e=>{
   if(e.target.id!=='iceAktar'||S.rol!=='ogretmen')return;const f=e.target.files&&e.target.files[0];if(!f)return;
-  durumYaz('iceDurum','Okunuyor…');
-  try{const v=JSON.parse(await f.text());let n=0,batch=fs.batch(),say=0;
-    const canlan=y=>Array.isArray(y)?y.map(canlan):y&&typeof y==='object'?('__ts' in y&&Object.keys(y).length===1?firebase.firestore.Timestamp.fromMillis(y.__ts):Object.fromEntries(Object.entries(y).map(([k,w])=>[k,canlan(w)]))):y;
-    for(const c of [...KOL.map(k=>k[0]),...YEDEK_EK.map(k=>k[0])])for(const x of (v[c]||[])){if(!x||!x.id)continue;const {id,...veri}=canlan(x);batch.set(fs.doc(c+'/'+id),veri);n++;if(++say>=400){await batch.commit();batch=fs.batch();say=0}}
-    if(say)await batch.commit();durumYaz('iceDurum',n+' kayıt aktarıldı.')}
-  catch(x){durumYaz('iceDurum','Aktarılamadı: '+hataMetni(x))}
+  durumYaz('iceDurum','Okunuyor…');try{const v=JSON.parse(await f.text());if(!v||!Array.isArray(v.ogrenciler))throw new Error('Bu dosya bir Koçluk Takip yedeği değil.');if(confirm(`${v.alindi?trTarih(String(v.alindi).slice(0,10))+' tarihli y':'Y'}edekteki kayıtlar bugünkülerin üzerine yazılacak. Devam edilsin mi?`))durumYaz('iceDurum',await yedekGeri(v)+' kayıt geri yüklendi.');else durumYaz('iceDurum','')}
+  catch(x){durumYaz('iceDurum','Geri yüklenemedi: '+hataMetni(x))}
   e.target.value='';
 });
 // ---------- Zirve patikası: bölümler arasında kaydırdıkça dolan yol ----------

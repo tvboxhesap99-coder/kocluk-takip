@@ -2,9 +2,9 @@ name = "kocluk-api"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
+# Otomatik yedek: her gece 03.30 (Türkiye) = 00.30 UTC
+[triggers]
+crons = ["30 0 * * *"]
 
-
-
-
-
+# KV alanı "kocluk-yedek" Cloudflare panelinde YEDEK adıyla bağlıdır.
 # Gizliler (Cloudflare panelinde "Secret" olarak): SA_JSON, GEMINI_KEY

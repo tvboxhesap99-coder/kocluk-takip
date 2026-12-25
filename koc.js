@@ -1,9 +1,11 @@
 // Koçluk Takip · koç araçları
 // Yalnızca öğretmen girişinde yüklenir (index.html → kocYukle); ziyaretçi, öğrenci ve veli bu dosyayı indirmez.
 // 1) Optik Analiz'den gelen denemeyi alma  2) gelecek haftanın plan taslağı  3) Bugün sayfasından onay  4) veliye haftalık mesaj
+// 5) başvuruya hazır cevap  6) aylık koçluk raporu  7) deneme sonrası telafi testi
+// 8) yedekten geri dönme denemesi  9) veliye kılavuz mesajı
 window.KT_KocKur = function (B) {
   if (window.KT_Koc) return;
-  const { S, fs, $, esc, trTarih, f1, gunEkle, bugun, ogrenci, ogrAc, secDers, denemeler, calismalar, konuIstat, ciz, durumYaz, hataMetni, msOf, adSade, dersAd, toplamNet, planKalemleri, haftaKaydiHam, etBenzer, bekleyenler, istekKart, sdSiniflar, sdSonuclar, sdPuan, sdYayinla, sdYayinYaz, skAyar, skYayinda, skYenile, CZ_GUN, czBuHafta, czBugunGun, czHaftaSon, czGirisSon, czProgram, czHaftaDoc, czGunDoc, czGunProg, czDurum, czToplam, czOzet, czSay, czDers, czGirisOku } = B; // index.html'den gelen ortak işlevler
+  const { S, fs, $, esc, trTarih, f1, gunEkle, bugun, ogrenci, ogrAc, secDers, denemeler, calismalar, konuIstat, ciz, durumYaz, hataMetni, msOf, adSade, dersAd, toplamNet, planKalemleri, haftaKaydiHam, etBenzer, bekleyenler, istekKart, sdSiniflar, sdSonuclar, sdPuan, sdYayinla, sdYayinYaz, skAyar, skYayinda, skYenile, CZ_GUN, czBuHafta, czBugunGun, czHaftaSon, czGirisSon, czProgram, czHaftaDoc, czGunDoc, czGunProg, czDurum, czToplam, czOzet, czSay, czDers, czGirisOku, net, api, haftaBas, czBugun, yedekTopla, canlan, YEDEK_GERI } = B; // index.html'den gelen ortak işlevler
   const DAKIKA = 60000, kisa = t => trTarih(t).slice(0, 5), ilkAd = o => String(o.ad || '').split(' ')[0];
   const AY_AD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   const aralik = h => { const [, a, g] = h.split('-').map(Number), [, a2, g2] = gunEkle(h, 6).split('-').map(Number); return a === a2 ? `${g}–${g2} ${AY_AD[a - 1]}` : `${g} ${AY_AD[a - 1]} – ${g2} ${AY_AD[a2 - 1]}`; };
@@ -17,6 +19,7 @@ window.KT_KocKur = function (B) {
 .kc-alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}.kc-alt button,.kc-alt .btn-teal,.kc-gd button{min-height:44px}
 .kc-gd{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-top:8px}.kc-gd>summary{cursor:pointer;padding:11px 0;font-weight:600}.kc-gd[open]{padding-bottom:12px}
 .kc-mesaj{width:100%;font:15px/1.6 Inter,sans-serif;margin:10px 0}.kc-form{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.kc-form label{flex:1 1 200px}.kc-form input,.kc-form select{width:100%;min-height:44px}
+.kc-link{display:inline-flex;align-items:center;padding:7px 14px;border-radius:8px;text-decoration:none}
 .kc-secim{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.kc-secim input{margin-top:4px;flex:none}`;
   document.head.appendChild(stil);
 
@@ -103,7 +106,7 @@ window.KT_KocKur = function (B) {
   async function aktarYaz(yayinla) {
     const A = S.aktar, v = { ...A.v, ad: ($('kcAd').value.trim() || A.v.ad).slice(0, 80) }, m = esle(v), e = eskisi(v), kocSec = !!($('kcKoc') && $('kcKoc').checked);
     const ref = e ? fs.doc('sinifDeneme/' + e.id) : fs.collection('sinifDeneme').doc(), id = ref.id;
-    const kayit = { ad: v.ad, tarih: v.tarih, soru: v.soru, anahtar: v.anahtar, satirlar: { ...((e && e.satirlar) || {}), ...m.satirlar }, optikId: v.id };
+    const kayit = { ad: v.ad, tarih: v.tarih, soru: v.soru, anahtar: v.anahtar, satirlar: { ...((e && e.satirlar) || {}), ...m.satirlar }, optikId: v.id, ...(v.konular.some(Boolean) ? { konular: v.konular } : {}) };
     let acilis = (e && e.acilis) || null; const yeniAnahtar = yayinla && !acilis;
     if (yeniAnahtar) { acilis = firebase.firestore.Timestamp.fromMillis(Date.now() + (A.sure === '0' ? -DAKIKA : 864e5)); kayit.acilis = acilis; }
     if (!e) Object.assign(kayit, { yayinda: false, olusturma: damga() });
@@ -226,6 +229,7 @@ window.KT_KocKur = function (B) {
       if (!czProgram(o, czBuHafta())) continue; const t = taslakHafta(o);
       if ((g >= 5 || t === czBuHafta()) && !taslakBitti(o, t)) ekle(g === 5 ? 2 : 1, `${o.ad}: ${aralik(t)} plan taslağı onayını bekliyor`, 'Program ve üç hedef hazır; bakıp onaylaman yeterli.', 'plan', o.id);
       const h = mesajHafta(); if ((g === 6 || g <= 1) && czProgram(o, h) && !mesajGitti(o, h)) ekle(2, `${o.ad}: haftalık veli mesajı hazır`, `${aralik(h)} haftasının özeti.`, 'veli', o.id, { tur: 'mesaj', h });
+      const ay = raporAyi(), gn = +czBugun().slice(8); if ((gn >= 28 || gn <= 5) && o.aylikRapor !== ay && !aylikVeri(o, ay).bos) ekle(2, `${o.ad}: ${ayAd(ay)} raporu hazır`, 'Hedeflere bakıp PDF olarak kaydedebilirsin.', 'veli', o.id);
     }
   }
   function gunDetay(o, h, g) {
@@ -285,5 +289,186 @@ window.KT_KocKur = function (B) {
       if (d.kcKopya) { const t = [...document.querySelectorAll('[data-kc-mesaj]')].find(x => x.dataset.kcMesaj === d.kcKopya), y = [...document.querySelectorAll('[data-kc-md]')].find(x => x.dataset.kcMd === d.kcKopya); try { await navigator.clipboard.writeText(t.value); y.textContent = 'Kopyalandı.'; } catch (x) { t.select(); y.textContent = 'Kopyalanamadı; metin seçildi, elle kopyala.'; } return; }
     } catch (x) { alert(hataMetni(x)); b.disabled = false; }
   });
-  window.KT_Koc = { aktarKart, taslakKart, mesajKart, bugunEk, bugunAlt, bugunSonra, taslakUret, haftaMesaji, temizle, esle };
+  // ---------- 5) Başvuru ve soruya hazır cevap ----------
+  // Form, başvuruyu tek metin olarak kaydeder: [sınıf] [Ön görüşme] Hedef: … · Uygun zaman: …
+  function basvuru(x) {
+    const s = String(x.soru || ''), sinif = (s.match(/^\[(\d\. sınıf(?: \(LGS\))?)\]/) || [])[1] || '', g = s.match(/\[Ön görüşme\] Hedef: (.*?) · Uygun zaman: ([^\n]*)/);
+    return { sinif, gorusme: !!g, hedef: g && g[1] !== 'belirtilmedi' ? g[1] : '', zaman: g && g[2] !== 'fark etmez' ? g[2] : '' };
+  }
+  const telNo = t => { const n = String(t || '').replace(/\D/g, ''); return !/^[+0-9 ()-]{10,}$/.test(String(t || '').trim()) ? '' : n.length === 10 && n[0] === '5' ? '90' + n : n.length === 11 && n.startsWith('05') ? '9' + n : /^905\d{9}$/.test(n) ? n : ''; };
+  function cevapMetni(x) {
+    const b = basvuru(x), ogr = x.rol === 'ogrenci', ad = String(x.ad || '').trim().split(/\s+/)[0];
+    if (!b.gorusme) return `Merhaba ${ad}, Koçluk Takip'e yazdığın${ogr ? '' : 'ız'} için teşekkür ederim.\n\n`;
+    if (ogr) return `Merhaba ${ad}, Koçluk Takip'ten yazıyorum. Ön görüşme isteğini aldım, teşekkür ederim.\n\nGörüşmeyi velinle birlikte yapmak istiyorum. Bu mesajı ona gösterip ${b.zaman ? b.zaman.toLocaleLowerCase('tr') + ' için ' : ''}size uygun bir gün ve saat yazar mısın?`;
+    return `Merhaba ${ad}, Koçluk Takip'ten yazıyorum. ${b.sinif ? b.sinif + ' öğrenciniz için ' : ''}ön görüşme isteğinizi aldım, teşekkür ederim.\n\nGörüşmede öğrencinin son denemelerine, çalışma düzenine${b.hedef ? ` ve hedefine (${b.hedef})` : ' ve hedefine'} birlikte bakarız. ${b.zaman ? `${b.zaman} uygun olduğunuzu yazmışsınız. ` : ''}Hangi gün ve saatte arayayım?\n\nElinizde varsa son iki deneme sonucunu da gönderebilirsiniz.`;
+  }
+  const epostaMi = t => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(t || '').trim());
+  const cevapYol = (x, m) => { const t = telNo(x.iletisim); return t ? `https://wa.me/${t}?text=${encodeURIComponent(m)}` : epostaMi(x.iletisim) ? `mailto:${x.iletisim.trim()}?subject=${encodeURIComponent('Koçluk Takip')}&body=${encodeURIComponent(m)}` : ''; };
+  function cevapAlani(x) {
+    if (x.durum !== 'yeni') return ''; const m = (S.kcCevap || {})[x.id] ?? cevapMetni(x), y = cevapYol(x, m), k = 'c|' + x.id;
+    return `<details class="kc-gd" data-kc-ac="${esc(k)}"${acik.has(k) ? ' open' : ''}><summary>Hazır cevabı gör ve gönder</summary><textarea class="kc-mesaj" data-korun data-kc-cevap="${esc(x.id)}" rows="8" aria-label="Gönderilecek cevap">${esc(m)}</textarea><div class="kc-alt">${y ? `<a class="${y.startsWith('mailto') ? 'btn-teal kc-link' : 'wa-dug'}" data-kc-cy="${esc(x.id)}" href="${esc(y)}" target="_blank" rel="noopener">${y.startsWith('mailto') ? 'E-posta ile gönder' : 'WhatsApp\'tan gönder ↗'}</a>` : '<span class="small">Telefon numarası tanınmadı; metni kopyalayıp gönderebilirsin.</span>'}<button type="button" data-kc-ck="${esc(x.id)}">Metni kopyala</button><span class="small" data-kc-cd="${esc(x.id)}" role="status">Gönderince aşağıdan "Cevaplandı"ya bas.</span></div></details>`;
+  }
+
+  // ---------- 6) Aylık koçluk raporu ----------
+  const ayAd = a => AY_AD[+a.slice(5) - 1] + ' ' + a.slice(0, 4), ayKay = (a, n) => { const d = new Date(Date.UTC(+a.slice(0, 4), +a.slice(5) - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+  // Ayın 25'inden sonra bu ay, öncesinde geçen ay açılır
+  const raporAyi = () => { const b = czBugun(); return +b.slice(8) >= 25 ? b.slice(0, 7) : ayKay(b.slice(0, 7), -1); };
+  function aylikVeri(o, ay) {
+    const ders = secDers(o), sayi = d => ders.reduce((t, k) => t + (+((d.dersler || {})[k] || {}).soru || 0), 0), nt = d => ders.reduce((t, k) => { const x = (d.dersler || {})[k]; return t + (x ? net(x.d, x.y) : 0); }, 0);
+    const tum = denemeler(o).filter(d => sayi(d) > 0 && (d.tarih || '').slice(0, 7) <= ay), bu = tum.filter(d => d.tarih.slice(0, 7) === ay), once = tum.filter(d => d.tarih.slice(0, 7) < ay);
+    // Yalnızca soru sayısı aynı olan denemeler karşılaştırılır: ay içinde en çok yapılan tür, eşitlikte soru sayısı fazla olan
+    const say = {}; bu.forEach(d => { const n = sayi(d); say[n] = (say[n] || 0) + 1; }); const boy = +Object.keys(say).sort((a, b) => say[b] - say[a] || b - a)[0] || 0;
+    const seri = bu.filter(d => sayi(d) === boy), son = seri[seri.length - 1] || null, bas = once.filter(d => sayi(d) === boy).pop() || (seri.length > 1 ? seri[0] : null);
+    const dersler = son ? ders.filter(k => (son.dersler || {})[k]).map(k => { const x = son.dersler[k], y = bas && (bas.dersler || {})[k]; return { ad: dersAd(k), soru: +x.soru, net: net(x.d, x.y), fark: y && +y.soru === +x.soru ? net(x.d, x.y) - net(y.d, y.y) : null }; }) : [];
+    const topla = L => { const m = new Map(); for (const d of L) for (const k of d.konular || []) { if (!ders.includes(k.ders) || !(+k.soru > 0)) continue; const a = k.ders + '|' + k.konu, x = m.get(a) || { ders: k.ders, konu: k.konu, d: 0, soru: 0 }; x.d += +k.d || 0; x.soru += +k.soru; m.set(a, x); } return m; };
+    const A = topla(once.slice(-3)), B = topla(bu), or = x => x.d / x.soru;
+    const iyi = [...B].filter(([a, x]) => A.has(a) && A.get(a).soru >= 3 && x.soru >= 3 && or(A.get(a)) < .7 && or(x) >= .8).map(([a, x]) => ({ ...x, once: or(A.get(a)), son: or(x) })).sort((a, b) => (b.son - b.once) - (a.son - a.once)).slice(0, 5);
+    const zayif = [...B.values()].filter(x => x.soru >= 3 && or(x) < .7).map(x => ({ ...x, son: or(x) })).sort((a, b) => a.son - b.son || b.soru - a.soru).slice(0, 5);
+    const c = { plan: 0, yap: 0, onaysiz: 0, soru: 0, par: 0, sy: 0, kel: 0 }, bugunT = czBugun();
+    for (let h = haftaBas(ay + '-01'); h.slice(0, 7) <= ay; h = gunEkle(h, 7)) { if (!czProgram(o, h)) continue; for (let g = 0; g < 7; g++) {
+      const t = gunEkle(h, g); if (t.slice(0, 7) !== ay || t > bugunT) continue; const d = czGunDoc(o, h, g), pr = czGunProg(o, h, g), n = (pr.e || []).length; c.plan += n; if (!d) continue;
+      const v = d.giris || {}, e = v.e || {}, yp = (pr.e || []).reduce((s, _, i) => s + (((e[i] || {}).d) === 'tam' ? 1 : ((e[i] || {}).d) === 'yarim' ? .5 : 0), 0);
+      if (!d.onay || d.onay.durum !== 'onayli') { if (!(d.onay && d.onay.durum === 'sifir')) c.onaysiz += yp; continue; }
+      c.yap += yp; (pr.e || []).forEach((x, i) => { const y = e[i] || {}; if (y.d && !/^DENEME(?!\s+ANAL)/i.test(x.a) && +y.s > 0) c.soru += +y.s; });
+      if (v.p && v.p.v) c.par += +v.p.s || 0; if (v.kt && v.kt.v) c.sy += +v.kt.sy || 0; if (+pr.k && v.k) c.kel++; } }
+    const ks = Object.values(planKalemleri(o)), hd = [ks[0] && `${ks[0].konu} konusunda başarıyı %80'in üstüne çıkarmak`, ks[1] && `${ks[1].konu} konusundaki eksikleri kapatmak`, c.plan ? 'Haftalık programdaki etütleri düzenli tamamlamak' : 'Her gün düzenli paragraf sorusu çözmek'].filter(Boolean);
+    return { boy, seri: seri.map(d => ({ ad: d.ad || 'Deneme', tarih: d.tarih, net: nt(d) })), son: son && nt(son), basla: bas && { ad: bas.ad || 'Deneme', tarih: bas.tarih, net: nt(bas) }, fark: son && bas ? nt(son) - nt(bas) : null, diger: bu.length - seri.length, dersler, iyi, zayif, c, hd, bos: !bu.length && !c.plan };
+  }
+  const isaret = x => (x > 0.004 ? '+' : x < -0.004 ? '−' : '') + f1(Math.abs(x));
+  const ayTaslak = (o, ay, v) => (S.kcAy || {})[o.id + ay] || { hd: v.hd, not: '' };
+  function aylikKart(o) {
+    if (S.rol !== 'ogretmen') return ''; const ay = S.kcAySec || raporAyi(), v = aylikVeri(o, ay), t = ayTaslak(o, ay, v), son = czBugun().slice(0, 7);
+    const sec = [0, 1, 2, 3, 4, 5].map(i => ayKay(son, -i)).map(a => `<option value="${a}"${a === ay ? ' selected' : ''}>${ayAd(a)}</option>`).join('');
+    return `<section class="card kc-kart" id="kcAylik" data-key="${esc(o.id + ay)}" data-ay="${ay}" style="max-width:760px"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Aylık koçluk raporu</h2><select id="kcAySec" aria-label="Rapor ayı">${sec}</select></div>
+      ${v.bos ? `<p>${ayAd(ay)} için deneme ya da çizelge kaydı yok. Başka bir ay seçebilirsin.</p>` : `<ul class="kc-neden">${v.son != null ? `<li>Son deneme ${f1(v.son)} net (${v.boy} soru)${v.fark != null ? `, ${trTarih(v.basla.tarih)} denemesine göre ${isaret(v.fark)} net` : ''}.</li>` : '<li>Bu ay deneme yok.</li>'}${v.c.plan ? `<li>Programdaki ${v.c.plan} etütten ${czSay(v.c.yap)} tanesi tamamlandı ve onaylandı${v.c.onaysiz ? `, ${czSay(v.c.onaysiz)} etüt onay bekliyor` : ''}.</li>` : ''}<li>Toparlanan konu: ${v.iyi.length}, çalışılacak konu: ${v.zayif.length}.</li></ul>
+      <div class="kc-hd"><b>${ayAd(ayKay(ay, 1))} hedefleri</b>${[0, 1, 2].map(i => `<input type="text" data-korun data-kcay="h${i}" maxlength="110" value="${esc(t.hd[i] || '')}" placeholder="${i + 1}. hedef" aria-label="${i + 1}. hedef">`).join('')}</div>
+      <label><b>Koç değerlendirmesi</b> <span class="small">(isteğe bağlı, boş bırakırsan raporda yer almaz)</span><textarea class="kc-mesaj" data-korun data-kcay="not" rows="4" maxlength="450">${esc(t.not)}</textarea></label>
+      <div class="kc-alt"><button type="button" class="btn-teal" data-kc-aypdf>Raporu aç ve PDF kaydet</button><a class="wa-dug" target="_blank" rel="noopener" href="${esc(wa(`Merhaba, ${ilkAd(o)} için ${ayAd(ay)} koçluk raporu hazır. Raporu bu mesajın ardından gönderiyorum. İnceledikten sonra aklınıza takılanları yazabilirsiniz.\n\nKoçluk Takip`))}">Veliye haber ver ↗</a><span class="small">Açılan pencerede hedef olarak "PDF olarak kaydet"i seç, sonra dosyayı WhatsApp'a ekle.</span></div>`}</section>`;
+  }
+  const BASKI = `*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font:13px/1.5 Inter,"Segoe UI",Arial,sans-serif;color:#1b2430;background:#fff}h1,h2,p{margin:0}`;
+  function pencere(html) { const w = window.open('', '_blank'); if (!w) { alert('Yazdırma penceresi açılamadı. Tarayıcının açılır pencere iznini kontrol et.'); return false; } w.document.write(html); w.document.close(); return true; }
+  const YAZDIR = '<script>addEventListener("load",function(){setTimeout(function(){print()},250)})<\/script>';
+  // Logo sayfanın içine çizilir; yazdırma penceresi resim beklemez
+  const logoSvg = () => { const d = document.createElement('div'); try { window.zirveLogo(d, { oran: 1, sabit: true }); } catch (x) { } return (d.querySelector('svg') || { outerHTML: '' }).outerHTML; };
+  function aylikHtml(o, ay, t) {
+    const v = aylikVeri(o, ay), c = v.c, L = v.seri.slice(-6), mx = Math.max(1, ...L.map(x => x.net), v.basla ? v.basla.net : 0), G = [...(v.basla && !v.seri.some(x => x.tarih === v.basla.tarih && x.ad === v.basla.ad) ? [{ ...v.basla, eski: 1 }] : []), ...L];
+    const kpi = (b, a) => `<div class="k"><b>${b}</b><span>${a}</span></div>`, li = (A, f, bos) => A.length ? `<ul>${A.map(f).join('')}</ul>` : `<p class="b">${bos}</p>`, yz = x => '%' + Math.round(x * 100), hd = t.hd.filter(Boolean);
+    return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${esc(o.ad)} - ${ayAd(ay)} Koçluk Raporu</title><style>${BASKI}@page{size:A4;margin:12mm}
+.ust{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f766e;padding-bottom:10px}.ust .m{display:flex;gap:10px;align-items:center;font-weight:800;font-size:15px}.lg{width:52px;display:block}.lg svg{display:block;width:100%;height:auto}.ust .t{text-align:right}h1{font-size:19px}.g{color:#526074}
+.kim{display:flex;justify-content:space-between;margin:12px 0;font-size:15px;font-weight:700}.ks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.k{background:#eef7f5;border-radius:10px;padding:9px 11px}.k b{display:block;font-size:20px;line-height:1.25}.k span{color:#526074;font-size:11.5px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kt{border:1px solid #d9e0e8;border-radius:10px;padding:10px 12px;margin-top:10px;break-inside:avoid}h2{font-size:14px;margin-bottom:6px;color:#0f766e}ul,ol{margin:0;padding-left:17px}li{margin:3px 0}.b{color:#526074}
+.gr{display:flex;align-items:flex-end;gap:10px;height:118px}.gr div{flex:1;text-align:center;font-size:10.5px;min-width:0}.gr i{display:block;background:#14a08d;border-radius:5px 5px 0 0;margin:2px auto 4px;width:70%;max-width:46px}.gr .e i{background:#b9c4d1}.gr b{font-size:12px}.gr span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;text-align:right;border-bottom:1px solid #e6ebf1}td:first-child,th:first-child{text-align:left}th{font-size:11px;color:#526074}.alt{margin-top:12px;display:flex;justify-content:space-between;color:#526074;font-size:11px}</style></head><body>
+<div class="ust"><div class="m"><span class="lg">${logoSvg()}</span>Koçluk Takip</div><div class="t"><h1>Aylık Koçluk Raporu</h1><span class="g">${ayAd(ay)}</span></div></div>
+<div class="kim"><span>${esc(o.ad)}</span><span class="g">${o.sinif ? esc(o.sinif) + '. sınıf' : ''}</span></div>
+<div class="ks">${kpi(v.son != null ? f1(v.son) : '—', v.son != null ? `son deneme neti (${v.boy} soru)` : 'bu ay deneme yok')}${kpi(v.fark != null ? isaret(v.fark) : '—', v.fark != null ? `net, ${trTarih(v.basla.tarih).slice(0, 5)} denemesine göre` : 'karşılaştırma için deneme yok')}${kpi(c.plan ? `${czSay(c.yap)} / ${c.plan}` : '—', c.plan ? 'onaylanan etüt' : 'çizelge kaydı yok')}${kpi(c.soru + c.par || '—', 'çözülen soru (etüt ve paragraf)')}</div>
+<div class="iki"><div class="kt"><h2>Denemeler${v.boy ? ` (${v.boy} soruluk)` : ''}</h2>${G.length ? `<div class="gr">${G.map(x => `<div class="${x.eski ? 'e' : ''}"><b>${f1(x.net)}</b><i style="height:${Math.max(4, Math.round(Math.max(0, x.net) / mx * 66))}px"></i><span>${trTarih(x.tarih).slice(0, 5)}</span><span class="g">${esc(x.ad)}</span></div>`).join('')}</div>${G.some(x => x.eski) ? '<p class="b" style="font-size:11px">Gri sütun: önceki dönemin son denemesi.</p>' : ''}` : '<p class="b">Bu ay işlenen deneme yok.</p>'}</div>
+<div class="kt"><h2>Son denemede dersler</h2>${v.dersler.length ? `<table><tr><th>Ders</th><th>Net</th><th>Değişim</th></tr>${v.dersler.map(x => `<tr><td>${esc(x.ad)}</td><td><b>${f1(x.net)}</b> / ${x.soru}</td><td>${x.fark == null ? '—' : isaret(x.fark)}</td></tr>`).join('')}</table>` : '<p class="b">Ders ayrıntısı yok.</p>'}</div></div>
+<div class="iki"><div class="kt"><h2>Toparlanan konular</h2>${li(v.iyi, x => `<li><b>${esc(x.konu)}</b> <span class="g">${esc(dersAd(x.ders))} · ${yz(x.once)} → ${yz(x.son)}</span></li>`, 'Bu ay %80 eşiğini yeni geçen konu yok.')}</div>
+<div class="kt"><h2>Üzerinde çalışacağımız konular</h2>${li(v.zayif, x => `<li><b>${esc(x.konu)}</b> <span class="g">${esc(dersAd(x.ders))} · ${yz(x.son)}</span></li>`, 'Bu ayın denemelerinde %70 altında kalan konu yok.')}</div></div>
+${c.plan ? `<div class="kt"><h2>Çalışma düzeni</h2><p>Bu ay programdaki ${c.plan} etütten ${czSay(c.yap)} tanesi tamamlandı ve onaylandı. ${[c.soru ? `${c.soru} etüt sorusu` : '', c.par ? `${c.par} paragraf sorusu` : ''].filter(Boolean).join(' ve ')}${c.soru + c.par ? ' çözüldü. ' : ''}${c.sy ? `${c.sy} sayfa kitap okundu. ` : ''}${c.kel ? `İngilizce kelime ${c.kel} gün çalışıldı.` : ''}</p></div>` : ''}
+${hd.length ? `<div class="kt"><h2>${ayAd(ayKay(ay, 1))} hedefleri</h2><ol>${hd.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}${t.not.trim() ? `<div class="kt"><h2>Koç değerlendirmesi</h2><p style="white-space:pre-line">${esc(t.not.trim())}</p></div>` : ''}
+<div class="alt"><span>Net = doğru − yanlış ÷ 3</span><span>kocluktakip.com.tr</span></div>${YAZDIR}</body></html>`;
+  }
+
+  // ---------- 7) Deneme sonrası telafi testi ----------
+  // Konu bilgisi Optik Analiz'den gelir. Taslak sinifDeneme belgesinde durur (yalnızca öğretmen okur).
+  function konuBasari(den) {
+    const A = String(den.anahtar || '').toUpperCase(), K = den.konular || [], m = new Map(); if (!A || K.length !== A.length) return [];
+    for (const L of Object.values(den.satirlar || {})) for (const x of L) { if (x.c == null) continue; for (let i = 0; i < A.length; i++) { if (!K[i]) continue; const k = m.get(K[i]) || { konu: K[i], d: 0, n: 0 }; k.n++; if (x.c[i] === A[i]) k.d++; m.set(K[i], k); } }
+    return [...m.values()].map(k => ({ konu: k.konu, oran: k.d / k.n })).sort((a, b) => a.oran - b.oran);
+  }
+  const DAGILIM = { 1: [10], 2: [5, 5], 3: [4, 3, 3], 4: [3, 3, 2, 2] };
+  const telafiSecim = den => { const L = konuBasari(den).filter(k => k.oran < .75).slice(0, 4); return L.map((k, i) => ({ ...k, adet: DAGILIM[L.length][i] })); };
+  const SEVIYE_NOT = { 1: 'orta düzeyde olsun', 2: 'biri kolay, biri orta düzeyde olsun', 3: 'biri kolay, biri orta, biri zor (LGS yeni nesil) olsun', 4: 'biri kolay, ikisi orta, biri zor (LGS yeni nesil) olsun', 5: 'ikisi kolay, ikisi orta, biri zor (LGS yeni nesil) olsun', 10: 'üçü kolay, dördü orta, üçü zor (LGS yeni nesil) olsun' };
+  function telafiKart(den) {
+    if (!den) return ''; const Z = telafiSecim(den), t = S.kcTel && S.kcTel.id === den.id ? S.kcTel : den.telafi ? { id: den.id, sorular: den.telafi.sorular, onay: den.telafi.onay } : null;
+    if (S.kcTelYuk === den.id) return '<section class="card kc-kart"><h2 style="margin-top:0">Telafi testi</h2><p>Sorular hazırlanıyor, yaklaşık bir dakika sürebilir. Sayfadan ayrılma.</p></section>';
+    if (!t) return `<section class="card kc-kart"><h2 style="margin-top:0">Telafi testi</h2>${Z.length ? `<p>Sınıfın bu denemede en çok zorlandığı konulardan 10 soruluk bir taslak hazırlanır. Sen inceleyip onaylayınca PDF olur.</p><ul class="kc-neden">${Z.map(k => `<li><b>${esc(k.konu)}</b>: sınıf başarısı %${Math.round(k.oran * 100)}, ${k.adet} soru</li>`).join('')}</ul><div class="kc-alt"><button type="button" class="btn-teal" data-kc-telafi="${esc(den.id)}">Taslağı hazırla</button><span class="small" id="kcTelDurum" role="status"></span></div>` : `<p class="small">${(den.konular || []).some(Boolean) ? 'Bu denemede sınıf başarısı %75\'in altında kalan konu yok.' : 'Bu denemede soruların konusu kayıtlı değil. Optik Analiz\'de konuları girip denemeyi "Siteye gönder" ile yeniden aktarırsan burada telafi testi hazırlayabilirsin.'}</p>`}</section>`;
+    const uy = t.sorular.filter(q => q.uyari).length;
+    return `<section class="card kc-kart" id="kcTel" data-id="${esc(den.id)}"><h2 style="margin-top:0">Telafi testi ${t.onay ? '<span class="tag t-ok">Onaylandı</span>' : '<span class="tag t-mid">Taslak</span>'}</h2><p class="small">${t.sorular.length} soru. ${uy ? `<b>${uy} soruda ikinci kontrol farklı bir cevap buldu</b>, bunlara özellikle bak.` : 'Soruları oku, gerekirse düzelt ya da çıkar.'}</p>
+      ${t.sorular.map((q, i) => `<div class="et-q ${q.uyari ? 'uyari' : ''}"><div class="row" style="justify-content:space-between;gap:8px"><b>${i + 1}. soru <span class="small">· ${esc(q.konu)}</span></b><span class="row" style="gap:6px">${q.uyari ? '<span class="tag t-kotu">⚠ Cevabı kontrol et</span>' : ''}<button type="button" class="baglanti" data-kc-tsil="${i}">Soruyu çıkar</button></span></div><textarea data-korun data-kct2="${i}|metin" rows="${Math.min(10, 2 + Math.ceil(String(q.metin).length / 80))}" aria-label="${i + 1}. soru metni">${esc(q.metin)}</textarea><div class="et-siklar">${[0, 1, 2, 3].map(j => `<label class="et-sik ${q.dogru === 'ABCD'[j] ? 'dogru' : ''}"><input type="radio" name="kct_${i}" data-kct2="${i}|dogru|${'ABCD'[j]}"${q.dogru === 'ABCD'[j] ? ' checked' : ''}><b>${'ABCD'[j]})</b><input data-korun data-kct2="${i}|sik${j}" value="${esc(q.siklar[j] || '')}" aria-label="${i + 1}. soru ${'ABCD'[j]} şıkkı"></label>`).join('')}</div><label class="small">Çözüm<textarea data-korun data-kct2="${i}|cozum" rows="2">${esc(q.cozum || '')}</textarea></label></div>`).join('')}
+      <div class="kc-alt"><button type="button" class="btn-teal" data-kc-tonay>${t.onay ? 'PDF aç' : 'Onayla ve PDF aç'}</button><button type="button" data-kc-tkay>Taslağı kaydet</button><button type="button" class="baglanti" data-kc-telafi="${esc(den.id)}">Yeniden hazırla</button><span class="small" id="kcTelDurum" role="status"></span></div></section>`;
+  }
+  async function telafiUret(den) {
+    const Z = telafiSecim(den), S1 = await Promise.allSettled(Z.map(k => api('/test-uret', { ders: 'turkce', konu: k.konu, sinif: 7, seviye: 'orta', adet: k.adet, ek: `Bu sorular sınıf denemesinden sonra telafi için kullanılacak. ${k.adet} sorunun ${SEVIYE_NOT[k.adet]}. Metinleri kendin yaz, kısa tut.` })));
+    const sorular = S1.flatMap((r, i) => r.status === 'fulfilled' ? (r.value.sorular || []).slice(0, Z[i].adet).map(q => ({ konu: Z[i].konu, metin: q.metin, siklar: q.siklar, dogru: q.dogru, cozum: q.cozum || '', uyari: !!q.uyari })) : []);
+    if (!sorular.length) throw new Error((S1[0] && S1[0].reason && S1[0].reason.message) || 'Soru hazırlanamadı.');
+    return { sorular, eksik: Z.filter((_, i) => S1[i].status !== 'fulfilled').map(k => k.konu) };
+  }
+  function telafiHtml(den, Q) {
+    const m = x => esc(x).replace(/\n/g, '<br>');
+    return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>${esc(den.ad)} - Telafi Testi</title><style>${BASKI}@page{size:A4;margin:12mm}body{font-size:13.5px}.ust{background:#eef7f5;border-left:5px solid #0f766e;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}h1{font-size:18px}.kim{display:flex;gap:20px;margin:12px 0 14px}.kim span{flex:1;border-bottom:1px solid #7b8794;padding-bottom:3px}.kim span:last-child{flex:0 0 110px}
+.q{columns:2;column-gap:9mm;column-rule:1px solid #d9e0e8}.s{break-inside:avoid;margin-bottom:16px}.s>b{display:inline-block;background:#0f766e;color:#fff;border-radius:6px;padding:0 8px;margin-bottom:4px}.o{margin-top:5px;display:grid;grid-template-columns:20px 1fr;gap:3px 2px}.anh{break-before:page}.anh table{width:100%;border-collapse:collapse;margin-top:12px}.anh td,.anh th{border:1px solid #d9e0e8;padding:6px 8px;text-align:left;vertical-align:top}.anh th{background:#eef7f5}</style></head><body>
+<div class="ust"><div><h1>Türkçe Telafi Testi</h1><span>${esc(den.ad)} · ${trTarih(den.tarih)}</span></div><b>${Q.length} soru</b></div><div class="kim"><span>Adı Soyadı:</span><span>Sınıfı / No:</span></div>
+<div class="q">${Q.map((q, i) => `<div class="s"><b>${i + 1}</b><div>${m(q.metin)}</div><div class="o">${q.siklar.slice(0, 4).map((x, j) => `<span>${'ABCD'[j]})</span><span>${m(x)}</span>`).join('')}</div></div>`).join('')}</div>
+<div class="anh"><div class="ust"><h1>Cevap Anahtarı ve Çözümler</h1><b>Öğretmen sayfası</b></div><table><tr><th>Soru</th><th>Cevap</th><th>Konu</th><th>Çözüm</th></tr>${Q.map((q, i) => `<tr><td>${i + 1}</td><td><b>${esc(q.dogru)}</b></td><td>${esc(q.konu)}</td><td>${m(q.cozum || '')}</td></tr>`).join('')}</table></div>${YAZDIR}</body></html>`;
+  }
+  const telafiDen = () => { const k = $('kcTel'); return k && (S.dSD || []).find(x => x.id === k.dataset.id); };
+  function telAc(den) { if (!S.kcTel || S.kcTel.id !== den.id) S.kcTel = { id: den.id, onay: !!den.telafi.onay, sorular: JSON.parse(JSON.stringify(den.telafi.sorular)) }; return S.kcTel; }
+  const telKaydet = t => fs.doc('sinifDeneme/' + t.id).update({ telafi: { sorular: t.sorular, onay: !!t.onay, tarih: damga() } });
+
+  document.addEventListener('input', e => {
+    const x = e.target, d = x.dataset || {};
+    if (d.kcCevap) { (S.kcCevap = S.kcCevap || {})[d.kcCevap] = x.value; const b = (S.dSor || []).find(y => y.id === d.kcCevap), a = x.parentElement.querySelector('[data-kc-cy]'); if (a && b) a.href = cevapYol(b, x.value); }
+    if (d.kcay) { const k = $('kcAylik'), al = n => k.querySelector(`[data-kcay="${n}"]`).value; (S.kcAy = S.kcAy || {})[k.dataset.key] = { hd: [al('h0'), al('h1'), al('h2')], not: al('not') }; }
+    if (d.kct2 && x.type !== 'radio') { const den = telafiDen(); if (!den) return; const t = telAc(den), [i, a] = d.kct2.split('|'), q = t.sorular[+i]; if (a.startsWith('sik')) q.siklar[+a.slice(3)] = x.value; else q[a] = x.value; t.onay = false; }
+  });
+  document.addEventListener('change', e => {
+    const x = e.target, d = x.dataset || {}; if (x.id === 'kcAySec') { S.kcAySec = x.value; ciz(); return; }
+    if (d.kct2 && x.type === 'radio') { const den = telafiDen(); if (!den) return; const t = telAc(den), [i, , h] = d.kct2.split('|'); t.sorular[+i].dogru = h; t.sorular[+i].uyari = false; t.onay = false; ciz(); }
+  });
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b || S.rol !== 'ogretmen') return; const d = b.dataset;
+    try {
+      if (d.kcCk) { const t = [...document.querySelectorAll('[data-kc-cevap]')].find(x => x.dataset.kcCevap === d.kcCk), y = [...document.querySelectorAll('[data-kc-cd]')].find(x => x.dataset.kcCd === d.kcCk); try { await navigator.clipboard.writeText(t.value); y.textContent = 'Kopyalandı.'; } catch (x) { t.select(); y.textContent = 'Metin seçildi, elle kopyala.'; } return; }
+      if ('kcAypdf' in d) { const o = ogrenci(), k = $('kcAylik'); if (!k.dataset.key.startsWith(o.id)) return; const ay = k.dataset.ay; if (pencere(aylikHtml(o, ay, ayTaslak(o, ay, aylikVeri(o, ay)))) && o.aylikRapor !== ay) await fs.doc('ogrenciler/' + o.id).update({ aylikRapor: ay }); return; }
+      if (d.kcTelafi) { const den = (S.dSD || []).find(x => x.id === d.kcTelafi); if (!den) return; if (den.telafi && !confirm('Şimdiki sorular silinip yenileri hazırlansın mı?')) return; S.kcTelYuk = den.id; ciz();
+        try { const r = await telafiUret(den); S.kcTel = { id: den.id, onay: false, sorular: r.sorular }; await telKaydet(S.kcTel); if (r.eksik.length) alert('Şu konularda soru hazırlanamadı: ' + r.eksik.join(', ')); } finally { S.kcTelYuk = null; ciz(); } return; }
+      if (d.kcTsil != null) { const t = telAc(telafiDen()); t.sorular.splice(+d.kcTsil, 1); t.onay = false; ciz(); return; }
+      if ('kcTkay' in d) { const t = telAc(telafiDen()); await telKaydet(t); durumYaz('kcTelDurum', 'Kaydedildi.'); return; }
+      if ('kcTonay' in d) { const den = telafiDen(), t = telAc(den), eksik = t.sorular.findIndex(q => !q.metin.trim() || q.siklar.some(x => !String(x).trim()) || !q.dogru); if (!t.sorular.length) return; if (eksik >= 0) { alert(`${eksik + 1}. soruda boş alan var.`); return; }
+        const uy = t.sorular.filter(q => q.uyari).length; if (uy && !confirm(`${uy} soruda "Cevabı kontrol et" işareti var. Yine de onaylansın mı?`)) return;
+        if (pencere(telafiHtml(den, t.sorular))) { t.onay = true; await telKaydet(t); ciz(); } return; }
+    } catch (x) { alert(x && x.code ? hataMetni(x) : 'Tamamlanamadı: ' + (x.message || x)); b.disabled = false; }
+  });
+  // ---------- 8) Yedekten geri dönme denemesi ----------
+  // Yedeği geri yüklemedeki yolun aynısından geçirir, bugünkü kayıtlarla karşılaştırır; veritabanına hiçbir şey yazmaz.
+  const KOL_AD = { ogrenciler: 'Öğrenciler', denemeler: 'Denemeler', calismalar: 'Konu paketleri', soruTakip: 'Haftalık planlar', notlar: 'Koç notları', soruGiris: 'Soru girişleri', rozetler: 'Rozetler', cizelgeGun: 'Çizelge günleri', cizelgeHafta: 'Haftalık programlar', programPdf: 'Program PDF listesi', programPdfVeri: 'Program PDF dosyaları', yanlisDefteri: 'Yanlış defteri', sinifListe: 'Sınıf listeleri', sinifDeneme: 'Sınıf denemeleri', etutler: 'Kazanım çalışmaları', etutAnahtar: 'Çalışma anahtarları', soruBankasi: 'Soru bankası', sorular: 'Gelen sorular', fasikulTalep: 'Anlatım istekleri', kutuphaneTest: 'Kütüphane testleri', kutuphaneSoru: 'Kütüphane soruları', kutuphaneAnahtar: 'Kütüphane anahtarı', kullanicilar: 'Hesap kayıtları', duyurular: 'Yayın arşivi' };
+  const duz = y => Array.isArray(y) ? y.map(duz) : y && typeof y === 'object' ? (typeof y.toMillis === 'function' ? { __ts: y.toMillis() } : Object.fromEntries(Object.keys(y).sort().map(k => [k, duz(y[k])]))) : y;
+  const iz = y => JSON.stringify(duz(y)), kimliksiz = ({ id, ...v }) => v; // eslint-disable-line no-unused-vars
+  async function yedekDene(gun) {
+    const { v } = await yedekTopla(gun), sonuc = [], sorun = []; let n = 0;
+    for (const c of YEDEK_GERI) {
+      durumYaz('kcYDurum', `${KOL_AD[c] || c} karşılaştırılıyor…`);
+      const L = v[c] || [], sn = await fs.collection(c).get(), S1 = new Map(sn.docs.map(d => [d.id, iz(kimliksiz(d.data()))])), s = { c, yedek: L.length, ayni: 0, degisen: 0, silinen: 0, yeni: 0 }, gor = new Set();
+      for (const x of L) {
+        if (!x || !x.id) { sorun.push(`${KOL_AD[c] || c}: kimliği olmayan kayıt`); continue; } gor.add(x.id); n++;
+        const ham = kimliksiz(x), y = iz(canlan(ham)); if (y !== iz(ham)) { sorun.push(`${KOL_AD[c] || c}: ${x.id} çevrilirken değişti`); continue; }
+        if (y.length > 1000000) sorun.push(`${KOL_AD[c] || c}: ${x.id} tek kayıt sınırını aşıyor`);
+        if (!S1.has(x.id)) s.silinen++; else if (S1.get(x.id) === y) s.ayni++; else s.degisen++;
+      }
+      s.yeni = [...S1.keys()].filter(id => !gor.has(id)).length; if (!v[c] && S1.size) sorun.push(`${KOL_AD[c] || c}: yedekte hiç yok, sitede ${S1.size} kayıt var`); sn.docs.forEach(d => { const i = d.data().id; if (i !== undefined && i !== d.id) sorun.push(`${KOL_AD[c] || c}: ${d.id} kaydının "id" alanı geri yüklemede kaybolur`); }); if (s.yedek || s.yeni) sonuc.push(s);
+    }
+    return { gun, n, sonuc, sorun };
+  }
+  function yedekDeneKart() {
+    const r = S.kcYedek; let ic = '';
+    if (r) { const t = a => r.sonuc.reduce((s, x) => s + x[a], 0);
+      ic = `<div class="note" style="margin:10px 0 0"><b>${r.sorun.length ? `Yedekte ${r.sorun.length} sorun var` : 'Yedek sağlam, geri yüklenebilir'}</b><p style="margin:4px 0 0">${trTarih(r.gun)} yedeğindeki ${r.n} kaydın ${r.sorun.length ? 'incelemesi bitti' : 'tamamı okundu ve geri yükleme biçimine çevrildi'}. ${t('ayni')} kayıt bugünküyle aynı, ${t('degisen')} kayıt yedekten sonra değişmiş, ${t('silinen')} kayıt silinmiş, ${t('yeni')} yeni kayıt eklenmiş. Hiçbir kayda yazılmadı.</p>${r.sorun.length ? `<ul class="kc-neden">${r.sorun.slice(0, 8).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      <details class="kc-gd"><summary>Bölüm bölüm gör</summary><div class="scroll"><table><thead><tr><th>Bölüm</th><th>Yedekte</th><th>Aynı</th><th>Değişmiş</th><th>Silinmiş</th><th>Yeni</th></tr></thead><tbody>${r.sonuc.map(x => `<tr><td>${esc(KOL_AD[x.c] || x.c)}</td><td>${x.yedek}</td><td>${x.ayni}</td><td>${x.degisen}</td><td>${x.silinen}</td><td>${x.yeni}</td></tr>`).join('')}</tbody></table></div></details>`; }
+    return `<div style="margin-top:12px"><button type="button" data-kc-ydene>Geri dönüşü dene (kayıtlara dokunmaz)</button> <span class="small" id="kcYDurum" role="status"></span>${ic}</div>`;
+  }
+
+  // ---------- 9) Yeni veliye kılavuz mesajı ----------
+  const KILAVUZ = 'Merhaba, Koçluk Takip\'e hoş geldiniz. Veli hesabınız açıldı.\n\nGiriş: kocluktakip.com.tr, sağ üstteki "Giriş yap" düğmesi, Veli sekmesi.\n\nİlk hafta neye bakacağınızı ve günleri nasıl onaylayacağınızı bu sayfada resimlerle anlattım:\nhttps://kocluktakip.com.tr/veli-kilavuzu.html\n\nTakıldığınız yerde bana yazabilirsiniz.';
+  const kilavuzKart = () => `<section class="card"><h2>Yeni veliye kılavuz gönder</h2><p class="small">Hesabı açtıktan sonra gönder. Mesajda şifre yer almaz.</p><div class="kc-alt"><a class="wa-dug" target="_blank" rel="noopener" href="${esc(wa(KILAVUZ))}">WhatsApp'tan gönder ↗</a><button type="button" data-kc-kilavuz>Mesajı kopyala</button><a href="veli-kilavuzu.html" target="_blank" rel="noopener">Kılavuzu gör</a><span class="small" id="kcKDurum" role="status"></span></div></section>`;
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-kc-ydene],[data-kc-kilavuz]'); if (!b || S.rol !== 'ogretmen') return;
+    if ('kcKilavuz' in b.dataset) { try { await navigator.clipboard.writeText(KILAVUZ); durumYaz('kcKDurum', 'Kopyalandı.'); } catch (x) { prompt('Mesajı kopyala:', KILAVUZ); } return; }
+    const gun = ($('yedekSec') || {}).value; if (!gun) return; b.disabled = true; S.kcYedek = null; durumYaz('kcYDurum', 'Yedek okunuyor…');
+    try { S.kcYedek = await yedekDene(gun); S.yedekAcik = true; durumYaz('yedekDurum', ''); ciz(); } catch (x) { b.disabled = false; durumYaz('kcYDurum', 'Deneme tamamlanamadı: ' + hataMetni(x)); }
+  });
+
+  window.KT_Koc = { aktarKart, taslakKart, mesajKart, bugunEk, bugunAlt, bugunSonra, taslakUret, haftaMesaji, temizle, esle, cevapAlani, aylikKart, aylikVeri, telafiKart, yedekDeneKart, kilavuzKart };
 };

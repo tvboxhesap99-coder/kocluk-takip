@@ -141,6 +141,22 @@ service cloud.firestore {
         && request.resource.data.get('ana', 0) + request.resource.data.get('sonuc', 0)
            == resource.data.get('ana', 0) + resource.data.get('sonuc', 0) + 1;
     }
+    // Ana sayfa sayacı: filme basan, formu gören, gönderen. Herkes o günün yalnızca bir alanını 1 artırabilir; yalnızca öğretmen okur.
+    function huniToplam(d) { return d.get('film', 0) + d.get('form', 0) + d.get('gonder', 0); }
+    match /huni/{gun} {
+      allow read: if ogretmen();
+      allow create: if gun.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.time >= czHafta(gun) && request.time < czHafta(gun) + duration.value(25, 'h')
+        && request.resource.data.keys().hasOnly(['film', 'form', 'gonder']) && request.resource.data.keys().size() == 1
+        && huniToplam(request.resource.data) == 1;
+      allow update: if request.time >= czHafta(gun) && request.time < czHafta(gun) + duration.value(25, 'h')
+        && request.resource.data.keys().hasOnly(['film', 'form', 'gonder'])
+        && request.resource.data.diff(resource.data).affectedKeys().size() == 1
+        && request.resource.data.get('film', 0) >= resource.data.get('film', 0)
+        && request.resource.data.get('form', 0) >= resource.data.get('form', 0)
+        && request.resource.data.get('gonder', 0) >= resource.data.get('gonder', 0)
+        && huniToplam(request.resource.data) == huniToplam(resource.data) + 1;
+    }
     // Hata kaydı: giriş yapan kişi kendi adına günde en çok 10 kısa kayıt ekler; değiştiremez, okuyamaz. Yalnızca öğretmen okur ve siler.
     match /hataKaydi/{id} {
       allow read, delete: if ogretmen();

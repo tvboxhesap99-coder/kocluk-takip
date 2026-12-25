@@ -145,6 +145,48 @@ with sync_playwright() as pw:
     e = Ekran(b, TEL, rol='veli'); e.git('#konular'); e.p.wait_for_timeout(1500)
     kontrol('veli bu kartı görmüyor', e.p.locator('.ek-kart').count() == 0); e.c.close()
 
+    print('Koç araçları')
+    e = Ekran(b, TEL, rol='ogrenci'); e.git(); e.p.wait_for_timeout(1500)
+    kontrol('öğrenci koç araçlarını indirmiyor', e.p.evaluate("!window.KT_Koc&&!document.querySelector('script[src^=\"koc.js\"]')")); e.c.close()
+    # Pazar 27 Aralık 2026, 20.00: hafta neredeyse bitti
+    HAZIRLA = """async()=>{const f=firebase.firestore(),h='2026-12-21',P=[['MATEMATİK güncel konu'],['MATEMATİK eksik konu: Oran Orantı'],['FEN güncel konu'],['TÜRKÇE paket: Söz Sanatları, konu anlatımı'],['MATEMATİK eksik konu: Üslü İfadeler'],['DENEME (kursta 08.30)'],['TÜRKÇE paket: Test 1 + Test 2']].map((x,g)=>({e:x.map(a=>({a})),p:true,k:10,kt:true,...(g===1?{n:'Etüt 18.30 itibarıyla'}:{})}));
+      for(const k of Object.keys(__VERI))if(/^(cizelgeHafta|cizelgeGun|calismalar)\//.test(k))delete __VERI[k];
+      await f.doc('cizelgeHafta/o1_'+h).set({ogrenci:'o1',hafta:h,program:P,hedefler:[{m:'Her gün paragraf',t:false}]});
+      const D=['tam','tam','tam','tam','yarim','tam','tam'];for(let g=0;g<7;g++)await f.doc('cizelgeGun/o1_'+h+'_'+g).set({ogrenci:'o1',hafta:h,gun:g,program:P[g],giris:{e:{0:{d:D[g],s:g===5?null:20}},p:{v:true,s:10},k:true,kt:{v:true,sy:15,dk:20},z:g===2?'Basınç':''},...(g<5?{onay:{durum:'onayli',kim:'veli'}}:{})});
+      await f.doc('sinifListe/s1').set({ad:'7/B',ogrenciler:[{no:'12',ad:'Deniz ÖRNEK',kod:'AAAAA'},{no:'15',ad:'Can HAYALİ',kod:'BBBBB'}]});
+      await f.doc('sonucKodAyar/aktif').set({kod:'ESKIKOD2',hafta:'2026-12-14'});await f.doc('sonucKod/ESKIKOD2').set({hafta:'2026-12-14',denemeler:[]});}"""
+    for boy, ad in ((PC, 'bilgisayar'), (TEL, 'telefon')):
+        e = Ekran(b, boy, rol='ogretmen'); e.c.clock.install(time='2026-12-27T17:00:00Z'); e.git('#bugun'); e.p.wait_for_timeout(1500); e.p.evaluate(HAZIRLA); e.p.wait_for_timeout(900); e.pencereKapat()
+        t = e.p.locator('#sayfa').inner_text()
+        kontrol(f'Bugün: taslak, mesaj ve bekleyen günler ({ad})', all(x in t for x in ('28 Aralık – 3 Ocak plan taslağı', 'haftalık veli mesajı hazır', '2 gün veli onayı bekliyor')) and e.tasma() <= 0, t[:600]); e.cek('5-bugun-' + ad)
+        e.pencereKapat(); e.p.locator('summary', has_text='Mesajı gör').click(); e.p.locator('[data-kc-mesaj]').scroll_into_view_if_needed(); e.cek('5b-mesaj-' + ad); m = e.p.locator('[data-kc-mesaj]').input_value()
+        # Elle hesap: 6 tam + 1 yarım = 6,5 / 7; onaylı 5 günde 100 etüt sorusu, 50 paragraf, 75 sayfa
+        kontrol(f'veli mesajı sayıları doğru ({ad})', all(x in m for x in ('21–27 Aralık', '7 etütten 6,5', '100 etüt sorusu ve 50 paragraf', '75 sayfa', '5 gün çalıştı', '2 günün çizelgesi')), m)
+        e.p.locator('[data-kc-mesaj]').fill('Kendi metnim'); kontrol(f'düzenlenen metin WhatsApp bağlantısına geçiyor ({ad})', 'Kendi%20metnim' in e.p.locator('[data-kc-wa]').get_attribute('href'))
+        e.p.locator('#baslik').click() if e.p.locator('#baslik').is_visible() else None
+        e.p.evaluate("document.activeElement.blur()"); e.p.locator('details summary', has_text='Pazar').click(); e.p.locator('details[open] [data-kc-gun]').click(); e.p.wait_for_timeout(400)
+        kontrol(f'gün Bugün sayfasından onaylanıyor ({ad})', e.p.evaluate("(__VERI['cizelgeGun/o1_2026-12-21_6'].onay||{}).kim") == 'ogretmen')
+        e.p.evaluate("location.hash='#plan'"); e.p.wait_for_timeout(500); e.p.locator('#kcTaslak summary').click(); e.p.wait_for_timeout(200)
+        g = [e.p.locator(f'[data-kct=e{i}]').input_value() for i in range(7)]
+        kontrol(f'biten konu ve paket yenileniyor, yarım kalan duruyor ({ad})', g[0] == 'MATEMATİK güncel konu' and g[1] == 'MATEMATİK eksik konu: Rasyonel Sayılar' and g[4] == 'MATEMATİK eksik konu: Üslü İfadeler' and g[3] == 'TÜRKÇE paket: Paragrafta Anlam, konu anlatımı + klasik sorular' and g[6] == 'TÜRKÇE paket: Paragrafta Anlam, Test 1 + Test 2' and g[5].startswith('DENEME'), str(g))
+        kontrol(f'zorlandığı konu ve gün notu taslakta ({ad})', 'Basınç' in e.p.locator('.kc-neden').inner_text() and '18.30' in e.p.locator('[data-kct=n1]').input_value() and e.tasma() <= 0, str(e.tasma())); e.pencereKapat(); e.p.evaluate("document.querySelector('#kcTaslak').scrollIntoView();scrollBy(0,-90)"); e.p.wait_for_timeout(200); e.cek('6-taslak-' + ad)
+        e.p.locator('[data-kct=e2]').fill('FEN güncel konu\nFEN test'); e.p.evaluate("document.activeElement.blur()"); e.p.evaluate("dispatchEvent(new HashChangeEvent('hashchange'))"); e.p.wait_for_timeout(200)
+        kontrol(f'elle yapılan değişiklik kaybolmuyor ({ad})', 'FEN test' in e.p.locator('[data-kct=e2]').input_value())
+        e.pencereKapat(); e.p.locator('[data-kc-onay]').click(); e.p.wait_for_timeout(500); w = e.p.evaluate("__VERI['cizelgeHafta/o1_2026-12-28']")
+        kontrol(f'onay haftaya işliyor ({ad})', w and len(w['program'][2]['e']) == 2 and len(w['hedefler']) == 3 and w['program'][1]['n'] and e.p.evaluate("!!__VERI['soruTakip/o1_2026-12-28']") and not e.js, str(w) + str(e.js))
+        # Optik Analiz'den aktarma: açan pencere yerel adreste, veri pencereler arasında geçer
+        with e.c.expect_page() as y:
+            e.p.evaluate("""()=>{window.__al=[];const w=window.open('/?aktar=1#sinifsonuc','kt');addEventListener('message',x=>{if(x.source!==w)return;__al.push(x.data);if(x.data.tur==='kt-aktar-hazir')w.postMessage({tur:'kt-aktar-veri',veri:{id:'optik-1',ad:'Türkçe Deneme (optik)',tarih:'2026-12-25',soru:4,anahtar:'ABCD',konular:['Ek','Ek','Kök','Kök'],uyarilar:[],siniflar:[{ad:'7-B',satirlar:[{no:'12',ad:'Deniz Örnek',c:'ABC-'},{no:'15',ad:'Can Hayali',c:'AACD'},{no:'99',ad:'<img src=x onerror=alert(1)>',c:'ABCD'}]},{ad:'7-A',satirlar:[{no:'1',ad:'X',c:'ABCD'}]}]}},location.origin)})}""")
+        s2 = y.value; js2 = []; s2.on('pageerror', lambda x: js2.append(str(x))); s2.wait_for_timeout(1500); s2.evaluate(HAZIRLA); s2.wait_for_selector('#kcAktar'); s2.wait_for_timeout(500); t = s2.locator('#kcAktar').inner_text()
+        kontrol(f'gelen deneme önizleniyor, yayınlanmıyor ({ad})', '7/B 2 öğrenci' in t and '7-A (1 öğrenci)' in t and '99' in t and s2.locator('#kcAktar img').count() == 0 and not s2.evaluate("Object.keys(__VERI).some(k=>k.startsWith('sinifDeneme/'))") and s2.evaluate('document.documentElement.scrollWidth-innerWidth') <= 0, t)
+        kontrol(f'adres çubuğunda veri yok ({ad})', s2.url.endswith('/#sinifsonuc'), s2.url)
+        if CIKTI: s2.screenshot(path=f'{CIKTI}/7-aktar-{ad}.png')
+        [x.click() for x in s2.get_by_role('button', name='Daha sonra').all() if x.is_visible()]; s2.locator('#kcKoc').check(); s2.locator('[data-kc-yayinla]').click(); s2.wait_for_timeout(900)
+        r = s2.evaluate("""()=>{const a=__VERI['sonucKodAyar/aktif'],k=__VERI['sonucKod/'+a.kod]||{},d=Object.entries(__VERI).filter(([k])=>k.startsWith('sinifDeneme/'));return{hafta:a.hafta,kod:a.kod,eski:'sonucKod/ESKIKOD2' in __VERI,den:(k.denemeler||[]).map(x=>[x.ad,x.liste.length]),say:d.length,yay:d[0]&&d[0][1].yayinda,acik:(__VERI['sonucAcik/aktif']||{}).anahtar,sure:((__VERI['sonucAcik/aktif']||{}).acilis||{seconds:0}).seconds-Date.now()/1000,koc:__VERI['denemeler/optik_optik-1_o1']}}""")
+        kontrol(f'yayın: yeni hafta kodu, anahtar ve 24 saat ({ad})', r['hafta'] == '2026-12-21' and len(r['kod']) == 8 and not r['eski'] and r['den'] == [['Türkçe Deneme', 2]] and r['say'] == 1 and r['yay'] and r['acik'] == 'ABCD' and 86000 < r['sure'] <= 86400 and not js2, str(r) + str(js2) + s2.locator('#sayfa').inner_text()[:200])
+        kontrol(f'koçluk denemesi konularıyla ekleniyor ({ad})', r['koc'] and r['koc']['dersler']['turkce'] == {'soru': 4, 'd': 3, 'y': 0, 'b': 1} and [(k['konu'], k['d'], k['b']) for k in r['koc']['konular']] == [('Ek', 2, 0), ('Kök', 1, 1)], str(r['koc']))
+        e.c.close()
+
     print('Oturum')
     e = Ekran(b, TEL); e.c.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('kt_oturum','1')}"); e.git(); e.p.wait_for_timeout(1200)
     kontrol('beklenmedik kapanma kaydediliyor', 'kendiliğinden' in (e.p.evaluate("localStorage.getItem('kt_hata_bekleyen')") or '')); e.c.close()

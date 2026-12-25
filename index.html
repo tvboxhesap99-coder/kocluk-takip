@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1"){document.documentElement.classList.add("kt-oturum");["app","auth","firestore"].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="fb/firebase-"+a+"-compat-10.12.2.js";document.head.appendChild(l)})}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261225z">
+<meta name="surum" content="20261226a">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -429,33 +429,34 @@ function riskler(o){const L=[],dn=denemeler(o),s3=dn.slice(-3);
   return L}
 function bugunListe(){
   const simdi=Date.now(),h=czBuHafta(),gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7,L=[];
-  const ekle=(oncelik,baslik,aciklama,link,ogr)=>L.push({oncelik,baslik,aciklama,link,ogr});
+  const ekle=(oncelik,baslik,aciklama,link,ogr,ek)=>L.push({oncelik,baslik,aciklama,link,ogr,ek});
   for(const o of S.ogr){
-    if(!czProgram(o,h))continue;let bek=0,duz=0,eksik=0;
-    for(let g=0;g<7;g++){const d=czDurum(o,h,g,simdi);if(d.k==='bekliyor')bek++;else if(d.k==='duzelt'||d.k==='sifir')duz++;else if(d.k==='girilmedi')eksik++}
-    if(eksik)ekle(1,`${o.ad}: ${eksik} gün çizelge girilmedi`,'Giriş süresi dolan günler boş kaldı.','cizelge',o.id);
-    if(bek)ekle(gun>=5?1:2,`${o.ad}: ${bek} gün veli onayı bekliyor`,gun>=5?'Pazar 23.59\'dan sonra veli onaylayamaz; kararı sen verirsin.':'Veli henüz onaylamadı.','cizelge',o.id);
+    if(!czProgram(o,h))continue;let bek=0,duz=0,eksik=0;const bekG=[];
+    for(let g=0;g<7;g++){const d=czDurum(o,h,g,simdi);if(d.k==='bekliyor'){bek++;bekG.push(g)}else if(d.k==='duzelt'||d.k==='sifir')duz++;else if(d.k==='girilmedi')eksik++}
+    if(eksik)ekle(1,`${o.ad}: ${eksik} gün çizelge girilmedi`,'Giriş süresi dolan günler boş kaldı.','cizelge',o.id,{tur:'hatirlat',metin:`Merhaba, ${o.ad.split(' ')[0]} bu hafta ${eksik} günün çizelgesini girmedi. Akşamları iki dakika ayırıp doldurmasını hatırlatabilir misiniz?\nkocluktakip.com.tr`});
+    if(bek)ekle(gun>=5?1:2,`${o.ad}: ${bek} gün veli onayı bekliyor`,gun>=5?'Pazar 23.59\'dan sonra veli onaylayamaz; kararı sen verirsin.':'Veli henüz onaylamadı.','cizelge',o.id,{tur:'gunler',h,g:bekG,hatirlat:true});
     if(duz)ekle(3,`${o.ad}: ${duz} gün düzeltmede`,'Düzeltme ya da baştan giriş istendi; öğrencinin girmesi bekleniyor.','cizelge',o.id);
   }
   const gh=gunEkle(h,-7);
   for(const o of S.ogr){
-    const on=[0,1,2,3,4,5,6].filter(g=>czDurum(o,gh,g,simdi).k==='onaysiz').length;
-    if(on)ekle(1,`${o.ad}: geçen haftadan ${on} gün onaysız`,'Veli onaylamadı. Günlük çizelgede ◀ ile geçen haftaya geçip onayla ya da reddet.','cizelge',o.id);
+    const onG=[0,1,2,3,4,5,6].filter(g=>czDurum(o,gh,g,simdi).k==='onaysiz'),on=onG.length;
+    if(on)ekle(1,`${o.ad}: geçen haftadan ${on} gün onaysız`,'Veli onaylamadı. Güne basıp girilenleri görebilir, buradan onaylayabilirsin. Reddetmek için çizelgede geçen haftaya geç.','cizelge',o.id,{tur:'gunler',h:gh,g:onG});
     for(const r of riskler(o))ekle(1,`${o.ad}: ${r.b}`,r.a,r.l,o.id);
   }
   const yeniSoru=(S.dSor||[]).filter(x=>x.durum==='yeni');if(yeniSoru.length)ekle(1,`${yeniSoru.length} yeni soru geldi`,'Sitedeki "Soru sor" formundan.','sorular');
-  const ist=typeof bekleyenler==='function'?bekleyenler():[];if(ist.length)ekle(1,`${ist.length} kayıt isteği onay bekliyor`,'Öğrenci veya veli hesap açmak istiyor.','hesaplar');
-  for(const et of (S.dEtut||[]).filter(x=>x.durum&&x.durum!=='onayli'&&x.durum!=='hazirlaniyor')){const o=S.ogr.find(x=>x.id===et.ogrenci);if(o)ekle(2,`${o.ad}: "${et.konu}" çalışması onayını bekliyor`,'Kazanım çalışması taslağını inceleyip onaylayınca öğrenciye açılır.','etutler',o.id)}
-  for(const f of (S.dFas||[]).filter(x=>x.durum!=='hazir')){const o=S.ogr.find(x=>x.id===f.ogrenci);if(o)ekle(2,`${o.ad}: "${f.konu}" için konu anlatımı istedi`,'Öğrenci Kazanım çalışmalarından istedi.','etutler',o.id)}
-  const sinir=gunEkle(czBugun(),-14);for(const d of (S.dSD||[]).filter(x=>String(x.tarih||'')>=sinir&&!skYayinda(x.id)))ekle(2,`"${d.ad}" sınıf denemesi yayınlanmadı`,'Sınıf Sonuçları sayfasında henüz görünmüyor.','sinifsonuc');
+  const ist=typeof bekleyenler==='function'?bekleyenler():[];if(ist.length)ekle(1,`${ist.length} kayıt isteği onay bekliyor`,'Öğrenci veya veli hesap açmak istiyor.','hesaplar',null,{tur:'istek'});
+  for(const et of (S.dEtut||[]).filter(x=>x.durum&&x.durum!=='onayli'&&x.durum!=='hazirlaniyor')){const o=S.ogr.find(x=>x.id===et.ogrenci);if(o)ekle(2,`${o.ad}: "${et.konu}" çalışması onayını bekliyor`,'Kazanım çalışması taslağını inceleyip onaylayınca öğrenciye açılır.','etutler',o.id,{tur:'etut',id:et.id})}
+  for(const f of (S.dFas||[]).filter(x=>x.durum!=='hazir')){const o=S.ogr.find(x=>x.id===f.ogrenci);if(o)ekle(2,`${o.ad}: "${f.konu}" için konu anlatımı istedi`,'Öğrenci Kazanım çalışmalarından istedi.','etutler',o.id,{tur:'fas',id:f.id})}
+  const sinir=gunEkle(czBugun(),-14);for(const d of (S.dSD||[]).filter(x=>String(x.tarih||'')>=sinir&&!skYayinda(x.id)))ekle(2,`"${d.ad}" sınıf denemesi yayınlanmadı`,'Sınıf Sonuçları sayfasında henüz görünmüyor.','sinifsonuc',null,Object.values(d.satirlar||{}).some(x=>x.length)?{tur:'sinif',id:d.id}:null);
   if(!skAyar())ekle(3,'Bu haftanın sonuç kodu hazırlanıyor','Sınıf denemeleri sayfasında görünecek.','sinifsonuc');
   {const y=(S.yedekler||[])[0];if(S.yedekler&&(!y||simdi-y.zaman>2*864e5||(y.hatalar||[]).length))ekle(1,'Otomatik yedekte sorun var',!y?'Henüz yedek alınmamış.':(y.hatalar||[]).length?'Son yedek eksik alındı.':`Son yedek: ${trTarih(y.gun)}.`,'ogrenciler')}
+  if(window.KT_Koc)KT_Koc.bugunEk(ekle);
   L.sort((a,b)=>a.oncelik-b.oncelik);return L}
 function bugunSayfa(){const L=bugunListe(),gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7;
   const ad=['','Önce bunlar','Bu hafta içinde','Bilgi için'];
-  const grup=[1,2,3].map(p=>{const G=L.filter(x=>x.oncelik===p);return G.length?`<section class="card bg-grup"><h2>${ad[p]} <span class="small">(${G.length})</span></h2><ul class="bg-liste">${G.map(x=>`<li><a href="#${x.link}"${x.ogr?` data-git="${esc(x.ogr)}"`:''}><b>${esc(x.baslik)}</b><span class="small">${esc(x.aciklama)}</span></a></li>`).join('')}</ul></section>`:''}).join('');
+  const grup=[1,2,3].map(p=>{const G=L.filter(x=>x.oncelik===p);return G.length?`<section class="card bg-grup"><h2>${ad[p]} <span class="small">(${G.length})</span></h2><ul class="bg-liste">${G.map(x=>`<li><a href="#${x.link}"${x.ogr?` data-git="${esc(x.ogr)}"`:''}><b>${esc(x.baslik)}</b><span class="small">${esc(x.aciklama)}</span></a>${window.KT_Koc?KT_Koc.bugunAlt(x):''}</li>`).join('')}</ul></section>`:''}).join('');
   ziyaretYukle();
-  return `${ziyaretKart()}<section class="card"><h2 style="margin-top:0">Bugün · ${trTarih(czBugun())}, ${CZ_GUN[gun]}</h2><p class="small">Tüm öğrencilerde senin bakman gereken işler. Bir satıra basınca ilgili öğrencinin sayfası açılır.</p>${L.length?'':'<p><b>Bekleyen iş yok.</b> Her şey yolunda görünüyor.</p>'}</section>${grup}${window.KT_Hata?KT_Hata.kart():''}`;
+  return `${ziyaretKart()}<section class="card"><h2 style="margin-top:0">Bugün · ${trTarih(czBugun())}, ${CZ_GUN[gun]}</h2><p class="small">Tüm öğrencilerde senin bakman gereken işler. Çoğunu buradan bitirebilirsin; satıra basınca ilgili sayfa açılır.</p>${L.length?'':'<p><b>Bekleyen iş yok.</b> Her şey yolunda görünüyor.</p>'}</section>${grup}${window.KT_Hata?KT_Hata.kart():''}`;
 }
 
 // ---------- Genel bakış üst kartları: öğrenciye "Bugün", veliye "Onayınızı bekleyenler" ----------
@@ -1209,7 +1210,7 @@ function etutBirlesik(o){
   const ustBar=`<div class="alt-sekme noprint" role="tablist" aria-label="Çalışmalar ve Tekrar görünümleri"><button type="button" role="tab" data-etut-alt="etut" aria-selected="${alt==='etut'}">Kazanım Çalışmaları</button><button type="button" role="tab" data-etut-alt="takip" aria-selected="${alt==='takip'}">Verilen Çalışmalar &amp; Tekrar</button></div>`;
   return ustBar+(alt==='takip'?calisma(o):etutSayfa(o));
 }
-const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular:o=>konular(o)+(window.KT_Etki?KT_Etki.kart(o):''),gelisim,calisma,veli,sinif,sinav:sinavKarne,frekans,plan:o=>programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):'',bildirim:()=>window.KT_Bildirim?KT_Bildirim.sayfa():''};
+const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular:o=>konular(o)+(window.KT_Etki?KT_Etki.kart(o):''),gelisim,calisma,veli:o=>(window.KT_Koc?KT_Koc.mesajKart(o):'')+veli(o),sinif,sinav:sinavKarne,frekans,plan:o=>(window.KT_Koc?KT_Koc.taslakKart(o):'')+programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):'',bildirim:()=>window.KT_Bildirim?KT_Bildirim.sayfa():''};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
 const HAREKET=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAYANLAR=new Set();
@@ -1253,7 +1254,7 @@ function ciz(){
   const o=ogrenci(),p=$('sayfa');
   let ust=S.hata?`<div class="note">${esc(S.hata)}</div>`:'';
   if(!S.yuklendi){p.innerHTML=ust+'<div class="empty">Defter açılıyor…</div>';return}
-  if(h==='bugun'&&S.rol==='ogretmen'){p.innerHTML=ust+bugunSayfa();return}
+  if(h==='bugun'&&S.rol==='ogretmen'){const a=document.activeElement;if(p.contains(a)&&(a.hasAttribute('data-korun')||a.matches('select'))){S.bekCiz=true;return}const y=ust+bugunSayfa(),ilk=p.firstElementChild;if(ilk&&ilk.__bugun===y)return;p.innerHTML=y;if(p.firstElementChild)p.firstElementChild.__bugun=y;if(window.KT_Koc)KT_Koc.bugunSonra(p);return}
   if(h==='hesaplar'&&S.rol==='ogretmen'){
     // form doldurulurken sayfayı yenileme (çevrimiçi durumu ve zamanlayıcı yüzünden yazılanlar siliniyordu)
     if(p.querySelector('.h-tablo,#hesapForm,.yh')){const a=document.activeElement,odak=p.contains(a)&&a.matches('input,select,textarea');
@@ -1445,7 +1446,7 @@ function cizelgeSayfa(o){
     const czRed=`<button class="red" data-cz-red="${g}">Koç olarak reddet</button>`;
     const ogrtBtn=rol==='ogretmen'&&d&&du.k==='sifir'?`<p class="small" style="margin:10px 0 0">Bu günü reddettin; öğrencinin baştan girmesi bekleniyor.</p>`:rol==='ogretmen'&&d&&du.k!=='onayli'?`<div class="row" style="gap:8px;margin-top:10px"><button data-cz-onay="${g}">Koç olarak onayla</button>${czRed}</div>`:rol==='ogretmen'&&d&&du.k==='onayli'?`<div class="row" style="gap:8px;margin-top:10px"><button data-cz-geri="${g}">Onayı kaldır</button>${czRed}</div>`:'';
     return `<section class="card cz-gun cz-${du.k}${g===((new Date(czBugun()+'T12:00:00').getDay()+6)%7)&&h===bu?' bugun':''}"><div class="cz-bas"><div><b>${ad}</b> <span class="small">${trTarih(tarih).slice(0,5)}</span></div><span class="tag ${du.cls}">${du.ad}</span></div>
-     <div class="small cz-say">${d?`${czSay(yapilan)} / ${pr.e.length} etüt`:`${pr.e.length} etüt`}</div>${not}${govde}${veliBtn}${ogrtBtn}</section>`}).join('');
+     <div class="small cz-say">${d?`${czSay(yapilan)} / ${pr.e.length} etüt`:`${pr.e.length} etüt`}</div>${pr.n?`<div class="small"><b>Not:</b> ${esc(pr.n)}</div>`:''}${not}${govde}${veliBtn}${ogrtBtn}</section>`}).join('');
   const hedef=hd&&hd.hedefler&&hd.hedefler.length?hd.hedefler:null;
   const hedefKart=`<section class="card"><h2>Bu haftanın 3 hedefi</h2>${rol==='ogretmen'?`<div class="cz-hedef">${[0,1,2].map(i=>{const x=(hedef||[])[i]||{};return `<label class="row" style="gap:8px"><input type="checkbox" data-czhd-t="${i}"${x.t?' checked':''} aria-label="Hedef ${i+1} tamamlandı"><input type="text" maxlength="120" data-czhd-m="${i}" data-korun value="${esc(x.m||'')}" placeholder="${i+1}. hedef" style="flex:1"></label>`}).join('')}</div><div class="row" style="margin-top:10px;gap:10px"><button class="btn-teal" id="czHedefKaydet">Hedefleri kaydet</button><span class="small" id="czHedefDurum"></span></div>`
    :hedef?`<ol class="cz-hedefler">${hedef.filter(x=>x.m).map(x=>`<li class="${x.t?'ok':''}">${x.t?'✓ ':''}${esc(x.m)}</li>`).join('')}</ol>`:'<p class="small">Koçun bu haftanın hedeflerini henüz yazmadı.</p>'}</section>`;
@@ -1459,7 +1460,7 @@ function czProgEditor(o,h,prog){
   return `<details class="card" style="margin-top:16px"${prog?'':' open'}><summary><b>Haftalık programı düzenle</b> <span class="small">(${trTarih(h)} haftası ve sonrası)</span></summary>
   <p class="small">Her satıra bir etüt yaz. Cumartesi denemesi için satırı <b>DENEME</b> ile başlat; öğrenci soru sayısı yerine netini girer. Kaydettiğin program bu haftadan itibaren geçerli olur; öğrencinin daha önce girdiği günler değişmez.</p>
   <div class="cz-prog">${P.map((d,g)=>`<div class="cz-pg"><b>${CZ_GUN[g]}</b><textarea rows="${Math.max(2,d.e.length+1)}" data-czp="${g}" data-korun placeholder="ör. MATEMATİK güncel konu">${esc(d.e.map(x=>x.a).join('\n'))}</textarea>
-   <label class="cz-cb small"><input type="checkbox" data-czpp="${g}"${d.p?' checked':''}> Paragraf</label><label class="small">Kelime <input type="number" min="0" max="200" data-czpk="${g}" value="${d.k||0}" style="width:70px"></label><label class="cz-cb small"><input type="checkbox" data-czpkt="${g}"${d.kt?' checked':''}> Kitap</label></div>`).join('')}</div>
+   <label class="cz-cb small"><input type="checkbox" data-czpp="${g}"${d.p?' checked':''}> Paragraf</label><label class="small">Kelime <input type="number" min="0" max="200" data-czpk="${g}" value="${d.k||0}" style="width:70px"></label><label class="cz-cb small"><input type="checkbox" data-czpkt="${g}"${d.kt?' checked':''}> Kitap</label><input type="text" data-korun data-czpn="${g}" maxlength="80" value="${esc(d.n||'')}" placeholder="Gün notu (isteğe bağlı)" aria-label="${CZ_GUN[g]} notu"></div>`).join('')}</div>
   <div class="row" style="margin-top:12px;gap:10px"><button class="btn-teal" id="czProgKaydet">Programı kaydet</button><span class="small" id="czProgDurum"></span></div></details>`;
 }
 document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-czf]');if(!el)return;const o=ogrenci();if(!o)return;const h=S.czHafta||czBuHafta(),g=+el.dataset.g,key=h+'_'+g;
@@ -1487,7 +1488,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-czh]
   if(b.id==='czTopluOnay'&&S.rol==='veli'){const h=b.hasAttribute('data-ozet-onay')?czBuHafta():(S.czHafta||czBuHafta());const simdi=Date.now(),L=[0,1,2,3,4,5,6].filter(g=>czDurum(o,h,g,simdi).k==='bekliyor');if(!L.length)return;if(!confirm(L.length+' günün hepsi onaylansın mı?'))return;b.disabled=true;
     try{const bt=fs.batch();for(const g of L)bt.update(fs.doc('cizelgeGun/'+o.id+'_'+h+'_'+g),{onay:{durum:'onayli',kim:'veli',zaman:FVz.serverTimestamp()}});await bt.commit()}catch(x){alert(hataMetni(x));b.disabled=false}return}
   if(b.id==='czProgKaydet'&&S.rol==='ogretmen'){const prog=[0,1,2,3,4,5,6].map(g=>{const ta=document.querySelector(`[data-czp="${g}"]`);const e=(ta?ta.value:'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,10).map(a=>({a:a.slice(0,140)}));
-      return{e,p:!!(document.querySelector(`[data-czpp="${g}"]`)||{}).checked,k:Math.max(0,+((document.querySelector(`[data-czpk="${g}"]`)||{}).value||0)),kt:!!(document.querySelector(`[data-czpkt="${g}"]`)||{}).checked}});
+      const n=String((document.querySelector(`[data-czpn="${g}"]`)||{}).value||'').trim().slice(0,80);
+      return{...(n?{n}:{}),e,p:!!(document.querySelector(`[data-czpp="${g}"]`)||{}).checked,k:Math.max(0,+((document.querySelector(`[data-czpk="${g}"]`)||{}).value||0)),kt:!!(document.querySelector(`[data-czpkt="${g}"]`)||{}).checked}});
     durumYaz('czProgDurum','Kaydediliyor…');try{await fs.doc('cizelgeHafta/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,program:prog},{merge:true});durumYaz('czProgDurum','Kaydedildi.')}catch(x){durumYaz('czProgDurum','Kaydedilemedi: '+x.message)}return}
   if(b.id==='czHedefKaydet'&&S.rol==='ogretmen'){const hedefler=[0,1,2].map(i=>({m:String((document.querySelector(`[data-czhd-m="${i}"]`)||{}).value||'').trim().slice(0,120),t:!!(document.querySelector(`[data-czhd-t="${i}"]`)||{}).checked})).filter(x=>x.m);
     durumYaz('czHedefDurum','Kaydediliyor…');try{await fs.doc('cizelgeHafta/'+o.id+'_'+h).set({ogrenci:o.id,hafta:h,hedefler},{merge:true});durumYaz('czHedefDurum','Kaydedildi.')}catch(x){durumYaz('czHedefDurum','Kaydedilemedi: '+x.message)}return}
@@ -2441,7 +2443,7 @@ function sinifSonucSayfa(){const SL=sdSiniflar(),DL=[...(S.dSD||[])].sort((a,b)=
       ${SL.length?`<button type="button" class="primary" data-sd-kaydet="${sec.id}">Sonuçları kaydet</button>`:''}
       ${eksik.length?`<p class="note">Listede bulunmayan numaralar yayına girmez: ${esc(eksik.join(', '))}</p>`:''}
       ${L.length?`<h3>Önizleme (yayınlayınca sonuç sayfasında ad soyadıyla görünür; numara görünmez)</h3><div class="tablo-kap"><table><thead><tr><th>Sıra</th><th>Sınıf</th><th>No</th><th>Ad Soyad</th><th>Kod</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody>${L.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.sinif)}</td><td>${esc(r.no)}</td><td>${esc(r.ad)}</td><td><code>${esc(r.kod)}</code></td><td>${r.d}</td><td>${r.y}</td><td>${r.b}</td><td><b>${f1(r.net)}</b></td></tr>`).join('')}</tbody></table></div>`:''}</section>`}
-  return `<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Sınıf denemeleri</h2><a class="baglanti" href="sonuclar.html" target="_blank" rel="noopener">Herkese açık sonuç sayfası ↗</a></div>
+  return `${window.KT_Koc?KT_Koc.aktarKart():''}<section class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Sınıf denemeleri</h2><a class="baglanti" href="sonuclar.html" target="_blank" rel="noopener">Herkese açık sonuç sayfası ↗</a></div>
     <p class="small">Okuldaki sınıflarının haftalık denemelerini buraya gir. Deneme günü cevap anahtarını yayınla: sonuç sayfasında herkese görünür ve 24 saatlik sayaç başlar. Sayaç bitince sonuçlar bu haftanın 8 karakterli sınıf koduyla açılır; her şubenin ilk üçü en üstte, tüm liste ad soyadıyla görünür. Kod girilmeden sayfada yalnızca sayaç, kod kutusu ve cevap anahtarı yer alır. Sayfa adresi: <code>kocluktakip.com.tr/sonuclar.html</code>.</p></section>${skKart()}
    <section class="card"><h2 style="margin-top:0">Sınıflar ve öğrenci kodları</h2>${sinifKart}
     <div class="row" style="gap:8px;margin-top:10px"><input id="slYeni" data-korun maxlength="20" placeholder="Ör. 7/A" style="max-width:160px"><button type="button" data-sl-ekle>Sınıf ekle</button></div></section>
@@ -2499,6 +2501,7 @@ async function skYenile(elle){const FVk=firebase.firestore.FieldValue,eski=skAya
   let kod=skUret();if(kod===eski)kod=skUret();
   await fs.doc('sonucKod/'+kod).set({hafta,denemeler:den,acilis:skAcilis(den),guncel:FVk.serverTimestamp()});
   await fs.doc('sonucKodAyar/aktif').set({kod,hafta,olusma:FVk.serverTimestamp()});
+  S.skAyar={...(S.skAyar||{}),kod,hafta}; // hemen ardından yapılan yayın eski koda yazılmasın
   if(eski)await fs.doc('sonucKod/'+eski).delete().catch(()=>{});}
 async function skGuncelle(id,kayit){if(!skAyar())await skYenile(false);const ref=fs.doc('sonucKod/'+skAyar().kod);
   await fs.runTransaction(async t=>{const sn=await t.get(ref);const L=(sn.exists&&sn.data().denemeler||[]).filter(d=>d.id!==id);if(kayit)L.push(kayit);L.sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih)));
@@ -2522,9 +2525,11 @@ async function sdYayinla(id,sessiz){const den=(S.dSD||[]).find(x=>x.id===id);if(
   if(!L.length){alert('Yayınlanacak sonuç yok. Önce sınıfların sonuçlarını girip kaydet.');return}
   const acZ=msOf(den.acilis);
   if(!sessiz&&!confirm(`${L.length} öğrencinin sonucu sonuç sayfasında ad soyadıyla yayınlanacak.\n\n${acZ?(acZ>Date.now()?'Sonuçlar sayaç bitince ('+new Date(acZ).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+') görünür olur.':'Sayaç bitti; sonuçlar hemen görünür.'):'Bu deneme için sayaç başlatılmadı; sonuçlar hemen görünür.'}\n\nDevam edilsin mi?`))return;
+  await yaz(()=>sdYayinYaz(id,den,L))}
+async function sdYayinYaz(id,den,L){const db=fs;
   // sonuç sayfasına ad soyad, kişisel kod, sınıf ve cevaplar gider (numara gitmez)
   const adi=r=>r.gizli?'':r.ad,liste=L.map(r=>r.c!=null?{ad:adi(r),kod:r.kod,sinif:r.sinif,c:r.c}:{ad:adi(r),kod:r.kod,sinif:r.sinif,d:r.d,y:r.y});
-  await yaz(async db=>{await db.doc('duyurular/'+id).set({ad:den.ad,tarih:den.tarih,soru:+den.soru,anahtar:den.anahtar||'',liste,yayinda:true,guncel:firebase.firestore.FieldValue.serverTimestamp()});await db.doc('sinifDeneme/'+id).update({yayinda:true});await skGuncelle(id,skKayit(id,den,liste))})}
+  await db.doc('duyurular/'+id).set({ad:den.ad,tarih:den.tarih,soru:+den.soru,anahtar:den.anahtar||'',liste,yayinda:true,guncel:firebase.firestore.FieldValue.serverTimestamp()});await db.doc('sinifDeneme/'+id).update({yayinda:true});await skGuncelle(id,skKayit(id,den,liste))}
 
 // ---------- Bildirim zili (veriden türetilir; okunanlar tarayıcıda tutulur) ----------
 const tarihMs=t=>t?(msOf(t)||+new Date(String(t)+'T12:00:00')||0):0;
@@ -2595,6 +2600,8 @@ function fbYukle(){if(fbYukleniyor||auth)return;fbYukleniyor=true;
   for(const a of L){const s=document.createElement('script');s.async=false;s.src='fb/firebase-'+a+'-compat-10.12.2.js';s.onload=bitti;s.onerror=()=>{hata=true;s.remove();bitti()};document.head.appendChild(s)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb-yeniden]');if(!b)return;if(fbYukleniyor){location.reload();return}b.disabled=true;b.textContent='Deneniyor…';fbDeneme=2;fbYukle()});
 addEventListener('online',()=>{if(S.baglantiYok)fbYukle()});
+// Koç araçları yalnızca öğretmen girişinde indirilir
+function kocYukle(){if(window.KT_Koc||document.querySelector('script[src^="koc.js"]'))return;const s=document.createElement('script');s.src='koc.js?v=1';s.onload=()=>{KT_KocKur({S,fs,$,esc,trTarih,f1,gunEkle,bugun,ogrenci,ogrAc,secDers,denemeler,calismalar,konuIstat,ciz,durumYaz,hataMetni,msOf,adSade,dersAd,toplamNet,planKalemleri,haftaKaydiHam,etBenzer,bekleyenler,istekKart,sdSiniflar,sdSonuclar,sdPuan,sdYayinla,sdYayinYaz,skAyar,skYayinda,skYenile,CZ_GUN,czBuHafta,czBugunGun,czHaftaSon,czGirisSon,czProgram,czHaftaDoc,czGunDoc,czGunProg,czDurum,czToplam,czOzet,czSay,czDers,czGirisOku});ciz()};s.onerror=()=>s.remove();document.head.appendChild(s)}
 function baglan(){
   if(!AY.firebase||!window.firebase||!firebase.auth||!firebase.firestore){baglantiYok(true);return}
   if(S.baglantiYok)baglantiYok(false);
@@ -2609,7 +2616,7 @@ function baglan(){
     try{if(!u&&localStorage.getItem('kt_oturum')==='1'&&Date.now()-(+localStorage.getItem('kt_cikis')||0)>60000&&window.KT_Hata)KT_Hata.ekle('Oturum kendiliğinden kapandı ('+new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})+')','oturum')}catch(e){}
     try{u?localStorage.setItem('kt_oturum','1'):localStorage.removeItem('kt_oturum')}catch(e){}
     if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&document.querySelector('.giris.lp')){S.lpOnCizim=false;sohbetGorunum();return}const girisIstek=location.hash==='#giris';if(girisIstek)S.girisAcik=true;S.lpOnCizim=false;ciz();if(girisIstek)requestAnimationFrame(()=>girisPencere(true));return}
-    S.rol=ogretmenEposta(u.email)?'ogretmen':'ogrenci';if(S.rol==='ogretmen'){try{localStorage.setItem('kt_ben','1')}catch(e){}ziyaretYukle(true)}
+    S.rol=ogretmenEposta(u.email)?'ogretmen':'ogrenci';if(S.rol==='ogretmen'){kocYukle();try{localStorage.setItem('kt_ben','1')}catch(e){}ziyaretYukle(true)}
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
     let cizZ=null;const cizPlanla=()=>{clearTimeout(cizZ);cizZ=setTimeout(ciz,45)};

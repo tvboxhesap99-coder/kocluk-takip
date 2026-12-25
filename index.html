@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1"){document.documentElement.classList.add("kt-oturum");["app","auth","firestore"].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="fb/firebase-"+a+"-compat-10.12.2.js";document.head.appendChild(l)})}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261226a">
+<meta name="surum" content="20261226b">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -2601,7 +2601,7 @@ function fbYukle(){if(fbYukleniyor||auth)return;fbYukleniyor=true;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb-yeniden]');if(!b)return;if(fbYukleniyor){location.reload();return}b.disabled=true;b.textContent='Deneniyor…';fbDeneme=2;fbYukle()});
 addEventListener('online',()=>{if(S.baglantiYok)fbYukle()});
 // Koç araçları yalnızca öğretmen girişinde indirilir
-function kocYukle(){if(window.KT_Koc||document.querySelector('script[src^="koc.js"]'))return;const s=document.createElement('script');s.src='koc.js?v=1';s.onload=()=>{KT_KocKur({S,fs,$,esc,trTarih,f1,gunEkle,bugun,ogrenci,ogrAc,secDers,denemeler,calismalar,konuIstat,ciz,durumYaz,hataMetni,msOf,adSade,dersAd,toplamNet,planKalemleri,haftaKaydiHam,etBenzer,bekleyenler,istekKart,sdSiniflar,sdSonuclar,sdPuan,sdYayinla,sdYayinYaz,skAyar,skYayinda,skYenile,CZ_GUN,czBuHafta,czBugunGun,czHaftaSon,czGirisSon,czProgram,czHaftaDoc,czGunDoc,czGunProg,czDurum,czToplam,czOzet,czSay,czDers,czGirisOku});ciz()};s.onerror=()=>s.remove();document.head.appendChild(s)}
+function kocYukle(){if(window.KT_Koc||document.querySelector('script[src^="koc.js"]'))return;const s=document.createElement('script');s.src='koc.js?v=2';s.onload=()=>{KT_KocKur({S,fs,$,esc,trTarih,f1,gunEkle,bugun,ogrenci,ogrAc,secDers,denemeler,calismalar,konuIstat,ciz,durumYaz,hataMetni,msOf,adSade,dersAd,toplamNet,planKalemleri,haftaKaydiHam,etBenzer,bekleyenler,istekKart,sdSiniflar,sdSonuclar,sdPuan,sdYayinla,sdYayinYaz,skAyar,skYayinda,skYenile,CZ_GUN,czBuHafta,czBugunGun,czHaftaSon,czGirisSon,czProgram,czHaftaDoc,czGunDoc,czGunProg,czDurum,czToplam,czOzet,czSay,czDers,czGirisOku});ciz()};s.onerror=()=>s.remove();document.head.appendChild(s)}
 function baglan(){
   if(!AY.firebase||!window.firebase||!firebase.auth||!firebase.firestore){baglantiYok(true);return}
   if(S.baglantiYok)baglantiYok(false);

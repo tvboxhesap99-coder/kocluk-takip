@@ -159,7 +159,9 @@ with sync_playwright() as pw:
         e = Ekran(b, boy, rol='ogretmen'); e.c.clock.install(time='2026-12-27T17:00:00Z'); e.git('#bugun'); e.p.wait_for_timeout(1500); e.p.evaluate(HAZIRLA); e.p.wait_for_timeout(900); e.pencereKapat()
         t = e.p.locator('#sayfa').inner_text()
         kontrol(f'Bugün: taslak, mesaj ve bekleyen günler ({ad})', all(x in t for x in ('28 Aralık – 3 Ocak plan taslağı', 'haftalık veli mesajı hazır', '2 gün veli onayı bekliyor')) and e.tasma() <= 0, t[:600]); e.cek('5-bugun-' + ad)
-        e.pencereKapat(); e.p.locator('summary', has_text='Mesajı gör').click(); e.p.locator('[data-kc-mesaj]').scroll_into_view_if_needed(); e.cek('5b-mesaj-' + ad); m = e.p.locator('[data-kc-mesaj]').input_value()
+        e.pencereKapat(); e.p.locator('summary', has_text='Mesajı gör').click(); e.p.evaluate("()=>{window.__kutu=document.querySelector('[data-kc-mesaj]');dispatchEvent(new HashChangeEvent('hashchange'))}"); e.p.wait_for_timeout(300)
+        kontrol(f'kutu açmak sayfayı baştan çizmiyor ({ad})', e.p.evaluate("window.__kutu.isConnected&&window.__kutu.closest('details').open"))
+        e.p.evaluate("document.querySelector('[data-kc-mesaj]').scrollIntoView({block:'center'})"); e.cek('5b-mesaj-' + ad); m = e.p.locator('[data-kc-mesaj]').input_value()
         # Elle hesap: 6 tam + 1 yarım = 6,5 / 7; onaylı 5 günde 100 etüt sorusu, 50 paragraf, 75 sayfa
         kontrol(f'veli mesajı sayıları doğru ({ad})', all(x in m for x in ('21–27 Aralık', '7 etütten 6,5', '100 etüt sorusu ve 50 paragraf', '75 sayfa', '5 gün çalıştı', '2 günün çizelgesi')), m)
         e.p.locator('[data-kc-mesaj]').fill('Kendi metnim'); kontrol(f'düzenlenen metin WhatsApp bağlantısına geçiyor ({ad})', 'Kendi%20metnim' in e.p.locator('[data-kc-wa]').get_attribute('href'))

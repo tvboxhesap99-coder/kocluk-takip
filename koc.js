@@ -230,7 +230,7 @@ window.KT_KocKur = function (B) {
   }
   function gunDetay(o, h, g) {
     const d = czGunDoc(o, h, g), k = `g|${o.id}|${h}|${g}`; if (!d) return '';
-    return `<details class="kc-gd" data-kc-ac="${esc(k)}"${acik.has(k) ? ' open' : ''}><summary>${CZ_GUN[g]} ${kisa(gunEkle(h, g))}</summary>${czGirisOku(d.giris, czGunProg(o, h, g))}<div class="kc-alt"><button type="button" class="btn-teal" data-kc-gun="${esc(o.id)}|${h}|${g}">Bu günü onayla</button></div></details>`;
+    return `<details class="kc-gd" data-kc-ac="${esc(k)}"><summary>${CZ_GUN[g]} ${kisa(gunEkle(h, g))}</summary>${czGirisOku(d.giris, czGunProg(o, h, g))}<div class="kc-alt"><button type="button" class="btn-teal" data-kc-gun="${esc(o.id)}|${h}|${g}">Bu günü onayla</button></div></details>`;
   }
   const acik = new Set(), secim = {};
   function bugunAlt(x) {
@@ -241,11 +241,11 @@ window.KT_KocKur = function (B) {
     if (k.tur === 'fas') return `<div class="kc-alt"><button type="button" data-fas-hazir="${esc(k.id)}">Hazırlandı olarak işaretle</button></div>`;
     if (k.tur === 'sinif') return `<div class="kc-alt"><button type="button" class="btn-teal" data-kc-sinif="${esc(k.id)}">Sonuçları yayınla</button></div>`;
     if (k.tur === 'hatirlat' && o) return `<div class="kc-alt"><a class="wa-dug" target="_blank" rel="noopener" href="${esc(wa(k.metin))}">Veliye yaz ↗</a></div>`;
-    if (k.tur === 'mesaj' && o) { const a = `m|${o.id}|${k.h}`; return `<details class="kc-gd" data-kc-ac="${esc(a)}"${acik.has(a) ? ' open' : ''}><summary>Mesajı gör ve gönder</summary>${mesajAlani(o, k.h, 12)}</details>`; }
+    if (k.tur === 'mesaj' && o) { const a = `m|${o.id}|${k.h}`; return `<details class="kc-gd" data-kc-ac="${esc(a)}"><summary>Mesajı gör ve gönder</summary>${mesajAlani(o, k.h, 12)}</details>`; }
     return '';
   }
   // Yeniden çizimde elle seçilen öğrenci kaybolmasın (yanlış kayda bağlamayı önler)
-  function bugunSonra(p) { for (const i of p.querySelectorAll('.istek[data-uid] select')) { const v = secim[i.closest('.istek').dataset.uid]; if (v && [...i.options].some(x => x.value === v)) i.value = v; } }
+  function bugunSonra(p) { for (const el of p.querySelectorAll('details[data-kc-ac]')) el.open = acik.has(el.dataset.kcAc); for (const i of p.querySelectorAll('.istek[data-uid] select')) { const v = secim[i.closest('.istek').dataset.uid]; if (v && [...i.options].some(x => x.value === v)) i.value = v; } }
 
   // ---------- olaylar ----------
   // Açık kutular yeniden çizimde açık kalır; tıklama anında kaydedilir, çünkü sayfa o sırada yenilenebilir

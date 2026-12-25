@@ -99,6 +99,16 @@ with sync_playwright() as pw:
     e.p.locator('.lp-demo-hero').click(); e.p.wait_for_timeout(700)
     kontrol('örnek panel açılıyor', not e.js, str(e.js)); e.c.close()
 
+    print('Tanıtım filmi')
+    kim = re.findall(r'data-film="([^"]*)"', (KOK / 'index.html').read_text(encoding='utf-8'))
+    kontrol('film kimliği iki kopyada da aynı ve geçerli', len(kim) == 2 and kim[0] == kim[1] and re.fullmatch(r'[\w-]{11}', kim[0]), str(kim))
+    for boy, ad in ((TEL, 'telefon'), (PC, 'bilgisayar')):
+        e = Ekran(b, boy); yt = []; e.p.on('request', lambda r: yt.append(r.url) if 'youtube' in r.url or 'ytimg' in r.url else None)
+        e.git(); e.p.wait_for_timeout(900); e.p.locator('#film').scroll_into_view_if_needed(); e.p.wait_for_timeout(500)
+        kontrol(f'basılmadan YouTube yüklenmiyor ({ad})', not yt and e.p.locator('.film-kapak img').evaluate('i=>i.complete&&i.naturalWidth>0') and e.tasma() <= 0, str(yt)); e.cek('8-film-' + ad)
+        e.p.locator('.film-kapak').click(); e.p.wait_for_timeout(300)
+        kontrol(f'basınca oynatıcı açılıyor ({ad})', any('youtube-nocookie.com/embed/' + kim[0] in u for u in yt) and e.p.locator('.film-cerceve').is_visible() and not e.js, str(yt)); e.c.close()
+
     print('Bağlantı kopuk')
     e = Ekran(b, TEL, kopuk=True); e.git(); e.p.wait_for_timeout(6500)
     kontrol('ana sayfa yerinde kalıyor', e.p.locator('#sor').count() == 1 and 'Firebase' not in e.p.locator('#sayfa').inner_text())

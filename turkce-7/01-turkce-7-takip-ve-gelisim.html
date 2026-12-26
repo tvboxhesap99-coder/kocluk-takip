@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Sınıf Türkçe • Ortak Yazılı Hazırlık Merkezi (Konu Anlatımı + 5 Prova + 14 Kart)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-2: #f8fafc; --border: #e2e8f0;
+      --text: #0f172a; --text-muted: #475569; --primary: #0f766e; --primary-hover: #115e59;
+      --primary-soft: #f0fdfa; --success: #059669; --success-soft: #ecfdf5;
+      --warning: #d97706; --warning-soft: #fffbeb; --danger: #dc2626; --danger-soft: #fef2f2;
+      --purple: #7c3aed; --purple-soft: #f5f3ff; --indigo: #4338ca; --indigo-soft: #eef2ff;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06); --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220; --surface: #111b2e; --surface-2: #17233a; --border: #25344f;
+      --text: #f1f5f9; --text-muted: #94a3b8; --primary: #14b8a6; --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.16); --success: #10b981; --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.16); --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.16);
+      --purple: #a78bfa; --purple-soft: rgba(167, 139, 250, 0.16); --indigo: #818cf8; --indigo-soft: rgba(129, 140, 248, 0.16);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .app-shell { max-width: 1140px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 17px; flex-shrink: 0; }
+    .brand-text h1 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .student-input { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 0.87rem; width: 170px; outline: none; }
+    .student-input:focus { border-color: var(--primary); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 8px 13px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: border-color 0.12s; white-space: nowrap; }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-light { background: #ffffff; border-color: rgba(255,255,255,0.4); color: #0f172a; }
+    .btn-danger-soft { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 0.79rem; border-radius: 8px; }
+
+    /* 3 Özet Kartı */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 5px; }
+    .kpi-card.highlight { border-color: var(--primary); background: linear-gradient(135deg, var(--surface), var(--primary-soft)); }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-value { font-size: 1.7rem; font-weight: 800; line-height: 1.15; }
+    .kpi-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .progress-track { width: 100%; height: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin-top: 2px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); border-radius: 999px; }
+    .date-mini { background: var(--surface); border: 1px dashed var(--border); color: var(--text-muted); font-size: 0.74rem; border-radius: 6px; padding: 2px 6px; cursor: pointer; }
+
+    /* 4 Ana Sekme */
+    .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .tab-btn { padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: border-color 0.12s; text-align: center; }
+    .tab-btn:hover { color: var(--text); border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .card-title { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .card-desc { margin: 2px 0 14px; font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Konu Anlatımı */
+    .banner-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff; border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+    .banner-hero h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .banner-hero p { margin: 0; font-size: 0.86rem; opacity: 0.94; max-width: 640px; }
+    .lesson-grid { display: flex; flex-direction: column; gap: 14px; }
+    .lesson-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+    .lesson-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .lesson-title { margin: 0; font-size: 1.03rem; font-weight: 800; }
+    .lesson-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-top: 10px; }
+    .lesson-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; }
+    .lesson-box h4 { margin: 0 0 6px; font-size: 0.84rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.03em; }
+    .lesson-box ol, .lesson-box ul { margin: 0; padding-left: 18px; }
+    .lesson-box li { margin-bottom: 4px; }
+    .lesson-tip { margin-top: 10px; padding: 9px 12px; border-radius: 9px; background: var(--warning-soft); border: 1px solid var(--warning); font-size: 0.83rem; }
+
+    /* Konu Takip */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .pill { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .search-input { margin-left: auto; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 7px 12px; font-size: 0.85rem; min-width: 200px; outline: none; }
+    .topic-list { display: flex; flex-direction: column; gap: 10px; }
+    .topic-row { display: grid; grid-template-columns: minmax(220px, 1.4fr) auto auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+    .topic-name { font-weight: 700; font-size: 0.92rem; }
+    .topic-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 0.76rem; color: var(--text-muted); }
+    .cat-tag { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-weight: 600; }
+    .status-group { display: flex; flex-wrap: wrap; gap: 5px; }
+    .st-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); border-radius: 8px; padding: 5px 9px; font-size: 0.77rem; font-weight: 600; cursor: pointer; }
+    .st-btn[data-st="none"].active { background: var(--surface-2); border-color: var(--text-muted); color: var(--text); }
+    .st-btn[data-st="studied"].active { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+    .st-btn[data-st="solved"].active { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .st-btn[data-st="review"].active { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+    .q-counter { display: flex; align-items: center; gap: 5px; justify-self: end; }
+    .q-input { width: 62px; text-align: center; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 6px; font-size: 0.84rem; font-weight: 700; }
+
+    /* 5 Yazılı Provası */
+    .prova-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .prova-btn { flex: 1 1 150px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: left; transition: border-color 0.12s; }
+    .prova-btn:hover { border-color: var(--primary); }
+    .prova-btn.active { background: var(--primary-soft); border-color: var(--primary); }
+    .prova-btn-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.88rem; }
+    .prova-btn-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    .exam-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+    .exam-score-val { font-size: 2rem; font-weight: 800; line-height: 1; }
+
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .reading-box { background: var(--surface-2); border-left: 4px solid var(--primary); border-radius: 10px; padding: 12px 15px; margin: 10px 0 12px; font-size: 0.92rem; }
+    .svg-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin: 10px 0; }
+    .q-stem { font-weight: 700; font-size: 0.97rem; margin: 0 0 10px; }
+    .answer-area { width: 100%; min-height: 86px; resize: vertical; background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.91rem; outline: none; margin-bottom: 10px; }
+    .answer-area:focus { border-color: var(--primary); }
+    .collapse-box { display: none; border-radius: 10px; padding: 12px 14px; font-size: 0.87rem; margin-top: 10px; }
+    .collapse-box.show { display: block; }
+    .hint-box { background: var(--warning-soft); border: 1px solid var(--warning); }
+    .rubric-box { background: var(--success-soft); border: 1px solid var(--success); }
+    .rubric-item { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; cursor: pointer; font-size: 0.86rem; }
+    .rubric-item input { margin-top: 3px; width: 16px; height: 16px; cursor: pointer; }
+
+    /* Çevirmeli Özet Kartları */
+    .flash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .flash-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; min-height: 225px; cursor: pointer; transition: border-color 0.12s; }
+    .flash-card:hover { border-color: var(--primary); }
+    .flash-card.flipped { border-color: var(--purple); background: var(--surface-2); }
+    .flash-card.known { border-color: var(--success); }
+    .flash-front-title { font-size: 1.02rem; font-weight: 800; margin: 10px 0 6px; }
+    .flash-back { display: none; font-size: 0.87rem; margin-top: 8px; }
+    .flash-card.flipped .flash-front { display: none; }
+    .flash-card.flipped .flash-back { display: block; }
+    .trap-note { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--danger-soft); border: 1px solid var(--danger); font-size: 0.81rem; }
+    .flash-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    .empty-state { text-align: center; padding: 22px 14px; color: var(--text-muted); font-size: 0.88rem; background: var(--surface-2); border: 1px dashed var(--border); border-radius: 10px; }
+    .footer-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.82rem; color: var(--text-muted); }
+
+    @media (max-width: 900px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lesson-cols { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { html, body { overflow-x: hidden; } .kpi-grid, .flash-grid, .tabs { grid-template-columns: 1fr; } .topic-row { grid-template-columns: 1fr; } .q-counter { justify-self: start; } .search-input { margin-left: 0; width: 100%; min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">7T</div>
+        <div class="brand-text">
+          <h1>7. Sınıf Türkçe • Ortak Yazılı Hazırlık Merkezi</h1>
+          <p>MEB Ek-1 konu anlatımı, indirilebilir 5 yazılı provası (PDF), 14 çevirmeli özet kartı ve 14 konu takibi</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="../index.html">← Ana Sayfa</a>
+        <input id="studentNameInput" class="student-input" type="text" maxlength="60" placeholder="Adın Soyadın" aria-label="Öğrenci Adı Soyadı" />
+        <button id="themeToggleBtn" class="btn" type="button">🌙 Koyu Tema</button>
+        <a class="btn btn-primary" href="pdf/7-sinif-turkce-konu-anlatimi-fasikulu.pdf" download>📥 Konu Anlatımı PDF</a>
+      </div>
+    </header>
+
+    <!-- 3 Özet Kartı -->
+    <section class="kpi-grid" aria-label="Özet Göstergeler">
+      <div class="kpi-card highlight">
+        <div class="kpi-label"><span>Yaklaşan Ortak Yazılıya</span><input id="examDateInput" class="date-mini" type="date" aria-label="Ortak Yazılı Tarihi" /></div>
+        <div class="kpi-value" id="kpiDaysLeft" style="color:var(--primary);">--</div>
+        <div class="kpi-sub" id="kpiExamDateLabel">Hedef yazılı günü</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>7. Sınıf Konu İlerlemesi</span><span id="kpiTopicFraction">0 / 14</span></div>
+        <div class="kpi-value" id="kpiTopicPercent">%0</div>
+        <div class="progress-track"><div class="progress-fill" id="kpiTopicBar" style="width:0%;"></div></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Toplam Çözülen Soru</span><span id="kpiReviewCount">0 tekrar</span></div>
+        <div class="kpi-value" id="kpiTotalQuestions">0</div>
+        <div class="kpi-sub">Konu bazlı çözülen toplam Türkçe sorusu</div>
+      </div>
+    </section>
+
+    <!-- 4 Ana Sekme -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="lessons" type="button">📖 Yazılıya Hazırlık Konu Anlatımı</button>
+      <button class="tab-btn" data-tab="provas" type="button">📝 5 Yazılı Provası (İndirilebilir)</button>
+      <button class="tab-btn" data-tab="cards" type="button">🃏 Çevirmeli Özet Kartları (14)</button>
+      <button class="tab-btn" data-tab="topics" type="button">📚 14 Konu Takip Çizelgesi</button>
+    </nav>
+
+    <!-- SEKME 1: YAZILIYA HAZIRLIK KONU ANLATIMI (7 KAZANIM) -->
+    <section id="panel-lessons" class="panel active">
+      <div class="banner-hero">
+        <div>
+          <h2>MEB Ek-1 • 1. Dönem 2. Ortak Yazılı Konu Anlatımı Fasikülü</h2>
+          <p>Yazılıda çıkacak 7 öğrenme çıktısının (6 Okuma + 1 Yazma) tamamı; çözüm adımları, çözümlü mini örnekler ve sınav tüyolarıyla tek yerde.</p>
+        </div>
+        <a class="btn btn-light" href="pdf/7-sinif-turkce-konu-anlatimi-fasikulu.pdf" download>📥 Konu Anlatımı Fasikülünü İndir (A4 PDF)</a>
+      </div>
+      <div id="lessonList" class="lesson-grid"></div>
+    </section>
+
+    <!-- SEKME 2: 5 FARKLI 100 PUANLIK AÇIK UÇLU YAZILI PROVASI (CEVAP ANAHTARI SİTEDE YER ALMAZ) -->
+    <section id="panel-provas" class="panel">
+      <div class="prova-bar" id="provaSelectorBar"></div>
+      <div class="exam-summary">
+        <div>
+          <div style="font-size:0.79rem; font-weight:700; opacity:0.9; text-transform:uppercase;" id="activeProvaLabel">PROVA 1 • ÖZ DEĞERLENDİRME KONTROL PUANIN</div>
+          <div class="exam-score-val"><span id="activeProvaScore">0</span> / 100</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <a id="downloadActiveProvaBtn" class="btn btn-light btn-sm" href="pdf/7-sinif-turkce-yazili-prova-1.pdf" download>📥 Prova 1 İndir (Öğrenci PDF)</a>
+          <button id="resetProvaBtn" class="btn btn-sm" type="button" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.35);">Bu Provayı Sıfırla</button>
+        </div>
+      </div>
+      <div id="provaQuestionsContainer"></div>
+    </section>
+
+    <!-- SEKME 3: 14 ÇEVİRMELİ ÖZET KARTI -->
+    <section id="panel-cards" class="panel">
+      <div class="filter-bar">
+        <button class="pill active" data-cfilter="all" type="button">Tümü (14)</button>
+        <button class="pill" data-cfilter="T.O.7.4" type="button">T.O.7.4 Söz Varlığı</button>
+        <button class="pill" data-cfilter="T.O.7.8" type="button">T.O.7.8 Çıkarım</button>
+        <button class="pill" data-cfilter="T.O.7.15" type="button">T.O.7.15 Anahtar Kelime</button>
+        <button class="pill" data-cfilter="T.O.7.18" type="button">T.O.7.18 Düşünceyi Gel.</button>
+        <button class="pill" data-cfilter="T.O.7.19" type="button">T.O.7.19 Söz Sanatları</button>
+        <button class="pill" data-cfilter="T.O.7.20" type="button">T.O.7.20 İkna Teknikleri</button>
+        <button class="pill" data-cfilter="T.Y.7.1" type="button">T.Y.7.1 Yazma</button>
+        <button class="pill" data-cfilter="unlearned" type="button">↻ Tekrar Edeceklerim</button>
+        <span class="badge badge-success" id="knownCounter" style="margin-left:auto;">Öğrenilen: 0 / 14</span>
+      </div>
+      <div id="flashGrid" class="flash-grid"></div>
+    </section>
+
+    <!-- SEKME 4: 7. SINIF KONU TAKİP ÇİZELGESİ -->
+    <section id="panel-topics" class="panel">
+      <div class="card">
+        <h2 class="card-title">7. Sınıf Türkçe Konu Takip Çizelgesi (14 Konu)</h2>
+        <p class="card-desc">Her konu için mevcut durumunu işaretle ve çözdüğün soru sayısını güncelle.</p>
+        <div class="filter-bar">
+          <button class="pill active" data-filter="all" type="button">Tümü (14)</button>
+          <button class="pill" data-filter="Anlam Bilgisi" type="button">Anlam Bilgisi</button>
+          <button class="pill" data-filter="Fiiller & Dil Bilgisi" type="button">Fiiller & Dil Bilgisi</button>
+          <button class="pill" data-filter="Yazım & Yeni Nesil" type="button">Yazım & Yeni Nesil</button>
+          <button class="pill" data-filter="review" type="button">⚠️ Tekrar Gerekenler</button>
+          <input id="topicSearchInput" class="search-input" type="search" placeholder="Konu ara..." aria-label="Konu ara" />
+        </div>
+        <div id="topicList" class="topic-list"></div>
+      </div>
+    </section>
+
+    <footer class="footer-tools">
+      <span>Tüm yazılı cevapların, öz değerlendirme puanların, kartların ve konu takibin tarayıcında otomatik kaydedilir. Yazılıların resmi değerlendirmesi ders öğretmeniniz tarafından yapılır.</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="exportJsonBtn" class="btn btn-sm" type="button">💾 Yedek İndir</button>
+        <button id="resetAllBtn" class="btn btn-sm btn-danger-soft" type="button">🗑️ Tümünü Sıfırla</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "turkce_7_ek1_merkez_v3";
+
+      /* MEB EK-1 7 ÖĞRENME ÇIKTISI KONU ANLATIMI */
+      const LESSONS = [
+        {
+          code: "T.O.7.4 · 14 Puan", title: "1. Bağlamdan Yararlanarak Söz Varlığının Anlamını Tahmin Etme",
+          summary: "Metinde anlamını bilmediğin bir sözcükle karşılaştığında sözlüğe bakmadan önce cümlenin bütününden ve çevredeki ipuçlarından anlam çıkarma becerisidir.",
+          steps: [
+            "Sözcüğün yalnızca kendisine değil, bir önceki ve bir sonraki cümleye de bak.",
+            "Cümledeki eş anlamlı, zıt anlamlı veya açıklayıcı ipuçlarını tespit et.",
+            "Tahmin ettiğin anlamı metinde o sözcüğün yerine koyup cümlenin bozulup bozulmadığını kontrol et.",
+            "Cevabında hem tahminini hem de metinden bulduğun ipucunu mutlaka yaz."
+          ],
+          exampleText: "“Gezi boyunca **coşkulu** bir kalabalık, marşlar söyleyerek ve alkış tutarak meydanı doldurdu.”",
+          exampleSol: "Tahmin: Heyecanlı, neşeli, içten gelen bir sevinç içinde. İpucu: 'marşlar söyleyerek' ve 'alkış tutarak' ifadeleri kalabalığın heyecanını göstermektedir.",
+          tip: "Sadece sözcüğün anlamını yazıp bırakma! MEB rubriğinde bağlamdaki ipucunu göstermek ayrı puan getirir."
+        },
+        {
+          code: "T.O.7.8 · 14 Puan", title: "2. Metin ve Görselden / Grafikten Üst Düzey Çıkarım Yapma",
+          summary: "Verilen metin ile grafik, tablo veya görseldeki verileri birleştirerek doğrudan yazmayan mantıklı bir sonuca (çıkarıma) ulaşma ve bunu kanıtla destekleme becerisidir.",
+          steps: [
+            "Grafikteki en yüksek, en düşük ve dikkat çekici sayısal verileri belirle.",
+            "Metinde verilen amaç veya durumla grafik verilerini eşleştir.",
+            "Kanıtlardan yola çıkarak kendi yargını, yorumunu veya çözüm önerini oluştur."
+          ],
+          exampleText: "Grafik: Okul kulüplerinde Müzik 50, Resim 35, Satranç 10 üye. Metin: Yönetim, üye sayısı en az olan kulübü tanıtmak için afiş hazırlayacaktır.",
+          exampleSol: "Kanıt: En az üye Satranç kulübündedir (10 kişi). Çıkarım: Yönetim öncelikle Satranç kulübü için tanıtım afişi hazırlamalıdır.",
+          tip: "Grafiği aynen tekrarlamak çıkarım değildir; mutlaka sayısal kanıt + mantıklı sonuç/öneri bir arada olmalıdır."
+        },
+        {
+          code: "T.O.7.15 · 14 Puan", title: "3. Bilgilendirici Metinde Anahtar Kelimeleri Belirleme",
+          summary: "Bir bilgilendirici metnin konusunu ve temel mesajını taşıyan en önemli kavramları seçip bu kelimelerin metinle bağını açıklayabilme becerisidir.",
+          steps: [
+            "Metni okuyup 'Bu metin neyi anlatıyor?' sorusuna tek cümleyle cevap ver.",
+            "Metinde tekrarlanan veya konuyu doğrudan adlandıran 3 temel kavramı seç.",
+            "Seçtiğin kelimelerin metnin ana fikriyle nasıl örtüştüğünü 1 cümleyle açıkla."
+          ],
+          exampleText: "“Arılar, çiçekten çiçeğe polen taşıyarak bitkilerin çoğalmasını sağlar. Bu tozlaşma süreci olmasaydı tarım ürünlerinin büyük bölümü yetişemezdi.”",
+          exampleSol: "Anahtar kelimeler: arılar, tozlaşma, tarım ürünleri. İlişki: Bu kelimeler arıların tozlaşma yoluyla tarımsal üretimdeki hayati rolünü özetler.",
+          tip: "'ve, ama, çok, büyük, güzel' gibi genel sözcükler anahtar kelime olamaz; konuya özgü temel kavramları seç."
+        },
+        {
+          code: "T.O.7.18 · 14 Puan", title: "4. Düşünceyi Geliştirme Yollarını Belirleme",
+          summary: "Yazarın düşüncesini daha anlaşılır, somut ve inandırıcı kılmak için kullandığı anlatım yöntemlerini tanıma ve metne katkısını açıklama becerisidir.",
+          steps: [
+            "Tanımlama: 'Bu nedir?' sorusuna cevap verir ('...dır / ...dir').",
+            "Karşılaştırma: İki kavramın benzer veya farklı yönlerini kıyaslar ('en, daha, ise, göre').",
+            "Örnekleme & Sayısal Veriler: Somut örnekler sıralar veya yüzdeler/istatistikler verir.",
+            "Tanık Gösterme & Benzetme: Uzman kişinin ADIYLA birlikte SÖZÜNÜ aktarır veya bir kavramı diğerine benzetir."
+          ],
+          exampleText: "“Kitap, zihnin pusulasıdır. Araştırmalara göre günde 20 sayfa okuyan öğrencilerin kelime hazinesi %40 daha hızlı gelişir.”",
+          exampleSol: "Tanımlama/Benzetme ('Kitap, zihnin pusulasıdır.') ve sayısal verilerden yararlanma (20 sayfa, %40) kullanılmıştır.",
+          tip: "Bir kişinin yalnızca adı geçiyor ama sözü tırnak içinde verilmiyorsa o 'tanık gösterme' değil, 'örnekleme'dir!"
+        },
+        {
+          code: "T.O.7.19 · 14 Puan", title: "5. Metindeki Söz Sanatlarını ve Anlatıma Katkısını Belirleme",
+          summary: "Anlatımı güçlendirmek ve hayal gücünü harekete geçirmek için başvurulan söz sanatlarını tespit edip metne kattığı etkiyi yorumlama becerisidir.",
+          steps: [
+            "Benzetme (Teşbih): Zayıf olanı güçlü olana benzetme ('Pamuk gibi bulutlar').",
+            "Kişileştirme (Teşhis): İnsana ait özelliği doğaya verme ('Bulutlar ağlıyordu').",
+            "Konuşturma (İntak): İnsan dışı varlığı doğrudan konuşturma ('Deniz: Beni koruyun, dedi').",
+            "Abartma (Mübalağa) & Tezat: Aşırı büyütme/küçültme veya zıt kavramları bir arada kullanma."
+          ],
+          exampleText: "“Sabah güneşinin altın ışıkları pencereye vurunca uyuyan çiçekler gülümsedi.”",
+          exampleSol: "Kişileştirme (çiçeklerin uyuması ve gülümsemesi) vardır. Doğaya canlılık ve neşeli bir anlatım katmıştır.",
+          tip: "Söz sanatının adını yazdıktan sonra mutlaka 'anlatıma canlılık / duygu / görsellik katmıştır' şeklinde etkisini ekle."
+        },
+        {
+          code: "T.O.7.20 · 14 Puan", title: "6. Yazarın Başvurduğu İkna Etme Tekniklerini Belirleme",
+          summary: "Yazarın okuyucuyu kendi düşüncesine çekmek veya harekete geçirmek için kullandığı kanıt ve etki yöntemlerini fark etme becerisidir.",
+          steps: [
+            "Otorite / Uzman Görüşü: Güvenilir kurum veya bilim insanlarının sözüne dayanma.",
+            "Bilimsel / Sayısal Kanıt: İstatistik, araştırma sonucu ve somut faydalar sunma.",
+            "Duygusal Çağrı & Biz Dili: Vicdana, ortak değerlere seslenme ('hep birlikte sahip çıkalım').",
+            "Toplumsal Onay & Doğrudan Çağrı: Çoğunluğun yaptığını vurgulama veya harekete çağırma."
+          ],
+          exampleText: "“Uzmanlar, kahvaltı yapan öğrencilerin derse odaklanma oranının %35 arttığını vurguluyor. Güne güçlü başlamak için kahvaltıyı ihmal etmeyin!”",
+          exampleSol: "Uzman görüşüne başvurma, sayısal kanıt (%35) ve doğrudan eyleme çağırma teknikleri kullanılmıştır.",
+          tip: "Metinde çoğu zaman 2 ikna tekniği bir arada bulunur; ikisini de yakalayıp okuyucuyu nasıl etkilediğini belirt."
+        },
+        {
+          code: "T.Y.7.1 · 16 Puan", title: "7. Yazma Sürecini Yönetme (E-posta, Dilekçe, Duyuru)",
+          summary: "Yazının amacına ve hedef kitlesine uygun hitap/selamlama, düzenli içerik ve doğru kapanış kullanarak kurallı bir metin oluşturma becerisidir.",
+          steps: [
+            "Hedef kitleyi belirle: Müdürlük/öğretmen için RESMÎ ('Sayın Öğretmenim / Müdürlüğüne'), arkadaş için SAMİMİ ('Sevgili Arkadaşım') dil kullan.",
+            "Amaç, konu, tarih, saat ve yer bilgilerini eksiksiz ve açık cümlelerle yaz.",
+            "Uygun kapanış ekle: Resmîde 'Saygılarımla arz ederim', samimide 'İyi günler / Görüşmek üzere'.",
+            "Teslim etmeden önce büyük harf, hitap sonrası virgül (,) ve noktalama işaretlerini kontrol et."
+          ],
+          exampleText: "Görev: Sınıf arkadaşlarını hafta sonu düzenlenecek doğa yürüyüşüne davet eden kısa bir mesaj yaz.",
+          exampleSol: "Sevgili Arkadaşlar,\nPazar günü saat 09.30'da kent ormanında doğa yürüyüşü yapıyoruz. Hep birlikte temiz hava almak için katılımınızı bekliyoruz.\nGörüşmek üzere, 7-C Sınıfı",
+          tip: "Hitap ifadesinden sonra virgül (,) koyup bir alt satıra büyük harfle başlamayı sakın unutma!"
+        }
+      ];
+
+      const TOPICS = [
+        { id: "y01", name: "Sözcükte Anlam (Bağlamdan Tahmin, Gerçek, Mecaz, Terim)", cat: "Anlam Bilgisi" },
+        { id: "y02", name: "Cümlede Anlam (Neden-Amaç-Koşul, Öznel-Nesnel, Örtülü Anlam)", cat: "Anlam Bilgisi" },
+        { id: "y03", name: "Bilgilendirici Metinde Anahtar Kelimeler ve Ana Düşünce", cat: "Anlam Bilgisi" },
+        { id: "y04", name: "Düşünceyi Geliştirme Yolları ve İkna Etme Teknikleri", cat: "Anlam Bilgisi" },
+        { id: "y05", name: "Metindeki Söz Sanatları (Kişileştirme, Benzetme, Abartma, Tezat)", cat: "Anlam Bilgisi" },
+        { id: "y06", name: "Görsel, Grafik ve Tablo Okuma + Üst Düzey Çıkarım", cat: "Yazım & Yeni Nesil" },
+        { id: "y07", name: "Yazma Sürecini Yönetme (E-posta, Dilekçe, Hitap ve Düzenleme)", cat: "Yazım & Yeni Nesil" },
+        { id: "y08", name: "Fiillerde Anlam (İş, Oluş, Durum Fiilleri)", cat: "Fiiller & Dil Bilgisi" },
+        { id: "y09", name: "Fiillerde Kip, Kişi ve Anlam (Zaman) Kayması", cat: "Fiiller & Dil Bilgisi" },
+        { id: "y10", name: "Ek Fiil (İsmi Yüklem Yapma ve Birleşik Zamanlı Fiiller)", cat: "Fiiller & Dil Bilgisi" },
+        { id: "y11", name: "Fiillerde Yapı (Basit, Türemiş ve Birleşik Fiiller)", cat: "Fiiller & Dil Bilgisi" },
+        { id: "y12", name: "Zarflar (Durum, Zaman, Miktar, Yer-Yön, Soru Zarfları)", cat: "Fiiller & Dil Bilgisi" },
+        { id: "y13", name: "Yazım Kuralları (Büyük Harfler, Sayılar, de/ki/mi)", cat: "Yazım & Yeni Nesil" },
+        { id: "y14", name: "Noktalama İşaretleri ve Anlatım Bozuklukları", cat: "Yazım & Yeni Nesil" }
+      ];
+
+      function barSvg(title, items) {
+        const max = Math.max.apply(null, items.map(function (x) { return x.v; })) || 1;
+        const colors = ["#0f766e", "#0284c7", "#d97706", "#7c3aed"];
+        return '<div class="svg-box"><svg viewBox="0 0 560 155" width="100%" height="auto" role="img" aria-label="' + title + '">' +
+          '<text x="280" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">' + title + '</text>' +
+          '<line x1="45" y1="125" x2="525" y2="125" stroke="var(--border)" stroke-width="2"/>' +
+          items.map(function (it, i) {
+            const h = Math.round((it.v / max) * 84), x = 75 + i * 112, y = 125 - h;
+            return '<rect x="' + x + '" y="' + y + '" width="66" height="' + h + '" rx="5" fill="' + colors[i % 4] + '"/>' +
+              '<text x="' + (x + 33) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">' + it.v + '</text>' +
+              '<text x="' + (x + 33) + '" y="143" text-anchor="middle" font-size="11" fill="var(--text-muted)">' + it.l + '</text>';
+          }).join("") + '</svg></div>';
+      }
+
+      /* 5 FARKLI 100 PUANLIK MEB EK-1 YAZILI PROVASI (SİTEDE CEVAP ANAHTARI KESİNLİKLE YER ALMAZ) */
+      const GENEL_RUBRIK = {
+        soz: [{ l: "Sözcüğün anlamını cümle bütünlüğüne göre tahmin ettim.", p: 8 }, { l: "Tahminimi destekleyen bağlam ipucunu metinden gösterdim.", p: 6 }],
+        grafik: [{ l: "Grafikteki sayısal verileri kanıt olarak yazdım.", p: 7 }, { l: "Kanıtlardan yola çıkarak mantıklı bir çıkarım/öneri oluşturdum.", p: 7 }],
+        anahtar: [{ l: "Metnin konusunu yansıtan 3 anahtar kelime seçtim.", p: 8 }, { l: "Anahtar kelimelerin metinle ilişkisini açıkladım.", p: 6 }],
+        dusunce: [{ l: "Metindeki düşünceyi geliştirme yollarını belirledim.", p: 8 }, { l: "Bu yolların anlatıma katkısını açıkladım.", p: 6 }],
+        sanat: [{ l: "Metindeki söz sanatını (veya sanatlarını) doğru belirledim.", p: 8 }, { l: "Söz sanatının anlatıma kattığı etkiyi açıkladım.", p: 6 }],
+        ikna: [{ l: "Yazarın başvurduğu ikna etme tekniğini belirledim.", p: 8 }, { l: "Tekniğin okuyucuyu nasıl etkilediğini açıkladım.", p: 6 }],
+        yazma: [{ l: "Hedef kitleye uygun hitap ve kapanış ifadesi kullandım.", p: 6 }, { l: "İstenen amaç, yer/zaman ve içerik bilgilerini eksiksiz yazdım.", p: 6 }, { l: "Yazım, noktalama ve paragraf düzenini kontrol ettim.", p: 4 }]
+      };
+
+      const PROVAS = [
+        {
+          id: "p1", num: 1, name: "Prova 1", theme: "Doğa, Kitap ve Dijital İletişim", pdf: "pdf/7-sinif-turkce-yazili-prova-1.pdf",
+          questions: [
+            { code: "T.O.7.4 (14 Puan)", pts: 14, passage: "“Köyün yaşlı marangozu, elindeki **mütevazı** aletlerle yıllardır kimseyi kırmadan, gösterişten uzak bir şekilde en sağlam sandalyeleri yapıyordu.”", stem: "1. Metindeki koyu yazılmış 'mütevazı' sözcüğünün anlamını bağlamdaki ipuçlarından yararlanarak tahmin ediniz ve hangi ipucundan yararlandığınızı yazınız.", hint: "Sözcüğün devamındaki açıklayıcı ifadeleri dikkatle oku.", rubric: GENEL_RUBRIK.soz },
+            { code: "T.O.7.8 (14 Puan)", pts: 14, passage: "Okul kütüphanesinin aylık ödünç kitap verileri aşağıdadır. Müdürlük, okuma saatini artırmak için en az okunan türde yeni kitaplar almayı planlamaktadır." + barSvg("7. Sınıflar Aylık Ödünç Kitap Sayısı", [{ l: "Macera", v: 42 }, { l: "Bilim Kurgu", v: 30 }, { l: "Tarih", v: 18 }, { l: "Şiir", v: 9 }]), stem: "2. Metin ve grafikten kanıt toplayarak kütüphanenin öncelikle hangi türe yatırım yapması gerektiğini ve öğrencilerin eğilimini çıkarım yaparak yazınız.", hint: "En yüksek ve en düşük sütunları metindeki amaçla eşleştir.", rubric: GENEL_RUBRIK.grafik },
+            { code: "T.O.7.15 (14 Puan)", pts: 14, passage: "“Geri dönüşüm, kullanılmış kâğıt, plastik ve cam atıkların yeniden işlenerek ham maddeye dönüştürülmesidir. Bu süreç hem doğal kaynakları korur hem de enerji tasarrufu sağlar.”", stem: "3. Bu bilgilendirici metnin 3 anahtar kelimesini belirleyiniz ve bu kelimelerin metinle ilişkisini kısaca açıklayınız.", hint: "Metnin temel konusunu ve yararlarını taşıyan 3 kavramı seç.", rubric: GENEL_RUBRIK.anahtar },
+            { code: "T.O.7.18 (14 Puan)", pts: 14, passage: "“Su, canlıların yaşamını sürdürebilmesi için vazgeçilmez bir doğal kaynaktır. Dünya yüzeyinin %71'i sularla kaplı olsa da bu suyun yalnızca %2,5'i tatlı sudur. Bu oran, su tasarrufunun önemini açıkça göstermektedir.”", stem: "4. Metinde kullanılan iki düşünceyi geliştirme yolunu belirleyiniz ve metne katkısını yazınız.", hint: "İlk cümledeki '-dır' yapısına ve ikinci cümledeki oranlara dikkat et.", rubric: GENEL_RUBRIK.dusunce },
+            { code: "T.O.7.19 (14 Puan)", pts: 14, passage: "“Akşam güneşi dağların ardına saklanırken serin rüzgâr, yaprakların kulağına sonbaharın geldiğini fısıldıyordu.”", stem: "5. Bu cümledeki söz sanatını belirleyiniz ve anlatıma kattığı etkiyi açıklayınız.", hint: "İnsana ait bir eylemin doğadaki hangi varlığa verildiğini incele.", rubric: GENEL_RUBRIK.sanat },
+            { code: "T.O.7.20 (14 Puan)", pts: 14, passage: "“Dünya Sağlık Örgütü uzmanları, ergenlik çağındaki öğrencilerin günde en az 8 saat uyumasının hafızayı %30 oranında güçlendirdiğini belirtiyor. Sınavda başarılı olmak istiyorsanız bu akşam ekranı erken kapatın!”", stem: "6. Yazarın okuyucuyu ikna etmek için başvurduğu iki ikna tekniğini belirleyip açıklayınız.", hint: "Cümlede geçen kurum adına ve verilen oran bilgisine odaklan.", rubric: GENEL_RUBRIK.ikna },
+            { code: "T.Y.7.1 (16 Puan)", pts: 16, passage: "Okulunuzun Kütüphane Kulübü adına, sınıf arkadaşlarınıza 'Kitap Bağışı Kampanyası'na katılmaları için bir e-posta yazacaksınız.", stem: "7. Hedef kitleye uygun bir hitap/selam ifadesiyle başlayan, kampanyanın amacını ve tarihini içeren, uygun bir kapanış ifadesiyle biten kısa bir e-posta yazınız.", hint: "Hedef kitlen arkadaşların; samimi ama düzenli bir e-posta yapısı kur.", rubric: GENEL_RUBRIK.yazma }
+          ]
+        },
+        {
+          id: "p2", num: 2, name: "Prova 2", theme: "Bilim, Teknoloji ve Zaman Yönetimi", pdf: "pdf/7-sinif-turkce-yazili-prova-2.pdf",
+          questions: [
+            { code: "T.O.7.4 (14 Puan)", pts: 14, passage: "“Bilim insanları, laboratuvardaki **titiz** çalışmaları sonucunda tek bir ayrıntıyı bile gözden kaçırmadan yeni aşıyı geliştirmeyi başardı.”", stem: "1. 'titiz' sözcüğünün anlamını metindeki ipuçlarından hareketle tahmin ediniz ve ipucunu yazınız.", hint: "Çalışmanın nasıl yapıldığını anlatan ifadeye dikkat et.", rubric: GENEL_RUBRIK.soz },
+            { code: "T.O.7.8 (14 Puan)", pts: 14, passage: "7-A sınıfı öğrencilerinin hafta içi günlük ekran ve ders çalışma süreleri (dakika) aşağıda verilmiştir." + barSvg("7-A Günlük Ortalama Süreler (Dakika)", [{ l: "Ders", v: 95 }, { l: "Kitap", v: 35 }, { l: "Oyun/Ekran", v: 140 }, { l: "Spor", v: 40 }]), stem: "2. Grafikteki verilerden kanıt göstererek 7-A sınıfının zaman yönetimi hakkında bir çıkarımda bulununuz ve bir öneri yazınız.", hint: "En uzun süre ayrılan etkinliği diğer etkinliklerle kıyasla.", rubric: GENEL_RUBRIK.grafik },
+            { code: "T.O.7.15 (14 Puan)", pts: 14, passage: "“Yapay zekâ, büyük veri kümelerini analiz ederek insanların öğrenme süreçlerini kişiselleştiren bir teknolojidir. Eğitimde eksik konuların hızla belirlenmesini sağlar.”", stem: "3. Metnin 3 anahtar kelimesini belirleyip metinle ilişkisini açıklayınız.", hint: "Metnin odaklandığı teknoloji ve kullanım alanına bak.", rubric: GENEL_RUBRIK.anahtar },
+            { code: "T.O.7.18 (14 Puan)", pts: 14, passage: "“Basılı kitaplar göz yorgunluğunu azaltırken e-kitaplar binlerce eseri tek bir cihazda taşıma kolaylığı sunar. Örneğin bir tablette 500 romanı rahatça saklayabilirsiniz.”", stem: "4. Metindeki iki düşünceyi geliştirme yolunu belirleyiniz ve işlevini açıklayınız.", hint: "İki farklı kitap türünün kıyaslanmasına ve ikinci cümlenin başlangıcına bak.", rubric: GENEL_RUBRIK.dusunce },
+            { code: "T.O.7.19 (14 Puan)", pts: 14, passage: "“Sınav salonundaki sessizlik o kadar ağırdı ki sanki bir iğne düşse dağlar yankılanacaktı.”", stem: "5. Bu cümlede kullanılan söz sanatını belirleyip anlatıma etkisini açıklayınız.", hint: "Sessizliğin nasıl bir aşırılıkla anlatıldığını incele.", rubric: GENEL_RUBRIK.sanat },
+            { code: "T.O.7.20 (14 Puan)", pts: 14, passage: "“Her yıl binlerce öğrenci planlı çalışarak hayalindeki liseye yerleşiyor. Siz de bugün 30 dakikalık bir plan yaparak bu başarı hikâyesinin bir parçası olabilirsiniz!”", stem: "6. Yazarın kullandığı ikna etme tekniğini belirleyip metinle ilişkisini yazınız.", hint: "Çoğunluğun başarısına yapılan vurguya ve okuyucuya yöneltilen çağrıya dikkat et.", rubric: GENEL_RUBRIK.ikna },
+            { code: "T.Y.7.1 (16 Puan)", pts: 16, passage: "Okul müdürlüğüne, okul bahçesine satranç masaları konulmasını talep eden resmî bir dilekçe / mesaj yazacaksınız.", stem: "7. Resmî hitap, gerekçe, talep ve uygun kapanış/imza düzenine dikkat ederek kısa bir dilekçe metni yazınız.", hint: "Resmî makama yazılan dilekçe hitabı ve kapanış kalıbını kullan.", rubric: GENEL_RUBRIK.yazma }
+          ]
+        },
+        {
+          id: "p3", num: 3, name: "Prova 3", theme: "Sağlık, Spor ve Dayanışma", pdf: "pdf/7-sinif-turkce-yazili-prova-3.pdf",
+          questions: [
+            { code: "T.O.7.4 (14 Puan)", pts: 14, passage: "“Antrenörün **yapıcı** eleştirileri sayesinde takımımız moralini bozmadan hatalarını gördü ve bir sonraki maçı kazandı.”", stem: "1. 'yapıcı' sözcüğünün anlamını bağlamdan tahmin edip ipucunu yazınız.", hint: "Eleştirilerin takım üzerindeki etkisini anlatan bölüme bak.", rubric: GENEL_RUBRIK.soz },
+            { code: "T.O.7.8 (14 Puan)", pts: 14, passage: "Bir ortaokulda öğrencilerin en çok katıldığı spor kulüplerinin üye sayıları aşağıdadır." + barSvg("Spor Kulüpleri Üye Dağılımı", [{ l: "Basketbol", v: 48 }, { l: "Voleybol", v: 44 }, { l: "Masa Tenisi", v: 26 }, { l: "Atletizm", v: 12 }]), stem: "2. Grafikteki verilerden kanıt göstererek öğrencilerin hangi spor türüne (takım vs bireysel) daha çok yöneldiğini çıkarım yaparak açıklayınız.", hint: "Takım sporları ile bireysel sporların toplam sayılarını karşılaştır.", rubric: GENEL_RUBRIK.grafik },
+            { code: "T.O.7.15 (14 Puan)", pts: 14, passage: "“Dengeli beslenme; vücudun ihtiyaç duyduğu protein, karbonhidrat, vitamin ve mineralleri yeterli miktarda almasıdır. Büyüme çağındaki çocuklarda odaklanmayı artırır.”", stem: "3. Metnin 3 anahtar kelimesini belirleyip metinle ilişkisini yazınız.", hint: "Metnin tanımını yaptığı kavramı ve ortaya çıkardığı sonucu seç.", rubric: GENEL_RUBRIK.anahtar },
+            { code: "T.O.7.18 (14 Puan)", pts: 14, passage: "“Başarı bir maraton gibidir; hızlı başlayan değil, temposunu koruyan kazanır. Ünlü yazar Tolstoy da 'Sabır ve zaman en güçlü iki savaşçıdır.' diyerek bunu vurgular.”", stem: "4. Metindeki iki düşünceyi geliştirme yolunu belirleyip açıklayınız.", hint: "İlk cümledeki 'gibi' edatına ve ikinci cümledeki tırnak içi söze dikkat et.", rubric: GENEL_RUBRIK.dusunce },
+            { code: "T.O.7.19 (14 Puan)", pts: 14, passage: "“Kışın dondurucu soğuğunda sıcacık bir tebessüm, karanlık sokakları aydınlatan bir güneş gibiydi.”", stem: "5. Cümledeki iki söz sanatını bularak hangi sözcüklerle yapıldığını yazınız.", hint: "Karşıt anlamlı sözcükleri ve 'gibi' ile kurulan ilişkiyi incele.", rubric: GENEL_RUBRIK.sanat },
+            { code: "T.O.7.20 (14 Puan)", pts: 14, passage: "“Günde sadece 20 dakika yürüyüş yapmak bile kalp sağlığını korur, stresi azaltır, uykuyu düzenler. Sağlığınız için ertelemeyin; bugün yürüyüşe çıkın!”", stem: "6. Yazarın başvurduğu ikna etme tekniklerini belirleyip metinle ilişkisini açıklayınız.", hint: "İlk cümledeki somut faydaları ve son cümledeki eylem çağrısını incele.", rubric: GENEL_RUBRIK.ikna },
+            { code: "T.Y.7.1 (16 Puan)", pts: 16, passage: "Hasta olduğu için 3 gündür okula gelemeyen yakın bir arkadaşınıza geçmiş olsun demek ve ders notlarını paylaşmak için bir mesaj/e-posta yazacaksınız.", stem: "7. Samimi hitap, geçmiş olsun dileği, ders notlarıyla ilgili bilgi ve sıcak bir kapanış içeren mesajınızı yazınız.", hint: "Yakın arkadaşına yazacağın için sıcak, samimi ve düzenli bir dil kullan.", rubric: GENEL_RUBRIK.yazma }
+          ]
+        },
+        {
+          id: "p4", num: 4, name: "Prova 4", theme: "Kültür, Sanat ve Şehir Yaşamı", pdf: "pdf/7-sinif-turkce-yazili-prova-4.pdf",
+          questions: [
+            { code: "T.O.7.4 (14 Puan)", pts: 14, passage: "“Tarihî çarşıdaki **özgün** el sanatları, başka hiçbir şehirde benzerine rastlanmayan desenleriyle turistlerin ilgisini çekiyor.”", stem: "1. 'özgün' sözcüğünün anlamını metindeki ipuçlarından tahmin ediniz ve ipucunu yazınız.", hint: "Desenlerin diğer şehirlerle kıyaslandığı kısma dikkat et.", rubric: GENEL_RUBRIK.soz },
+            { code: "T.O.7.8 (14 Puan)", pts: 14, passage: "Bir ilçe belediyesinin kültür merkezine bir ayda gelen ziyaretçi sayıları yaş gruplarına göre verilmiştir." + barSvg("Kültür Merkezi Ziyaretçileri", [{ l: "Çocuk", v: 65 }, { l: "Genç", v: 32 }, { l: "Yetişkin", v: 54 }, { l: "65+ Yaş", v: 19 }]), stem: "2. Grafik verilerinden kanıt toplayarak hangi yaş gruplarının katılımının düşük olduğunu ve belediyenin ne yapabileceğini çıkarım yaparak yazınız.", hint: "En düşük iki sütunu en yüksek sütunla karşılaştırıp çözüm öner.", rubric: GENEL_RUBRIK.grafik },
+            { code: "T.O.7.15 (14 Puan)", pts: 14, passage: "“Tiyatro, seyirciyle canlı iletişim kurarak empati becerisini besleyen köklü bir sahne sanatıdır. Çocuk yaşta tiyatro izlemek konuşma ve dinleme kültürünü geliştirir.”", stem: "3. Metnin 3 anahtar kelimesini belirleyiniz ve metinle ilişkisini açıklayınız.", hint: "Metnin merkezindeki sanat dalı ve kazandırdığı becerilere odaklan.", rubric: GENEL_RUBRIK.anahtar },
+            { code: "T.O.7.18 (14 Puan)", pts: 14, passage: "“Anadolu; Hititler, Frigler ve Urartular gibi pek çok medeniyete ev sahipliği yapmıştır. Tarihî kalıntıları korumak, geçmişle gelecek arasında köprü kurmaktır.”", stem: "4. Metindeki iki düşünceyi geliştirme yolunu belirleyiniz ve metne katkısını yazınız.", hint: "İlk cümlede sıralanan medeniyet adlarına ve ikinci cümlenin yüklemine bak.", rubric: GENEL_RUBRIK.dusunce },
+            { code: "T.O.7.19 (14 Puan)", pts: 14, passage: "“Yaşlı çınar ağacı gölgesinde oturan çocuklara dönüp: ‘Köklerime iyi bakın, ben de size serinlik vereyim.’ dedi.”", stem: "5. Bu cümledeki söz sanatını belirleyip anlatıma katkısını açıklayınız.", hint: "İnsan dışı bir varlığın doğrudan cümle kurmasına dikkat et.", rubric: GENEL_RUBRIK.sanat },
+            { code: "T.O.7.20 (14 Puan)", pts: 14, passage: "“Müzeler yalnızca eski eşyaların durduğu yerler değildir; atalarımızın emeğini ve hikâyesini yaşatan canlı hafızamızdır. Hafta sonu bir müzeyi ziyaret ederek bu mirasa sahip çıkalım.”", stem: "6. Yazarın okuyucuyu ikna etmek için başvurduğu tekniği açıklayınız.", hint: "Ortak değerlere seslenen ifadelere ve yüklemdeki kişi ekine dikkat et.", rubric: GENEL_RUBRIK.ikna },
+            { code: "T.Y.7.1 (16 Puan)", pts: 16, passage: "Sınıfça düzenleyeceğiniz 'Şiir Dinletisi'ne Türkçe öğretmeninizi davet eden saygılı bir davetiye / e-posta yazacaksınız.", stem: "7. Öğretmene uygun saygılı hitap, etkinliğin yer-zaman bilgisi ve nazik kapanış içeren davet metninizi yazınız.", hint: "Öğretmenine yazacağın için saygılı hitap ve nazik kapanış kullan.", rubric: GENEL_RUBRIK.yazma }
+          ]
+        },
+        {
+          id: "p5", num: 5, name: "Prova 5", theme: "Çevre, Uzay ve Gelecek", pdf: "pdf/7-sinif-turkce-yazili-prova-5.pdf",
+          questions: [
+            { code: "T.O.7.4 (14 Puan)", pts: 14, passage: "“Kuraklık nedeniyle gölün suyu giderek azalınca bölgedeki kuşlar kendilerine daha **elverişli**, bol sulu yeni alanlar aramaya başladı.”", stem: "1. 'elverişli' sözcüğünün anlamını metindeki ipuçlarından tahmin ediniz ve ipucunu yazınız.", hint: "Kuşların kuraklık sonrası nasıl bir alan aradığına dikkat et.", rubric: GENEL_RUBRIK.soz },
+            { code: "T.O.7.8 (14 Puan)", pts: 14, passage: "Bir okulda 'Sıfır Atık' projesi kapsamında bir ayda toplanan geri dönüşüm miktarları (kg) grafikte verilmiştir." + barSvg("Aylık Toplanan Atık Miktarı (kg)", [{ l: "Kâğıt", v: 85 }, { l: "Plastik", v: 40 }, { l: "Cam", v: 25 }, { l: "Pil", v: 10 }]), stem: "2. Grafikteki verilerden kanıt göstererek okulda en çok hangi atığın oluştuğunu ve bunun sebebini çıkarım yaparak yazınız.", hint: "En yüksek sütunu diğerlerinin toplamıyla ve okul ortamıyla ilişkilendir.", rubric: GENEL_RUBRIK.grafik },
+            { code: "T.O.7.15 (14 Puan)", pts: 14, passage: "“Güneş enerjisi, tükenmeyen ve havayı kirletmeyen yenilenebilir bir enerji türüdür. Çatılara kurulan paneller sayesinde evlerin elektrik ihtiyacı çevreye zarar vermeden karşılanabilir.”", stem: "3. Metnin 3 anahtar kelimesini belirleyip metinle ilişkisini açıklayınız.", hint: "Enerji kaynağının adı, özelliği ve koruduğu alan üzerine odaklan.", rubric: GENEL_RUBRIK.anahtar },
+            { code: "T.O.7.18 (14 Puan)", pts: 14, passage: "“Mars, kızıl tozlarla kaplı yüzeyi nedeniyle 'Kızıl Gezegen' olarak bilinir. Dünya'da bir yıl 365 gün sürerken Mars'ta bir yıl 687 gün sürer.”", stem: "4. Metindeki iki düşünceyi geliştirme yolunu belirleyip açıklayınız.", hint: "İkinci cümlede iki gezegenin hangi verilerle kıyaslandığına bak.", rubric: GENEL_RUBRIK.dusunce },
+            { code: "T.O.7.19 (14 Puan)", pts: 14, passage: "“Yıldızlar gece gökyüzünde birer elmas tanesi gibi parlıyor, yolunu kaybeden gezginlere rehberlik ediyordu.”", stem: "5. Cümledeki iki söz sanatını belirleyiniz ve anlatıma etkisini açıklayınız.", hint: "'gibi' edatıyla kurulan ilişkiye ve yıldızlara yüklenen insan özelliğine bak.", rubric: GENEL_RUBRIK.sanat },
+            { code: "T.O.7.20 (14 Puan)", pts: 14, passage: "“Unutmayın, doğa bize atalarımızdan kalan bir miras değil, çocuklarımızdan aldığımız bir emanettir. Tek bir fidan dikerek bile yarınlara nefes olabilirsiniz!”", stem: "6. Yazarın başvurduğu ikna etme tekniklerini belirleyip açıklayınız.", hint: "Vicdana ve gelecek sorumluluğuna seslenen ifadeleri incele.", rubric: GENEL_RUBRIK.ikna },
+            { code: "T.Y.7.1 (16 Puan)", pts: 16, passage: "Okulunuzun Çevre Kulübü adına, tüm öğrencilere 'Fidan Dikme Şenliği'ni duyuran dijital bir duyuru/mesaj yazacaksınız.", stem: "7. Dikkat çekici bir başlık, uygun hitap, etkinliğin amacı/zamanı ve motive edici bir kapanış içeren duyuru metninizi yazınız.", hint: "Duyuru başlığı + hitap + ne/ne zaman/nerede + motive edici kapanış.", rubric: GENEL_RUBRIK.yazma }
+          ]
+        }
+      ];
+
+      /* MEB EK-1 7 KAZANIM × 2 KART = 14 ÇEVİRMELİ ÖZET KARTI */
+      const FLASHCARDS = [
+        { id: "k01", cat: "T.O.7.4", title: "Bağlamdan Anlam Tahmini Formülü", front: "Anlamını bilmediğin sözcüğü nasıl çözersin?", rule: "1) Sözcüğün hemen önündeki ve arkasındaki cümleyi oku. 2) Zıt/eş anlamlı ipuçlarını bul. 3) Tahminini cümlede yerine koyup anlamı kontrol et.", example: "“alkış tutan coşkulu kalabalık” → heyecanlı, neşeli.", trap: "Sadece sözcüğe bakma; mutlaka cümlenin tamamındaki ipucunu yaz!" },
+        { id: "k02", cat: "T.O.7.4", title: "Tahmini Doğrulama Adımı", front: "Yazılıda tam puan için ne eklemelisin?", rule: "Tahminini yazdıktan sonra cümledeki hangi ifadenin seni bu anlama götürdüğünü kanıt olarak göster.", example: "Tahminimi yerine koyduğumda cümlenin anlamı bozulmuyor.", trap: "Bağlamdaki ipucunu göstermeden yalnızca anlam yazarsan puan kırılır!" },
+        { id: "k03", cat: "T.O.7.8", title: "Metin + Görselden Üst Düzey Çıkarım", front: "Grafik/görsel sorularında tam puan adımları", rule: "1) Grafikteki en yüksek ve en düşük değerleri kanıt olarak yaz. 2) Bu kanıtı metindeki hedefle ilişkilendir. 3) Kendi yargını/önerini ekle.", example: "En az üye Satrançta (10) olduğu için tanıtım afişi Satranç için yapılmalıdır.", trap: "Grafikte olmayan bir sayıyı tahmin etme; mutlaka gerçek veriyi kanıt göster!" },
+        { id: "k04", cat: "T.O.7.8", title: "Çıkarım ile Doğrudan Bilgi Farkı", front: "İkisini yazılıda nasıl ayırırsın?", rule: "Doğrudan bilgi metinde aynen yazar. Çıkarım ise kanıtlardan hareketle senin ulaştığın yeni ve mantıklı sonuçtur.", example: "Veri: Müzik 50, Satranç 10 → Çıkarım: Sanatsal kulüplere ilgi daha yüksek.", trap: "Sadece grafiği tekrarlamak çıkarım değildir; mutlaka yorum/sonuç ekle!" },
+        { id: "k05", cat: "T.O.7.15", title: "Anahtar Kelime Nasıl Seçilir?", front: "Bilgilendirici metinde 3 altın ölçüt", rule: "Anahtar kelimeler metnin konusunu doğrudan yansıtır, metinde sık tekrarlanır veya diğer cümleleri birbirine bağlar.", example: "Arılar metninde: 'arılar, tozlaşma, tarım ürünleri'.", trap: "'ve, için, çok, güzel' gibi genel sözcükler asla anahtar kelime değildir!" },
+        { id: "k06", cat: "T.O.7.15", title: "Anahtar Kelime – Metin İlişkisi", front: "Yazılıda 2. bölümü nasıl cevaplarsın?", rule: "Seçtiğin kelimeleri yazdıktan sonra 'Bu kelimeler metnin ana konusunu ve yazarın temel mesajını özetlemektedir' diyerek ilişkiyi kur.", example: "'arılar + tozlaşma' → bitkilerin çoğalmasındaki hayati rol.", trap: "Sadece kelimeleri sıralayıp bırakma; metinle ilişkisini mutlaka 1 cümleyle yaz!" },
+        { id: "k07", cat: "T.O.7.18", title: "Düşünceyi Geliştirme Yolları (1. Grup)", front: "Tanımlama, Karşılaştırma, Örnekleme", rule: "Tanımlama ('...nedir?' cevabı: '-dır/-dir'). Karşılaştırma (iki varlık/kavram kıyaslanır). Örnekleme (somut örnekler verilir).", example: "“Kitap, zihnin pusulasıdır.” (Tanımlama)", trap: "Her '-dır' eki tanımlama değildir; mutlaka 'Bu nedir?' sorusuna cevap vermeli!" },
+        { id: "k08", cat: "T.O.7.18", title: "Düşünceyi Geliştirme Yolları (2. Grup)", front: "Sayısal Veriler, Tanık Gösterme, Benzetme", rule: "Sayısal veri (%40, 20 sayfa). Tanık gösterme (uzmanın ADIYLA birlikte SÖZÜ). Benzetme (gibi, adeta).", example: "Atatürk: “Hayatta en hakiki mürşit ilimdir.” (Tanık gösterme)", trap: "Sadece kişinin adı geçip sözü yoksa tanık gösterme değil, ÖRNEKLEMEDİR!" },
+        { id: "k09", cat: "T.O.7.19", title: "Kişileştirme ve Konuşturma Farkı", front: "Teşhis vs İntak", rule: "İnsana ait özellik doğaya verilirse KİŞİLEŞTİRME (çiçekler gülümsedi). İnsan dışı varlık doğrudan konuşturulursa KONUŞTURMA (deniz: 'Beni koruyun' dedi).", example: "Her konuşturmada kişileştirme vardır ama tersi her zaman olmaz!", trap: "Söz sanatını bulduktan sonra 'anlatıma canlılık/etkileyicilik katmıştır' ilişkisini mutlaka ekle!" },
+        { id: "k10", cat: "T.O.7.19", title: "Benzetme, Abartma ve Tezat", front: "Sık sorulan 3 söz sanatı", rule: "Benzetme: zayıf olanı güçlü olana benzetme. Abartma: olduğundan çok büyük/küçük gösterme. Tezat: zıt kavramları bir arada kullanma.", example: "“pamuk gibi bulut” (Benzetme) · “dünya kadar ödev” (Abartma)", trap: "Tezat için yalnızca zıt anlamlı kelimeler yetmez; anlamca karşıtlık oluşturmalı!" },
+        { id: "k11", cat: "T.O.7.20", title: "İkna Etme Teknikleri (1. Grup)", front: "Otorite/Uzman Görüşü & Bilimsel Kanıt", rule: "Yazar, alanında güvenilir bir kurumun görüşünü veya istatistiksel veriyi paylaşarak okuyucuyu ikna eder.", example: "“Uzmanlara göre kahvaltı odaklanmayı %35 artırır.”", trap: "Sadece tekniğin adını yazma; metindeki güvenilirliği nasıl artırdığını da belirt!" },
+        { id: "k12", cat: "T.O.7.20", title: "İkna Etme Teknikleri (2. Grup)", front: "Duygusal Çağrı, Toplumsal Onay, Biz Dili", rule: "Duygusal çağrı vicdana/heyecana seslenir. Toplumsal onay 'binlerce kişi yapıyor' der. Biz dili ('hep birlikte koruyalım') ortaklık kurar.", example: "“Güne güçlü başlamak için kahvaltıyı ihmal etmeyin!”", trap: "Bir metinde birden fazla ikna tekniği bir arada bulunabilir; ikisini de yakala!" },
+        { id: "k13", cat: "T.Y.7.1", title: "Yazışmayı Başlatma ve Sonlandırma", front: "Resmî vs Samimi Hitap & Kapanış", rule: "Resmî (Müdürlük/Öğretmen): 'Sayın Öğretmenim / Okul Müdürlüğüne' → 'Saygılarımla arz ederim'. Samimi (Arkadaş): 'Sevgili ...' → 'Görüşmek üzere / İyi günler'.", example: "Hedef kitleye göre dil tonunu (resmî/samimi) baştan sona koru!", trap: "Müdürlüğe 'Merhaba hocam' veya arkadaşa 'Arz ederim' yazmak bağlam hatasıdır!" },
+        { id: "k14", cat: "T.Y.7.1", title: "Yazma Sürecinde Tam Puan Kontrolü", front: "Teslim etmeden önce 3 kontrol", rule: "1) Amaç, tarih, yer ve konu eksiksiz mi? 2) Hitap ve kapanış ifadesi var mı? 3) Büyük harf, noktalama ve paragraf düzeni temiz mi?", example: "Konu + Hitap + Ana Mesaj (Ne/Ne zaman/Nerede) + Kapanış + İmza.", trap: "Hitap ifadesinden sonra mutlaka virgül (,) koyup alt satıra büyük harfle başla!" }
+      ];
+
+      const STATUS_LABELS = { none: "Başlanmadı", studied: "Çalıştım", solved: "Soru Çözdüm", review: "Tekrar Gerek" };
+
+      function createDefault() {
+        const topics = {};
+        TOPICS.forEach(function (t) { topics[t.id] = { status: "none", questions: 0 }; });
+        return {
+          theme: localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light",
+          studentName: "",
+          examDate: "2027-01-05",
+          topics: topics,
+          provaAnswers: {},
+          provaRubrics: {},
+          knownCards: {}
+        };
+      }
+
+      function loadState() {
+        const fb = createDefault();
+        try {
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!p) return fb;
+          const m = Object.assign({}, fb, p);
+          m.topics = Object.assign({}, fb.topics, p.topics || {});
+          m.provaAnswers = p.provaAnswers || {};
+          m.provaRubrics = p.provaRubrics || {};
+          m.knownCards = p.knownCards || {};
+          return m;
+        } catch (e) { return fb; }
+      }
+
+      let state = loadState(), activeProvaIdx = 0, currentFilter = "all", currentSearch = "", cardFilter = "all", flippedCards = {};
+      function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+      function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function applyTheme() { document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light"); document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; }
+
+      function getProvaScore(pIdx) {
+        const pr = PROVAS[pIdx]; let sum = 0;
+        pr.questions.forEach(function (q, qi) {
+          q.rubric.forEach(function (r, ri) {
+            if (state.provaRubrics[pr.id + "_q" + qi + "_r" + ri]) sum += r.p;
+          });
+        });
+        return sum;
+      }
+
+      function renderKPIs() {
+        document.getElementById("examDateInput").value = state.examDate;
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const diff = Math.ceil((new Date(state.examDate + "T00:00:00") - today) / 86400000);
+        document.getElementById("kpiDaysLeft").textContent = isNaN(diff) ? "--" : (diff > 0 ? diff + " Gün" : (diff === 0 ? "Bugün!" : "Tamamlandı"));
+        document.getElementById("kpiExamDateLabel").textContent = "Hedef Yazılı Tarihi: " + state.examDate.split("-").reverse().join(".");
+        let solved = 0, review = 0, totalQ = 0;
+        TOPICS.forEach(function (t) { const it = state.topics[t.id] || { status: "none", questions: 0 }; if (it.status === "solved") solved++; if (it.status === "review") review++; totalQ += parseInt(it.questions, 10) || 0; });
+        const pct = Math.round((solved / TOPICS.length) * 100);
+        document.getElementById("kpiTopicFraction").textContent = solved + " / " + TOPICS.length;
+        document.getElementById("kpiTopicPercent").textContent = "%" + pct;
+        document.getElementById("kpiTopicBar").style.width = pct + "%";
+        document.getElementById("kpiReviewCount").textContent = review + " tekrar";
+        document.getElementById("kpiTotalQuestions").textContent = totalQ.toLocaleString("tr-TR");
+      }
+
+      function renderLessons() {
+        document.getElementById("lessonList").innerHTML = LESSONS.map(function (ls) {
+          return '<article class="lesson-card">' +
+            '<div class="lesson-head"><h3 class="lesson-title">' + ls.title + '</h3><span class="badge badge-primary">' + ls.code + '</span></div>' +
+            '<p style="margin:0; font-size:0.9rem; color:var(--text-muted);">' + ls.summary + '</p>' +
+            '<div class="lesson-cols">' +
+              '<div class="lesson-box"><h4>Adım Adım Çözüm Stratejisi</h4><ol>' + ls.steps.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol></div>' +
+              '<div class="lesson-box"><h4>Çözümlü Mini Örnek</h4><div style="margin-bottom:6px;">' + ls.exampleText.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + '</div><div style="color:var(--success); font-weight:600;">✓ ' + ls.exampleSol.replace(/\n/g, "<br/>") + '</div></div>' +
+            '</div>' +
+            '<div class="lesson-tip"><strong>💡 Yazılı Püf Noktası:</strong> ' + ls.tip + '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      function renderProvaSelector() {
+        document.getElementById("provaSelectorBar").innerHTML = PROVAS.map(function (p, i) {
+          const sc = getProvaScore(i);
+          return '<button type="button" class="prova-btn' + (i === activeProvaIdx ? " active" : "") + '" data-pidx="' + i + '">' +
+            '<div class="prova-btn-top"><span>' + p.name + '</span><span class="badge ' + (sc >= 85 ? "badge-success" : "badge-primary") + '">' + sc + '/100</span></div>' +
+            '<div class="prova-btn-sub">' + p.theme + '</div></button>';
+        }).join("");
+        document.querySelectorAll("[data-pidx]").forEach(function (b) {
+          b.addEventListener("click", function () { activeProvaIdx = parseInt(b.getAttribute("data-pidx"), 10); renderProvaSelector(); renderProvaQuestions(); });
+        });
+      }
+
+      function renderProvaQuestions() {
+        const pr = PROVAS[activeProvaIdx];
+        document.getElementById("activeProvaLabel").textContent = pr.name.toUpperCase() + " (" + pr.theme.toUpperCase() + ") • ÖZ DEĞERLENDİRME KONTROL PUANIN";
+        document.getElementById("activeProvaScore").textContent = String(getProvaScore(activeProvaIdx));
+        const dlBtn = document.getElementById("downloadActiveProvaBtn");
+        dlBtn.setAttribute("href", pr.pdf);
+        dlBtn.textContent = "📥 " + pr.name + " İndir (Öğrenci PDF)";
+
+        const container = document.getElementById("provaQuestionsContainer");
+        container.innerHTML = pr.questions.map(function (q, qi) {
+          const aKey = pr.id + "_q" + qi;
+          const rHtml = q.rubric.map(function (r, ri) {
+            const rKey = aKey + "_r" + ri;
+            return '<label class="rubric-item"><input type="checkbox" data-rkey="' + rKey + '"' + (state.provaRubrics[rKey] ? " checked" : "") + '/><span>' + r.l + ' <strong>(+' + r.p + ' Puan)</strong></span></label>';
+          }).join("");
+          return '<article class="q-card">' +
+            '<div class="q-head"><span class="badge badge-primary">' + q.code + '</span><span class="badge badge-purple">' + q.pts + ' Puan</span></div>' +
+            '<div class="reading-box">' + q.passage.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") + '</div>' +
+            '<p class="q-stem">' + q.stem + '</p>' +
+            '<textarea class="answer-area" data-akey="' + aKey + '" placeholder="Cevabınızı buraya yazınız...">' + esc(state.provaAnswers[aKey] || "") + '</textarea>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-sm" type="button" data-tog="h_' + aKey + '">💡 Çözüm İpucu</button><button class="btn btn-sm btn-primary" type="button" data-tog="r_' + aKey + '">✅ Canlı Öz Değerlendirme Rubriği</button></div>' +
+            '<div id="h_' + aKey + '" class="collapse-box hint-box"><strong>Yönlendirici İpucu:</strong> ' + q.hint + '</div>' +
+            '<div id="r_' + aKey + '" class="collapse-box rubric-box"><div style="font-weight:700;">Cevabını Kontrol Et (Öz Değerlendirme):</div>' + rHtml + '</div>' +
+          '</article>';
+        }).join("");
+
+        container.querySelectorAll("[data-akey]").forEach(function (ta) {
+          ta.addEventListener("input", function () { state.provaAnswers[ta.getAttribute("data-akey")] = ta.value; save(); });
+        });
+        container.querySelectorAll("[data-tog]").forEach(function (b) {
+          b.addEventListener("click", function () { document.getElementById(b.getAttribute("data-tog")).classList.toggle("show"); });
+        });
+        container.querySelectorAll("[data-rkey]").forEach(function (c) {
+          c.addEventListener("change", function () {
+            state.provaRubrics[c.getAttribute("data-rkey")] = c.checked;
+            save();
+            document.getElementById("activeProvaScore").textContent = String(getProvaScore(activeProvaIdx));
+            renderProvaSelector();
+          });
+        });
+      }
+
+      function renderCards() {
+        const known = FLASHCARDS.filter(function (c) { return state.knownCards[c.id]; }).length;
+        document.getElementById("knownCounter").textContent = "Öğrenilen: " + known + " / " + FLASHCARDS.length;
+        const list = FLASHCARDS.filter(function (c) { return cardFilter === "all" ? true : (cardFilter === "unlearned" ? !state.knownCards[c.id] : c.cat === cardFilter); });
+        const grid = document.getElementById("flashGrid");
+        if (!list.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Bu filtrede tekrar edilecek kart kalmadı. Harikasın!</div>'; return; }
+        grid.innerHTML = list.map(function (c) {
+          const k = Boolean(state.knownCards[c.id]), fl = Boolean(flippedCards[c.id]);
+          return '<div class="flash-card' + (k ? " known" : "") + (fl ? " flipped" : "") + '" data-cid="' + c.id + '">' +
+            '<div><span class="badge badge-purple">' + c.cat + '</span>' +
+              '<div class="flash-front"><div class="flash-front-title">' + c.title + '</div><p style="margin:0; font-size:0.86rem; color:var(--text-muted);">' + c.front + '</p><div style="margin-top:12px; font-size:0.8rem; color:var(--primary); font-weight:700;">↻ Kural, örnek ve yazılı tuzağını görmek için tıkla</div></div>' +
+              '<div class="flash-back"><div><strong>Kural:</strong> ' + c.rule + '</div><div style="margin-top:5px;"><strong>Örnek:</strong> ' + c.example + '</div><div class="trap-note"><strong>⚠️ Yazılı Tuzağı:</strong> ' + c.trap + '</div></div>' +
+            '</div>' +
+            '<div class="flash-actions"><button class="btn btn-sm" type="button">↻ Kartı Çevir</button><button class="btn btn-sm ' + (k ? "btn-success" : "") + '" type="button" data-know="' + c.id + '">' + (k ? "✓ Biliyorum" : "Öğrendim İşaretle") + '</button></div></div>';
+        }).join("");
+        grid.querySelectorAll(".flash-card").forEach(function (card) { card.addEventListener("click", function (e) { if (e.target.closest("[data-know]")) return; const id = card.getAttribute("data-cid"); flippedCards[id] = !flippedCards[id]; card.classList.toggle("flipped", flippedCards[id]); }); });
+        grid.querySelectorAll("[data-know]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); const id = b.getAttribute("data-know"); state.knownCards[id] = !state.knownCards[id]; save(); renderCards(); }); });
+      }
+
+      function renderTopics() {
+        const q = currentSearch.trim().toLocaleLowerCase("tr-TR");
+        const list = TOPICS.filter(function (t) {
+          const st = (state.topics[t.id] || { status: "none" }).status;
+          if (currentFilter === "review" && st !== "review") return false;
+          if (currentFilter !== "all" && currentFilter !== "review" && t.cat !== currentFilter) return false;
+          if (q && t.name.toLocaleLowerCase("tr-TR").indexOf(q) === -1) return false;
+          return true;
+        });
+        document.getElementById("topicList").innerHTML = list.length ? list.map(function (t) {
+          const d = state.topics[t.id] || { status: "none", questions: 0 };
+          return '<div class="topic-row"><div><div class="topic-name">' + esc(t.name) + '</div><div class="topic-meta"><span class="cat-tag">' + esc(t.cat) + '</span><span>Durum: <strong>' + STATUS_LABELS[d.status] + '</strong></span></div></div>' +
+            '<div class="status-group">' + ["none", "studied", "solved", "review"].map(function (s) { return '<button class="st-btn' + (d.status === s ? " active" : "") + '" type="button" data-tid="' + t.id + '" data-st="' + s + '">' + STATUS_LABELS[s] + '</button>'; }).join("") + '</div>' +
+            '<div class="q-counter"><input class="q-input" type="number" min="0" max="9999" value="' + (parseInt(d.questions, 10) || 0) + '" data-q-id="' + t.id + '" /><button class="btn btn-sm" type="button" data-q-add="' + t.id + '" data-delta="10">+10</button><button class="btn btn-sm" type="button" data-q-add="' + t.id + '" data-delta="20">+20</button></div></div>';
+        }).join("") : '<div class="empty-state">Seçilen filtreye uygun konu bulunamadı.</div>';
+      }
+
+      document.getElementById("studentNameInput").value = state.studentName;
+      document.getElementById("studentNameInput").addEventListener("input", function (e) { state.studentName = e.target.value; save(); });
+      document.getElementById("examDateInput").addEventListener("change", function (e) { if (e.target.value) { state.examDate = e.target.value; save(); renderKPIs(); } });
+      document.getElementById("themeToggleBtn").addEventListener("click", function () { state.theme = state.theme === "dark" ? "light" : "dark"; save(); applyTheme(); });
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.addEventListener("click", function () { document.querySelectorAll(".tab-btn").forEach(function (x) { x.classList.toggle("active", x === b); }); document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); }); document.getElementById("panel-" + b.getAttribute("data-tab")).classList.add("active"); }); });
+      document.querySelectorAll(".pill[data-cfilter]").forEach(function (p) { p.addEventListener("click", function () { cardFilter = p.getAttribute("data-cfilter"); document.querySelectorAll(".pill[data-cfilter]").forEach(function (x) { x.classList.toggle("active", x === p); }); renderCards(); }); });
+      document.querySelectorAll(".pill[data-filter]").forEach(function (p) { p.addEventListener("click", function () { currentFilter = p.getAttribute("data-filter"); document.querySelectorAll(".pill[data-filter]").forEach(function (x) { x.classList.toggle("active", x === p); }); renderTopics(); }); });
+      document.getElementById("topicSearchInput").addEventListener("input", function (e) { currentSearch = e.target.value; renderTopics(); });
+      document.getElementById("topicList").addEventListener("click", function (e) {
+        const st = e.target.closest(".st-btn"); if (st) { const id = st.getAttribute("data-tid"); state.topics[id] = Object.assign({ status: "none", questions: 0 }, state.topics[id], { status: st.getAttribute("data-st") }); save(); renderTopics(); renderKPIs(); return; }
+        const add = e.target.closest("[data-q-add]"); if (add) { const id = add.getAttribute("data-q-add"); const cur = state.topics[id] || { status: "none", questions: 0 }; cur.questions = (parseInt(cur.questions, 10) || 0) + parseInt(add.getAttribute("data-delta"), 10); if (cur.status === "none") cur.status = "solved"; state.topics[id] = cur; save(); renderTopics(); renderKPIs(); }
+      });
+      document.getElementById("resetProvaBtn").addEventListener("click", function () {
+        const pr = PROVAS[activeProvaIdx];
+        if (!window.confirm(pr.name + " cevapları ve öz değerlendirme puanları sıfırlansın mı?")) return;
+        Object.keys(state.provaAnswers).forEach(function (k) { if (k.indexOf(pr.id + "_") === 0) delete state.provaAnswers[k]; });
+        Object.keys(state.provaRubrics).forEach(function (k) { if (k.indexOf(pr.id + "_") === 0) delete state.provaRubrics[k]; });
+        save(); renderProvaSelector(); renderProvaQuestions();
+      });
+      document.getElementById("exportJsonBtn").addEventListener("click", function () { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "7-sinif-turkce-yazili-hazirlik.json"; a.click(); });
+      document.getElementById("resetAllBtn").addEventListener("click", function () { if (!window.confirm("Tüm veriler sıfırlansın mı?")) return; state = createDefault(); save(); renderKPIs(); renderProvaSelector(); renderProvaQuestions(); renderCards(); renderTopics(); });
+
+      applyTheme(); renderKPIs(); renderLessons(); renderProvaSelector(); renderProvaQuestions(); renderCards(); renderTopics();
+    })();
+  </script>
+</body>
+</html>

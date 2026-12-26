@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Sınıf Türkçe • Ortak Yazılı Simülatörü & 16 Özet Kartı</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-2: #f8fafc; --border: #e2e8f0;
+      --text: #0f172a; --text-muted: #475569; --primary: #1d4ed8; --primary-hover: #1e40af;
+      --primary-soft: #eff6ff; --success: #059669; --success-soft: #ecfdf5;
+      --warning: #d97706; --warning-soft: #fffbeb; --danger: #dc2626; --danger-soft: #fef2f2;
+      --purple: #7c3aed; --purple-soft: #f5f3ff; --shadow: 0 4px 16px rgba(15, 23, 42, 0.06); --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220; --surface: #111b2e; --surface-2: #17233a; --border: #25344f;
+      --text: #f1f5f9; --text-muted: #94a3b8; --primary: #3b82f6; --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16); --success: #10b981; --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.16); --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.16);
+      --purple: #a78bfa; --purple-soft: rgba(167, 139, 250, 0.16); --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .app-shell { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #7c3aed, #1d4ed8); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+    .brand-text h1 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 8px 13px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.12s; white-space: nowrap; }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-danger-soft { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { flex: 1 1 240px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: border-color 0.12s; text-align: center; }
+    .tab-btn:hover { color: var(--text); border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .exam-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: linear-gradient(135deg, #1e3a8a, #4338ca); color: #fff; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px; }
+    .exam-score-val { font-size: 2rem; font-weight: 800; line-height: 1; }
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .reading-box { background: var(--surface-2); border-left: 4px solid var(--primary); border-radius: 10px; padding: 12px 15px; margin: 10px 0 12px; font-size: 0.92rem; }
+    .q-stem { font-weight: 700; font-size: 0.98rem; margin: 0 0 10px; }
+    .answer-area { width: 100%; min-height: 86px; resize: vertical; background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.91rem; outline: none; margin-bottom: 10px; }
+    .answer-area:focus { border-color: var(--primary); }
+    .q-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    .collapse-box { display: none; border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; margin-top: 10px; }
+    .collapse-box.show { display: block; }
+    .hint-box { background: var(--warning-soft); border: 1px solid var(--warning); }
+    .rubric-box { background: var(--success-soft); border: 1px solid var(--success); }
+    .rubric-item { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; cursor: pointer; font-size: 0.86rem; }
+    .rubric-item input { margin-top: 3px; width: 16px; height: 16px; cursor: pointer; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .pill { border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .flash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .flash-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; min-height: 225px; cursor: pointer; transition: border-color 0.12s; }
+    .flash-card:hover { border-color: var(--primary); }
+    .flash-card.flipped { border-color: var(--purple); background: var(--surface-2); }
+    .flash-card.known { border-color: var(--success); }
+    .flash-front-title { font-size: 1.02rem; font-weight: 800; margin: 10px 0 6px; }
+    .flash-back { display: none; font-size: 0.87rem; margin-top: 8px; }
+    .flash-card.flipped .flash-front { display: none; }
+    .flash-card.flipped .flash-back { display: block; }
+    .trap-note { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--danger-soft); border: 1px solid var(--danger); font-size: 0.81rem; }
+    .flash-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+    .modal h3 { margin: 0 0 6px; font-size: 1.06rem; }
+    .modal p { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted); }
+    .modal input, .modal select { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 9px 11px; font-size: 0.9rem; margin-bottom: 10px; }
+    .error-msg { display: none; background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger); border-radius: 9px; padding: 8px 12px; font-size: 0.83rem; font-weight: 600; margin-bottom: 10px; }
+    .error-msg.show { display: block; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    #print-locked-notice, #print-exam-sheet { display: none; }
+    @media (max-width: 720px) { html, body { overflow-x: hidden; } .flash-grid { grid-template-columns: 1fr; } .tab-btn { flex: 1 1 100%; } }
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      html, body { background: #fff !important; color: #0f172a !important; }
+      .app-shell, .modal-backdrop { display: none !important; }
+      body:not(.print-unlocked) #print-locked-notice { display: block !important; border: 2px solid #dc2626; border-radius: 12px; padding: 28px; margin: 40px auto; max-width: 560px; text-align: center; }
+      body.print-unlocked #print-exam-sheet { display: block !important; font-size: 10.5px; line-height: 1.42; color: #0f172a; }
+      .pe-head { border: 1.5px solid #1e3a8a; border-radius: 6px; padding: 9px 12px; margin-bottom: 10px; }
+      .pe-title { margin: 0; font-size: 14px; font-weight: 800; color: #1e3a8a; text-align: center; }
+      .pe-meta { display: flex; justify-content: space-between; margin-top: 7px; font-size: 10px; }
+      .pe-q { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid; }
+      .pe-line { border-bottom: 1px dotted #94a3b8; height: 20px; }
+      .pe-rubric { margin-top: 6px; padding-top: 5px; border-top: 1px dashed #64748b; color: #065f46; font-size: 9.8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">M3</div>
+        <div class="brand-text">
+          <h1>8. Sınıf Türkçe • Ortak Yazılı Simülatörü & 16 Özet Kartı</h1>
+          <p>Tam 7 soruluk 100 puanlık MEB açık uçlu yazılı provası ve 16 çevirmeli LGS tekrar kartı</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="btn" type="button">🌙 Koyu Tema</button>
+        <button id="pdfActionBtn" class="btn btn-primary" type="button">🔒 A4 Yazılı Kâğıdı</button>
+        <button id="relockBtn" class="btn btn-danger-soft" type="button" style="display:none;">Kilitle</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="exam" type="button">📝 MEB Açık Uçlu Yazılı Provası (7 Soru · 100 Puan)</button>
+      <button class="tab-btn" data-tab="cards" type="button">🃏 5 Dakikada Ünite Özeti (16 Çevirmeli Kart)</button>
+    </nav>
+
+    <section id="panel-exam" class="panel active">
+      <div class="exam-summary">
+        <div>
+          <div style="font-size:0.8rem; font-weight:700; opacity:0.9; text-transform:uppercase;">Rubrik Öz Değerlendirme Puanın</div>
+          <div class="exam-score-val"><span id="totalScoreVal">0</span> / 100</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:0.85rem; max-width:440px; opacity:0.95;">Cevapların tarayıcında otomatik kaydedilir. Örnek cevabı açıp sağladığın kriterleri işaretle.</span>
+          <button id="resetExamBtn" class="btn btn-sm" type="button">Sıfırla</button>
+        </div>
+      </div>
+      <div id="examQuestionsContainer"></div>
+    </section>
+
+    <section id="panel-cards" class="panel">
+      <div class="filter-bar">
+        <button class="pill active" data-cfilter="all" type="button">Tümü (16)</button>
+        <button class="pill" data-cfilter="Dil Bilgisi" type="button">Dil Bilgisi</button>
+        <button class="pill" data-cfilter="Anlam Bilgisi" type="button">Anlam Bilgisi</button>
+        <button class="pill" data-cfilter="Yazım & Noktalama" type="button">Yazım & Noktalama</button>
+        <button class="pill" data-cfilter="Yeni Nesil" type="button">Yeni Nesil</button>
+        <button class="pill" data-cfilter="unlearned" type="button">↻ Tekrar Edeceklerim</button>
+        <span class="badge badge-success" id="knownCounter" style="margin-left:auto;">Öğrenilen: 0 / 16</span>
+      </div>
+      <div id="flashGrid" class="flash-grid"></div>
+    </section>
+  </div>
+
+  <div id="teacherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="modal">
+      <h3 id="tmTitle">🔒 Öğretmen Onayı — A4 Yazılı Kâğıdı / Rubrik</h3>
+      <p>Baskıya hazır A4 ortak yazılı kâğıdı ve 100 puanlık rubrik yalnızca öğretmen onayıyla açılır.</p>
+      <form id="teacherPinForm">
+        <label for="printModeSelect" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Çıktı Türü</label>
+        <select id="printModeSelect">
+          <option value="student">Öğrenci Yazılı Kâğıdı (7 Soru, Cevap Çizgili, Cevapsız)</option>
+          <option value="teacher">Öğretmen Cevap Anahtarı ve 100 Puanlık Rubrik</option>
+        </select>
+        <label for="teacherPinInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Öğretmen Onay Kodu</label>
+        <input id="teacherPinInput" type="password" inputmode="numeric" placeholder="Onay kodunu girin" required />
+        <div id="teacherPinError" class="error-msg">Hatalı onay kodu. Lütfen tekrar deneyin.</div>
+        <div class="modal-actions">
+          <button id="closeModalBtn" class="btn" type="button">Vazgeç</button>
+          <button class="btn btn-primary" type="submit">Onayla ve A4 Hazırla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="print-locked-notice">
+    <h2 style="margin:0 0 8px; color:#dc2626;">A4 Yazılı Kâğıdı Kilitli</h2>
+    <p style="margin:0; font-size:14px; color:#334155;">Bu ortak yazılı kâğıdının baskıya hazır A4 PDF çıktısı yalnızca <strong>öğretmen onayı</strong> ile alınabilir.</p>
+  </div>
+  <div id="print-exam-sheet" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const OGRETMEN_ONAY_KODU = "8826";
+      const STORAGE_KEY = "lgs_turkce_8_m3_tam_v1";
+
+      const EXAM_QUESTIONS = [
+        {
+          id: "q1", code: "T.8.3.17 — Metnin Ana Düşüncesi", points: 15,
+          passage: "“Bir hedefe ulaşmak için yalnızca büyük hayaller kurmak yetmez; her gün atılan küçük ama düzenli adımlar, insanı en sarp zirvelere bile taşır. Başarı, bir gecede kazanılan bir şans değil, sabırla örülen bir alışkanlıktır.”",
+          stem: "1. Bu paragrafın ana düşüncesini tek bir cümleyle yazınız. (15 Puan)",
+          hint: "Yazarın okuyucuya vermek istediği temel mesajı ('Başarı neyle elde edilir?') özetle.",
+          modelAnswer: "Başarıya ulaşmak şansla değil, her gün sabırla ve düzenli olarak küçük adımlar atmakla mümkündür.",
+          rubric: [
+            { id: "r1a", label: "Düzenli ve sabırlı çalışmanın başarıyı getirdiği vurgulanmış.", pts: 10 },
+            { id: "r1b", label: "Anlam bütünlüğü ve yazım kurallarına uyulmuş.", pts: 5 }
+          ]
+        },
+        {
+          id: "q2", code: "T.8.3.5 — Söz Sanatları ve Metin Türleri", points: 15,
+          passage: "“Gece boyunca gökyüzünde gülümseyen ay, sessiz sokaklara gümüş bir örtü seriyordu.”",
+          stem: "2. Yukarıdaki cümlede kullanılan söz sanatını yazınız ve hangi sözcükle yapıldığını açıklayınız. (15 Puan)",
+          hint: "İnsana özgü bir özelliğin doğadaki bir varlığa aktarılmasına dikkat et.",
+          modelAnswer: "Kişileştirme (teşhis) sanatı vardır; insana özgü 'gülümseme' özelliği aya aktarılmıştır.",
+          rubric: [
+            { id: "r2a", label: "Kişileştirme (teşhis) sanatı doğru belirlenmiş.", pts: 10 },
+            { id: "r2b", label: "'gülümseyen ay' ifadesiyle gerekçelendirilmiş.", pts: 5 }
+          ]
+        },
+        {
+          id: "q3", code: "T.8.3.9 — Fiilimsiler", points: 15,
+          passage: "“Sabah erkenden uyanan öğrenciler, bahçede koşarak sınıflarına girmek istediler.”",
+          stem: "3. Yukarıdaki cümlede geçen üç fiilimsiyi bulup her birinin türünü (isim-fiil, sıfat-fiil, zarf-fiil) karşısına yazınız. (15 Puan)",
+          hint: "'-an', '-arak' ve '-mek' eklerini alan sözcüklere odaklan.",
+          modelAnswer: "uyanan → Sıfat-fiil, koşarak → Zarf-fiil, girmek → İsim-fiil.",
+          rubric: [
+            { id: "r3a", label: "'uyanan' (sıfat-fiil) doğru yazılmış.", pts: 5 },
+            { id: "r3b", label: "'koşarak' (zarf-fiil) doğru yazılmış.", pts: 5 },
+            { id: "r3c", label: "'girmek' (isim-fiil) doğru yazılmış.", pts: 5 }
+          ]
+        },
+        {
+          id: "q4", code: "T.8.4.18 — Cümlenin Ögeleri", points: 15,
+          passage: "“8-A sınıfı öğrencileri, yeni kitap listesini sınıf panosuna özenle astı.”",
+          stem: "4. Yukarıdaki cümleyi ögelerine ayırınız (Özne, Belirtili Nesne, Yer Tamlayıcısı, Zarf Tamlayıcısı, Yüklem). (15 Puan)",
+          hint: "Önce yüklemi ('astı') bul, sonra sırasıyla 'Kim?', 'Neyi?', 'Nereye?', 'Nasıl?' sorularını sor.",
+          modelAnswer: "Özne: 8-A sınıfı öğrencileri | Belirtili Nesne: yeni kitap listesini | Yer Tamlayıcısı: sınıf panosuna | Zarf Tamlayıcısı: özenle | Yüklem: astı.",
+          rubric: [
+            { id: "r4a", label: "Yüklem ve Özne doğru ayrılmış.", pts: 6 },
+            { id: "r4b", label: "Belirtili Nesne, Yer Tamlayıcısı ve Zarf Tamlayıcısı doğru ayrılmış.", pts: 9 }
+          ]
+        },
+        {
+          id: "q5", code: "T.8.4.19 — Fiilde Çatı", points: 10,
+          passage: "A) Okul bahçesindeki tüm fidanlar özenle sulandı.\nB) Öğrenciler fidanları özenle suladı.",
+          stem: "5. Yukarıdaki A ve B cümlelerinin öznesine göre çatılarını (etken / edilgen) gerekçesiyle yazınız. (10 Puan)",
+          hint: "İşi yapan belliyse etken; '-l/-n' eki olup işi yapan belli değilse edilgendir.",
+          modelAnswer: "A cümlesi edilgendir ('sulandı', işi yapan belli değil, sözde özne var). B cümlesi etkendir ('Öğrenciler' gerçek öznedir).",
+          rubric: [
+            { id: "r5a", label: "A = Edilgen doğru yazılmış.", pts: 5 },
+            { id: "r5b", label: "B = Etken doğru yazılmış.", pts: 5 }
+          ]
+        },
+        {
+          id: "q6", code: "T.8.4.16 — Yazım ve Noktalama", points: 15,
+          passage: "“19 mayıs 1919 pazartesi günü başlayan bu yolculuk, herşeyin değişmesini sağladı.”",
+          stem: "6. Yukarıdaki cümlede bulunan 3 yazım yanlışını bularak cümleyi doğru biçimde yeniden yazınız. (15 Puan)",
+          hint: "Belirli bir tarih bildiren ay-gün adlarına ve 'şey' sözcüğüne dikkat et.",
+          modelAnswer: "“19 Mayıs 1919 Pazartesi günü başlayan bu yolculuk, her şeyin değişmesini sağladı.” (Mayıs, Pazartesi, her şey).",
+          rubric: [
+            { id: "r6a", label: "'Mayıs' ve 'Pazartesi' büyük harfle düzeltilmiş.", pts: 10 },
+            { id: "r6b", label: "'her şey' ayrı yazılarak düzeltilmiş.", pts: 5 }
+          ]
+        },
+        {
+          id: "q7", code: "T.8.4.2 — Bilgilendirici Paragraf Yazma", points: 15,
+          passage: "",
+          stem: "7. 'Kitap okuma alışkanlığının sınav başarısına etkisi' konulu, en az 4 cümleden oluşan ve içinde en az 1 fiilimsi geçen bilgilendirici bir paragraf yazınız. (15 Puan)",
+          hint: "Giriş-gelişme-sonuç akışına, yazım-noktalamaya ve en az 1 fiilimsi kullanmaya dikkat et.",
+          modelAnswer: "Düzenli kitap okumak, öğrencilerin okuduğunu anlama hızını belirgin biçimde artırır. Farklı metinlerle karşılaşan bir öğrenci, uzun paragraf sorularında ana düşünceyi kolayca yakalar. Ayrıca zenginleşen sözcük dağarcığı sayesinde çeldirici şıkları ayırt etmek kolaylaşır. Bu nedenle her gün düzenli okuma yapmak sınav başarısının temel anahtarıdır.",
+          rubric: [
+            { id: "r7a", label: "Konuya uygun en az 4 anlamlı cümle kurulmuş.", pts: 6 },
+            { id: "r7b", label: "Paragrafta en az 1 fiilimsi doğru kullanılmış.", pts: 4 },
+            { id: "r7c", label: "Yazım, noktalama ve başlık/akış kurallarına uyulmuş.", pts: 5 }
+          ]
+        }
+      ];
+
+      const FLASHCARDS = [
+        { id: "fc01", cat: "Dil Bilgisi", title: "Sıfat-Fiil ile Çekimli Fiil Ayrımı", frontDesc: "'-mez, -ar, -dik, -ecek, -miş' ekleri", rule: "Sözcük cümlenin YÜKLEMİ ise çekimli fiildir; bir ismi niteliyorsa (veya adlaşmışsa) sıfat-fiildir.", example: "“Gelecek hafta sınav var.” (Sıfat-fiil) ↔ “Yarın okula gelecek.” (Çekimli fiil)", trap: "Devrik cümlelerde yüklem ortada olabilir; önce cümleyi kurallı hâle getir!" },
+        { id: "fc02", cat: "Dil Bilgisi", title: "Kalıcı Adlar Fiilimsi Değildir!", frontDesc: "Dolma, dondurma, çakmak, giyecek...", rule: "Fiilimsi eki aldığı hâlde bir nesnenin/kavramın kalıcı adı olmuş sözcükler fiilimsi sayılmaz ve '-ma' ile olumsuz yapılamaz.", example: "“Masadaki sarmalar çok lezzetli.” (Kalıcı ad) ↔ “İpi sarmayı bıraktı.” (İsim-fiil)", trap: "Sözcüğe '-ma/-me' olumsuzluk eki getir; anlamlıysa fiilimsidir, değilse kalıcı addır!" },
+        { id: "fc03", cat: "Dil Bilgisi", title: "Özne ile Belirtisiz Nesne Farkı", frontDesc: "İkisi de 'Ne?' sorusuna cevap verir!", rule: "Yüklemden sonra HER ZAMAN önce ÖZNE ('Yapan kim/ne?') bulunur. Özne bulunduktan sonra sorulan 'Ne?' sorusu Belirtisiz Nesneyi verir.", example: "“Çocuk (Özne) bahçede top (B.siz Nesne) oynadı.”", trap: "Sıralamayı bozarsan özne ile nesneyi karıştırırsın: Yüklem → Özne → Nesne (YÖN)!" },
+        { id: "fc04", cat: "Dil Bilgisi", title: "Söz Öbekleri Ögelerine Bölünmez", frontDesc: "Tamlamalar, deyimler, birleşik fiiller", rule: "İsim/sıfat tamlamaları, ikilemeler, deyimler ve yardımcı eylemle kurulan birleşik fiiller tek öge olarak alınır.", example: "“Eski kent müzesini (B.li Nesne) gezdik.”", trap: "Sadece 'müzesini' değil, tamlamanın tamamı ('eski kent müzesini') nesnedir!" },
+        { id: "fc05", cat: "Dil Bilgisi", title: "Cümlede Vurgu Kuralı", frontDesc: "Fiil cümlesi vs İsim cümlesi", rule: "Fiil cümlelerinde vurgu yüklemden hemen ÖNCEKİ ögededir. İsim cümlelerinde vurgu yüklemin KENDİSİNDEDİR.", example: "“Kitabı dün AKŞAM okudum.” (Vurgu: Zarf Tamlayıcısı)", trap: "Yüklem cümlenin başındaysa vurgu yüklemin kendisinde olur!" },
+        { id: "fc06", cat: "Dil Bilgisi", title: "Etken ve Edilgen Fiil Farkı", frontDesc: "Öznesine göre fiilde çatı", rule: "Etken fiilde işi yapan gerçek/gizli özne vardır. Edilgen fiilde '-l/-n' eki vardır, işi yapan belli değildir (sözde özne bulunur).", example: "“Ali camı sildi.” (Etken) ↔ “Cam silindi.” (Edilgen)", trap: "Edilgen fiilin başına 'başkası tarafından' ifadesi getirilebilir!" },
+        { id: "fc07", cat: "Dil Bilgisi", title: "Geçişli ve Geçişsiz Fiil", frontDesc: "Nesnesine göre fiilde çatı", rule: "Yüklemin başına 'onu' sözcüğünü getirdiğinde anlamlı oluyorsa GEÇİŞLİ, olmuyorsa GEÇİŞSİZDİR.", example: "“onu okudu” (Geçişli) ↔ “onu uyudu” (Geçişsiz)", trap: "Cümlede nesne yazılı olmasa bile fiil 'onu' alabiliyorsa yine geçişlidir!" },
+        { id: "fc08", cat: "Dil Bilgisi", title: "Yapısına Göre Cümle Türleri", frontDesc: "Tek yüklemli, fiilimsili, sıralı, bağlı", rule: "1 yüklem + fiilimsi yok = Basit; 1 yüklem + fiilimsi var = Birleşik; virgülle ayrılan yüklemler = Sıralı; bağlaçla bağlanan = Bağlı.", example: "“Çalışan kazanır.” (Fiilimsili / Birleşik Cümle)", trap: "İçinde fiilimsi geçen tek yüklemli cümle basit değil, birleşik cümledir!" },
+        { id: "fc09", cat: "Yazım & Noktalama", title: "Bağlaç 'de/da' ile Ek '-de/-da'", frontDesc: "En çok sorulan LGS yazım kuralı", rule: "Cümleden çıkarınca anlam bozulmuyorsa bağlaçtır (ayrı yazılır); bozuluyorsa bulunma ekidir (bitişik yazılır).", example: "“Sen de gel.” (Bağlaç) ↔ “Evde kimse yok.” (Ek)", trap: "Bağlaç olan 'de/da' asla 'te/ta' şeklinde yazılmaz!" },
+        { id: "fc10", cat: "Yazım & Noktalama", title: "Bağlaç 'ki' ve SOMBaHÇeM", frontDesc: "Bitişik ve ayrı yazılan 'ki'", rule: "Sözcüğe '-ler' getir; anlamlıysa ek olan '-ki'dir (bitişik), değilse bağlaçtır (ayrı). İstisna bitişikler: Sanki, Oysaki, Mademki, Belki, Hâlbuki, Çünkü, Meğerki.", example: "“Evdekiler” (Anlamlı → bitişik) ↔ “Duydumkiler” (Anlamsız → ayrı)", trap: "Sıfat yapan '-ki' (yarınki, akşamki) her zaman bitişik yazılır!" },
+        { id: "fc11", cat: "Yazım & Noktalama", title: "Ay ve Gün Adlarının Yazımı", frontDesc: "Büyük mü küçük mü?", rule: "Yanında belirli bir sayı/tarih varsa BÜYÜK, yoksa KÜÇÜK harfle başlar.", example: "“19 Mayıs Pazartesi” ↔ “Her yıl mayıs ayında”", trap: "'Haziran ayının ilk pazar günü'nde sayı olmadığı için küçük yazılır!" },
+        { id: "fc12", cat: "Yazım & Noktalama", title: "Noktalı Virgülün (;) 3 Görevi", frontDesc: "Virgülle en çok karıştırılan işaret", rule: "1) Virgüllü tür/takımları ayırır. 2) Ögeleri arasında virgül olan sıralı cümleleri ayırır. 3) Özneden sonra karışıklığı önler.", example: "“Sözelden Türkçe, inkılap; sayısaldan mat, fen çalıştım.”", trap: "İçinde hiç virgül bulunmayan bir cümlede noktalı virgül kullanılmaz!" },
+        { id: "fc13", cat: "Anlam Bilgisi", title: "Neden-Sonuç vs Amaç-Sonuç", frontDesc: "'için' kelimesinin tuzağı", rule: "Eylemin sebebi GERÇEKLEŞMİŞSE neden-sonuç; henüz gerçekleşmemiş bir HEDEF varsa amaç-sonuçtur.", example: "“Yağmur yağdığı için ıslandık.” (Neden) ↔ “Başarmak için çalıştı.” (Amaç)", trap: "'için' yerine 'amacıyla' koyabiliyorsan amaç-sonuçtur!" },
+        { id: "fc14", cat: "Anlam Bilgisi", title: "Öznel ve Nesnel Yargı", frontDesc: "Kanıtlanabilirlik ölçütü", rule: "Kişisel beğeni/yorum içeriyorsa ÖZNEL; herkesçe doğruluğu-yanlışlığı kanıtlanabiliyorsa NESNELDİR.", example: "“Roman 240 sayfadır.” (Nesnel) ↔ “Sürükleyici bir romandır.” (Öznel)", trap: "'sürükleyici, eşsiz, etkileyici, başarılı' gibi sıfatlar cümleyi öznel yapar!" },
+        { id: "fc15", cat: "Yeni Nesil", title: "Sözel Mantıkta 3 Altın Adım", frontDesc: "Hatasız tablo kurma", rule: "1) Sabit değişkeni (gün/raf/sıra) başlık yap. 2) Önce KESİN bilgileri yerleştir. 3) Olumsuz ipuçlarını ('değildir') eleme işaretiyle not et.", example: "1. raf = Ansiklopedi kesin ise hemen sabitle, sonra bitişik blokları yerleştir.", trap: "'Kesinlikle doğrudur' ile 'Olabilir' köklerini mutlaka ayır!" },
+        { id: "fc16", cat: "Yeni Nesil", title: "Görsel & Grafik Okuma Kuralı", frontDesc: "Sayıları topla ve oranla", rule: "Grafik sorularında önce eksen adlarını ve birimleri (adet mi, yüzde mi?) oku; ardından şıkları tek tek sayılarla doğrula.", example: "Tarih (9) + Şiir (6) = 15 > Bilim Kurgu (13).", trap: "Yüzde (%) artışı ile sayısal artış aynı şey değildir; birime dikkat et!" }
+      ];
+
+      function loadSaved() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {}; } catch (e) { return {}; }
+      }
+      const saved = loadSaved();
+      let answers = saved.answers || {};
+      let checkedRubrics = saved.checkedRubrics || {};
+      let knownCards = saved.knownCards || {};
+      let flippedCards = {};
+      let cardFilter = "all";
+      let theme = saved.theme || (localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light");
+      let printUnlocked = false;
+      let printMode = "student";
+
+      function saveAll() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, checkedRubrics, knownCards, theme })); } catch (e) {}
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        document.getElementById("themeToggleBtn").textContent = theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema";
+      }
+
+      function updateTotalScore() {
+        let sum = 0;
+        EXAM_QUESTIONS.forEach(function (q) { q.rubric.forEach(function (r) { if (checkedRubrics[r.id]) sum += r.pts; }); });
+        document.getElementById("totalScoreVal").textContent = String(sum);
+      }
+
+      function renderExam() {
+        const container = document.getElementById("examQuestionsContainer");
+        container.innerHTML = EXAM_QUESTIONS.map(function (q) {
+          const rubricHtml = q.rubric.map(function (r) {
+            return '<label class="rubric-item"><input type="checkbox" data-rubric-id="' + r.id + '"' + (checkedRubrics[r.id] ? " checked" : "") + ' /><span>' + r.label + ' <strong>(+' + r.pts + ' Puan)</strong></span></label>';
+          }).join("");
+          return (
+            '<article class="q-card">' +
+              '<div class="q-head"><span class="badge badge-primary">' + q.code + '</span><span class="badge badge-purple">' + q.points + ' Puan</span></div>' +
+              (q.passage ? '<div class="reading-box">' + q.passage.replace(/\n/g, "<br />") + '</div>' : '') +
+              '<p class="q-stem">' + q.stem + '</p>' +
+              '<textarea class="answer-area" data-ans-id="' + q.id + '" placeholder="Cevabınızı buraya yazınız...">' + (answers[q.id] || "").replace(/</g, "&lt;") + '</textarea>' +
+              '<div class="q-tools"><button class="btn btn-sm" type="button" data-toggle="hint-' + q.id + '">💡 İpucu</button><button class="btn btn-sm btn-primary" type="button" data-toggle="rubric-' + q.id + '">✅ Örnek Cevap & Rubrik</button></div>' +
+              '<div id="hint-' + q.id + '" class="collapse-box hint-box"><strong>İpucu:</strong> ' + q.hint + '</div>' +
+              '<div id="rubric-' + q.id + '" class="collapse-box rubric-box"><div><strong>Örnek Tam Puanlı Cevap:</strong> ' + q.modelAnswer + '</div><div style="margin-top:8px; font-weight:700;">Kendini Puanla:</div>' + rubricHtml + '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        container.querySelectorAll("[data-ans-id]").forEach(function (ta) {
+          ta.addEventListener("input", function () { answers[ta.getAttribute("data-ans-id")] = ta.value; saveAll(); });
+        });
+        container.querySelectorAll("[data-toggle]").forEach(function (btn) {
+          btn.addEventListener("click", function () { const el = document.getElementById(btn.getAttribute("data-toggle")); if (el) el.classList.toggle("show"); });
+        });
+        container.querySelectorAll("[data-rubric-id]").forEach(function (chk) {
+          chk.addEventListener("change", function () { checkedRubrics[chk.getAttribute("data-rubric-id")] = chk.checked; saveAll(); updateTotalScore(); });
+        });
+      }
+
+      function renderCards() {
+        const knownCount = FLASHCARDS.filter(function (c) { return knownCards[c.id]; }).length;
+        document.getElementById("knownCounter").textContent = "Öğrenilen: " + knownCount + " / " + FLASHCARDS.length;
+
+        const list = FLASHCARDS.filter(function (c) {
+          if (cardFilter === "all") return true;
+          if (cardFilter === "unlearned") return !knownCards[c.id];
+          return c.cat === cardFilter;
+        });
+
+        const grid = document.getElementById("flashGrid");
+        if (!list.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--text-muted); background:var(--surface); border:1px dashed var(--border); border-radius:12px;">Harika! Bu filtrede tekrar edilecek kart kalmadı.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (c) {
+          const isKnown = Boolean(knownCards[c.id]);
+          const isFlipped = Boolean(flippedCards[c.id]);
+          return (
+            '<div class="flash-card' + (isKnown ? " known" : "") + (isFlipped ? " flipped" : "") + '" data-card-id="' + c.id + '">' +
+              '<div><span class="badge badge-purple">' + c.cat + '</span>' +
+                '<div class="flash-front"><div class="flash-front-title">' + c.title + '</div><p style="margin:0; font-size:0.86rem; color:var(--text-muted);">' + c.frontDesc + '</p><div style="margin-top:14px; font-size:0.8rem; color:var(--primary); font-weight:700;">↻ Kural ve LGS tuzağını görmek için karta tıkla</div></div>' +
+                '<div class="flash-back"><div><strong>Kural:</strong> ' + c.rule + '</div><div style="margin-top:6px;"><strong>Örnek:</strong> ' + c.example + '</div><div class="trap-note"><strong>⚠️ LGS Tuzağı:</strong> ' + c.trap + '</div></div>' +
+              '</div>' +
+              '<div class="flash-actions"><button class="btn btn-sm" type="button">↻ Kartı Çevir</button><button class="btn btn-sm ' + (isKnown ? "btn-success" : "") + '" type="button" data-know="' + c.id + '">' + (isKnown ? "✓ Biliyorum" : "Öğrendim İşaretle") + '</button></div>' +
+            '</div>'
+          );
+        }).join("");
+
+        grid.querySelectorAll(".flash-card").forEach(function (card) {
+          card.addEventListener("click", function (e) {
+            if (e.target.closest("[data-know]")) return;
+            const id = card.getAttribute("data-card-id");
+            flippedCards[id] = !flippedCards[id];
+            card.classList.toggle("flipped", flippedCards[id]);
+          });
+        });
+        grid.querySelectorAll("[data-know]").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-know");
+            knownCards[id] = !knownCards[id];
+            saveAll();
+            renderCards();
+          });
+        });
+      }
+
+      function buildPrintExam() {
+        const isTeacher = printMode === "teacher";
+        const qHtml = EXAM_QUESTIONS.map(function (q) {
+          const rubricText = q.rubric.map(function (r) { return "• " + r.label + " (" + r.pts + "p)"; }).join("<br />");
+          return (
+            '<div class="pe-q">' +
+              '<div style="font-size:9px; color:#475569; margin-bottom:2px;"><strong>Kazanım:</strong> ' + q.code + '</div>' +
+              (q.passage ? '<div style="margin:3px 0; font-style:italic;">' + q.passage.replace(/\n/g, "<br />") + '</div>' : '') +
+              '<div><strong>' + q.stem + '</strong></div>' +
+              (isTeacher
+                ? '<div class="pe-rubric"><strong>Örnek Tam Puanlı Cevap:</strong> ' + q.modelAnswer + '<br /><strong>Rubrik:</strong><br />' + rubricText + '</div>'
+                : '<div><div class="pe-line"></div><div class="pe-line"></div><div class="pe-line"></div></div>') +
+            '</div>'
+          );
+        }).join("");
+        document.getElementById("print-exam-sheet").innerHTML =
+          '<div class="pe-head"><h1 class="pe-title">8. SINIF TÜRKÇE DERSİ ORTAK YAZILI PROVASI (7 SORU — 100 PUAN)</h1>' +
+          '<div class="pe-meta">' + (isTeacher ? '<span><strong>Öğretmen Nüshası (Cevap Anahtarı ve 100 Puanlık Rubrik)</strong></span><span>Öğretmen Onaylı A4</span>' : '<span>Adı Soyadı: ___________________________</span><span>Sınıf / No: ___________</span><span>Puan: _____ / 100</span>') + '</div></div>' + qHtml;
+      }
+
+      function updatePrintUI() {
+        const pdfBtn = document.getElementById("pdfActionBtn"), relock = document.getElementById("relockBtn");
+        if (printUnlocked) { document.body.classList.add("print-unlocked"); pdfBtn.textContent = "🖨️ A4 PDF / Yazdır"; pdfBtn.classList.remove("btn-primary"); pdfBtn.classList.add("btn-success"); relock.style.display = "inline-flex"; }
+        else { document.body.classList.remove("print-unlocked"); pdfBtn.textContent = "🔒 A4 Yazılı Kâğıdı"; pdfBtn.classList.remove("btn-success"); pdfBtn.classList.add("btn-primary"); relock.style.display = "none"; }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+          document.getElementById("panel-" + tab).classList.add("active");
+        });
+      });
+
+      document.querySelectorAll(".pill[data-cfilter]").forEach(function (p) {
+        p.addEventListener("click", function () {
+          cardFilter = p.getAttribute("data-cfilter");
+          document.querySelectorAll(".pill[data-cfilter]").forEach(function (x) { x.classList.toggle("active", x === p); });
+          renderCards();
+        });
+      });
+
+      document.getElementById("resetExamBtn").addEventListener("click", function () {
+        if (!window.confirm("Yazılı cevapları ve rubrik puanları sıfırlansın mı?")) return;
+        answers = {}; checkedRubrics = {}; saveAll(); renderExam(); updateTotalScore();
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; saveAll(); applyTheme(); });
+
+      const modal = document.getElementById("teacherModal"), pinInput = document.getElementById("teacherPinInput"), pinErr = document.getElementById("teacherPinError");
+      document.getElementById("pdfActionBtn").addEventListener("click", function () {
+        if (printUnlocked) { buildPrintExam(); window.print(); }
+        else { pinErr.classList.remove("show"); pinInput.value = ""; modal.classList.add("open"); setTimeout(function () { pinInput.focus(); }, 50); }
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+      document.getElementById("teacherPinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (pinInput.value.trim() === OGRETMEN_ONAY_KODU) { printUnlocked = true; printMode = document.getElementById("printModeSelect").value; modal.classList.remove("open"); updatePrintUI(); buildPrintExam(); window.print(); }
+        else { pinErr.classList.add("show"); pinInput.select(); }
+      });
+      document.getElementById("relockBtn").addEventListener("click", function () { printUnlocked = false; updatePrintUI(); });
+
+      applyTheme(); renderExam(); renderCards(); updateTotalScore(); updatePrintUI();
+    })();
+  </script>
+</body>
+</html>

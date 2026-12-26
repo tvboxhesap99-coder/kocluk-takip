@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Sınıf Türkçe • LGS Föy & Haftalık Takip Çizelgesi Merkezi</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-2: #f8fafc; --border: #e2e8f0;
+      --text: #0f172a; --text-muted: #475569; --primary: #1d4ed8; --primary-hover: #1e40af;
+      --primary-soft: #eff6ff; --success: #059669; --success-soft: #ecfdf5;
+      --warning: #d97706; --warning-soft: #fffbeb; --danger: #dc2626; --danger-soft: #fef2f2;
+      --teal: #0d9488; --teal-soft: #f0fdfa; --shadow: 0 4px 16px rgba(15, 23, 42, 0.06); --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220; --surface: #111b2e; --surface-2: #17233a; --border: #25344f;
+      --text: #f1f5f9; --text-muted: #94a3b8; --primary: #3b82f6; --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16); --success: #10b981; --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.16); --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.16);
+      --teal: #2dd4bf; --teal-soft: rgba(45, 212, 191, 0.15); --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .app-shell { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0d9488, #1d4ed8); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+    .brand-text h1 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 8px 13px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.12s; white-space: nowrap; }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-danger-soft { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .resource-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .res-tab { text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; box-shadow: var(--shadow); color: var(--text); transition: border-color 0.12s; }
+    .res-tab:hover { border-color: var(--primary); }
+    .res-tab.active { border-color: var(--primary); background: var(--primary-soft); }
+    .res-tab-title { font-weight: 800; font-size: 0.94rem; margin-bottom: 4px; }
+    .res-tab-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .sub-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); border-radius: 999px; padding: 6px 13px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .foy-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+    .svg-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 10px 0; }
+    .ans-key-box { display: none; background: var(--success-soft); border: 1px solid var(--success); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; margin-top: 10px; }
+    .ans-key-box.show { display: block; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .cell-input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 7px; padding: 6px 8px; font-size: 0.84rem; }
+    .cell-num { width: 72px; text-align: center; }
+    .summary-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: var(--primary-soft); border: 1px solid var(--primary); font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+    .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cheat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .cheat-card h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--primary); }
+    .cheat-card ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+    .cheat-card li { margin-bottom: 5px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 450px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+    .modal h3 { margin: 0 0 6px; font-size: 1.06rem; }
+    .modal p { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted); }
+    .modal input, .modal select { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 9px 11px; font-size: 0.9rem; margin-bottom: 10px; }
+    .error-msg { display: none; background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger); border-radius: 9px; padding: 8px 12px; font-size: 0.83rem; font-weight: 600; margin-bottom: 10px; }
+    .error-msg.show { display: block; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    #print-locked-notice, #print-sheet { display: none; }
+    @media (max-width: 780px) { html, body { overflow-x: hidden; } .resource-tabs, .cheat-grid { grid-template-columns: 1fr; } }
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      html, body { background: #fff !important; color: #0f172a !important; }
+      .app-shell, .modal-backdrop { display: none !important; }
+      body:not(.print-unlocked) #print-locked-notice { display: block !important; border: 2px solid #dc2626; border-radius: 12px; padding: 28px; margin: 40px auto; max-width: 560px; text-align: center; }
+      body.print-unlocked #print-sheet { display: block !important; font-size: 10.2px; line-height: 1.42; color: #0f172a; }
+      .ps-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1e3a8a; padding-bottom: 7px; margin-bottom: 10px; }
+      .ps-title { margin: 0; font-size: 14px; font-weight: 800; color: #1e3a8a; }
+      .ps-table { width: 100%; border-collapse: collapse; font-size: 10.2px; margin-top: 8px; }
+      .ps-table th, .ps-table td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; }
+      .ps-table th { background: #f1f5f9 !important; font-weight: 700; }
+      .ps-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">M4</div>
+        <div class="brand-text">
+          <h1>8. Sınıf Türkçe • LGS Föy & Haftalık Takip Çizelgesi Merkezi</h1>
+          <p>3 yeni nesil çalışma föyü (12 soru), etkileşimli haftalık soru çizelgesi ve 6 kartlı cep föyü</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="btn" type="button">🌙 Koyu Tema</button>
+        <button id="pdfActionBtn" class="btn btn-primary" type="button">🔒 A4 PDF / Yazdır</button>
+        <button id="relockBtn" class="btn btn-danger-soft" type="button" style="display:none;">Kilitle</button>
+      </div>
+    </header>
+
+    <nav class="resource-tabs" role="tablist">
+      <button class="res-tab active" data-res="foy" type="button">
+        <div class="res-tab-title">📄 1. Yeni Nesil LGS Çalışma Föyleri (3 Föy)</div>
+        <div class="res-tab-desc">Grafik okuma (SVG), dil bilgisi ve sözel mantık föyleri</div>
+      </button>
+      <button class="res-tab" data-res="weekly" type="button">
+        <div class="res-tab-title">📅 2. Haftalık Soru Takip Çizelgesi</div>
+        <div class="res-tab-desc">7 günlük hedef/çözülen/doğruluk tablosu (boş veya dolu A4)</div>
+      </button>
+      <button class="res-tab" data-res="cheat" type="button">
+        <div class="res-tab-title">⚡ 3. Tek Sayfa LGS Cep Föyü (6 Kart)</div>
+        <div class="res-tab-desc">Fiilimsiler, ögeler, çatı, cümle türleri, yazım ve anlam</div>
+      </button>
+    </nav>
+
+    <section id="panel-foy" class="panel active">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-teal" id="foyBadge">LGS Föy #1</span>
+            <h2 id="foyTitle" style="margin:6px 0 0; font-size:1.08rem;">Görsel/Grafik Okuma ve Paragraf Föyü</h2>
+          </div>
+          <button id="toggleFoyAnsBtn" class="btn btn-sm btn-primary" type="button">✅ Cevap Anahtarını Göster</button>
+        </div>
+        <div class="sub-pills">
+          <button class="pill active" data-foy-idx="0" type="button">Föy #1: Grafik & Paragraf (4 Soru)</button>
+          <button class="pill" data-foy-idx="1" type="button">Föy #2: Fiilimsi & Ögeler (4 Soru)</button>
+          <button class="pill" data-foy-idx="2" type="button">Föy #3: Sözel Mantık & Yazım (4 Soru)</button>
+        </div>
+        <div id="foyContent"></div>
+        <div id="foyAnsBox" class="ans-key-box"></div>
+      </div>
+    </section>
+
+    <section id="panel-weekly" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-primary">Yazdırılabilir & Etkileşimli</span>
+            <h2 style="margin:6px 0 0; font-size:1.08rem;">Haftalık LGS Türkçe Soru Takip Çizelgesi</h2>
+          </div>
+          <button id="clearWeeklyBtn" class="btn btn-sm btn-danger-soft" type="button">Tabloyu Temizle</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:110px;">Gün</th><th>Çalışılan Türkçe Konusu</th><th style="width:90px;">Hedef</th><th style="width:90px;">Çözülen</th><th style="width:85px;">Doğru</th><th style="width:85px;">Yanlış</th></tr>
+            </thead>
+            <tbody id="weeklyTableBody"></tbody>
+          </table>
+        </div>
+        <div class="summary-bar">
+          <span id="weeklySumTarget">Haftalık Hedef: 0 Soru</span>
+          <span id="weeklySumSolved">Toplam Çözülen: 0 Soru</span>
+          <span id="weeklySumAccuracy">Doğruluk Oranı: %0</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-cheat" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-teal">Tek Sayfa A4 Poster / Cep Föyü</span>
+            <h2 style="margin:6px 0 0; font-size:1.08rem;">8. Sınıf Türkçe LGS Hızlı Başvuru Tablosu</h2>
+          </div>
+        </div>
+        <div class="cheat-grid">
+          <div class="cheat-card"><h3>1. Fiilimsiler (Eylemsiler)</h3><ul><li><strong>İsim-Fiil:</strong> <em>-ma, -ış, -mak</em> (Olumsuzu '-ma' ile yapılır.)</li><li><strong>Sıfat-Fiil:</strong> <em>-an, -ası, -mez, -ar, -dik, -ecek, -miş</em></li><li><strong>Zarf-Fiil:</strong> <em>-ken, -alı, -madan, -ince, -ip, -arak, -dıkça</em></li><li><strong>Dikkat:</strong> Kalıcı adlar (<em>dolma, dondurma</em>) fiilimsi değildir!</li></ul></div>
+          <div class="cheat-card"><h3>2. Cümlenin Ögeleri (Sıra: YÖN)</h3><ul><li><strong>1. Yüklem:</strong> Tamlamalar ve birleşik fiiller bölünmez.</li><li><strong>2. Özne:</strong> Yükleme sorulan <em>"Kim? / Ne?"</em></li><li><strong>3. Nesne:</strong> Belirtili (<em>Neyi, kimi?</em>) / Belirtisiz (Özneden sonra <em>Ne?</em>)</li><li><strong>4. Tamlayıcılar:</strong> Yer T. (<em>-e/-de/-den</em>), Zarf T. (<em>Nasıl, ne zaman?</em>)</li></ul></div>
+          <div class="cheat-card"><h3>3. Fiilde Çatı</h3><ul><li><strong>Etken:</strong> Gerçek/gizli özne var (<em>Ali camı sildi</em>).</li><li><strong>Edilgen:</strong> <em>-l/-n</em> eki var, sözde özne (<em>Cam silindi</em>).</li><li><strong>Geçişli:</strong> Başına <em>"onu"</em> alır (<em>onu okudu</em>).</li><li><strong>Geçişsiz:</strong> Başına <em>"onu"</em> almaz (<em>uyudu, güldü</em>).</li></ul></div>
+          <div class="cheat-card"><h3>4. Cümle Türleri</h3><ul><li><strong>Yüklemine göre:</strong> İsim cümlesi / Fiil cümlesi</li><li><strong>Dizilişine göre:</strong> Kurallı (yüklem sonda) / Devrik</li><li><strong>Yapısına göre:</strong> Basit (tek yüklem, fiilimsi yok), Birleşik (fiilimsili), Sıralı (virgüllü), Bağlı (bağlaçlı)</li></ul></div>
+          <div class="cheat-card"><h3>5. Yazım & Noktalama Altın Kuralları</h3><ul><li><strong>Bağlaç 'de/da' ve 'ki':</strong> Ayrı yazılır (İstisna: <em>SOMBaHÇeM</em>).</li><li><strong>'şey' ve 'pek çok':</strong> Her zaman ayrı yazılır (<em>her şey</em>).</li><li><strong>Belirli Tarih:</strong> Sayı varsa ay/gün büyük (<em>19 Mayıs Pazartesi</em>).</li><li><strong>Noktalı Virgül (;):</strong> Virgüllü takımları ayırır.</li></ul></div>
+          <div class="cheat-card"><h3>6. Paragraf & Sözel Mantık İpuçları</h3><ul><li>Önce soru kökünü oku; olumsuz köklerin altını çiz.</li><li>Sözel mantıkta önce kesin bilgiyi tabloya sabitle.</li><li>Grafik sorularında eksen birimine (% mi, adet mi?) dikkat et.</li><li>Söz sanatlarında insana ait özellik doğaya aktarılmışsa <em>kişileştirme</em>dir.</li></ul></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="teacherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="modal">
+      <h3 id="tmTitle">🔒 Öğretmen Onayı — A4 Kaynak / Föy Baskısı</h3>
+      <p>Baskıya hazır A4 PDF çıktısı yalnızca öğretmen onayıyla açılır. Basılacak kaynağı seçip onay kodunu girin.</p>
+      <form id="teacherPinForm">
+        <label for="printResourceSelect" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Baskı Seçeneği</label>
+        <select id="printResourceSelect">
+          <option value="foy-student">Aktif LGS Çalışma Föyü (Cevapsız Öğrenci)</option>
+          <option value="foy-teacher">Aktif LGS Çalışma Föyü (Cevap Anahtarlı)</option>
+          <option value="weekly-blank">Haftalık Soru Takip Çizelgesi (Boş Şablon)</option>
+          <option value="weekly-filled">Haftalık Soru Takip Çizelgesi (Doldurulmuş)</option>
+          <option value="cheat">Tek Sayfa LGS Türkçe Cep Föyü (6 Kart)</option>
+        </select>
+        <label for="teacherPinInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Öğretmen Onay Kodu</label>
+        <input id="teacherPinInput" type="password" inputmode="numeric" placeholder="Onay kodunu girin" required />
+        <div id="teacherPinError" class="error-msg">Hatalı onay kodu. Lütfen tekrar deneyin.</div>
+        <div class="modal-actions">
+          <button id="closeModalBtn" class="btn" type="button">Vazgeç</button>
+          <button class="btn btn-primary" type="submit">Onayla ve A4 Hazırla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="print-locked-notice">
+    <h2 style="margin:0 0 8px; color:#dc2626;">A4 Kaynak Baskısı Kilitli</h2>
+    <p style="margin:0; font-size:14px; color:#334155;">Bu kaynak merkezindeki baskıya hazır A4 PDF çıktıları yalnızca <strong>öğretmen onayı</strong> ile alınabilir.</p>
+  </div>
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const OGRETMEN_ONAY_KODU = "8826";
+      const STORAGE_KEY = "lgs_turkce_8_m4_weekly_v2";
+      const DAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+
+      const SVG_CHART = '<div class="svg-wrap"><svg viewBox="0 0 600 180" width="100%" height="auto" role="img" aria-label="8-A Sınıfı Okunan Kitap Türleri"><line x1="55" y1="145" x2="560" y2="145" stroke="var(--border)" stroke-width="2"/><line x1="55" y1="18" x2="55" y2="145" stroke="var(--border)" stroke-width="2"/><rect x="95" y="40" width="75" height="105" rx="6" fill="#2563eb"/><text x="132" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">18</text><text x="132" y="165" text-anchor="middle" font-size="12" fill="var(--text-muted)">Roman</text><rect x="215" y="70" width="75" height="75" rx="6" fill="#059669"/><text x="252" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">13</text><text x="252" y="165" text-anchor="middle" font-size="12" fill="var(--text-muted)">Bilim Kurgu</text><rect x="335" y="93" width="75" height="52" rx="6" fill="#d97706"/><text x="372" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">9</text><text x="372" y="165" text-anchor="middle" font-size="12" fill="var(--text-muted)">Tarih</text><rect x="455" y="110" width="75" height="35" rx="6" fill="#7c3aed"/><text x="492" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">6</text><text x="492" y="165" text-anchor="middle" font-size="12" fill="var(--text-muted)">Şiir</text></svg></div>';
+
+      const FOYLER = [
+        {
+          badge: "LGS Föy #1", title: "Görsel/Grafik Okuma ve Paragraf Föyü",
+          questions: [
+            "<strong>Soru 1 (Grafik Okuma):</strong> 8-A sınıfı öğrencilerinin bir ayda okudukları kitap türleri grafikte verilmiştir." + SVG_CHART + "<strong>Hangisi kesinlikle YANLIŞTIR?</strong><br>A) En çok Roman, en az Şiir okunmuştur. &nbsp; B) Roman sayısı Şiir sayısının 3 katıdır.<br>C) Tarih ve Şiir toplamı, Bilim Kurgu türünden azdır. &nbsp; D) Toplam 46 kitap okunmuştur.",
+            "<strong>Soru 2 (Yardımcı Düşünce):</strong> “Dijital araçlar bilgiye erişimi hızlandırsa da derin okuma alışkanlığını zayıflatabilir. Basılı kitap okuyanlar ayrıntıları daha uzun süre hafızasında tutar.”<br><strong>Bu metinden hangisi çıkarılamaz?</strong><br>A) Dijital araçlar bilgiye ulaşmayı kolaylaştırır. &nbsp; B) Basılı kitap ayrıntıların kalıcılığını artırır.<br>C) Dijital araçlar derin okumayı olumsuz etkileyebilir. &nbsp; D) Gençler yalnızca dijital kaynak okumaktadır.",
+            "<strong>Soru 3 (Ana Düşünce):</strong> “Her başarısızlık, doğru yöntemi bulana kadar elenen bir denemedir. Önemli olan düşmemek değil, her düşüşten yeni bir dersle kalkabilmektir.”<br><strong>Paragrafın ana düşüncesi nedir?</strong><br>A) Başarısız olmamak için hiç risk alınmamalıdır. &nbsp; B) Hatalardan ders çıkararak yola devam etmek başarıya götürür.<br>C) Başarılı insanlar hiç hata yapmaz. &nbsp; D) Deneme yanılma zaman kaybıdır.",
+            "<strong>Soru 4 (Akışı Bozan Cümle):</strong> (I) Kütüphaneler bilgiye erişimin en sessiz kapılarıdır. (II) Burada farklı çağların düşünürleriyle aynı masada buluşabilirsiniz. (III) Şehir içi ulaşımda bisiklet yolları her yıl genişlemektedir. (IV) Düzenli kütüphane ziyareti araştırma becerisini geliştirir.<br><strong>Hangi cümle düşüncenin akışını bozmaktadır?</strong> A) I &nbsp; B) II &nbsp; C) III &nbsp; D) IV"
+          ],
+          answers: "<strong>Föy #1 Cevap Anahtarı:</strong> 1) C (9+6=15 > 13) · 2) D · 3) B · 4) C"
+        },
+        {
+          badge: "LGS Föy #2", title: "Fiilimsiler ve Cümlenin Ögeleri Pekiştirme Föyü",
+          questions: [
+            "<strong>Soru 1 (Fiilimsi Türleri):</strong> “Güneş doğarken yola çıkan ekip, zirveye ulaşmayı başardı.” cümlesindeki fiilimsilerin türleri sırasıyla hangisidir?<br>A) Zarf-fiil, Sıfat-fiil, İsim-fiil &nbsp; B) Sıfat-fiil, Zarf-fiil, İsim-fiil &nbsp; C) İsim-fiil, Sıfat-fiil, Zarf-fiil &nbsp; D) Zarf-fiil, İsim-fiil, Sıfat-fiil",
+            "<strong>Soru 2 (Kalıcı Ad):</strong> Aşağıdaki cümlelerin hangisinde '-ma/-me' eki almış sözcük fiilimsi DEĞİL, kalıcı addır?<br>A) Erken kalkmayı alışkanlık edindi. &nbsp; B) Bu konuyu tekrar anlatmaya başladı.<br>C) Annemin yaptığı dondurma çok güzeldi. &nbsp; D) Soruları dikkatle çözmeye çalıştı.",
+            "<strong>Soru 3 (Cümlenin Ögeleri):</strong> “Genç yazar, son romanını geçen hafta okurlarıyla buluşturdu.” cümlesinin öge dizilişi hangisidir?<br>A) Özne – Belirtili Nesne – Zarf T. – Yer T. – Yüklem &nbsp; B) Özne – Belirtisiz Nesne – Zarf T. – Yüklem<br>C) Belirtili Nesne – Özne – Zarf T. – Yüklem &nbsp; D) Özne – Belirtili Nesne – Zarf T. – Zarf T. – Yüklem",
+            "<strong>Soru 4 (Vurgu):</strong> “Öğretmenimiz bu kitabı bize DÜN önerdi.” cümlesinde vurgulanan öge hangisidir?<br>A) Özne &nbsp; B) Belirtili Nesne &nbsp; C) Yer Tamlayıcısı &nbsp; D) Zarf Tamlayıcısı"
+          ],
+          answers: "<strong>Föy #2 Cevap Anahtarı:</strong> 1) A (doğarken=ZF, çıkan=SF, ulaşmayı=İF) · 2) C (dondurma=kalıcı ad) · 3) D · 4) D (dün=ZT)"
+        },
+        {
+          badge: "LGS Föy #3", title: "Sözel Mantık ve Yazım-Noktalama Çeldirici Föyü",
+          questions: [
+            "<strong>Soru 1 (Sözel Mantık):</strong> Ece, Furkan, Gizem ve Hakan Pazartesi–Perşembe günleri birer kursa gitmektedir. Furkan Çarşamba günüdür. Ece, Hakan'dan hemen önceki gündedir. <strong>Gizem hangi gündür?</strong><br>A) Pazartesi &nbsp; B) Salı &nbsp; C) Çarşamba &nbsp; D) Perşembe",
+            "<strong>Soru 2 (Yazım Kuralları):</strong> Hangisinde yazım yanlışı vardır?<br>A) Bu konuda hiçbir eksiğimiz kalmadı. &nbsp; B) Sınavda herşey beklediğimiz gibiydi.<br>C) 23 Nisan 1920'de TBMM açıldı. &nbsp; D) Sen de bu gruba katılabilirsin.",
+            "<strong>Soru 3 (Noktalama):</strong> “Genç ( ) hemşireye dönerek teşekkür etti.” cümlesinde ayraç içine hangi işaret gelmelidir?<br>A) İki nokta (:) &nbsp; B) Noktalı virgül (;) &nbsp; C) Virgül (,) &nbsp; D) Üç nokta (...)",
+            "<strong>Soru 4 (Kısaltmalar):</strong> Aşağıdaki kısaltma yazımlarından hangisi DOĞRUDUR?<br>A) TDK'nın &nbsp; B) TBMM'ne &nbsp; C) 5 kg'dan &nbsp; D) MEB'in"
+          ],
+          answers: "<strong>Föy #3 Cevap Anahtarı:</strong> 1) D (Ece=Pzt, Hakan=Sal, Furkan=Çar, Gizem=Per) · 2) B (her şey) · 3) C · 4) D (MEB'in)"
+        }
+      ];
+
+      function createDefaultWeekly() { return DAYS.map(function (d) { return { day: d, topic: "", target: 30, solved: 0, correct: 0, wrong: 0 }; }); }
+      function loadWeekly() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); return Array.isArray(p) && p.length === 7 ? p : createDefaultWeekly(); } catch (e) { return createDefaultWeekly(); } }
+
+      let activeFoyIdx = 0;
+      let weeklyData = loadWeekly();
+      let theme = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light";
+      let printUnlocked = false;
+      let printChoice = "weekly-blank";
+
+      function saveWeekly() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(weeklyData)); } catch (e) {} }
+      function escapeHtml(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function applyTheme() { document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light"); document.getElementById("themeToggleBtn").textContent = theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; }
+
+      function renderFoy() {
+        const f = FOYLER[activeFoyIdx];
+        document.getElementById("foyBadge").textContent = f.badge;
+        document.getElementById("foyTitle").textContent = f.title;
+        document.getElementById("foyContent").innerHTML = f.questions.map(function (q) { return '<div class="foy-box">' + q + '</div>'; }).join("");
+        document.getElementById("foyAnsBox").innerHTML = f.answers;
+        document.getElementById("foyAnsBox").classList.remove("show");
+        document.getElementById("toggleFoyAnsBtn").textContent = "✅ Cevap Anahtarını Göster";
+      }
+
+      function renderWeekly() {
+        document.getElementById("weeklyTableBody").innerHTML = weeklyData.map(function (row, idx) {
+          return '<tr><td><strong>' + row.day + '</strong></td><td><input class="cell-input" type="text" data-w-idx="' + idx + '" data-w-f="topic" value="' + escapeHtml(row.topic) + '" placeholder="Örn: Paragraf + Fiilimsi" /></td><td><input class="cell-input cell-num" type="number" min="0" max="500" data-w-idx="' + idx + '" data-w-f="target" value="' + row.target + '" /></td><td><input class="cell-input cell-num" type="number" min="0" max="500" data-w-idx="' + idx + '" data-w-f="solved" value="' + row.solved + '" /></td><td><input class="cell-input cell-num" type="number" min="0" max="500" data-w-idx="' + idx + '" data-w-f="correct" value="' + row.correct + '" /></td><td><input class="cell-input cell-num" type="number" min="0" max="500" data-w-idx="' + idx + '" data-w-f="wrong" value="' + row.wrong + '" /></td></tr>';
+        }).join("");
+        updateWeeklySummary();
+      }
+
+      function updateWeeklySummary() {
+        let t = 0, s = 0, c = 0, w = 0;
+        weeklyData.forEach(function (r) { t += parseInt(r.target, 10) || 0; s += parseInt(r.solved, 10) || 0; c += parseInt(r.correct, 10) || 0; w += parseInt(r.wrong, 10) || 0; });
+        const acc = (c + w) > 0 ? Math.round((c / (c + w)) * 100) : 0;
+        document.getElementById("weeklySumTarget").textContent = "Haftalık Hedef: " + t + " Soru";
+        document.getElementById("weeklySumSolved").textContent = "Toplam Çözülen: " + s + " Soru";
+        document.getElementById("weeklySumAccuracy").textContent = "Doğruluk Oranı: %" + acc;
+      }
+
+      function buildPrintSheet() {
+        const sheet = document.getElementById("print-sheet");
+        if (printChoice === "weekly-blank" || printChoice === "weekly-filled") {
+          const isBlank = printChoice === "weekly-blank";
+          const rows = weeklyData.map(function (r) { return '<tr><td><strong>' + r.day + '</strong></td><td>' + (isBlank ? "" : escapeHtml(r.topic)) + '</td><td>' + (isBlank ? "" : r.target) + '</td><td>' + (isBlank ? "" : r.solved) + '</td><td>' + (isBlank ? "" : r.correct) + '</td><td>' + (isBlank ? "" : r.wrong) + '</td><td></td></tr>'; }).join("");
+          sheet.innerHTML = '<div class="ps-head"><div><h1 class="ps-title">8. SINIF TÜRKÇE • HAFTALIK LGS SORU TAKİP ÇİZELGESİ</h1><div style="font-size:10px; color:#475569;">Adı Soyadı: _______________________ • Hafta: ___ / ___ / 202_</div></div><div style="font-size:10px; color:#475569;">Öğretmen Onaylı A4</div></div><table class="ps-table"><thead><tr><th style="width:82px;">Gün</th><th>Çalışılan Türkçe Konusu</th><th style="width:50px;">Hedef</th><th style="width:56px;">Çözülen</th><th style="width:50px;">Doğru</th><th style="width:50px;">Yanlış</th><th style="width:68px;">Veli / Öğr. İmza</th></tr></thead><tbody>' + rows + '</tbody></table><div style="margin-top:16px; border:1px dashed #94a3b8; border-radius:6px; padding:10px; min-height:70px;"><strong>Haftalık Değerlendirme ve Eksik Konu Notları:</strong></div>';
+        } else if (printChoice === "cheat") {
+          sheet.innerHTML = '<div class="ps-head"><div><h1 class="ps-title">8. SINIF TÜRKÇE • LGS HIZLI BAŞVURU CEP FÖYÜ</h1></div><div style="font-size:10px; color:#475569;">Öğretmen Onaylı A4</div></div>' + document.querySelector("#panel-cheat .cheat-grid").outerHTML;
+        } else {
+          const f = FOYLER[activeFoyIdx], withAns = printChoice === "foy-teacher";
+          sheet.innerHTML = '<div class="ps-head"><div><h1 class="ps-title">8. SINIF TÜRKÇE • ' + f.badge.toUpperCase() + ': ' + f.title.toUpperCase() + '</h1><div style="font-size:10px; color:#475569;">' + (withAns ? "Öğretmen Nüshası (Cevap Anahtarlı)" : "Öğrenci Çalışma Föyü • Ad Soyad: _______________________") + '</div></div><div style="font-size:10px; color:#475569;">Öğretmen Onaylı A4</div></div>' + f.questions.map(function (q) { return '<div class="ps-card">' + q + '</div>'; }).join("") + (withAns ? '<div class="ps-card" style="border-color:#059669; color:#065f46;">' + f.answers + '</div>' : '');
+        }
+      }
+
+      function updatePrintUI() {
+        const pdfBtn = document.getElementById("pdfActionBtn"), relock = document.getElementById("relockBtn");
+        if (printUnlocked) { document.body.classList.add("print-unlocked"); pdfBtn.textContent = "🖨️ A4 PDF / Yazdır"; pdfBtn.classList.remove("btn-primary"); pdfBtn.classList.add("btn-success"); relock.style.display = "inline-flex"; }
+        else { document.body.classList.remove("print-unlocked"); pdfBtn.textContent = "🔒 A4 PDF / Yazdır"; pdfBtn.classList.remove("btn-success"); pdfBtn.classList.add("btn-primary"); relock.style.display = "none"; }
+      }
+
+      document.querySelectorAll(".res-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const res = tab.getAttribute("data-res");
+          document.querySelectorAll(".res-tab").forEach(function (t) { t.classList.toggle("active", t === tab); });
+          document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+          document.getElementById("panel-" + res).classList.add("active");
+        });
+      });
+
+      document.querySelectorAll("[data-foy-idx]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFoyIdx = parseInt(btn.getAttribute("data-foy-idx"), 10);
+          document.querySelectorAll("[data-foy-idx]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderFoy();
+        });
+      });
+
+      document.getElementById("toggleFoyAnsBtn").addEventListener("click", function () {
+        const shown = document.getElementById("foyAnsBox").classList.toggle("show");
+        this.textContent = shown ? "🙈 Cevap Anahtarını Gizle" : "✅ Cevap Anahtarını Göster";
+      });
+
+      document.getElementById("weeklyTableBody").addEventListener("input", function (e) {
+        const inp = e.target.closest("[data-w-idx]"); if (!inp) return;
+        const idx = parseInt(inp.getAttribute("data-w-idx"), 10), f = inp.getAttribute("data-w-f");
+        weeklyData[idx][f] = f === "topic" ? inp.value : Math.max(0, parseInt(inp.value, 10) || 0);
+        saveWeekly(); updateWeeklySummary();
+      });
+
+      document.getElementById("clearWeeklyBtn").addEventListener("click", function () { weeklyData = createDefaultWeekly(); saveWeekly(); renderWeekly(); });
+      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
+
+      const modal = document.getElementById("teacherModal"), pinInput = document.getElementById("teacherPinInput"), pinErr = document.getElementById("teacherPinError");
+      document.getElementById("pdfActionBtn").addEventListener("click", function () {
+        if (printUnlocked) { buildPrintSheet(); window.print(); }
+        else { pinErr.classList.remove("show"); pinInput.value = ""; modal.classList.add("open"); setTimeout(function () { pinInput.focus(); }, 50); }
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+      document.getElementById("teacherPinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (pinInput.value.trim() === OGRETMEN_ONAY_KODU) { printUnlocked = true; printChoice = document.getElementById("printResourceSelect").value; modal.classList.remove("open"); updatePrintUI(); buildPrintSheet(); window.print(); }
+        else { pinErr.classList.add("show"); pinInput.select(); }
+      });
+      document.getElementById("relockBtn").addEventListener("click", function () { printUnlocked = false; updatePrintUI(); });
+
+      applyTheme(); renderFoy(); renderWeekly(); updatePrintUI();
+    })();
+  </script>
+</body>
+</html>

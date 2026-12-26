@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Sınıf Türkçe • Günün LGS Sorusu, Paragraf Hızı & Sınav Stratejisi</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-2: #f8fafc; --border: #e2e8f0;
+      --text: #0f172a; --text-muted: #475569; --primary: #1d4ed8; --primary-hover: #1e40af;
+      --primary-soft: #eff6ff; --success: #059669; --success-soft: #ecfdf5;
+      --warning: #d97706; --warning-soft: #fffbeb; --danger: #dc2626; --danger-soft: #fef2f2;
+      --amber: #b45309; --shadow: 0 4px 16px rgba(15, 23, 42, 0.06); --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220; --surface: #111b2e; --surface-2: #17233a; --border: #25344f;
+      --text: #f1f5f9; --text-muted: #94a3b8; --primary: #3b82f6; --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16); --success: #10b981; --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.16); --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.16);
+      --amber: #fbbf24; --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .app-shell { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #d97706, #dc2626); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+    .brand-text h1 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 8px 13px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: border-color 0.12s; white-space: nowrap; }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-danger-soft { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { flex: 1 1 220px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: border-color 0.12s; text-align: center; }
+    .tab-btn:hover { color: var(--text); border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-warning { background: var(--warning-soft); color: var(--amber); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .passage-box { background: var(--surface-2); border-left: 4px solid var(--primary); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; font-size: 0.95rem; }
+    .q-stem { font-weight: 700; font-size: 1rem; margin: 0 0 12px; }
+    .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .opt-btn { text-align: left; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 0.92rem; font-weight: 600; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; transition: border-color 0.12s; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-letter { width: 26px; height: 26px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; font-weight: 800; font-size: 0.82rem; flex-shrink: 0; }
+    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); }
+    .opt-btn.correct .opt-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
+    .opt-btn.wrong .opt-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .feedback-box { display: none; border-radius: 12px; padding: 13px 16px; font-size: 0.9rem; margin-bottom: 14px; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid var(--success); }
+    .feedback-box.bad { background: var(--danger-soft); border: 1px solid var(--danger); }
+    .timer-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; }
+    .timer-clock { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary); }
+    .speed-result { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .speed-result.show { display: grid; }
+    .speed-metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .speed-metric-val { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .speed-metric-lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .strategy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .strat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .strat-card h3 { margin: 0 0 8px; font-size: 0.96rem; color: var(--primary); }
+    .strat-card ul { margin: 0; padding-left: 18px; font-size: 0.86rem; }
+    .strat-card li { margin-bottom: 5px; }
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; cursor: pointer; }
+    .check-item input { width: 17px; height: 17px; cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+    .modal h3 { margin: 0 0 6px; font-size: 1.06rem; }
+    .modal p { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted); }
+    .modal input, .modal select { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 9px 11px; font-size: 0.9rem; margin-bottom: 10px; }
+    .error-msg { display: none; background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger); border-radius: 9px; padding: 8px 12px; font-size: 0.83rem; font-weight: 600; margin-bottom: 10px; }
+    .error-msg.show { display: block; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    #print-locked-notice, #print-sheet { display: none; }
+    @media (max-width: 720px) { html, body { overflow-x: hidden; } .options-grid, .strategy-grid, .speed-result { grid-template-columns: 1fr; } .tab-btn { flex: 1 1 100%; } }
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      html, body { background: #fff !important; color: #0f172a !important; }
+      .app-shell, .modal-backdrop { display: none !important; }
+      body:not(.print-unlocked) #print-locked-notice { display: block !important; border: 2px solid #dc2626; border-radius: 12px; padding: 28px; margin: 40px auto; max-width: 560px; text-align: center; }
+      body.print-unlocked #print-sheet { display: block !important; font-size: 10.2px; line-height: 1.42; color: #0f172a; }
+      .ps-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1e3a8a; padding-bottom: 7px; margin-bottom: 10px; }
+      .ps-title { margin: 0; font-size: 14px; font-weight: 800; color: #1e3a8a; }
+      .ps-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; margin-bottom: 7px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">M5</div>
+        <div class="brand-text">
+          <h1>8. Sınıf Türkçe • Günün LGS Sorusu & Sınav Stratejisi</h1>
+          <p>10 günlük LGS soru arşivi, 3 paragraflı kronometreli hız antrenmanı ve 6 maddelik strateji rehberi</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="btn" type="button">🌙 Koyu Tema</button>
+        <button id="pdfActionBtn" class="btn btn-primary" type="button">🔒 A4 Strateji / Soru PDF</button>
+        <button id="relockBtn" class="btn btn-danger-soft" type="button" style="display:none;">Kilitle</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="daily" type="button">🌟 Günün LGS Sorusu (10 Soru)</button>
+      <button class="tab-btn" data-tab="speed" type="button">⏱️ Paragraf Hız Antrenmanı (3 Metin)</button>
+      <button class="tab-btn" data-tab="strategy" type="button">🧭 LGS Strateji & Turlama Rehberi</button>
+    </nav>
+
+    <section id="panel-daily" class="panel active">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-warning" id="dailyDayTag">Günün Sorusu • #1 / 10</span>
+            <span class="badge badge-primary" id="dailyCatTag">Paragraf</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="prevDailyBtn" class="btn btn-sm" type="button">← Önceki Gün</button>
+            <button id="nextDailyBtn" class="btn btn-sm" type="button">Sonraki Gün →</button>
+          </div>
+        </div>
+        <div id="dailyQuestionArea"></div>
+      </div>
+    </section>
+
+    <section id="panel-speed" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-primary" id="speedMetaTag">Metin 1 / 3 • Süre ve Kelime/Dk Ölçümü</span>
+            <h2 style="margin:6px 0 0; font-size:1.06rem;">Paragrafı Tek Seferde Okuma & Hız Antrenmanı</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="nextSpeedTextBtn" class="btn btn-sm" type="button">Diğer Metne Geç →</button>
+            <button id="startSpeedBtn" class="btn btn-primary" type="button">▶ Antrenmanı Başlat</button>
+          </div>
+        </div>
+        <div class="timer-banner">
+          <div>
+            <div style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">GEÇEN SÜRE (HEDEF: 45–75 SN)</div>
+            <div class="timer-clock" id="speedClock">00:00</div>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted); max-width:440px;">Başlat butonuna bastığında paragraf açılır. Metni başa dönmeden tek seferde dikkatlice okuyup doğru şıkkı işaretle.</div>
+        </div>
+        <div id="speedContentArea" style="display:none;">
+          <div class="passage-box" id="speedPassage"></div>
+          <p class="q-stem" id="speedStem"></p>
+          <div class="options-grid" id="speedOptions"></div>
+          <div id="speedFeedback" class="feedback-box"></div>
+        </div>
+        <div id="speedResultBox" class="speed-result">
+          <div class="speed-metric"><div class="speed-metric-val" id="resSeconds">0 sn</div><div class="speed-metric-lbl">Tamamlama Süresi</div></div>
+          <div class="speed-metric"><div class="speed-metric-val" id="resWpm">0 k/dk</div><div class="speed-metric-lbl">Tahmini Okuma Hızı</div></div>
+          <div class="speed-metric"><div class="speed-metric-val" id="resStatus">—</div><div class="speed-metric-lbl">Anlama Sonucu</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-strategy" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-success">Sınav Yönetimi</span>
+            <h2 style="margin:6px 0 0; font-size:1.06rem;">LGS Türkçe İçin 6 Altın Sınav Stratejisi</h2>
+          </div>
+        </div>
+        <div class="strategy-grid">
+          <div class="strat-card"><h3>1. Turlama Tekniği (Zaman Kurtarıcı)</h3><ul><li>İlk turda 1 dakikada çözülebilen net soruları bitir.</li><li>İki şık arasında kaldığın sorulara <strong>"?"</strong> koyup geç, ikinci turda dön.</li></ul></div>
+          <div class="strat-card"><h3>2. Paragrafı Tek Seferde Okuma</h3><ul><li>Önce mutlaka <strong>soru kökünü</strong> oku; olumsuz köklerin altını çiz.</li><li>Metnin tamamını değil, yalnızca anahtar sözcükleri çizerek ilerle.</li></ul></div>
+          <div class="strat-card"><h3>3. Süre Yönetimi & Optik Kodlama</h3><ul><li>20 LGS Türkçe sorusu için ideal süre <strong>30–35 dakikadır</strong>.</li><li>Optik kodlamayı her sayfa sonunda yap; kaydırma riskini sıfırla.</li></ul></div>
+          <div class="strat-card"><h3>4. Çeldirici Şıkları Eleme</h3><ul><li><em>"Sadece, yalnızca, kesinlikle, her zaman"</em> gibi aşırı genellemelere dikkat et.</li><li>Paragraf sorularında kendi bilginle değil, yalnızca metindekiyle karar ver.</li></ul></div>
+          <div class="strat-card"><h3>5. Sözel Mantıkta Tablo Kurma</h3><ul><li>Zihinden çözmeye çalışma; 10 saniyede basit bir satır/sütun tablosu çiz.</li><li>Önce kesin bilgileri yerleştir, olumsuz ifadeleri eleme işaretiyle not et.</li></ul></div>
+          <div class="strat-card"><h3>6. Son 5 Dakika Kontrolü</h3><ul><li>Optik formda boş bıraktığın veya kaydırdığın soru olup olmadığını tara.</li><li>İlk sezginle işaretlediğin şıkkı kesin bir kanıt bulmadıkça değiştirme.</li></ul></div>
+        </div>
+        <h3 style="margin:0 0 10px; font-size:0.96rem;">✅ Sınav Öncesi Kişisel Hazırlık Kontrol Listesi</h3>
+        <div class="check-list" id="strategyChecks"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="teacherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="modal">
+      <h3 id="tmTitle">🔒 Öğretmen Onayı — A4 Strateji / Soru PDF</h3>
+      <p>Baskıya hazır A4 PDF çıktısı yalnızca öğretmen onayıyla açılır. Çıktı türünü seçip onay kodunu girin.</p>
+      <form id="teacherPinForm">
+        <label for="printChoiceSelect" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Baskı Seçeneği</label>
+        <select id="printChoiceSelect">
+          <option value="strategy">LGS Türkçe 6 Altın Strateji & Turlama Rehberi (Tek Sayfa A4)</option>
+          <option value="daily-questions">10 Günlük LGS Soruları Çalışma Yaprağı (A4)</option>
+        </select>
+        <label for="teacherPinInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Öğretmen Onay Kodu</label>
+        <input id="teacherPinInput" type="password" inputmode="numeric" placeholder="Onay kodunu girin" required />
+        <div id="teacherPinError" class="error-msg">Hatalı onay kodu. Lütfen tekrar deneyin.</div>
+        <div class="modal-actions">
+          <button id="closeModalBtn" class="btn" type="button">Vazgeç</button>
+          <button class="btn btn-primary" type="submit">Onayla ve A4 Hazırla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="print-locked-notice">
+    <h2 style="margin:0 0 8px; color:#dc2626;">A4 Baskı Kilitli</h2>
+    <p style="margin:0; font-size:14px; color:#334155;">Bu modülün baskıya hazır A4 PDF çıktısı yalnızca <strong>öğretmen onayı</strong> ile alınabilir.</p>
+  </div>
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const OGRETMEN_ONAY_KODU = "8826";
+      const STORAGE_KEY = "lgs_turkce_8_m5_tam_v1";
+
+      const DAILY_QUESTIONS = [
+        { cat: "Paragrafta Anlam", passage: "“Bir sanat eseri, yalnızca yapıldığı dönemin izlerini taşımakla kalmaz; yıllar sonra ona bakan her yeni kuşakta bambaşka duygular uyandırır. İşte gerçek kalıcılık, eserin zamana direnerek her çağda yeniden doğabilmesidir.”", stem: "Bu parçada gerçek kalıcılık aşağıdakilerden hangisine bağlanmıştır?", options: ["Eserin çok uzun bir sürede tamamlanmasına", "Farklı dönemlerdeki insanlara yeniden hitap edebilmesine", "Yalnızca kendi çağının dilini kullanmasına", "Sanatçının hayat hikâyesini doğrudan anlatmasına"], answer: 1, explanation: "Kalıcılık, eserin her çağda yeni kuşaklara yeniden hitap edebilmesine bağlanmıştır." },
+        { cat: "Sözel Mantık", passage: "Bir kütüphanede dört arkadaş (Ali, Berk, Can, Duru) sırayla kitap ödünç almıştır. Ali ilk sırada değildir. Can, Berk'ten hemen sonra sıraya girmiştir. Duru sonuncu (4.) sıradadır.", stem: "Bu bilgilere göre 1. sırada kitap ödünç alan kişi kimdir?", options: ["Ali", "Berk", "Can", "Duru"], answer: 1, explanation: "4 = Duru. Ali 1. olamadığına ve (Berk-Can) bitişik olduğuna göre 1 = Berk, 2 = Can, 3 = Ali." },
+        { cat: "Dil Bilgisi (Fiilimsi)", passage: "“Ağaçların arasından süzülen güneş ışığı, yürüyüş yapan insanların yüzünü ısıtıyordu.”", stem: "Bu cümlede kaç tane FİİLİMSİ kullanılmıştır?", options: ["1", "2", "3", "4"], answer: 2, explanation: "3 fiilimsi vardır: 'süzülen' (SF), 'yürüyüş' (İF), 'yapan' (SF)." },
+        { cat: "Yazım Kuralları", passage: "Aşağıdaki cümlelerden birinde 'ki'nin yazımıyla ilgili hata yapılmıştır.", stem: "Hangi cümlede yazım yanlışı vardır?", options: ["Duydum ki sınavdan çok iyi sonuç almışsın.", "Yarın ki deneme için tüm eksiklerimi tamamladım.", "Sınıftaki harita yenisiyle değiştirildi.", "Mademki geldin, birlikte çalışalım."], answer: 1, explanation: "'Yarınki' sıfat yapan '-ki' ekidir ve bitişik yazılmalıdır." },
+        { cat: "Cümlenin Ögeleri", passage: "“Deneyimli öğretmen, öğrencilerine sınav heyecanını yenmenin yollarını anlattı.”", stem: "Bu cümlede 'öğrencilerine' sözcüğü hangi ögedir?", options: ["Özne", "Belirtili Nesne", "Yer Tamlayıcısı", "Zarf Tamlayıcısı"], answer: 2, explanation: "'Kime anlattı?' → 'öğrencilerine' (Yer Tamlayıcısı / Dolaylı Tümleç)." },
+        { cat: "Noktalama İşaretleri", passage: "“Başarılı olmak için üç şey gerekir ( ) düzenli tekrar, bol okuma ve sabır.”", stem: "Ayraç içine hangi noktalama işareti getirilmelidir?", options: ["Noktalı virgül (;)", "İki nokta (:)", "Virgül (,)", "Üç nokta (...)"], answer: 1, explanation: "Kendisiyle ilgili örnek veya açıklama verilecek cümlenin sonuna iki nokta (:) konur." },
+        { cat: "Fiilde Çatı", passage: "“Okulun tüm koridorları hafta sonu boyandı.”", stem: "Bu cümlenin çatısı aşağıdakilerden hangisidir?", options: ["Etken – Geçişli", "Etken – Geçişsiz", "Edilgen – Geçişsiz", "Edilgen – Geçişli"], answer: 2, explanation: "'boyandı' (-n eki almış, işi yapan belli değil → Edilgen; 'onu boyandı' olmaz → Geçişsiz)." },
+        { cat: "Söz Sanatları", passage: "“Rüzgâr, yaprakların kulağına sonbaharın geldiğini fısıldıyordu.”", stem: "Bu cümlede hangi söz sanatı ağır basmaktadır?", options: ["Benzetme", "Abartma", "Kişileştirme", "Tezat (Karşıtlık)"], answer: 2, explanation: "İnsana özgü 'kulağına fısıldamak' özelliği rüzgâra aktarıldığı için kişileştirme vardır." },
+        { cat: "Cümlede Anlam", passage: "“Sınavda süre sıkıntısı yaşamamak için her gün düzenli paragraf çözüyor.”", stem: "Bu cümlede hangi anlam ilişkisi vardır?", options: ["Neden-Sonuç", "Amaç-Sonuç", "Koşul-Sonuç", "Karşılaştırma"], answer: 1, explanation: "'yaşamamak amacıyla' anlamı taşıdığı için Amaç-Sonuç cümlesidir." },
+        { cat: "Sözel Mantık", passage: "Dört kutunun ağırlıkları farklıdır. Kırmızı, Maviden ağırdır. Sarı, Yeşilden hafiftir. Yeşil, Maviden hafiftir.", stem: "Buna göre EN AĞIR kutu hangisidir?", options: ["Kırmızı", "Mavi", "Yeşil", "Sarı"], answer: 0, explanation: "Kırmızı > Mavi > Yeşil > Sarı sıralamasına göre en ağır kutu Kırmızı'dır." }
+      ];
+
+      const SPEED_TEXTS = [
+        {
+          passage: "Bir araştırmacı, öğrencilerin ders çalışırken telefonlarını başka bir odaya bırakmaları ile sessiz modda masada tutmaları arasındaki farkı incelemiştir. Sonuçlar şaşırtıcıdır: Telefon kapalı veya sessiz olsa bile görüş alanında durduğunda, beynin dikkat kapasitesinin bir kısmı o cihaza ayrılmakta ve okuduğunu anlama performansı belirgin biçimde düşmektedir. En yüksek odaklanma, cihazın tamamen farklı bir odada tutulduğu grupta gözlenmiştir.",
+          stem: "Bu parçadan çıkarılabilecek en kapsamlı yargı hangisidir?",
+          options: ["Telefon sessiz modda bırakıldığında öğrencilerin dikkati hiç dağılmaz.", "Telefonun yalnızca görüş alanında bulunması bile dikkat ve okuduğunu anlama performansını düşürür.", "Araştırmaya katılan tüm öğrenciler ders çalışırken telefon kullanmıştır.", "Sessiz moda alınan cihazlar başka odada tutulanlarla aynı etkiyi yaratır."],
+          answer: 1, explanation: "Telefon sessiz/kapalı olsa bile görüş alanında bulunması dikkat kapasitesini bölmektedir."
+        },
+        {
+          passage: "Not alırken metnin tamamını aynen deftere geçirmek yerine kendi cümleleriyle kısa özetler çıkaran öğrenciler, bilgileri uzun süreli hafızaya çok daha etkili biçimde aktarır. Çünkü kendi cümlesini kuran zihin, bilgiyi yalnızca kopyalamaz; onu anlamlandırır, eski bilgileriyle ilişkilendirir ve yeniden düzenler.",
+          stem: "Bu parçaya göre kendi cümleleriyle not almanın temel yararı nedir?",
+          options: ["Defterin daha düzenli görünmesini sağlaması", "Bilgiyi anlamlandırarak kalıcı öğrenmeyi güçlendirmesi", "Yazı hızını artırması", "Tüm metni ezberlemeyi kolaylaştırması"],
+          answer: 1, explanation: "Kendi cümlesini kuran zihin bilgiyi anlamlandırıp eski bilgilerle ilişkilendirdiği için kalıcılık artar."
+        },
+        {
+          passage: "Uyku, beynin gün içinde öğrendiği bilgileri ayıklayıp düzenlediği en verimli dönemdir. Gece geç saatlere kadar uykusuz kalarak ders çalışmak ilk bakışta fazladan zaman kazandırıyor gibi görünse de ertesi gün odaklanma süresini kısaltır ve dikkatsizlikten kaynaklanan soru hatalarını artırır.",
+          stem: "Bu parçadan aşağıdakilerden hangisine ulaşılabilir?",
+          options: ["Gece geç saatlere kadar çalışmak her zaman başarıyı artırır.", "Yetersiz uyku ertesi gün odaklanmayı azaltıp dikkat hatalarını artırır.", "Uyku sırasında beyin tamamen pasif hâle geçer.", "Sadece sabah çalışmak sınav kazanmak için yeterlidir."],
+          answer: 1, explanation: "Metinde uykusuz kalmanın ertesi gün odaklanmayı kısalttığı ve dikkatsizlik hatalarını artırdığı vurgulanmıştır."
+        }
+      ];
+
+      const CHECK_ITEMS = [
+        "Soru kökünü okumadan paragrafa başlamamayı alışkanlık hâline getirdim.",
+        "Denemelerde her sayfa sonunda optik kodlama yapmayı uyguladım.",
+        "Takıldığım soruda 90 saniyeden fazla oyalanmadan turlama tekniğini kullanıyorum.",
+        "Sözel mantık sorularında mutlaka kısa tablo çiziyorum.",
+        "Sınav öncesi son 5 dakikayı boş/işaretli soru ve optik kontrolüne ayırıyorum."
+      ];
+
+      function loadSaved() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {}; } catch (e) { return {}; } }
+      const saved = loadSaved();
+      let dailyIdx = new Date().getDate() % DAILY_QUESTIONS.length;
+      let dailyAnswers = saved.dailyAnswers || {};
+      let checks = saved.checks || {};
+      let speedIdx = 0;
+      let theme = saved.theme || (localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light");
+      let printUnlocked = false;
+      let printChoice = "strategy";
+      let timerHandle = null, startTimeMs = 0, speedDone = false;
+
+      function saveAll() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ dailyAnswers, checks, theme })); } catch (e) {} }
+      function applyTheme() { document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light"); document.getElementById("themeToggleBtn").textContent = theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; }
+
+      function renderDaily() {
+        const q = DAILY_QUESTIONS[dailyIdx];
+        document.getElementById("dailyDayTag").textContent = "Günün Sorusu • #" + (dailyIdx + 1) + " / " + DAILY_QUESTIONS.length;
+        document.getElementById("dailyCatTag").textContent = q.cat;
+        document.getElementById("prevDailyBtn").disabled = dailyIdx === 0;
+        document.getElementById("nextDailyBtn").disabled = dailyIdx === DAILY_QUESTIONS.length - 1;
+        const chosen = dailyAnswers[dailyIdx], letters = ["A", "B", "C", "D"];
+        const optsHtml = q.options.map(function (o, i) {
+          let cls = "opt-btn";
+          if (chosen !== undefined) { if (i === q.answer) cls += " correct"; else if (i === chosen) cls += " wrong"; }
+          return '<button type="button" class="' + cls + '" data-d-opt="' + i + '"' + (chosen !== undefined ? " disabled" : "") + '><span class="opt-letter">' + letters[i] + '</span><span>' + o + '</span></button>';
+        }).join("");
+        const isOk = chosen === q.answer;
+        const fbHtml = chosen !== undefined ? '<div class="feedback-box show ' + (isOk ? "ok" : "bad") + '"><strong>' + (isOk ? "✅ Tebrikler! Doğru cevap." : "❌ Yanlış seçim. Doğru cevap " + letters[q.answer] + " şıkkı.") + '</strong><div style="margin-top:4px;">' + q.explanation + '</div></div>' : '';
+        document.getElementById("dailyQuestionArea").innerHTML = '<div class="passage-box">' + q.passage + '</div><p class="q-stem">' + q.stem + '</p><div class="options-grid">' + optsHtml + '</div>' + fbHtml;
+        document.querySelectorAll("[data-d-opt]").forEach(function (b) {
+          b.addEventListener("click", function () { if (dailyAnswers[dailyIdx] !== undefined) return; dailyAnswers[dailyIdx] = parseInt(b.getAttribute("data-d-opt"), 10); saveAll(); renderDaily(); });
+        });
+      }
+
+      function formatClock(sec) { return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+
+      function renderSpeedOptions(chosenIdx) {
+        const sp = SPEED_TEXTS[speedIdx], letters = ["A", "B", "C", "D"];
+        document.getElementById("speedPassage").textContent = sp.passage;
+        document.getElementById("speedStem").textContent = sp.stem;
+        const wrap = document.getElementById("speedOptions");
+        wrap.innerHTML = sp.options.map(function (opt, i) {
+          let cls = "opt-btn";
+          if (chosenIdx !== null) { if (i === sp.answer) cls += " correct"; else if (i === chosenIdx) cls += " wrong"; }
+          return '<button type="button" class="' + cls + '" data-sp-opt="' + i + '"' + (chosenIdx !== null ? " disabled" : "") + '><span class="opt-letter">' + letters[i] + '</span><span>' + opt + '</span></button>';
+        }).join("");
+        wrap.querySelectorAll("[data-sp-opt]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (speedDone) return;
+            speedDone = true;
+            if (timerHandle) clearInterval(timerHandle);
+            const elapsedSec = Math.max(1, Math.round((Date.now() - startTimeMs) / 1000));
+            const chosen = parseInt(b.getAttribute("data-sp-opt"), 10), isOk = chosen === sp.answer;
+            const words = sp.passage.trim().split(/\s+/).length, wpm = Math.round((words / elapsedSec) * 60);
+            document.getElementById("speedClock").textContent = formatClock(elapsedSec);
+            document.getElementById("resSeconds").textContent = elapsedSec + " sn";
+            document.getElementById("resWpm").textContent = wpm + " k/dk";
+            document.getElementById("resStatus").textContent = isOk ? "Doğru ✅" : "Yanlış ❌";
+            document.getElementById("speedResultBox").classList.add("show");
+            const fb = document.getElementById("speedFeedback");
+            fb.className = "feedback-box show " + (isOk ? "ok" : "bad");
+            fb.innerHTML = '<strong>' + (isOk ? "✅ Harika odaklanma!" : "❌ Dikkat! Doğru cevap " + letters[sp.answer] + " şıkkı.") + '</strong> ' + sp.explanation;
+            renderSpeedOptions(chosen);
+          });
+        });
+      }
+
+      function renderChecks() {
+        document.getElementById("strategyChecks").innerHTML = CHECK_ITEMS.map(function (txt, i) {
+          return '<label class="check-item"><input type="checkbox" data-chk-i="' + i + '"' + (checks[i] ? " checked" : "") + ' /><span>' + txt + '</span></label>';
+        }).join("");
+        document.querySelectorAll("[data-chk-i]").forEach(function (c) {
+          c.addEventListener("change", function () { checks[c.getAttribute("data-chk-i")] = c.checked; saveAll(); });
+        });
+      }
+
+      function buildPrintSheet() {
+        const sheet = document.getElementById("print-sheet");
+        if (printChoice === "strategy") {
+          sheet.innerHTML = '<div class="ps-head"><div><h1 class="ps-title">8. SINIF TÜRKÇE • LGS 6 ALTIN SINAV STRATEJİSİ VE TURLAMA REHBERİ</h1></div><div style="font-size:10px; color:#475569;">Öğretmen Onaylı A4</div></div>' + Array.from(document.querySelectorAll("#panel-strategy .strat-card")).map(function (c) { return '<div class="ps-box">' + c.innerHTML + '</div>'; }).join("");
+        } else {
+          const letters = ["A", "B", "C", "D"];
+          sheet.innerHTML = '<div class="ps-head"><div><h1 class="ps-title">8. SINIF TÜRKÇE • 10 GÜNLÜK LGS SORULARI ÇALIŞMA YAPRAĞI</h1></div><div style="font-size:10px; color:#475569;">Öğretmen Onaylı A4</div></div>' + DAILY_QUESTIONS.map(function (q, idx) {
+            return '<div class="ps-box"><div><strong>' + (idx + 1) + '. [' + q.cat + ']</strong> ' + q.passage + '</div><div style="margin:3px 0;"><strong>' + q.stem + '</strong></div>' + q.options.map(function (o, oi) { return '<div>' + letters[oi] + ') ' + o + '</div>'; }).join("") + '</div>';
+          }).join("");
+        }
+      }
+
+      function updatePrintUI() {
+        const pdfBtn = document.getElementById("pdfActionBtn"), relock = document.getElementById("relockBtn");
+        if (printUnlocked) { document.body.classList.add("print-unlocked"); pdfBtn.textContent = "🖨️ A4 PDF / Yazdır"; pdfBtn.classList.remove("btn-primary"); pdfBtn.classList.add("btn-success"); relock.style.display = "inline-flex"; }
+        else { document.body.classList.remove("print-unlocked"); pdfBtn.textContent = "🔒 A4 Strateji / Soru PDF"; pdfBtn.classList.remove("btn-success"); pdfBtn.classList.add("btn-primary"); relock.style.display = "none"; }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+          document.getElementById("panel-" + tab).classList.add("active");
+        });
+      });
+
+      document.getElementById("prevDailyBtn").addEventListener("click", function () { if (dailyIdx > 0) { dailyIdx--; renderDaily(); } });
+      document.getElementById("nextDailyBtn").addEventListener("click", function () { if (dailyIdx < DAILY_QUESTIONS.length - 1) { dailyIdx++; renderDaily(); } });
+
+      document.getElementById("nextSpeedTextBtn").addEventListener("click", function () {
+        if (timerHandle) clearInterval(timerHandle);
+        speedIdx = (speedIdx + 1) % SPEED_TEXTS.length;
+        document.getElementById("speedMetaTag").textContent = "Metin " + (speedIdx + 1) + " / " + SPEED_TEXTS.length + " • Süre ve Kelime/Dk Ölçümü";
+        document.getElementById("speedClock").textContent = "00:00";
+        document.getElementById("speedContentArea").style.display = "none";
+        document.getElementById("speedResultBox").classList.remove("show");
+      });
+
+      document.getElementById("startSpeedBtn").addEventListener("click", function () {
+        if (timerHandle) clearInterval(timerHandle);
+        speedDone = false; startTimeMs = Date.now();
+        document.getElementById("speedClock").textContent = "00:00";
+        document.getElementById("speedContentArea").style.display = "block";
+        document.getElementById("speedResultBox").classList.remove("show");
+        document.getElementById("speedFeedback").className = "feedback-box";
+        renderSpeedOptions(null);
+        timerHandle = setInterval(function () { document.getElementById("speedClock").textContent = formatClock(Math.floor((Date.now() - startTimeMs) / 1000)); }, 500);
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; saveAll(); applyTheme(); });
+
+      const modal = document.getElementById("teacherModal"), pinInput = document.getElementById("teacherPinInput"), pinErr = document.getElementById("teacherPinError");
+      document.getElementById("pdfActionBtn").addEventListener("click", function () {
+        if (printUnlocked) { buildPrintSheet(); window.print(); }
+        else { pinErr.classList.remove("show"); pinInput.value = ""; modal.classList.add("open"); setTimeout(function () { pinInput.focus(); }, 50); }
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+      document.getElementById("teacherPinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (pinInput.value.trim() === OGRETMEN_ONAY_KODU) { printUnlocked = true; printChoice = document.getElementById("printChoiceSelect").value; modal.classList.remove("open"); updatePrintUI(); buildPrintSheet(); window.print(); }
+        else { pinErr.classList.add("show"); pinInput.select(); }
+      });
+      document.getElementById("relockBtn").addEventListener("click", function () { printUnlocked = false; updatePrintUI(); });
+
+      applyTheme(); renderDaily(); renderChecks(); updatePrintUI();
+    })();
+  </script>
+</body>
+</html>

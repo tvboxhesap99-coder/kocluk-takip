@@ -997,6 +997,79 @@
     cv.onpointerup = cv.onpointercancel = () => { son = null; yol = null; kopya = null; };
   }
 
+  // ---------- 8. SINIF TÜRKÇE LGS MODÜLLERİ (YALNIZCA 8. SINIF ÖĞRENCİLERİNE) ----------
+  const LGS8_MODULLER = [
+    {
+      no: 'Modül 1',
+      etiket: 'Takip & Analiz',
+      baslik: 'LGS Türkçe Takip ve Hata Analiz Panosu',
+      ozet: 'LGS geri sayım, 15 konu takip çizelgesi, deneme net grafiği, hata analizi ve yaklaşık LGS puanı.',
+      dosya: 'turkce-8/01-lgs-turkce-takip-ve-analiz.html'
+    },
+    {
+      no: 'Modül 2',
+      etiket: '32 Özgün Soru',
+      baslik: 'Kazanım Bazlı Etkileşimli Alıştırmalar',
+      ozet: 'Fiilimsi, Cümlenin Ögeleri, Yazım-Noktalama ve Sözel Mantık kategorilerinde 32 soruluk pratik.',
+      dosya: 'turkce-8/02-kazanim-alistirmalari.html'
+    },
+    {
+      no: 'Modül 3',
+      etiket: '7 Soru · 16 Kart',
+      baslik: 'Ortak Yazılı Simülatörü ve 16 Özet Kartı',
+      ozet: 'MEB formatında 100 puanlık açık uçlu yazılı provası, rubrik puanlama ve 16 çevirmeli özet kartı.',
+      dosya: 'turkce-8/03-yazili-ve-ozet-kartlari.html'
+    },
+    {
+      no: 'Modül 4',
+      etiket: '3 Föy · Çizelge',
+      baslik: 'LGS Çalışma Föyleri ve Haftalık Çizelge',
+      ozet: 'SVG grafikli 3 yeni nesil çalışma föyü, 7 günlük soru takip çizelgesi ve 6 kartlı LGS cep föyü.',
+      dosya: 'turkce-8/04-lgs-foy-ve-cizelge-merkezi.html'
+    },
+    {
+      no: 'Modül 5',
+      etiket: 'Günlük Pratik',
+      baslik: 'Günün LGS Sorusu, Paragraf Hızı ve Strateji',
+      ozet: '10 günlük LGS soru arşivi, kronometreli paragraf hız ölçer ve 6 altın sınav stratejisi rehberi.',
+      dosya: 'turkce-8/05-gunun-sorusu-ve-strateji.html'
+    }
+  ];
+
+  function sekizinciSinifMi(o) {
+    if (!o) return false;
+    return (+o.sinif === 8) || /^8(?:\b|\/|-)/i.test(String(o.sube || '').trim());
+  }
+
+  function lgs8ModullerKart(o) {
+    if (!sekizinciSinifMi(o)) return '';
+    return `<section class="card kt-lgs8-bolum" data-lgs8-modul="1">
+      <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
+        <div>
+          <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+            <h2 style="margin:0">8. Sınıf Türkçe · LGS Çalışma Modülleri</h2>
+            <span class="tag t-teal">Sadece 8. Sınıf</span>
+            <span class="tag t-gray">5 Etkileşimli Modül</span>
+          </div>
+          <p class="small" style="margin:6px 0 0">8. sınıf LGS Türkçe hazırlığı için özel olarak hazırlanan etkileşimli takip, alıştırma, yazılı provası, föy ve strateji araçları. Baskıya hazır A4 PDF çıktıları yalnızca öğretmen onayıyla açılır.</p>
+        </div>
+      </div>
+      <div class="kt-grid" style="margin-top:14px">
+        ${LGS8_MODULLER.map(m => `<div class="kt-tkart">
+          <div class="row" style="justify-content:space-between;gap:6px;align-items:center">
+            <span class="tag t-teal">${C.esc(m.no)}</span>
+            <span class="tag t-gray">${C.esc(m.etiket)}</span>
+          </div>
+          <h3 class="kt-tbas">${C.esc(m.baslik)}</h3>
+          <p class="small kt-tkonu">${C.esc(m.ozet)}</p>
+          <div class="row" style="gap:8px;margin-top:auto;padding-top:10px">
+            <a class="btn-teal" href="${C.esc(m.dosya)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;font-size:13px;font-weight:600">Modülü Aç ↗</a>
+          </div>
+        </div>`).join('')}
+      </div>
+    </section>`;
+  }
+
   // ---------- KÜTÜPHANE SAYFASI RENDER ----------
   function sayfa(o) {
     bankYukle();
@@ -1004,13 +1077,14 @@
     const ogrMi = rol === 'ogrenci';
     const ogrtMi = rol === 'ogretmen';
     const veliMi = rol === 'veli';
+    const lgs8Kart = lgs8ModullerKart(o);
     const sinifEt = (+o.sinif === 7) ? '7. Sınıf · Senin Sınıfın' : '7. Sınıf Kütüphanesi';
 
     if (K.hata) {
-      return `<section class="card"><h2 style="margin-top:0">Soru Kütüphanesi</h2><p class="small">${C.esc(K.hata)}</p><button type="button" data-kt-tekrar>Tekrar dene</button></section>`;
+      return lgs8Kart + `<section class="card"><h2 style="margin-top:0">Soru Kütüphanesi</h2><p class="small">${C.esc(K.hata)}</p><button type="button" data-kt-tekrar>Tekrar dene</button></section>`;
     }
     if (!K.yuklendi) {
-      return `<section class="card"><h2 style="margin-top:0">Soru Kütüphanesi</h2><p class="small">2.595 özgün soru kütüphanesi yükleniyor…</p></section>`;
+      return lgs8Kart + `<section class="card"><h2 style="margin-top:0">Soru Kütüphanesi</h2><p class="small">2.595 özgün soru kütüphanesi yükleniyor…</p></section>`;
     }
 
     const tumTestler = ogrTestleri(o);
@@ -1173,7 +1247,7 @@
         : '<p class="small">Henüz serbest test veya önceki paket kaydı yok.</p>'}
     </section>`;
 
-    return ustKart + paketKart + serbestKart + gecmisKart;
+    return lgs8Kart + ustKart + paketKart + serbestKart + gecmisKart;
   }
 
   function olaylariBagla() {

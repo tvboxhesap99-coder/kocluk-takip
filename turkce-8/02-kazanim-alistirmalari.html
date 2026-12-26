@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. Sınıf Türkçe • Kazanım Bazlı Etkileşimli Alıştırmalar (32 Soru)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #17233a;
+      --border: #25344f;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #059669, #1d4ed8);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.12s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); border-color: var(--success); color: #ffffff; }
+    .btn-warning-soft { background: var(--warning-soft); border-color: var(--warning); color: var(--text); }
+    .btn-danger-soft { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    /* Skor Şeridi */
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+    }
+
+    /* Sekmeler */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.12s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .tab-count {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Soru Numara Şeridi */
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .q-dot.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-dot.done-ok {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .q-dot.done-bad {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .q-prompt {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    /* Tıklanabilir Kelime / Öge Kartları */
+    .sentence-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .token-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.12s;
+    }
+
+    .token-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .token-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .token-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Çoktan Seçmeli Seçenekler */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.12s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--text);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .logic-story {
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.93rem;
+    }
+
+    .logic-story ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .hint-box {
+      display: none;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.87rem;
+      margin-bottom: 14px;
+    }
+
+    .hint-box.show { display: block; }
+
+    .feedback-box {
+      display: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid var(--success); }
+    .feedback-box.bad { background: var(--danger-soft); border: 1px solid var(--danger); }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 450px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal h3 { margin: 0 0 6px; font-size: 1.06rem; }
+    .modal p { margin: 0 0 12px; font-size: 0.85rem; color: var(--text-muted); }
+
+    .modal input, .modal select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .error-msg {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .error-msg.show { display: block; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #print-locked-notice, #print-worksheet { display: none; }
+
+    @media (max-width: 720px) {
+      html, body { overflow-x: hidden; }
+      .app-shell { padding: 12px 10px 36px; }
+      .score-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .options-grid { grid-template-columns: 1fr; }
+      .tab-btn { flex: 1 1 100%; }
+      .topbar-actions { width: 100%; }
+    }
+
+    @page { size: A4; margin: 13mm; }
+
+    @media print {
+      html, body { background: #ffffff !important; color: #0f172a !important; }
+      .app-shell, .modal-backdrop { display: none !important; }
+
+      body:not(.print-unlocked) #print-locked-notice {
+        display: block !important;
+        border: 2px solid #dc2626;
+        border-radius: 12px;
+        padding: 28px;
+        margin: 40px auto;
+        max-width: 560px;
+        text-align: center;
+      }
+
+      body.print-unlocked #print-worksheet {
+        display: block !important;
+        font-size: 10.5px;
+        line-height: 1.42;
+        color: #0f172a;
+      }
+
+      .pw-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #1e3a8a;
+        padding-bottom: 7px;
+        margin-bottom: 10px;
+      }
+
+      .pw-title { margin: 0; font-size: 14.5px; font-weight: 800; color: #1e3a8a; }
+      .pw-item {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 7px 9px;
+        margin-bottom: 7px;
+        page-break-inside: avoid;
+      }
+      .pw-ans {
+        margin-top: 4px;
+        padding-top: 4px;
+        border-top: 1px dashed #94a3b8;
+        color: #065f46;
+        font-weight: 700;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">M2</div>
+        <div class="brand-text">
+          <h1>8. Sınıf Türkçe • Kazanım Bazlı Etkileşimli Alıştırmalar</h1>
+          <p>Fiilimsi, Cümlenin Ögeleri, LGS Yazım-Noktalama ve Sözel Mantık (32 Özgün Soru)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="btn" type="button">🌙 Koyu Tema</button>
+        <button id="pdfActionBtn" class="btn btn-primary" type="button">🔒 A4 Çalışma Yaprağı</button>
+        <button id="relockBtn" class="btn btn-danger-soft" type="button" style="display:none;">Kilitle</button>
+      </div>
+    </header>
+
+    <section class="score-strip" aria-label="Alıştırma İstatistikleri">
+      <div class="stat-box">
+        <div class="stat-label"><span>Çözülen Soru</span><span id="statPctText">%0</span></div>
+        <div class="stat-val" id="statSolved">0 / 32</div>
+        <div class="progress-track"><div id="statProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>Doğru / Yanlış</span></div>
+        <div class="stat-val"><span id="statCorrect" style="color:var(--success);">0</span> <span style="color:var(--text-muted); font-size:1rem;">/</span> <span id="statWrong" style="color:var(--danger);">0</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>Doğru Serisi</span></div>
+        <div class="stat-val" id="statStreak" style="color: var(--primary);">0 🔥</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label"><span>Başarı Oranı</span></div>
+        <div class="stat-val" id="statRate">%0</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-cat="fiilimsi" type="button"><span>1. Fiilimsi Avcısı</span><span class="tab-count" id="cnt-fiilimsi">0/8</span></button>
+      <button class="tab-btn" data-cat="ogeler" type="button"><span>2. Cümlenin Ögeleri</span><span class="tab-count" id="cnt-ogeler">0/8</span></button>
+      <button class="tab-btn" data-cat="yazim" type="button"><span>3. Yazım & Noktalama</span><span class="tab-count" id="cnt-yazim">0/8</span></button>
+      <button class="tab-btn" data-cat="mantik" type="button"><span>4. Sözel Mantık</span><span class="tab-count" id="cnt-mantik">0/8</span></button>
+    </nav>
+
+    <div id="qDotsBar" class="q-dots" aria-label="Soru Numaraları"></div>
+
+    <main id="questionCard" class="card"></main>
+
+    <footer class="footer-tools">
+      <span>İlerlemen bu tarayıcıda otomatik kaydedilir. Yanlış yaptığın soruları tek tıkla tekrar çözebilirsin.</span>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button id="retryWrongBtn" class="btn btn-sm btn-warning-soft" type="button" style="display:none;">🔁 Yanlışları Tekrar Çöz</button>
+        <button id="resetProgressBtn" class="btn btn-sm btn-danger-soft" type="button">🗑️ İlerlemeyi Sıfırla</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Öğretmen Onayı Modalı -->
+  <div id="teacherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="modal">
+      <h3 id="tmTitle">🔒 Öğretmen Onayı — A4 Çalışma Yaprağı</h3>
+      <p>Baskıya hazır A4 çalışma yaprağı yalnızca öğretmen onayıyla açılır. Kapsam ve çıktı türünü seçip onay kodunu girin.</p>
+      <form id="teacherPinForm">
+        <label for="printScopeSelect" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Soru Kapsamı</label>
+        <select id="printScopeSelect">
+          <option value="current">Yalnızca Aktif Kategori (8 Soru)</option>
+          <option value="all">Tüm Kategoriler (32 Soru Tam Set)</option>
+        </select>
+        <label for="printModeSelect" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Çıktı Türü</label>
+        <select id="printModeSelect">
+          <option value="student">Öğrenci Çalışma Yaprağı (Cevapsız)</option>
+          <option value="teacher">Öğretmen Nüshası (Cevap Anahtarlı ve Açıklamalı)</option>
+        </select>
+        <label for="teacherPinInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Öğretmen Onay Kodu</label>
+        <input id="teacherPinInput" type="password" inputmode="numeric" placeholder="Onay kodunu girin" required />
+        <div id="teacherPinError" class="error-msg">Hatalı onay kodu. Lütfen tekrar deneyin.</div>
+        <div class="modal-actions">
+          <button id="closeModalBtn" class="btn" type="button">Vazgeç</button>
+          <button class="btn btn-primary" type="submit">Onayla ve A4 Hazırla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="print-locked-notice">
+    <h2 style="margin:0 0 8px; color:#dc2626;">A4 Çalışma Yaprağı Kilitli</h2>
+    <p style="margin:0; font-size:14px; color:#334155;">Bu etkinlik setinin baskıya hazır A4 PDF çıktısı yalnızca <strong>öğretmen onayı</strong> ile alınabilir.</p>
+  </div>
+
+  <div id="print-worksheet" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ÖĞRETMEN AYARI: A4 PDF kilidini açan onay kodu */
+      const OGRETMEN_ONAY_KODU = "8826";
+      const STORAGE_KEY = "lgs_turkce_8_m2_alistirma_v1";
+
+      const CAT_LABELS = {
+        fiilimsi: "Fiilimsi Avcısı",
+        ogeler: "Cümlenin Ögeleri",
+        yazim: "Yazım & Noktalama",
+        mantik: "Sözel Mantık"
+      };
+
+      const QUESTIONS = [
+        /* ==================== 1. FİİLİMSİ AVCISI (8 SORU) ==================== */
+        {
+          id: "f1", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede SIFAT-FİİL (ortaç) olan sözcüğe tıklayın:",
+          tokens: ["Sabah", "erkenden", "açılan", "kütüphane", "sessizce", "dolmaya", "başladı."],
+          answerIndex: 2,
+          hint: "Sıfat-fiiller '-an, -ası, -mez, -ar, -dik, -ecek, -miş' eklerini alır ve genellikle bir ismi niteler.",
+          explanation: "'açılan' sözcüğü 'açıl-' fiiline '-an' sıfat-fiil eki gelerek 'kütüphane' ismini nitelemiştir. ('dolmaya' isim-fiildir.)"
+        },
+        {
+          id: "f2", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede zaman anlamı katan ZARF-FİİL (bağ-fiil) sözcüğüne tıklayın:",
+          tokens: ["Yağmur", "dinince", "çocuklar", "bahçede", "oynamak", "istedi."],
+          answerIndex: 1,
+          hint: "Zarf-fiiller yükleme sorulan 'Ne zaman?' veya 'Nasıl?' sorularına cevap verir.",
+          explanation: "'dinince' sözcüğü '-ince' zarf-fiil ekini alarak cümleye zaman anlamı katmıştır. ('oynamak' isim-fiildir.)"
+        },
+        {
+          id: "f3", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede İSİM-FİİL (ad-eylem) olan sözcüğe tıklayın:",
+          tokens: ["Her", "akşam", "düzenli", "kitap", "okumak", "zihni", "dinlendirir."],
+          answerIndex: 4,
+          hint: "İsim-fiiller fiil kök veya gövdelerine '-ma/-me, -ış/-iş, -mak/-mek' eklerinin gelmesiyle oluşur.",
+          explanation: "'okumak' sözcüğü '-mak' isim-fiil ekini alarak eylemin adını karşılamıştır."
+        },
+        {
+          id: "f4", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede SIFAT-FİİL olan sözcüğe tıklayın:",
+          tokens: ["Bize", "gülümseyen", "yaşlı", "adam", "yavaşça", "selam", "verdi."],
+          answerIndex: 1,
+          hint: "'Nasıl adam?' sorusunun cevabını veren fiil kökenli sözcüğü bul.",
+          explanation: "'gülümseyen' sözcüğü '-en' sıfat-fiil ekiyle 'adam' ismini nitelemiştir."
+        },
+        {
+          id: "f5", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede durum bildiren ZARF-FİİL sözcüğüne tıklayın:",
+          tokens: ["Öğrenci", "heyecanla", "koşarak", "sınav", "salonuna", "yetişti."],
+          answerIndex: 2,
+          hint: "Yükleme 'Nasıl yetişti?' diye sor ve fiil kökenli zarf-fiili seç.",
+          explanation: "'koşarak' sözcüğü '-arak' zarf-fiil ekiyle eylemin nasıl gerçekleştiğini bildirmiştir."
+        },
+        {
+          id: "f6", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede İSİM-FİİL olan sözcüğe tıklayın:",
+          tokens: ["Küçük", "kardeşinin", "içten", "gülüşü", "herkesi", "çok", "sevindirdi."],
+          answerIndex: 3,
+          hint: "'-ış / -iş / -uş / -üş' ekini almış fiil kökenli sözcüğe dikkat et.",
+          explanation: "'gülüşü' sözcüğü 'gül-' fiiline '-üş' isim-fiil eki getirilerek oluşturulmuştur."
+        },
+        {
+          id: "f7", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede ZARF-FİİL olan sözcüğe tıklayın:",
+          tokens: ["Planlı", "çalışmadan", "büyük", "başarılar", "elde", "edilemez."],
+          answerIndex: 1,
+          hint: "'-madan / -meden' eki fiillere gelerek zarf-fiil oluşturur.",
+          explanation: "'çalışmadan' sözcüğü '-madan' zarf-fiil eki alarak cümleye durum/koşul anlamı katmıştır."
+        },
+        {
+          id: "f8", cat: "fiilimsi", type: "token",
+          prompt: "Aşağıdaki cümlede SIFAT-FİİL olan sözcüğe tıklayın:",
+          tokens: ["Masada", "bugün", "çözülecek", "testler", "düzenli", "biçimde", "duruyor."],
+          answerIndex: 2,
+          hint: "'-acak / -ecek' eki yüklemde değil de bir ismin önünde kullanıldığında sıfat-fiil olur.",
+          explanation: "'çözülecek' sözcüğü '-ecek' sıfat-fiil ekini alarak 'testler' ismini nitelemiştir."
+        },
+
+        /* ==================== 2. CÜMLENİN ÖGELERİ (8 SORU) ==================== */
+        {
+          id: "o1", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede BELİRTİLİ NESNE olan söz öbeğine tıklayın:",
+          tokens: ["8-A sınıfı öğrencileri", "hafta sonu", "eski kent müzesini", "büyük bir merakla", "gezdiler."],
+          answerIndex: 2,
+          hint: "Yükleme 'Neyi? / Kimi?' sorularını sorarak belirtili nesneyi bulabilirsin.",
+          explanation: "'Neyi gezdiler?' → 'eski kent müzesini' (Belirtili Nesne)."
+        },
+        {
+          id: "o2", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede YER TAMLAYICISI (Dolaylı Tümleç) olan öbeğe tıklayın:",
+          tokens: ["Türkçe öğretmenimiz", "yeni okuma listesini", "sınıf panosuna", "sabah", "astı."],
+          answerIndex: 2,
+          hint: "Yer tamlayıcısı yükleme sorulan 'Nereye, nerede, nereden?' sorularına '-e, -de, -den' ekleriyle cevap verir.",
+          explanation: "'Nereye astı?' → 'sınıf panosuna' (Yer Tamlayıcısı)."
+        },
+        {
+          id: "o3", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede ÖZNE olan söz öbeğine tıklayın:",
+          tokens: ["Dün akşam", "genç şair", "son kitabından", "duygulu şiirler", "okudu."],
+          answerIndex: 1,
+          hint: "İşi yapanı bulmak için yükleme 'Kim okudu?' sorusunu sor.",
+          explanation: "'Okuyan kim?' → 'genç şair' (Özne)."
+        },
+        {
+          id: "o4", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede ZARF TAMLAYICISI olan sözcüğe tıklayın:",
+          tokens: ["Kedi", "bahçe duvarının üzerinden", "sessizce", "atladı."],
+          answerIndex: 2,
+          hint: "Yükleme 'Nasıl atladı?' sorusunu sor.",
+          explanation: "'Nasıl atladı?' → 'sessizce' (Zarf Tamlayıcısı)."
+        },
+        {
+          id: "o5", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede BELİRTİSİZ NESNE olan söz öbeğine tıklayın:",
+          tokens: ["Doğum gününde", "ablam", "bana", "güzel bir roman", "hediye etti."],
+          answerIndex: 3,
+          hint: "Önce özneyi bul ('Kim hediye etti?' → 'ablam'), sonra yükleme 'Ne hediye etti?' diye sor.",
+          explanation: "Özne bulunduktan sonra sorulan 'Ne?' sorusunun cevabı olan 'güzel bir roman' Belirtisiz Nesnedir."
+        },
+        {
+          id: "o6", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede YER TAMLAYICISI olan öbeğe tıklayın:",
+          tokens: ["Elif", "sınav notlarını", "okul kütüphanesinden", "öğleden sonra", "aldı."],
+          answerIndex: 2,
+          hint: "Yükleme 'Nereden aldı?' sorusunu yönelt.",
+          explanation: "'Nereden aldı?' → 'okul kütüphanesinden' (Yer Tamlayıcısı)."
+        },
+        {
+          id: "o7", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede neden bildiren ZARF TAMLAYICISI öbeğine tıklayın:",
+          tokens: ["Şiddetli yağmur yağdığı için", "açık hava konseri", "bir sonraki haftaya", "ertelendi."],
+          answerIndex: 0,
+          hint: "Yükleme 'Niçin / Neden ertelendi?' sorusunu sor.",
+          explanation: "'Neden ertelendi?' → 'Şiddetli yağmur yağdığı için' (Zarf Tamlayıcısı)."
+        },
+        {
+          id: "o8", cat: "ogeler", type: "token",
+          prompt: "Aşağıdaki cümlede YÜKLEM olan söz öbeğine tıklayın:",
+          tokens: ["Beklenmedik", "bu güzel haber", "hepimizi", "çok", "mutlu etti."],
+          answerIndex: 4,
+          hint: "Yardımcı eylemle kurulan birleşik fiiller ('etmek, olmak, kılmak') ögelerine ayrılmaz, birlikte yüklem olur.",
+          explanation: "'mutlu etti.' yardımcı eylemle kurulan birleşik fiil olduğu için bütün olarak Yüklemdir."
+        },
+
+        /* ==================== 3. YAZIM & NOKTALAMA AVI (8 SORU) ==================== */
+        {
+          id: "y1", cat: "yazim", type: "mcq",
+          prompt: "Aşağıdaki cümlelerin hangisinde 'de / da'nın yazımıyla ilgili bir YAZIM YANLIŞI vardır?",
+          options: [
+            "Bu konuyu yarınki derste tekrar edeceğiz.",
+            "Sınavda Türkçe sorularıda oldukça seçiciydi.",
+            "Kütüphanede sessiz çalışmak odaklanmayı artırır.",
+            "Sen de bu projeye harika fikirler katabilirsin."
+          ],
+          answerIndex: 1,
+          hint: "Bağlaç olan 'de/da' cümleden çıkarıldığında anlam bozulmaz ve her zaman ayrı yazılır.",
+          explanation: "'soruları da' bağlaçtır ve ayrı yazılmalıdır. Cümleden çıkarınca anlam bozulmaz."
+        },
+        {
+          id: "y2", cat: "yazim", type: "mcq",
+          prompt: "Aşağıdaki cümlelerin hangisinde NOKTALI VİRGÜL (;) doğru kullanılmıştır?",
+          options: [
+            "Pazardan; elma, armut ve çilek aldık.",
+            "Yarın hava güneşli olacak; ama rüzgâr esecek.",
+            "Sözel derslerden Türkçe, inkılap; sayısal derslerden matematik, fen çalıştım.",
+            "Kapıyı açtı; içeriye hızlıca girdi."
+          ],
+          answerIndex: 2,
+          hint: "Noktalı virgül, cümle içinde virgüllerle ayrılmış tür veya takımları birbirinden ayırmak için kullanılır.",
+          explanation: "C seçeneğinde sözel ve sayısal ders takımları kendi içinde virgülle ayrıldığı için iki takımı ayırmak üzere noktalı virgül doğru kullanılmıştır."
+        },
+        {
+          id: "y3", cat: "yazim", type: "mcq",
+          prompt: "Aşağıdaki cümlelerin hangisinde 'ki'nin yazımı YANLIŞTIR?",
+          options: [
+            "Duydum ki sınavdan çok yüksek puan almışsın.",
+            "Sınıftaki tüm öğrenciler etkinliğe katıldı.",
+            "Öyle hızlı koştu ki kimse ona yetişemedi.",
+            "Akşam ki toplantıya öğretmenlerimiz de gelecek."
+          ],
+          answerIndex: 3,
+          hint: "Sıfat yapan '-ki' eklendiği sözcüğe bitişik yazılır ('akşamki', 'yarınki', 'evdeki').",
+          explanation: "'akşamki' sözcüğündeki '-ki' sıfat yapan ektir ve bitişik yazılmalıdır."
+        },
+        {
+          id: "y4", cat: "yazim", type: "mcq",
+          prompt: "Aşağıdaki cümlelerin hangisinde birleşik sözcüklerin yazımıyla ilgili HATA yapılmıştır?",
+          options: [
+            "Bu konuda hiçbir şüpheye yer bırakmadık.",
+            "Toplantıda herşey en ince ayrıntısına kadar konuşuldu.",
+            "Birçok öğrenci kütüphanede sessizce ders çalışıyordu.",
+            "Sınav öncesi pek çok yeni nesil soru çözdüm."
+          ],
+          answerIndex: 1,
+          hint: "'şey' sözcüğü kendinden önceki sözcükten HER ZAMAN ayrı yazılır.",
+          explanation: "'her şey' daima ayrı yazılır. ('hiçbir', 'birçok' bitişik; 'pek çok' ayrı yazılır.)"
+        },
+        {
+          id: "y5", cat: "yazim", type: "mcq",
+          prompt: "Aşağıdaki cümlelerin hangisinde BÜYÜK HARFLERİN kullanımıyla ilgili bir yanlışlık vardır?",
+          options: [
+            "Okulumuz 15 Eylül Pazartesi günü açılacak.",
+            "Her yıl mayıs ayında bahar şenliği düzenlenir.",
+            "LGS sınavı Haziran ayının ilk pazar günü yapılacak.",
+            "23 Nisan 1920'de TBMM açılmıştır."
+          ],
+          answerIndex: 2,
+          hint: "Ay ve gün adları belirli bir tarih (sayı) bildirmiyorsa küçük harfle başlar.",
+          explanation: "C seçeneğinde belirli bir gün/yıl sayısı olmadığı için 'haziran' küçük harfle yazılmalıdır."
+        },
+        {
+          id: "y6", cat: "yazim", type: "mcq",
+          prompt: "Aşağıdaki cümlelerin hangisinde KISALTMALARA gelen ekin yazımı DOĞRUDUR?",
+          options: [
+            "TDK'nın yeni yazım kılavuzu yayımlandı.",
+            "MEB'in yayımladığı örnek soruları inceledik.",
+            "Pazardan 3 kg'dan fazla portakal aldık.",
+            "TBMM'ne sunulan önerge kabul edildi."
+          ],
+          answerIndex: 1,
+          hint: "Büyük harfli kısaltmalarda ek son harfin okunuşuna göre ('TDK'nin', 'TBMM'ye'), ölçü birimlerinde ise sözcüğün okunuşuna göre ('kg'den') gelir.",
+          explanation: "'MEB'in' doğrudur. Doğru yazımlar: 'TDK'nin', 'kg'den', 'TBMM'ye' olmalıdır."
+        },
+        {
+          id: "y7", cat: "yazim", type: "mcq",
+          prompt: "“Genç ( ) doktorun odasına girerek raporu uzattı.” cümlesinde ayraç içine hangi noktalama işareti getirilmelidir?",
+          options: ["Noktalı virgül (;)", "İki nokta (:)", "Virgül (,)", "Üç nokta (...)"],
+          answerIndex: 2,
+          hint: "Virgül, bir sözcüğün kendisinden sonra gelen sözcükle anlamca karışmasını (sıfat tamlaması gibi okunmasını) önler.",
+          explanation: "'Genç' sözcüğünden sonra virgül (,) konmazsa 'genç doktor' gibi anlaşılır; anlam karışıklığını önlemek için virgül gerekir."
+        },
+        {
+          id: "y8", cat: "yazim", type: "mcq",
+          prompt: "Aşağıdaki cümlelerin hangisinde İKİ NOKTA (:) yanlış kullanılmıştır?",
+          options: [
+            "Başarının üç temel şartı vardır: plan, sabır ve tekrar.",
+            "Atatürk şöyle der: “Hayatta en hakiki mürşit ilimdir.”",
+            "Kırtasiyeden: defter, kalem ve silgi aldım.",
+            "Kendimi tanıtayım: Ben 8-B sınıfından Kerem."
+          ],
+          answerIndex: 2,
+          hint: "Örnek veya açıklama cümlesi başlamadan doğrudan ögelerin arasına iki nokta konmaz.",
+          explanation: "C seçeneğinde 'Kırtasiyeden' sözcüğünden sonra açıklama yargısı yoktur; iki nokta gereksiz ve yanlıştır."
+        },
+
+        /* ==================== 4. SÖZEL MANTIK (8 SORU) ==================== */
+        {
+          id: "m1", cat: "mantik", type: "mcq",
+          story: "Ayşe, Burak, Cem ve Deniz bir kitap fuarında <strong>Roman, Şiir, Bilim Kurgu</strong> ve <strong>Tarih</strong> türlerinden birer kitap almıştır.<ul><li>Ayşe ne Şiir ne de Tarih kitabı almıştır.</li><li>Burak, Bilim Kurgu kitabını almıştır.</li><li>Cem, Şiir kitabını almamıştır.</li></ul>",
+          prompt: "Bu bilgilere göre DENİZ hangi tür kitabı almıştır?",
+          options: ["Roman", "Şiir", "Bilim Kurgu", "Tarih"],
+          answerIndex: 1,
+          hint: "Önce kesin bilgiyi (Burak = Bilim Kurgu) yerleştir. Sonra Ayşe'nin alamayacaklarını ele!",
+          explanation: "Burak = Bilim Kurgu. Ayşe Şiir, Tarih ve Bilim Kurgu alamaz → Ayşe = Roman. Cem Şiir almadığına göre Cem = Tarih, Deniz = Şiir olur."
+        },
+        {
+          id: "m2", cat: "mantik", type: "mcq",
+          story: "Bir okul kütüphanesinde 1'den 4'e kadar numaralanmış dört raf vardır (1 en alt, 4 en üst).<ul><li>Masal kitapları, Hikâye kitaplarının hemen üstündeki raftadır.</li><li>Ansiklopediler 1. raftadır.</li><li>Sözlükler 4. rafta değildir.</li></ul>",
+          prompt: "Buna göre MASAL kitapları kaçıncı raftadır?",
+          options: ["1. raf", "2. raf", "3. raf", "4. raf"],
+          answerIndex: 3,
+          hint: "1. raf dolu (Ansiklopedi). Sözlük 4'te değilse ve Hikâye-Masal bitişikse tek olası sıralamayı kur!",
+          explanation: "1 = Ansiklopedi. Sözlük 4'te olamayacağına göre (Hikâye-Masal) çifti 3-4 olur; Sözlük = 2, Hikâye = 3, Masal = 4. raftadır."
+        },
+        {
+          id: "m3", cat: "mantik", type: "mcq",
+          story: "Ece, Furkan, Gizem ve Hakan <strong>Pazartesi, Salı, Çarşamba</strong> ve <strong>Perşembe</strong> günleri farklı günlerde birer kursa gitmektedir.<ul><li>Furkan'ın kursu Çarşamba günüdür.</li><li>Ece'nin kursu, Hakan'ın kursundan hemen önceki gündedir.</li></ul>",
+          prompt: "Bu bilgilere göre GİZEM'in kursu hangi gündür?",
+          options: ["Pazartesi", "Salı", "Çarşamba", "Perşembe"],
+          answerIndex: 3,
+          hint: "Çarşamba dolu olduğuna göre art arda (Ece-Hakan) olabilecek yalnızca iki gün kalır!",
+          explanation: "Çarşamba = Furkan. Art arda iki boş gün yalnızca Pazartesi-Salı'dır → Ece = Pazartesi, Hakan = Salı. Geriye Perşembe kalır → Gizem = Perşembe."
+        },
+        {
+          id: "m4", cat: "mantik", type: "mcq",
+          story: "Dört koşucu (Kaan, Leyla, Mert, Nisa) bir yarışı farklı sıralarda (1, 2, 3, 4) bitirmiştir.<ul><li>Leyla yarışı 1. bitirmemiştir.</li><li>Mert, Nisa'dan hemen sonra bitirmiştir.</li><li>Kaan yarışı sonuncu (4.) bitirmiştir.</li></ul>",
+          prompt: "Buna göre yarışı 1. bitiren kişi kimdir?",
+          options: ["Kaan", "Leyla", "Mert", "Nisa"],
+          answerIndex: 3,
+          hint: "4. sıra Kaan. Kalan 1-2-3'te Leyla 1. olamaz ve (Nisa-Mert) art arda olmalı!",
+          explanation: "4 = Kaan. Eğer Nisa = 2, Mert = 3 olsaydı 1. Leyla olurdu (ama Leyla 1. değil). O hâlde Nisa = 1, Mert = 2, Leyla = 3 olur."
+        },
+        {
+          id: "m5", cat: "mantik", type: "mcq",
+          story: "Ozan, Pelin ve Rıza adlı üç arkadaş <strong>İzmir, Ankara</strong> ve <strong>Bursa</strong> şehirlerinden birinde yaşamaktadır.<ul><li>Ozan, Ankara'da yaşamamaktadır.</li><li>Pelin, İzmir'de yaşamaktadır.</li></ul>",
+          prompt: "Buna göre ANKARA'da yaşayan kişi kimdir?",
+          options: ["Ozan", "Pelin", "Rıza", "Kesin bilinemez"],
+          answerIndex: 2,
+          hint: "Pelin İzmir'deyse geriye Ankara ve Bursa kalır. Ozan Ankara'da değilse kim Ankara'dadır?",
+          explanation: "Pelin = İzmir. Ozan Ankara'da olmadığı için Ozan = Bursa olur. Geriye Rıza = Ankara kalır."
+        },
+        {
+          id: "m6", cat: "mantik", type: "mcq",
+          story: "Bir öğrenci <strong>Türkçe, Matematik, Fen</strong> ve <strong>İngilizce</strong> derslerine sırayla çalışacaktır.<ul><li>İlk çalışacağı ders Türkçe'dir.</li><li>İngilizce'ye, Fen'den hemen önce çalışacaktır.</li><li>Matematik son sırada değildir.</li></ul>",
+          prompt: "Buna göre öğrencinin 2. sırada çalışacağı ders hangisidir?",
+          options: ["Türkçe", "Matematik", "Fen", "İngilizce"],
+          answerIndex: 1,
+          hint: "1. sıra Türkçe. Kalan 2-3-4'te (İngilizce-Fen) bitişik ve Matematik 4. değil!",
+          explanation: "1 = Türkçe. Matematik 4. olamayacağına ve (İngilizce-Fen) bitişik olduğuna göre: 2 = Matematik, 3 = İngilizce, 4 = Fen olur."
+        },
+        {
+          id: "m7", cat: "mantik", type: "mcq",
+          story: "Bir okul gezisinde 1'den 4'e kadar koltuklarda Selin, Tarık, Umut ve Zeynep oturmaktadır (1-2 yan yana, 3-4 yan yana).<ul><li>Selin 1 numaralı koltuktadır.</li><li>Tarık, Selin'in yanındaki koltukta değildir.</li><li>Zeynep 4 numaralı koltukta değildir.</li></ul>",
+          prompt: "Buna göre 2 numaralı koltukta kim oturmaktadır?",
+          options: ["Selin", "Tarık", "Umut", "Zeynep veya Umut (kesin değil)"],
+          answerIndex: 3,
+          hint: "Tarık 2'de değilse 3 veya 4'tedir. Zeynep 4'te değilse 2 veya 3'tedir. 2 numaralı koltuk kesinleşiyor mu kontrol et!",
+          explanation: "1 = Selin. Tarık = 4, Zeynep = 3, Umut = 2 olabileceği gibi; Tarık = 4, Zeynep = 2, Umut = 3 de olabilir. Yani 2 numaralı koltuk kesin değildir."
+        },
+        {
+          id: "m8", cat: "mantik", type: "mcq",
+          story: "Dört kutunun (Kırmızı, Mavi, Yeşil, Sarı) ağırlıkları birbirinden farklıdır.<ul><li>Kırmızı kutu, Mavi kutudan ağırdır.</li><li>Sarı kutu, Yeşil kutudan hafiftir.</li><li>Yeşil kutu, Mavi kutudan hafiftir.</li></ul>",
+          prompt: "Bu bilgilere göre EN HAFİF kutu hangisidir?",
+          options: ["Kırmızı", "Mavi", "Yeşil", "Sarı"],
+          answerIndex: 3,
+          hint: "Büyüktür (>) işaretiyle zincir kur: Kırmızı > Mavi > ... şeklinde devam ettir!",
+          explanation: "Kırmızı > Mavi > Yeşil > Sarı sıralaması elde edilir. En hafif kutu Sarı'dır."
+        }
+      ];
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) { return null; }
+      }
+
+      const saved = loadSaved() || {};
+      let activeCat = saved.activeCat || "fiilimsi";
+      let indexByCat = Object.assign({ fiilimsi: 0, ogeler: 0, yazim: 0, mantik: 0 }, saved.indexByCat || {});
+      let results = saved.results || {};
+      let streak = saved.streak || 0;
+      let theme = saved.theme || "light";
+      let printUnlocked = false;
+      let printMode = "student";
+      let printScope = "current";
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            activeCat: activeCat,
+            indexByCat: indexByCat,
+            results: results,
+            streak: streak,
+            theme: theme
+          }));
+        } catch (e) { /* sessiz geç */ }
+      }
+
+      function getCatQuestions(cat) {
+        return QUESTIONS.filter(function (q) { return q.cat === cat; });
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        document.getElementById("themeToggleBtn").textContent = theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema";
+      }
+
+      function updateStats() {
+        const keys = Object.keys(results);
+        const solved = keys.length;
+        const correct = keys.filter(function (k) { return results[k].isCorrect; }).length;
+        const wrong = solved - correct;
+        const pct = Math.round((solved / QUESTIONS.length) * 100);
+        const rate = solved ? Math.round((correct / solved) * 100) : 0;
+
+        document.getElementById("statSolved").textContent = solved + " / " + QUESTIONS.length;
+        document.getElementById("statPctText").textContent = "%" + pct;
+        document.getElementById("statProgressBar").style.width = pct + "%";
+        document.getElementById("statCorrect").textContent = String(correct);
+        document.getElementById("statWrong").textContent = String(wrong);
+        document.getElementById("statStreak").textContent = streak + " 🔥";
+        document.getElementById("statRate").textContent = "%" + rate;
+
+        ["fiilimsi", "ogeler", "yazim", "mantik"].forEach(function (c) {
+          const list = getCatQuestions(c);
+          const done = list.filter(function (q) { return Boolean(results[q.id]); }).length;
+          const el = document.getElementById("cnt-" + c);
+          if (el) el.textContent = done + "/" + list.length;
+        });
+
+        const retryBtn = document.getElementById("retryWrongBtn");
+        retryBtn.style.display = wrong > 0 ? "inline-flex" : "none";
+        if (wrong > 0) retryBtn.textContent = "🔁 Yanlışları Tekrar Çöz (" + wrong + ")";
+      }
+
+      function renderDots() {
+        const list = getCatQuestions(activeCat);
+        const curIdx = indexByCat[activeCat] || 0;
+        const bar = document.getElementById("qDotsBar");
+        bar.innerHTML = list.map(function (q, i) {
+          let cls = "q-dot";
+          if (i === curIdx) cls += " current";
+          if (results[q.id]) cls += results[q.id].isCorrect ? " done-ok" : " done-bad";
+          return '<button type="button" class="' + cls + '" data-dot-idx="' + i + '" aria-label="Soru ' + (i + 1) + '">' + (i + 1) + '</button>';
+        }).join("");
+
+        bar.querySelectorAll("[data-dot-idx]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            indexByCat[activeCat] = parseInt(b.getAttribute("data-dot-idx"), 10);
+            saveProgress();
+            renderQuestion();
+          });
+        });
+      }
+
+      function renderQuestion() {
+        const list = getCatQuestions(activeCat);
+        const idx = indexByCat[activeCat] || 0;
+        const q = list[idx];
+        const prev = results[q.id];
+        const card = document.getElementById("questionCard");
+
+        renderDots();
+
+        let bodyHtml = "";
+        if (q.story) bodyHtml += '<div class="logic-story">' + q.story + '</div>';
+        bodyHtml += '<p class="q-prompt">' + q.prompt + '</p>';
+
+        if (q.type === "token") {
+          bodyHtml += '<div class="sentence-box">';
+          q.tokens.forEach(function (tok, i) {
+            let cls = "token-btn";
+            if (prev) {
+              if (i === q.answerIndex) cls += " correct";
+              else if (prev.chosen === i) cls += " wrong";
+            }
+            bodyHtml += '<button type="button" class="' + cls + '" data-ans="' + i + '"' + (prev ? " disabled" : "") + '>' + tok + '</button>';
+          });
+          bodyHtml += '</div>';
+        } else {
+          const letters = ["A", "B", "C", "D"];
+          bodyHtml += '<div class="options-grid">';
+          q.options.forEach(function (opt, i) {
+            let cls = "opt-btn";
+            if (prev) {
+              if (i === q.answerIndex) cls += " correct";
+              else if (prev.chosen === i) cls += " wrong";
+            }
+            bodyHtml +=
+              '<button type="button" class="' + cls + '" data-ans="' + i + '"' + (prev ? " disabled" : "") + '>' +
+                '<span class="opt-letter">' + letters[i] + '</span>' +
+                '<span>' + opt + '</span>' +
+              '</button>';
+          });
+          bodyHtml += '</div>';
+        }
+
+        const fbClass = prev ? (prev.isCorrect ? "feedback-box show ok" : "feedback-box show bad") : "feedback-box";
+        const fbTitle = prev ? (prev.isCorrect ? "✅ Harika! Doğru cevap." : "❌ Yanlış seçim. Doğru cevap yeşil ile işaretlendi.") : "";
+
+        card.innerHTML =
+          '<div class="q-header">' +
+            '<span class="pill-tag">' + CAT_LABELS[q.cat] + ' • Soru ' + (idx + 1) + ' / ' + list.length + '</span>' +
+            '<button id="hintBtn" class="btn btn-sm" type="button">💡 İpucu Göster</button>' +
+          '</div>' +
+          bodyHtml +
+          '<div id="hintBox" class="hint-box"><strong>İpucu:</strong> ' + q.hint + '</div>' +
+          '<div class="' + fbClass + '"><strong>' + fbTitle + '</strong><div style="margin-top:4px;">' + (prev ? q.explanation : "") + '</div></div>' +
+          '<div class="q-footer">' +
+            '<button id="prevQBtn" class="btn" type="button"' + (idx === 0 ? " disabled" : "") + '>← Önceki Soru</button>' +
+            '<button id="nextQBtn" class="btn btn-primary" type="button">' + (idx < list.length - 1 ? "Sonraki Soru →" : "Sonraki Kategoriye Geç →") + '</button>' +
+          '</div>';
+
+        card.querySelectorAll("[data-ans]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (results[q.id]) return;
+            const chosen = parseInt(btn.getAttribute("data-ans"), 10);
+            const isCorrect = chosen === q.answerIndex;
+            results[q.id] = { chosen: chosen, isCorrect: isCorrect };
+            streak = isCorrect ? streak + 1 : 0;
+            saveProgress();
+            updateStats();
+            renderQuestion();
+          });
+        });
+
+        document.getElementById("hintBtn").addEventListener("click", function () {
+          document.getElementById("hintBox").classList.toggle("show");
+        });
+
+        document.getElementById("prevQBtn").addEventListener("click", function () {
+          if (indexByCat[activeCat] > 0) {
+            indexByCat[activeCat]--;
+            saveProgress();
+            renderQuestion();
+          }
+        });
+
+        document.getElementById("nextQBtn").addEventListener("click", function () {
+          if (indexByCat[activeCat] < list.length - 1) {
+            indexByCat[activeCat]++;
+            saveProgress();
+            renderQuestion();
+          } else {
+            const cats = ["fiilimsi", "ogeler", "yazim", "mantik"];
+            switchCategory(cats[(cats.indexOf(activeCat) + 1) % cats.length]);
+          }
+        });
+      }
+
+      function switchCategory(cat) {
+        activeCat = cat;
+        document.querySelectorAll(".tab-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-cat") === cat);
+        });
+        saveProgress();
+        renderQuestion();
+      }
+
+      function buildWorksheet() {
+        const isTeacher = printMode === "teacher";
+        const targetQuestions = printScope === "all" ? QUESTIONS : getCatQuestions(activeCat);
+        const scopeTitle = printScope === "all" ? "TÜM KATEGORİLER (32 SORU)" : (CAT_LABELS[activeCat].toLocaleUpperCase("tr-TR") + " (8 SORU)");
+        const letters = ["A", "B", "C", "D"];
+
+        const itemsHtml = targetQuestions.map(function (q, i) {
+          let content = "";
+          if (q.story) content += '<div style="margin:3px 0;">' + q.story + '</div>';
+          if (q.type === "token") {
+            content += '<div style="margin:4px 0; font-style:italic;">“' + q.tokens.join(" ") + '”</div>';
+          } else {
+            content += '<div style="margin:4px 0;">' + q.options.map(function (o, oi) { return '<div><strong>' + letters[oi] + ')</strong> ' + o + '</div>'; }).join("") + '</div>';
+          }
+          const ansText = q.type === "token" ? q.tokens[q.answerIndex] : (letters[q.answerIndex] + ") " + q.options[q.answerIndex]);
+          return (
+            '<div class="pw-item">' +
+              '<div><strong>' + (i + 1) + '. [' + CAT_LABELS[q.cat] + ']</strong> ' + q.prompt + '</div>' +
+              content +
+              (isTeacher ? '<div class="pw-ans">Cevap: ' + ansText + ' — ' + q.explanation + '</div>' : '') +
+            '</div>'
+          );
+        }).join("");
+
+        document.getElementById("print-worksheet").innerHTML =
+          '<div class="pw-head">' +
+            '<div>' +
+              '<h1 class="pw-title">8. SINIF TÜRKÇE • ' + scopeTitle + '</h1>' +
+              '<div style="font-size:10px; color:#475569;">' + (isTeacher ? "Öğretmen Nüshası (Cevap Anahtarlı)" : "Öğrenci Çalışma Yaprağı • Ad Soyad: _______________________") + '</div>' +
+            '</div>' +
+            '<div style="font-size:10px; color:#475569;">Öğretmen Onaylı A4</div>' +
+          '</div>' +
+          itemsHtml;
+      }
+
+      function updatePrintUI() {
+        const pdfBtn = document.getElementById("pdfActionBtn");
+        const relock = document.getElementById("relockBtn");
+        if (printUnlocked) {
+          document.body.classList.add("print-unlocked");
+          pdfBtn.textContent = "🖨️ A4 PDF / Yazdır";
+          pdfBtn.classList.remove("btn-primary");
+          pdfBtn.classList.add("btn-success");
+          relock.style.display = "inline-flex";
+        } else {
+          document.body.classList.remove("print-unlocked");
+          pdfBtn.textContent = "🔒 A4 Çalışma Yaprağı";
+          pdfBtn.classList.remove("btn-success");
+          pdfBtn.classList.add("btn-primary");
+          relock.style.display = "none";
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchCategory(btn.getAttribute("data-cat"));
+        });
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", function () {
+        theme = theme === "dark" ? "light" : "dark";
+        saveProgress();
+        applyTheme();
+      });
+
+      document.getElementById("retryWrongBtn").addEventListener("click", function () {
+        let firstWrong = null;
+        QUESTIONS.forEach(function (q) {
+          if (results[q.id] && !results[q.id].isCorrect) {
+            if (!firstWrong) firstWrong = q;
+            delete results[q.id];
+          }
+        });
+        if (firstWrong) {
+          const catList = getCatQuestions(firstWrong.cat);
+          indexByCat[firstWrong.cat] = catList.findIndex(function (x) { return x.id === firstWrong.id; });
+          saveProgress();
+          updateStats();
+          switchCategory(firstWrong.cat);
+        }
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", function () {
+        if (!window.confirm("Tüm alıştırma ilerlemesi sıfırlansın mı?")) return;
+        results = {};
+        streak = 0;
+        indexByCat = { fiilimsi: 0, ogeler: 0, yazim: 0, mantik: 0 };
+        saveProgress();
+        updateStats();
+        renderQuestion();
+      });
+
+      const modal = document.getElementById("teacherModal");
+      const pinInput = document.getElementById("teacherPinInput");
+      const pinErr = document.getElementById("teacherPinError");
+
+      document.getElementById("pdfActionBtn").addEventListener("click", function () {
+        if (printUnlocked) {
+          buildWorksheet();
+          window.print();
+        } else {
+          pinErr.classList.remove("show");
+          pinInput.value = "";
+          modal.classList.add("open");
+          setTimeout(function () { pinInput.focus(); }, 50);
+        }
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+
+      document.getElementById("teacherPinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (pinInput.value.trim() === OGRETMEN_ONAY_KODU) {
+          printUnlocked = true;
+          printScope = document.getElementById("printScopeSelect").value;
+          printMode = document.getElementById("printModeSelect").value;
+          modal.classList.remove("open");
+          updatePrintUI();
+          buildWorksheet();
+          window.print();
+        } else {
+          pinErr.classList.add("show");
+          pinInput.select();
+        }
+      });
+
+      document.getElementById("relockBtn").addEventListener("click", function () {
+        printUnlocked = false;
+        updatePrintUI();
+      });
+
+      applyTheme();
+      updateStats();
+      updatePrintUI();
+      switchCategory(activeCat);
+    })();
+  </script>
+</body>
+</html>

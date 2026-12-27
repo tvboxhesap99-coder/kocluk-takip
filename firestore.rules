@@ -288,6 +288,22 @@ service cloud.firestore {
         && request.resource.data.auth is string && request.resource.data.auth.size() <= 60;
       allow delete: if ogretmen() || (request.auth != null && resource.data.uid == request.auth.uid);
     }
+    // 7. Sınıf Türkçe etkileşimli sunu ilerlemesi: öğrenci yalnızca kendi ilerlemesini yazar; veli ve öğretmen okur
+    match /sunuIlerleme/{id} {
+      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow delete: if ogretmen();
+      allow create, update: if ogretmen() || (
+        kendiOgrencisi(request.resource.data.ogrenci) && !veliMi(request.resource.data.ogrenci)
+        && id == request.resource.data.ogrenci + '_' + request.resource.data.sunu
+        && request.resource.data.keys().hasOnly(['ogrenci', 'sunu', 'son', 'enIleri', 'toplam', 'cevap', 'etkinlik', 'guncelleme'])
+        && request.resource.data.sunu is string && request.resource.data.sunu.size() >= 2 && request.resource.data.sunu.size() <= 40
+        && request.resource.data.son is int && request.resource.data.son >= 0 && request.resource.data.son <= 500
+        && request.resource.data.enIleri is int && request.resource.data.enIleri >= 0 && request.resource.data.enIleri <= 500
+        && request.resource.data.toplam is int && request.resource.data.toplam >= 1 && request.resource.data.toplam <= 500
+        && request.resource.data.cevap is map && request.resource.data.cevap.size() <= 400
+        && request.resource.data.etkinlik is map && request.resource.data.etkinlik.size() <= 100
+        && (resource == null || resource.data.ogrenci == request.resource.data.ogrenci));
+    }
     // Yanlış defteri: öğrenci nedenini seçer ve tekrar sonucunu yazar; veli ve öğretmen okur
     match /yanlisDefteri/{id} {
       allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);

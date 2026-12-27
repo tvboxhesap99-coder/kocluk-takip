@@ -846,7 +846,7 @@
       <div class="cz-numaralar">${ids.map((qid, i) => {
         const v = c.cevap[i];
         const qq = K.harita.get(qid);
-        const r = inc && qq ? (v === t.anahtar[i] ? 'dogru' : (v ? 'yanlis' : 'bos')) : '';
+        const r = inc && qq ? (v && v === t.anahtar[i] ? 'dogru' : (v ? 'yanlis' : 'bos')) : '';
         return `<button type="button" data-kt-git="${i}" class="${i === c.i ? 'simdi' : ''} ${v ? 'dolu' : ''} ${r}">${i + 1}</button>`;
       }).join('')}</div>
       <div class="cz-govde">
@@ -1038,7 +1038,7 @@
 
   function sekizinciSinifMi(o) {
     if (!o) return false;
-    return (+o.sinif === 8) || /^8(?:\b|\/|-)/i.test(String(o.sube || '').trim());
+    return (+o.sinif === 8) || /^8(?:[a-zçğıöşü]|\/|-|\s|$)/i.test(String(o.sube || '').trim());
   }
 
   function lgs8ModullerKart(o) {
@@ -1352,7 +1352,6 @@
     govde: q => ktSoruGovdeHtml(q),
     siklar: (q, sec, bak, dg) => ktSiklarHtml(q, sec, bak, dg),
     kapat: () => { if (K.coz) ktCozKapat(); },
-    kapat: ktCozKapat,
     sifirla() {
       ktCozKapat();
       ktOnizleKapat();

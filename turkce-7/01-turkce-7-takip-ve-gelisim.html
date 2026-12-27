@@ -168,6 +168,7 @@
       </div>
       <div class="topbar-actions">
         <a class="btn" href="../index.html">← Ana Sayfa</a>
+        <a class="btn" href="sunular.html">🎞️ 21 Etkileşimli Sunu</a>
         <input id="studentNameInput" class="student-input" type="text" maxlength="60" placeholder="Adın Soyadın" aria-label="Öğrenci Adı Soyadı" />
         <button id="themeToggleBtn" class="btn" type="button">🌙 Koyu Tema</button>
         <a class="btn btn-primary" href="pdf/7-sinif-turkce-konu-anlatimi-fasikulu.pdf" download>📥 Konu Anlatımı PDF</a>
@@ -334,8 +335,10 @@
       function createDefault() {
         const topics = {};
         TOPICS.forEach(function (t) { topics[t.id] = { status: "none", questions: 0 }; });
+        let savedTheme = "light";
+        try { savedTheme = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light"; } catch (e) {}
         return {
-          theme: localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light",
+          theme: savedTheme,
           studentName: "",
           examDate: "2027-01-05",
           topics: topics,
@@ -362,7 +365,7 @@
       let state = loadState(), activeProvaIdx = 0, currentFilter = "all", currentSearch = "", cardFilter = "all", flippedCards = {};
       function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
       function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-      function applyTheme() { document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light"); document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; }
+      function applyTheme() { document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "dark" : "light"); try { localStorage.setItem("kocluk_tema", state.theme === "dark" ? "dark" : "light"); } catch (e) {} document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema"; }
 
       function getProvaScore(pIdx) {
         const pr = PROVAS[pIdx]; let sum = 0;
@@ -528,6 +531,17 @@
       document.getElementById("topicList").addEventListener("click", function (e) {
         const st = e.target.closest(".st-btn"); if (st) { const id = st.getAttribute("data-tid"); state.topics[id] = Object.assign({ status: "none", questions: 0 }, state.topics[id], { status: st.getAttribute("data-st") }); save(); renderTopics(); renderKPIs(); return; }
         const add = e.target.closest("[data-q-add]"); if (add) { const id = add.getAttribute("data-q-add"); const cur = state.topics[id] || { status: "none", questions: 0 }; cur.questions = (parseInt(cur.questions, 10) || 0) + parseInt(add.getAttribute("data-delta"), 10); if (cur.status === "none") cur.status = "solved"; state.topics[id] = cur; save(); renderTopics(); renderKPIs(); }
+      });
+      document.getElementById("topicList").addEventListener("change", function (e) {
+        const inp = e.target.closest("[data-q-id]"); if (!inp) return;
+        const id = inp.getAttribute("data-q-id");
+        const val = Math.min(9999, Math.max(0, parseInt(inp.value, 10) || 0));
+        inp.value = val;
+        const cur = state.topics[id] || { status: "none", questions: 0 };
+        cur.questions = val;
+        if (cur.status === "none" && val > 0) cur.status = "solved";
+        state.topics[id] = cur;
+        save(); renderKPIs();
       });
       document.getElementById("resetProvaBtn").addEventListener("click", function () {
         const pr = PROVAS[activeProvaIdx];

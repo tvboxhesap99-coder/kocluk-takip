@@ -288,9 +288,9 @@ service cloud.firestore {
         && request.resource.data.auth is string && request.resource.data.auth.size() <= 60;
       allow delete: if ogretmen() || (request.auth != null && resource.data.uid == request.auth.uid);
     }
-    // 7. Sınıf Türkçe etkileşimli sunu ilerlemesi: öğrenci yalnızca kendi ilerlemesini yazar; veli ve öğretmen okur
+    // 7. Sınıf Türkçe etkileşimli sunu ilerlemesi: öğrenci yalnızca kendi ilerlemesini okur/yazar; öğretmen tümünü yönetir (veli görmez)
     match /sunuIlerleme/{id} {
-      allow read: if ogretmen() || kendiOgrencisi(resource.data.ogrenci);
+      allow read: if ogretmen() || (kendiOgrencisi(resource.data.ogrenci) && !veliMi(resource.data.ogrenci));
       allow delete: if ogretmen();
       allow create, update: if ogretmen() || (
         kendiOgrencisi(request.resource.data.ogrenci) && !veliMi(request.resource.data.ogrenci)

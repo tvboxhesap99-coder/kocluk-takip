@@ -517,7 +517,7 @@ function kisayolKart(){
 }
 // Öğrenci ve velinin menüsü; diğer sayfalar kısayollardan açılır
 const OGR_MENU={ozet:'Bugün',cizelge:'Günlük çizelge',sinav:'Denemelerim',plan:'Haftalık planım',etutler:'Çalışmalarım',dersler:'Etkileşimli Dersler',kutuphane:'Kütüphane',yanlis:'Yanlış defterim',bildirim:'Bildirimler'};
-const VELI_MENU={ozet:'Genel bakış',cizelge:'Günlük çizelge',sinav:'Son deneme',karne:'Tüm denemeler',plan:'Haftalık plan',dersler:'Etkileşimli Dersler',yanlis:'Yanlış özeti',bildirim:'Bildirimler'};
+const VELI_MENU={ozet:'Genel bakış',cizelge:'Günlük çizelge',sinav:'Son deneme',karne:'Tüm denemeler',plan:'Haftalık plan',yanlis:'Yanlış özeti',bildirim:'Bildirimler'};
 const ROZ_VELI={'Yanlış defterindeki soruları öğren.':'Yanlış defterindeki soruları öğrenmesi.','Kendi en yüksek toplam netini geç.':'Kendi en yüksek toplam netini geçmesi.','Üst üste denemelerde netini artır.':'Üst üste denemelerde netini artırması.','Bir derste (en az 5 soru) hiç yanlış ve boş bırakmadan bitir.':'Bir dersi (en az 5 soru) hiç yanlış ve boş bırakmadan bitirmesi.','Hedef netine yaklaş: %80, %90 ve hedefin kendisi.':'Hedef netine yaklaşması: %80, %90 ve hedefin kendisi.','Deneme sayını artır.':'Girdiği deneme sayısı.','Koçluk planındaki haftalık soru hedefini tamamla.':'Koçluk planındaki haftalık soru hedefini tamamlaması.','Ara vermeden her hafta soru çöz ve gir.':'Ara vermeden her hafta soru çözüp girmesi.','Koçluk planına girdiğin toplam çözülen soru.':'Koçluk planına girdiği toplam çözülen soru.','Zayıf olduğun bir konuyu (%50 altı) sonraki denemede %80 üstüne çıkar.':'Zayıf olduğu bir konuyu (%50 altı) sonraki denemede %80 üstüne çıkarması.','Bir konuda üst üste 3 denemede %80 ve üstü yap.':'Bir konuda üst üste 3 denemede %80 ve üstü yapması.'};
 function arsivKart(){
   const silOgr=silinenler(S.fOgr,S.dOgr),silDen=silinenler(S.fDen,S.dDen).sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||''));
@@ -904,7 +904,7 @@ function planCanliGuncelle(){
   if($('plKpiBar'))$('plKpiBar').style.width=topOr+'%';
 }
 // Öğrencinin ve velinin görebileceği sayfalar (Aralık 2026)
-const OGR_SEKME=['bildirim','ozet','cizelge','sinav','karne','plan','etutler','dersler','kutuphane','yanlis','rozetler'];const VELI_SEKME=['bildirim','ozet','cizelge','sinav','karne','plan','etutler','dersler','kutuphane','yanlis','rozetler'];
+const OGR_SEKME=['bildirim','ozet','cizelge','sinav','karne','plan','etutler','dersler','kutuphane','yanlis','rozetler'];const VELI_SEKME=['bildirim','ozet','cizelge','sinav','karne','plan','etutler','kutuphane','yanlis','rozetler'];
 const salt=()=>S.rol==='ogrenci'||S.rol==='veli';
 
 // ---------- ROZETLER: deneme, düzenli çalışma, konu ustalığı ve öğretmen rozetleri ----------
@@ -1213,11 +1213,7 @@ function etutBirlesik(o){
   const ustBar=`<div class="alt-sekme noprint" role="tablist" aria-label="Çalışmalar ve Tekrar görünümleri"><button type="button" role="tab" data-etut-alt="etut" aria-selected="${alt==='etut'}">Kazanım Çalışmaları</button><button type="button" role="tab" data-etut-alt="takip" aria-selected="${alt==='takip'}">Verilen Çalışmalar &amp; Tekrar</button></div>`;
   return ustBar+(alt==='takip'?calisma(o):etutSayfa(o));
 }
-<<<<<<< HEAD
-const SEKME={ozet:o=>(S.rol==='ogrenci'||S.rol==='ogretmen'?'<div id="avYuva"></div>':'')+(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular:o=>konular(o)+(window.KT_Etki?KT_Etki.kart(o):''),gelisim,calisma,veli:o=>(window.KT_Koc?KT_Koc.mesajKart(o)+KT_Koc.aylikKart(o):'')+veli(o),sinif,sinav:sinavKarne,frekans,plan:o=>(window.KT_Koc?KT_Koc.taslakKart(o):'')+programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):'',bildirim:()=>window.KT_Bildirim?KT_Bildirim.sayfa():''};
-=======
-const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular:o=>konular(o)+(window.KT_Etki?KT_Etki.kart(o):''),gelisim,calisma,veli:o=>(window.KT_Koc?KT_Koc.mesajKart(o)+KT_Koc.aylikKart(o):'')+veli(o),sinif,sinav:sinavKarne,frekans,plan:o=>(window.KT_Koc?KT_Koc.taslakKart(o):'')+programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,dersler:o=>window.KT_Sunular?KT_Sunular.sayfa(o):'',kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):'',bildirim:()=>window.KT_Bildirim?KT_Bildirim.sayfa():''};
->>>>>>> c279f18 (7. sinif Turkce 21 etkilesimli ders sunusu, Etkilesimli Dersler sekmesi ve ogrenci takibi)
+const SEKME={ozet:o=>(S.rol==='ogrenci'||S.rol==='ogretmen'?'<div id="avYuva"></div>':'')+(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular:o=>konular(o)+(window.KT_Etki?KT_Etki.kart(o):''),gelisim,calisma,veli:o=>(window.KT_Koc?KT_Koc.mesajKart(o)+KT_Koc.aylikKart(o):'')+veli(o),sinif,sinav:sinavKarne,frekans,plan:o=>(window.KT_Koc?KT_Koc.taslakKart(o):'')+programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,dersler:o=>window.KT_Sunular?KT_Sunular.sayfa(o):'',kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):'',bildirim:()=>window.KT_Bildirim?KT_Bildirim.sayfa():''};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
 const HAREKET=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAYANLAR=new Set();
@@ -2679,7 +2675,7 @@ function baglan(){
           cocukDinle(fs.collection('notlar').where('ogrenci','==',cid).where(veli?'veliPaylas':'ogrPaylas','==',true),'dNot',cid);
           cocukDinle(fs.collection('etutler').where('ogrenci','==',cid).where('durum','==','onayli'),'dEtut',cid);
           cocukDinle(fs.collection('kutuphaneTest').where('ogrenci','==',cid),'dKut',cid);
-          cocukDinle(fs.collection('sunuIlerleme').where('ogrenci','==',cid),'dSunu',cid);
+          if(!veli)cocukDinle(fs.collection('sunuIlerleme').where('ogrenci','==',cid),'dSunu',cid);
           cocukDinle(fs.collection('fasikulTalep').where('ogrenci','==',cid),'dFas',cid);
         }
         // vitrinde yalnızca kendi kaydı okunur (sırası, mevcut ve ilk 3 bu kaydın içinde)

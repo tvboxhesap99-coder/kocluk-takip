@@ -133,7 +133,7 @@
     const d = await bak(), k = kayit(duyuruK()) || { n: 0, t: 0 };
     if (d === 'acik') { const ab = await abonelik().catch(() => null); if (ab) kaydet(ab).catch(() => {}); return; }
     if (d === 'yok' || k.hayir || k.n >= 3 || Date.now() - k.t < 3 * 864e5 || location.hash === '#bildirim') return;
-    let dene = 0; (function bekle() { if (!uid()) return; if (document.querySelector('.rz-kutlama,.n80-kutlama,#cozucu,.modal-acik')) { if (dene++ < 60) setTimeout(bekle, 2000); return; } sakla(duyuruK(), { n: k.n + 1, t: Date.now() }); goster(); })();
+    let dene = 0; (function bekle() { if (!uid()) return; if (document.querySelector('.rz-kutlama,.n80-kutlama,#cozucu,.modal-acik,.av-secim') || (C.S.rol === 'ogrenci' && !window.KT_Avatar)) { if (dene++ < 60) setTimeout(bekle, 2000); return; } sakla(duyuruK(), { n: k.n + 1, t: Date.now() }); goster(); })();
   }
   function goster() {
     let p = document.getElementById('bldDuyuru'); if (p) return;

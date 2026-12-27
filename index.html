@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1"){document.documentElement.classList.add("kt-oturum");["app","auth","firestore"].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="fb/firebase-"+a+"-compat-10.12.2.js";document.head.appendChild(l)})}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261226e">
+<meta name="surum" content="20261227a">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -111,7 +111,7 @@
 <script src="kutuphane.js?v=8"></script>
 <script src="yanlis.js?v=2"></script>
 <script src="etki.js?v=2"></script>
-<script src="bildirim.js?v=2"></script>
+<script src="bildirim.js?v=3"></script>
 <script>
 /* data-zl taşıyan kutulara zirve logosunu yerleştir */
 (function(){
@@ -1212,7 +1212,7 @@ function etutBirlesik(o){
   const ustBar=`<div class="alt-sekme noprint" role="tablist" aria-label="Çalışmalar ve Tekrar görünümleri"><button type="button" role="tab" data-etut-alt="etut" aria-selected="${alt==='etut'}">Kazanım Çalışmaları</button><button type="button" role="tab" data-etut-alt="takip" aria-selected="${alt==='takip'}">Verilen Çalışmalar &amp; Tekrar</button></div>`;
   return ustBar+(alt==='takip'?calisma(o):etutSayfa(o));
 }
-const SEKME={ozet:o=>(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular:o=>konular(o)+(window.KT_Etki?KT_Etki.kart(o):''),gelisim,calisma,veli:o=>(window.KT_Koc?KT_Koc.mesajKart(o)+KT_Koc.aylikKart(o):'')+veli(o),sinif,sinav:sinavKarne,frekans,plan:o=>(window.KT_Koc?KT_Koc.taslakKart(o):'')+programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):'',bildirim:()=>window.KT_Bildirim?KT_Bildirim.sayfa():''};
+const SEKME={ozet:o=>(S.rol==='ogrenci'||S.rol==='ogretmen'?'<div id="avYuva"></div>':'')+(S.rol==='ogrenci'?ogrBugunKart(o)+(window.KT_Yanlis?KT_Yanlis.bugunKart(o):''):S.rol==='veli'?veliOnayKart(o)+veliDurumKart(o):'')+ozet(o)+(salt()?kisayolKart():''),karne:karneBirlesik,konular:o=>konular(o)+(window.KT_Etki?KT_Etki.kart(o):''),gelisim,calisma,veli:o=>(window.KT_Koc?KT_Koc.mesajKart(o)+KT_Koc.aylikKart(o):'')+veli(o),sinif,sinav:sinavKarne,frekans,plan:o=>(window.KT_Koc?KT_Koc.taslakKart(o):'')+programKart(o)+koclukPlan(o),cizelge:cizelgeSayfa,rozetler:rozetSayfa,etutler:etutBirlesik,kutuphane:o=>window.KT_Kutuphane?KT_Kutuphane.sayfa(o):'',yanlis:o=>window.KT_Yanlis?KT_Yanlis.sayfa(o):'',bildirim:()=>window.KT_Bildirim?KT_Bildirim.sayfa():''};
 // ---------- grafik canlandırma: sayılar sayar, çizgiler çizilir ----------
 const HAREKET=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAYANLAR=new Set();
@@ -1279,6 +1279,7 @@ function ciz(){
     if(h==='gelisim'||(h==='karne'&&S.karneAlt==='grafik'))grafikCiz();
     canlandir(p,durgun);
   }
+  try{avatarYukle()}catch(x){}
   try{vitrinEsitle();setTimeout(()=>{if(!n80Kutla())rozetKutla();if(window.KT_Bildirim&&S.yuklendi)KT_Bildirim.duyuru()},600)}catch(x){}
 }
 const ro=new ResizeObserver(()=>grafikCiz());ro.observe(document.body);
@@ -2619,6 +2620,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fb-yeniden
 addEventListener('online',()=>{if(S.baglantiYok)fbYukle()});
 // Koç araçları yalnızca öğretmen girişinde indirilir
 function kocYukle(){if(window.KT_Koc||document.querySelector('script[src^="koc.js"]'))return;const s=document.createElement('script');s.src='koc.js?v=4';s.onload=()=>{KT_KocKur({S,fs,$,esc,trTarih,f1,gunEkle,bugun,ogrenci,ogrAc,secDers,denemeler,calismalar,konuIstat,ciz,durumYaz,hataMetni,msOf,adSade,dersAd,toplamNet,planKalemleri,haftaKaydiHam,etBenzer,bekleyenler,istekKart,sdSiniflar,sdSonuclar,sdPuan,sdYayinla,sdYayinYaz,skAyar,skYayinda,skYenile,CZ_GUN,czBuHafta,czBugunGun,czHaftaSon,czGirisSon,czProgram,czHaftaDoc,czGunDoc,czGunProg,czDurum,czToplam,czOzet,czSay,czDers,czGirisOku,net,api,haftaBas,czBugun,yedekTopla,canlan,YEDEK_GERI});ciz()};s.onerror=()=>s.remove();document.head.appendChild(s)}
+// Ödev karakteri: yalnızca öğrenci ve öğretmen girişinde indirilir, her çizimden sonra yerine konur
+function avatarYukle(){if(S.rol!=='ogrenci'&&S.rol!=='ogretmen')return;if(window.KT_Avatar){KT_Avatar.kur();return}if(document.querySelector('script[src^="avatar.js"]'))return;
+  const s=document.createElement('script');s.src='avatar.js?v=1';s.onload=()=>{KT_Avatar.init({S,fs:()=>fs,ciz,esc,trTarih,gunEkle,haftaBas,ogrenci,denemeler,hataMetni,kutlamaGorulen,kutlamaKaydet,czBugun,czGunDoc,czGunProg,czDeger,czDeneme,czGirisSon,czHaftaSon});KT_Avatar.kur()};s.onerror=()=>s.remove();document.head.appendChild(s)}
 // Tanıtım filmi: basılana kadar YouTube'dan hiçbir şey yüklenmez
 document.addEventListener('click',e=>{const a=e.target.closest('[data-film]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
   const f=document.createElement('iframe');f.className='film-cerceve';f.title='Koçluk Takip tanıtım filmi';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
@@ -2631,7 +2635,7 @@ function baglan(){
   try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
-    for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dKut=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();if(window.KT_Yanlis)KT_Yanlis.sifirla();if(window.KT_Hata)KT_Hata.sifirla();if(window.KT_Bildirim)KT_Bildirim.sifirla();if(window.KT_Kutuphane)KT_Kutuphane.sifirla();S.benimKul=null;S.sohbet=null;varlikDurdur(true);
+    for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dKut=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();if(window.KT_Yanlis)KT_Yanlis.sifirla();if(window.KT_Hata)KT_Hata.sifirla();if(window.KT_Bildirim)KT_Bildirim.sifirla();if(window.KT_Kutuphane)KT_Kutuphane.sifirla();if(window.KT_Avatar)KT_Avatar.sifirla();S.geldi={};S.benimKul=null;S.sohbet=null;varlikDurdur(true);
     S.authHazir=true;S.onIzleme=false;S.kullanici=u||null;S.hata=null;S.db=null;
     // Kişi "Çıkış"a basmadan oturum kapandıysa nedenini araştırmak için hata kaydına düşer (girişten sonra gönderilir).
     try{if(!u&&localStorage.getItem('kt_oturum')==='1'&&Date.now()-(+localStorage.getItem('kt_cikis')||0)>60000&&window.KT_Hata)KT_Hata.ekle('Oturum kendiliğinden kapandı ('+new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})+')','oturum')}catch(e){}
@@ -2651,7 +2655,7 @@ function baglan(){
     ogrDinle();
     function ogrDinle(){
     let bagliIds='',cocukDin=[];const parca={};
-    const cocukDinle=(q,k,cid)=>{const f=q.onSnapshot(sn=>{(parca[k]=parca[k]||{})[cid]=sn.docs.map(d=>({...d.data(),id:d.id}));S[k]=Object.values(parca[k]).flat();clearTimeout(zam);S.yuklendi=true;cizPlanla()},err=>{clearTimeout(zam);if(err.code!=='permission-denied')S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;cizPlanla()});cocukDin.push(f);dinleyiciler.push(f)};
+    const cocukDinle=(q,k,cid)=>{const f=q.onSnapshot(sn=>{(parca[k]=parca[k]||{})[cid]=sn.docs.map(d=>({...d.data(),id:d.id}));S[k]=Object.values(parca[k]).flat();(S.geldi=S.geldi||{})[k]=true;clearTimeout(zam);S.yuklendi=true;cizPlanla()},err=>{clearTimeout(zam);if(err.code!=='permission-denied')S.hata='Veri okunamadı ('+err.code+').';S.yuklendi=true;cizPlanla()});cocukDin.push(f);dinleyiciler.push(f)};
     dinleyiciler.push(fs.collection('ogrenciler').where('erisenler','array-contains',u.uid).onSnapshot(sirayla(s=>{
       S.dOgr=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>!x.silindi);
       if(!S.dOgr.length){clearTimeout(zam);S.hata='Bu hesaba bağlı öğrenci kaydı bulunamadı. Öğretmeninize haber verin.';S.yuklendi=true;ciz();return}

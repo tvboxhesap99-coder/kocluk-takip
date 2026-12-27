@@ -60,6 +60,11 @@
     .pill[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
 
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+    #vitrinGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .board-box{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 22px;box-shadow:var(--shadow)}
+    .board-box h3{margin:0 0 8px;font-size:1.08rem}
+    .board-list{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+    .board-list b{color:var(--text)}
     .card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .14s,border-color .14s}
     .card:hover{transform:translateY(-2px);border-color:var(--primary)}
     .card.acik{border-color:rgba(15,118,110,.45)}
@@ -89,7 +94,7 @@
     .modal-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 
     .footer{margin-top:30px;text-align:center;font-size:.82rem;color:var(--muted)}
-    @media (max-width:860px){.hero{grid-template-columns:1fr;padding:22px 18px}.hero h2{font-size:1.42rem}}
+    @media (max-width:860px){.hero{grid-template-columns:1fr;padding:22px 18px}.hero h2{font-size:1.42rem}#vitrinGrid,.board-list{grid-template-columns:1fr}}
     @media (max-width:520px){.grid{grid-template-columns:1fr}.actions{width:100%}.actions .btn{flex:1 1 auto}}
   </style>
 </head>
@@ -150,6 +155,16 @@
       <div class="grid" id="tumGrid"></div>
     </section>
 
+    <section class="board-box" aria-label="Akıllı tahta ve sınıf içi kullanım notları">
+      <h3>🖥️ Akıllı Tahta ve Sınıf İçi Kullanım</h3>
+      <ul class="board-list">
+        <li><b>Tüm cihazlarla uyumlu:</b> Windows, Pardus akıllı tahta, tablet ve telefonlarda kurulum gerektirmeden açılır.</li>
+        <li><b>Tam ekran &amp; klavye:</b> <b>F</b> tuşuyla tam ekran yapabilir, <b>← / →</b> ok tuşlarıyla slaytlar arasında geçebilirsiniz.</li>
+        <li><b>Ekran kalemi desteği:</b> <b>Fatih Kalem</b> ve <b>Epicpen</b> ile tam uyumludur; slayt üzerinde doğrudan çözüm yapabilirsiniz.</li>
+        <li><b>Sıfır reklam:</b> Ders akışını bölen hiçbir açılır pencere veya reklam yer almaz.</li>
+      </ul>
+    </section>
+
     <section class="cta-box">
       <div>
         <h3>21 sununun tamamı + öğrenci ilerleme takibi panelde</h3>
@@ -185,10 +200,10 @@
     (function () {
       const KATEGORILER = ['Tümü', 'Ücretsiz Açık', 'Yazım & Noktalama', 'Anlam Bilgisi', 'Metin & Şiir', 'Dil Bilgisi', 'Mantık & Görsel'];
       const SUNULAR = [
-        { ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'sunular/Noktalama_Isaretleri_Sunusu.html', slayt: 159, soru: 137, etkinlik: 35, acik: true, ozet: '14 noktalama işareti, karıştırılan kurallar, örnek metinler ve 35 etkileşimli etkinlik.' },
-        { ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'sunular/Yazim_Kurallari_Sunusu.html', slayt: 114, soru: 92, etkinlik: 19, acik: true, ozet: 'Büyük harfler, sayılar, kısaltmalar, de/ki/mi ve birleşik sözcüklerin güncel TDK yazımı.' },
-        { ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'sunular/Metinde_Anlam_Sunusu.html', slayt: 110, soru: 76, etkinlik: 5, acik: true, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, paragraf yapısı, akışı bozan cümle ve derin anlam.' },
-        { ad: 'Söz Sanatları', kat: 'Metin & Şiir', dosya: 'sunular/Soz_Sanatlari_Sunusu.html', slayt: 63, soru: 61, etkinlik: 7, acik: true, ozet: 'Benzetme, kişileştirme, konuşturma, karşıtlık ve abartma sanatları; ayırt edici örnekler.' },
+        { ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'sunu-noktalama-isaretleri.html', slayt: 159, soru: 137, etkinlik: 35, acik: true, ozet: '14 noktalama işareti, karıştırılan kurallar, örnek metinler ve 35 etkileşimli etkinlik.' },
+        { ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'sunu-yazim-kurallari.html', slayt: 114, soru: 92, etkinlik: 19, acik: true, ozet: 'Büyük harfler, sayılar, kısaltmalar, de/ki/mi ve birleşik sözcüklerin güncel TDK yazımı.' },
+        { ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'sunu-metinde-anlam.html', slayt: 110, soru: 76, etkinlik: 5, acik: true, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, paragraf yapısı, akışı bozan cümle ve derin anlam.' },
+        { ad: 'Söz Sanatları', kat: 'Metin & Şiir', dosya: 'sunu-soz-sanatlari.html', slayt: 63, soru: 61, etkinlik: 7, acik: true, ozet: 'Benzetme, kişileştirme, konuşturma, karşıtlık ve abartma sanatları; ayırt edici örnekler.' },
         { ad: 'Sözcükte Anlam', kat: 'Anlam Bilgisi', slayt: 67, soru: 54, etkinlik: 12, acik: false, ozet: 'Gerçek, yan, mecaz, terim anlam; somut-soyut ve nicel-nitel anlam ayrımları.' },
         { ad: 'Sözcükler Arası Anlam İlişkileri', kat: 'Anlam Bilgisi', slayt: 46, soru: 38, etkinlik: 8, acik: false, ozet: 'Eş anlam, yakın anlam, zıt anlam, eş sesli sözcükler ve genel-özel anlam ilişkileri.' },
         { ad: 'Söz Grupları', kat: 'Anlam Bilgisi', slayt: 69, soru: 58, etkinlik: 12, acik: false, ozet: 'Kalıp sözler, nezaket ifadeleri, deyimler, atasözleri ve özdeyişler.' },
@@ -224,7 +239,7 @@
           </div>
           <div class="card-foot">
             ${s.acik
-              ? `<a class="btn btn-primary" href="${s.dosya}" target="_blank" rel="noopener">Sunuyu Aç ↗</a>`
+              ? `<a class="btn btn-primary" href="${s.dosya}">Sunuyu İncele →</a>`
               : `<button type="button" class="btn" data-kilit="${s.ad}">🔒 Panelden Aç</button>`}
           </div>
         </article>`;

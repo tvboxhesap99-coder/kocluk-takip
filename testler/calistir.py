@@ -292,15 +292,21 @@ with sync_playwright() as pw:
     SEC = "()=>localStorage.setItem('kocluk_avatar_ornekogrenci01',JSON.stringify(['sec|1|tilki|kostum|Tarçın','sev1']))"
     def ac(boy, rol, zaman, durum, secili=True):
         e = Ekran(b, boy, rol=rol); e.c.clock.install(time=zaman)
-        if secili and rol == 'ogrenci': e.c.add_init_script('(' + SEC + ')()')
+        if secili and rol == 'ogrenci': e.c.add_init_script('(' + SEC + ''')();localStorage.setItem('kt_bld_duyuru_ornekogrenci01','{"hayir":true}')''')
         e.c.add_init_script("addEventListener('DOMContentLoaded',()=>(" + KUR + ")('" + durum + "'))"); e.git(); e.p.wait_for_timeout(1800); return e
     for boy, ad in ((TEL, 'telefon'), (PC, 'bilgisayar')):
         e = ac(boy, 'ogrenci', '2026-12-27T17:00:00Z', '', False); e.pencereKapat()
         kontrol(f'ilk girişte 16 karakter gösteriliyor ({ad})', e.p.locator('.av-yuzler button').count() == 16 and not e.p.locator('.av-form').is_visible() and e.tasma() <= 0 and not e.js, str(e.js)); e.cek('17-karakter-sec-' + ad)
+        e.p.wait_for_timeout(2500); kontrol(f'bildirim kutusu seçimin üstüne açılmıyor ({ad})', e.p.locator('#bldDuyuru').count() == 0)
         e.p.locator('.av-yuzler button', has_text='Luna').click(); kontrol(f'hazır ad geliyor ({ad})', e.p.locator('#avAd').input_value() == 'Luna'); e.p.locator('#avAd').fill('Ay|<b>'); e.p.evaluate("dispatchEvent(new HashChangeEvent('hashchange'))"); e.p.wait_for_timeout(200)
         kontrol(f'ad yazarken silinmiyor ({ad})', e.p.locator('#avAd').input_value() == 'Ay|<b>'); e.cek('17b-ad-' + ad); e.p.locator('.av-form button').first.click(); e.p.wait_for_timeout(500)
         s = e.p.evaluate("(__VERI['kullanicilar/ornekogrenci01'].kutlama||[]).filter(x=>x.startsWith('avatar:sec|')).map(x=>x.split('|').slice(2).join('|'))"); t = e.p.locator('.av-kart').inner_text()
         kontrol(f'seçim hesaba yazılıyor ve tanışıyor ({ad})', s == ['kedi|kostum|Ayb'] and 'Selam Deniz! Ben Ayb' in t and 'Çırak' in t and 'Savaşçı için 20 ödev günü' in t and e.tasma() <= 0, str(s) + t); e.cek('18-karakter-' + ad)
+        # seçim bitince bekleyen bildirim kutusu açılır; kapatılıp devam edilir
+        for _ in range(8):
+            if e.p.locator('#bldDuyuru').count(): break
+            e.p.wait_for_timeout(500)
+        e.pencereKapat()
         # çizelgeden bugünü girince kutlar
         e.p.locator('.av-cev button').first.click(); e.p.wait_for_timeout(500); e.pencereKapat()
         for i in (0, 1): e.p.locator(f'[data-czf="e.{i}.d"][data-g="6"]').select_option('tam')

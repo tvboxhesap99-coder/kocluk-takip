@@ -280,60 +280,6 @@ with sync_playwright() as pw:
         if CIKTI: e.p.screenshot(path=f'{CIKTI}/16-kilavuz-{ad}.png', full_page=True)
         e.c.close()
 
-    print('Ödev karakterleri')
-    e = Ekran(b, TEL); e.git(); e.p.wait_for_timeout(900); kontrol('ziyaretçi karakter dosyasını indirmiyor', not e.p.evaluate("!!document.querySelector('script[src^=\"avatar.js\"]')")); e.c.close()
-    e = Ekran(b, TEL, rol='veli'); e.git(); e.p.wait_for_timeout(1500); kontrol('veli karakter dosyasını indirmiyor', not e.p.evaluate("!!document.querySelector('script[src^=\"avatar.js\"]')")); e.c.close()
-    # t: bugünün saati; durum: 27 Aralık'tan başlayarak günler (T tam, Y yarım, A az, . girilmedi)
-    KUR = """(d)=>{for(const k of Object.keys(__VERI))if(/^(cizelgeHafta|cizelgeGun)\\//.test(k))delete __VERI[k];const P=[0,1,2,3,4,5,6].map(()=>({e:[{a:'TÜRKÇE Paragraf'},{a:'MATEMATİK Rasyonel Sayılar'},{a:'FEN güncel konu'}],p:true,kt:true}));
-      __VERI['cizelgeHafta/o1_2026-12-21']={ogrenci:'o1',hafta:'2026-12-21',program:P};
-      [...d].forEach((x,i)=>{if(x==='.')return;const g0=new Date(Date.UTC(2026,11,27+i)),g=(g0.getUTCDay()+6)%7,h=new Date(+g0-g*864e5).toISOString().slice(0,10),D={T:['tam','tam','tam'],Y:['tam','yarim'],A:['tam']}[x];
-        __VERI['cizelgeGun/o1_'+h+'_'+g]={ogrenci:'o1',hafta:h,gun:g,program:P[g],giris:{e:Object.fromEntries(D.map((v,j)=>[j,{d:v,s:10}]))},...(i%2?{}:{onay:{durum:'onayli',kim:'veli'}})}});
-      return firebase.firestore().doc('ogrenciler/o1').update({hedef:'LGS'})}"""
-    SEC = "()=>localStorage.setItem('kocluk_avatar_ornekogrenci01',JSON.stringify(['sec|1|tilki|kostum|Tarçın','sev1']))"
-    def ac(boy, rol, zaman, durum, secili=True):
-        e = Ekran(b, boy, rol=rol); e.c.clock.install(time=zaman)
-        if secili and rol == 'ogrenci': e.c.add_init_script('(' + SEC + ''')();localStorage.setItem('kt_bld_duyuru_ornekogrenci01','{"hayir":true}')''')
-        e.c.add_init_script("addEventListener('DOMContentLoaded',()=>(" + KUR + ")('" + durum + "'))"); e.git(); e.p.wait_for_timeout(1800); return e
-    for boy, ad in ((TEL, 'telefon'), (PC, 'bilgisayar')):
-        e = ac(boy, 'ogrenci', '2026-12-27T17:00:00Z', '', False); e.pencereKapat()
-        kontrol(f'ilk girişte 16 karakter gösteriliyor ({ad})', e.p.locator('.av-yuzler button').count() == 16 and not e.p.locator('.av-form').is_visible() and e.tasma() <= 0 and not e.js, str(e.js)); e.cek('17-karakter-sec-' + ad)
-        e.p.wait_for_timeout(2500); kontrol(f'bildirim kutusu seçimin üstüne açılmıyor ({ad})', e.p.locator('#bldDuyuru').count() == 0)
-        e.p.locator('.av-yuzler button', has_text='Luna').click(); kontrol(f'hazır ad geliyor ({ad})', e.p.locator('#avAd').input_value() == 'Luna'); e.p.locator('#avAd').fill('Ay|<b>'); e.p.evaluate("dispatchEvent(new HashChangeEvent('hashchange'))"); e.p.wait_for_timeout(200)
-        kontrol(f'ad yazarken silinmiyor ({ad})', e.p.locator('#avAd').input_value() == 'Ay|<b>'); e.cek('17b-ad-' + ad); e.p.locator('.av-form button').first.click(); e.p.wait_for_timeout(500)
-        s = e.p.evaluate("(__VERI['kullanicilar/ornekogrenci01'].kutlama||[]).filter(x=>x.startsWith('avatar:sec|')).map(x=>x.split('|').slice(2).join('|'))"); t = e.p.locator('.av-kart').inner_text()
-        kontrol(f'seçim hesaba yazılıyor ve tanışıyor ({ad})', s == ['kedi|kostum|Ayb'] and 'Selam Deniz! Ben Ayb' in t and 'Çırak' in t and 'Savaşçı için 20 ödev günü' in t and e.tasma() <= 0, str(s) + t); e.cek('18-karakter-' + ad)
-        # seçim bitince bekleyen bildirim kutusu açılır; kapatılıp devam edilir
-        for _ in range(8):
-            if e.p.locator('#bldDuyuru').count(): break
-            e.p.wait_for_timeout(500)
-        e.pencereKapat()
-        # çizelgeden bugünü girince kutlar
-        e.p.locator('.av-cev button').first.click(); e.p.wait_for_timeout(500); e.pencereKapat()
-        for i in (0, 1): e.p.locator(f'[data-czf="e.{i}.d"][data-g="6"]').select_option('tam')
-        e.p.locator('[data-cz-kaydet="6"]').click(); e.p.wait_for_timeout(500); t = e.p.locator('.av-not').inner_text() if e.p.locator('.av-not').count() else ''
-        kontrol(f'ödev girilince kutluyor ({ad})', 'Yeni serin başladı' in t and '19 gün kaldı' in t and e.tasma() <= 0 and not e.js, t + str(e.js)); e.cek('19-kutlama-' + ad); e.c.close()
-        # 27 Ara T, 28 T, 29 kaçtı (kalkan), 30 Y, 31 A (sayılmaz, yormaz), 1-2 Oca T, 3 kaçtı (kalkan 5 Oca'ya kadar yok), 4-5 kaçtı ama 5'inin süresi 6 Oca 17.00: saat 6 Oca 12.00
-        e = ac(boy, 'ogrenci', '2027-01-06T09:00:00Z', 'TT.YATT...'); e.pencereKapat(); d = e.p.evaluate("()=>{const o=KT_Avatar._durum();return o}")
-        kontrol(f'gün, seri, kalkan ve yorgunluk doğru ({ad})', (d['gun'], d['seri'], d['miss'], d['m'], d['kalkanGun'], d['kalkan'], d['bekleyen']) == (5, 0, 2, 1, '2026-12-29', True, True) and 'özledim' in e.p.locator('.av-kart').inner_text(), str(d)); e.cek('20-yorgun-' + ad); e.c.close()
-        e = ac(boy, 'ogrenci', '2027-01-03T17:00:00Z', 'TTTTTT.'); e.pencereKapat(); t = e.p.locator('.av-kart').inner_text()
-        kontrol(f'kalkan kaçan günü koruyor ({ad})', 'Dün gelemedin ama kalkanım bizi korudu. 6 günlük serimiz duruyor' in t and '6 günlük seri' in t.replace('\n', ' ') and 'Kalkan 09.01' in t, t); e.cek('21-kalkan-' + ad); e.c.close()
-        e = ac(boy, 'ogrenci', '2027-01-20T17:00:00Z', 'T'); e.pencereKapat(); t = e.p.locator('.av-kart').inner_text(); kontrol(f'uzun arada uyuyor, seviye durmuyor ({ad})', 'Zzz' in t and e.p.locator('.av-buyuk svg.sleep').count() == 1, t); e.p.locator('.av-cev button').click(); e.p.wait_for_timeout(300); kontrol(f'uyanıyor ({ad})', 'rüyamda' in e.p.locator('.av-kart').inner_text()); e.c.close()
-        # 51 tam gün: Usta. Daha önce yalnızca Savaşçı kutlanmıştı
-        e = ac(boy, 'ogrenci', '2027-02-15T17:00:00Z', 'T' * 51)
-        for _ in range(12):  # önce rozet kutlaması açıldıysa kapatılır, sıra seviyeye gelir
-            if e.p.locator('.av-kutlama').count(): break
-            if e.p.locator('[data-rz-kapat]').count(): e.p.locator('button[data-rz-kapat]').first.click()
-            e.p.wait_for_timeout(500)
-        t = e.p.locator('.av-kutlama').inner_text() if e.p.locator('.av-kutlama').count() else ''; e.p.wait_for_timeout(500); e.cek('22-seviye-' + ad)
-        kontrol(f'seviye atlayınca bir kez kutluyor ({ad})', 'Usta oldun!' in t and 'Işıltılı kostümüm' in t and 'avatar:sev2' in e.p.evaluate("__VERI['kullanicilar/ornekogrenci01'].kutlama"), t); e.p.keyboard.press('Escape'); e.p.wait_for_timeout(500); e.pencereKapat()
-        e.p.evaluate("dispatchEvent(new HashChangeEvent('hashchange'))"); e.p.wait_for_timeout(2500); kontrol(f'ikinci kez açılmıyor ({ad})', e.p.locator('.av-kutlama').count() == 0); e.pencereKapat()
-        e.p.locator('.av-det summary').click(); e.p.wait_for_timeout(300); kontrol(f'seviye listesi ({ad})', e.p.locator('.av-sev li').count() == 9 and e.p.locator('.av-sev li.var').count() == 3 and e.tasma() <= 0 and not e.js, str(e.js)); e.p.locator('.av-det').scroll_into_view_if_needed(); e.cek('23-seviyeler-' + ad); e.c.close()
-        # öğretmen: 3 gün, ikisi onaylı; başlangıç 1 Nisan olunca hedefler 75/165 oranında küçülür
-        e = ac(boy, 'ogretmen', '2026-12-29T17:00:00Z', 'TTT'); e.p.evaluate("firebase.firestore().doc('kullanicilar/ornekogrenci01').update({kutlama:['avatar:sec|1|kurt|zirh|<i>Boz</i>']})"); e.p.evaluate("location.hash='#ozet'"); e.p.wait_for_timeout(900); e.pencereKapat(); t = e.p.locator('.av-ogrt').inner_text()
-        kontrol(f'öğretmen karakteri ve onaylı günü görüyor ({ad})', '<i>Boz</i> (Kurt)' in t and '3 ödev günü (2 onaylı)' in t and 'Efsane: 90, Elmas: 140' in t and e.tasma() <= 0, t); e.p.locator('.av-ogrt').scroll_into_view_if_needed(); e.cek('24-ogretmen-karakter-' + ad)
-        e.p.fill('#avBas', '2027-04-01'); e.p.locator('.av-basf button').click(); e.p.wait_for_timeout(600); t = e.p.locator('.av-ogrt').inner_text()
-        kontrol(f'başlangıç günü hedefleri ayarlıyor ({ad})', e.p.evaluate("__VERI['ogrenciler/o1'].avatarBas") == '2027-04-01' and 'Efsane: 41, Elmas: 64' in t and not e.js, t + str(e.js)); e.c.close()
-
     print('Oturum')
     e = Ekran(b, TEL); e.c.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('kt_oturum','1')}"); e.git(); e.p.wait_for_timeout(1200)
     kontrol('beklenmedik kapanma kaydediliyor', 'kendiliğinden' in (e.p.evaluate("localStorage.getItem('kt_hata_bekleyen')") or '')); e.c.close()

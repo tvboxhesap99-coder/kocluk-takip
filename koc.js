@@ -5,7 +5,7 @@
 // 8) yedekten geri dönme denemesi  9) veliye kılavuz mesajı
 window.KT_KocKur = function (B) {
   if (window.KT_Koc) return;
-  const { S, fs, $, esc, trTarih, f1, gunEkle, bugun, ogrenci, ogrAc, secDers, denemeler, calismalar, konuIstat, ciz, durumYaz, hataMetni, msOf, adSade, dersAd, toplamNet, planKalemleri, haftaKaydiHam, etBenzer, bekleyenler, istekKart, sdSiniflar, sdSonuclar, sdPuan, sdYayinla, sdYayinYaz, skAyar, skYayinda, skYenile, CZ_GUN, czBuHafta, czBugunGun, czHaftaSon, czGirisSon, czProgram, czHaftaDoc, czGunDoc, czGunProg, czDurum, czToplam, czOzet, czSay, czDers, czGirisOku, net, api, haftaBas, czBugun, yedekTopla, canlan, YEDEK_GERI } = B; // index.html'den gelen ortak işlevler
+  const { S, fs, $, esc, trTarih, f1, gunEkle, bugun, ogrenci, ogrAc, secDers, denemeler, calismalar, konuIstat, ciz, durumYaz, hataMetni, msOf, adSade, dersAd, toplamNet, planKalemleri, haftaKaydiHam, etBenzer, bekleyenler, istekKart, sdSiniflar, sdSonuclar, sdPuan, sdYayinla, sdYayinYaz, skAyar, skYayinda, skYenile, CZ_GUN, czBuHafta, czBugunGun, czHaftaSon, czGirisSon, czProgram, czHaftaDoc, czGunDoc, czGunProg, czDurum, czToplam, czOzet, czSay, czDers, czGirisOku, net, api, haftaBas, czBugun, yedekTopla, canlan, YEDEK_GERI, AY, kadTemiz, ePosta, ogrtKad, yeniSifre, hesapListesi, cevrimici, sonGorulmeMetni, durumNokta, hesapSil } = B; // index.html'den gelen ortak işlevler
   const DAKIKA = 60000, kisa = t => trTarih(t).slice(0, 5), ilkAd = o => String(o.ad || '').split(' ')[0];
   const AY_AD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   const aralik = h => { const [, a, g] = h.split('-').map(Number), [, a2, g2] = gunEkle(h, 6).split('-').map(Number); return a === a2 ? `${g}–${g2} ${AY_AD[a - 1]}` : `${g} ${AY_AD[a - 1]} – ${g2} ${AY_AD[a2 - 1]}`; };
@@ -20,7 +20,14 @@ window.KT_KocKur = function (B) {
 .kc-gd{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-top:8px}.kc-gd>summary{cursor:pointer;padding:11px 0;font-weight:600}.kc-gd[open]{padding-bottom:12px}
 .kc-mesaj{width:100%;font:15px/1.6 Inter,sans-serif;margin:10px 0}.kc-form{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.kc-form label{flex:1 1 200px}.kc-form input,.kc-form select{width:100%;min-height:44px}
 .kc-link{display:inline-flex;align-items:center;padding:7px 14px;border-radius:8px;text-decoration:none}
-.kc-secim{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.kc-secim input{margin-top:4px;flex:none}`;
+.kc-secim{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.kc-secim input{margin-top:4px;flex:none}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.tp-kutu{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--paper)}
+.tp-kutu h3{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tp-satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:13.5px}
+.tp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.tp-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.tp-form input,.tp-form select{width:100%;min-height:42px}`;
   document.head.appendChild(stil);
 
   // ---------- 1) Optik Analiz'den gelen deneme ----------
@@ -76,7 +83,7 @@ window.KT_KocKur = function (B) {
   // Koçluk panelinde kaydı olan öğrenciler: ad soyad birebir ve tek kişiyle eşleşmeli
   function kocluk(v) {
     const L = []; for (const s of v.siniflar) for (const r of s.satirlar) {
-      if (!r.ad) continue; const b = S.ogr.filter(o => adSade(o.ad) === adSade(r.ad)); if (b.length !== 1) continue;
+      if (!r.ad) continue; const b = S.ogr.filter(o => !o.test && adSade(o.ad) === adSade(r.ad)); if (b.length !== 1) continue;
       const id = 'optik_' + (v.id || v.tarih).replace(/[^A-Za-z0-9_-]/g, '') + '_' + b[0].id;
       const cift = denemeler(b[0]).some(d => d.id !== id && d.tarih === v.tarih && d.dersler && d.dersler.turkce && +d.dersler.turkce.soru === v.soru);
       L.push({ o: b[0], r, id, cift });
@@ -226,6 +233,7 @@ window.KT_KocKur = function (B) {
   function bugunEk(ekle) {
     const g = czBugunGun();
     for (const o of S.ogr) {
+      if (o.test) continue;
       if (!czProgram(o, czBuHafta())) continue; const t = taslakHafta(o);
       if ((g >= 5 || t === czBuHafta()) && !taslakBitti(o, t)) ekle(g === 5 ? 2 : 1, `${o.ad}: ${aralik(t)} plan taslağı onayını bekliyor`, 'Program ve üç hedef hazır; bakıp onaylaman yeterli.', 'plan', o.id);
       const h = mesajHafta(); if ((g === 6 || g <= 1) && czProgram(o, h) && !mesajGitti(o, h)) ekle(2, `${o.ad}: haftalık veli mesajı hazır`, `${aralik(h)} haftasının özeti.`, 'veli', o.id, { tur: 'mesaj', h });
@@ -470,5 +478,170 @@ ${hd.length ? `<div class="kt"><h2>${ayAd(ayKay(ay, 1))} hedefleri</h2><ol>${hd.
     try { S.kcYedek = await yedekDene(gun); S.yedekAcik = true; durumYaz('yedekDurum', ''); ciz(); } catch (x) { b.disabled = false; durumYaz('kcYDurum', 'Deneme tamamlanamadı: ' + hataMetni(x)); }
   });
 
-  window.KT_Koc = { aktarKart, taslakKart, mesajKart, bugunEk, bugunAlt, bugunSonra, taslakUret, haftaMesaji, temizle, esle, cevapAlani, aylikKart, aylikVeri, telafiKart, yedekDeneKart, kilavuzKart };
+  // ---------- 10) Gizli Test Profilleri (Yalnızca Öğretmen / Denetim) ----------
+  // Siteye eklenen yeni özellikleri gerçek öğrenci ve veli gözüyle denetlemek için 1 boş öğrenci + 1 veli profili.
+  // Hiçbir sahte veri içermez; gerçek öğrencilerin vitrin, sınıf analizi ve günlük bildirimlerine karışmaz.
+  const TP_KOLEKSIYON = ['denemeler', 'calismalar', 'soruTakip', 'notlar', 'soruGiris', 'rozetler', 'cizelgeGun', 'cizelgeHafta', 'programPdf', 'programPdfVeri', 'yanlisDefteri', 'etutler', 'etutAnahtar', 'fasikulTalep', 'kutuphaneTest', 'sunuIlerleme'];
+  const testOgrBul = () => (S.ogr || []).find(o => o.test) || null;
+  function testVeriSayisi(o) {
+    if (!o) return { toplam: 0, parca: [] };
+    const say = [
+      ['deneme', (S.dDen || []).filter(x => x.ogrenci === o.id && !x.silindi).length],
+      ['çizelge', (S.dCzG || []).filter(x => x.ogrenci === o.id).length + (S.dCzH || []).filter(x => x.ogrenci === o.id).length],
+      ['plan/not', (S.dSoru || []).filter(x => x.ogrenci === o.id).length + (S.dNot || []).filter(x => x.ogrenci === o.id).length + (S.dGir || []).filter(x => x.ogrenci === o.id).length],
+      ['çalışma', (S.dEtut || []).filter(x => x.ogrenci === o.id).length + (S.dCal || []).filter(x => x.ogrenci === o.id && !x.silindi).length],
+      ['kütüphane/sunu', (S.dKut || []).filter(x => x.ogrenci === o.id).length + (S.dSunu || []).filter(x => x.ogrenci === o.id).length],
+      ['yanlış/rozet', (S.dYan || []).filter(x => x.ogrenci === o.id).length + (S.dRoz || []).filter(x => x.ogrenci === o.id).length]
+    ].filter(([, n]) => n > 0);
+    return { toplam: say.reduce((t, [, n]) => t + n, 0), parca: say.map(([ad, n]) => `${n} ${ad}`) };
+  }
+  function testProfilKart() {
+    if (S.rol !== 'ogretmen') return '';
+    const o = testOgrBul();
+    const notKutu = S.tpNot ? `<div class="note" style="margin-top:10px">${S.tpNot}${S.tpKopya ? ` <button type="button" class="baglanti" data-tp-kopya>Giriş bilgilerini kopyala</button>` : ''}</div>` : '';
+    if (!o) {
+      const sOgr = S.tpS1 || (S.tpS1 = yeniSifre() + 't');
+      const sVel = S.tpS2 || (S.tpS2 = yeniSifre() + 'v');
+      return `<section class="card kc-kart" id="tpKart"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Test Profilleri (Denetim)</h2><span class="tag t-mid">Gizli · Yalnızca Biz</span></div>
+        <p class="small" style="margin-top:6px">Siteye koyduğumuz özellikleri gerçek öğrenci ve veli gözüyle denetlemek için <b>1 öğrenci + 1 veli</b> test profili oluşturur. Profiller <b>tamamen boş (sıfır veri)</b> açılır; bizim yüklemediğimiz hiçbir örnek veri yer almaz. Diğer kullanıcılara açılmaz, sınıf analizi ve vitrine karışmaz.</p>
+        <form id="tpForm" autocomplete="off">
+          <div class="tp-form">
+            <label>Test profili adı<input id="tpAd" required maxlength="60" value="Test Öğrenci"></label>
+            <label>Başlangıç sınıfı<select id="tpSinif">${[5, 6, 7, 8].map(s => `<option value="${s}"${s === 7 ? ' selected' : ''}>${s}. sınıf${s === 8 ? ' (LGS)' : ''}</option>`).join('')}</select></label>
+            <label>Öğrenci kullanıcı adı<input id="tpOgrKad" required maxlength="30" autocapitalize="none" value="test.ogrenci"></label>
+            <label>Öğrenci şifresi<input id="tpOgrSif" required minlength="6" maxlength="40" value="${esc(sOgr)}"></label>
+            <label>Veli kullanıcı adı<input id="tpVelKad" required maxlength="30" autocapitalize="none" value="test.veli"></label>
+            <label>Veli şifresi<input id="tpVelSif" required minlength="6" maxlength="40" value="${esc(sVel)}"></label>
+          </div>
+          <div class="kc-alt"><button type="submit" class="btn-teal" id="tpKur">Öğrenci ve Veli Test Profillerini Oluştur</button><span class="small" id="tpDurum" role="status"></span></div>
+        </form>${notKutu}</section>`;
+    }
+    const H = hesapListesi();
+    const hOgr = H.find(h => h.uid === o.uid) || H.find(h => h.rol !== 'veli' && h.ogrenci === o.id);
+    const vUids = o.veliler || [];
+    const hVel = H.find(h => vUids.includes(h.uid)) || H.find(h => h.rol === 'veli' && h.ogrenci === o.id);
+    const vSay = testVeriSayisi(o);
+    return `<section class="card kc-kart" id="tpKart"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Test Profilleri (Denetim)</h2><span class="tag t-ok">Aktif · Gizli</span></div>
+      <p class="small" style="margin-top:6px">Yalnızca bizim denetimimiz için ayrılmış izole test profilleri. Gerçek öğrencilerin listesine, sınıf analizine, vitrinine ve günlük hatırlatmalarına karışmaz.</p>
+      <div class="tp-grid">
+        <div class="tp-kutu"><h3><span>Test Öğrencisi</span><span class="tag t-teal">Öğrenci</span></h3>
+          <div><b>${esc(o.ad)}</b> · <code>@${esc((hOgr && hOgr.kad) || o.kullanici || '—')}</code></div>
+          <div class="tp-satir">${hOgr ? `${durumNokta(hOgr)}<span class="small">${esc(sonGorulmeMetni(hOgr))}</span>` : '<span class="small">Hesap bağlı değil</span>'}</div>
+          <div class="tp-satir"><label class="small" style="display:flex;align-items:center;gap:6px">Test sınıfı:<select data-tp-sinif="${esc(o.id)}" aria-label="Test sınıf düzeyi" style="min-height:34px;padding:2px 8px">${[5, 6, 7, 8].map(s => `<option value="${s}"${(+o.sinif || 7) === s ? ' selected' : ''}>${s}. sınıf${s === 8 ? ' (LGS)' : ''}</option>`).join('')}</select></label></div>
+        </div>
+        <div class="tp-kutu"><h3><span>Test Velisi</span><span class="tag t-mid">Veli</span></h3>
+          <div><b>${esc((hVel && hVel.ad) || ('Veli · ' + o.ad))}</b> · <code>@${esc((hVel && hVel.kad) || (o.veliKullanicilar || [])[0] || '—')}</code></div>
+          <div class="tp-satir">${hVel ? `${durumNokta(hVel)}<span class="small">${esc(sonGorulmeMetni(hVel))}</span>` : '<span class="small">Hesap bağlı değil</span>'}</div>
+          <div class="tp-satir"><span class="small">Bağlı öğrenci: <b>${esc(o.ad)}</b> (yalnızca bu profili görür)</span></div>
+        </div>
+      </div>
+      <div class="small" style="margin:4px 0 8px"><b>Mevcut test verisi:</b> ${vSay.toplam ? `${esc(vSay.parca.join(' · '))}` : 'Tamamen boş (0 kayıt) — yalnızca yüklediğiniz veriler burada görünür.'}</div>
+      <div class="kc-alt">
+        <button type="button" class="btn-teal" data-tp-ac="${esc(o.id)}">Test öğrencisinin panelini aç</button>
+        <button type="button" data-tp-sifirla="${esc(o.id)}"${vSay.toplam ? '' : ' disabled'}>Test verilerini sıfırla</button>
+        <button type="button" class="red" data-tp-kaldir="${esc(o.id)}">${S.tpSilOnay === o.id ? 'Emin misin? İki hesabı da sil' : 'Test profillerini kaldır'}</button>
+        <span class="small" id="tpDurum" role="status"></span>
+      </div>${notKutu}</section>`;
+  }
+  async function testVerileriTemizle(oid) {
+    let silinen = 0;
+    for (const kol of TP_KOLEKSIYON) {
+      const sn = await fs.collection(kol).where('ogrenci', '==', oid).get();
+      let bt = fs.batch(), say = 0;
+      for (const d of sn.docs) { bt.delete(d.ref); say++; silinen++; if (say >= 400) { await bt.commit(); bt = fs.batch(); say = 0; } }
+      if (say) await bt.commit();
+    }
+    try { await fs.doc('vitrin/' + oid).delete(); } catch (x) { }
+    return silinen;
+  }
+  async function testProfilleriOlustur() {
+    const ad = ($('tpAd').value || '').trim();
+    const sinif = +($('tpSinif').value || 7);
+    const ogrKad = kadTemiz($('tpOgrKad').value);
+    const ogrSif = ($('tpOgrSif').value || '').trim();
+    const velKad = kadTemiz($('tpVelKad').value);
+    const velSif = ($('tpVelSif').value || '').trim();
+    if (ad.length < 2) return durumYaz('tpDurum', 'Profil adını yazın.');
+    if (ogrKad.length < 3 || velKad.length < 3) return durumYaz('tpDurum', 'Kullanıcı adları en az 3 karakter olmalı.');
+    if (ogrKad === velKad) return durumYaz('tpDurum', 'Öğrenci ve veli kullanıcı adları farklı olmalı.');
+    if (ogrKad === ogrtKad() || velKad === ogrtKad()) return durumYaz('tpDurum', 'Öğretmen kullanıcı adı kullanılamaz.');
+    if (ogrSif.length < 6 || velSif.length < 6) return durumYaz('tpDurum', 'Şifreler en az 6 karakter olmalı.');
+    const dug = $('tpKur'); if (dug) dug.disabled = true;
+    durumYaz('tpDurum', 'Test hesapları oluşturuluyor…');
+    const FV = firebase.firestore.FieldValue;
+    let ogrUser = null, velUser = null;
+    try {
+      const app = firebase.apps.find(a => a.name === 'kayit') || firebase.initializeApp(AY.firebase, 'kayit');
+      const c1 = await app.auth().createUserWithEmailAndPassword(ePosta(ogrKad), ogrSif);
+      ogrUser = c1.user; const ogrUid = ogrUser.uid;
+      await app.auth().signOut();
+      try {
+        const c2 = await app.auth().createUserWithEmailAndPassword(ePosta(velKad), velSif);
+        velUser = c2.user; const velUid = velUser.uid;
+        await app.auth().signOut();
+        const oid = 'test_' + Date.now().toString(36);
+        await fs.doc('ogrenciler/' + oid).set({
+          ad, sinif, dersler: ['turkce'], test: true, olusturma: bugun,
+          uid: ogrUid, kullanici: ogrKad, veliler: [velUid], veliKullanicilar: [velKad], erisenler: [ogrUid, velUid]
+        });
+        await fs.doc('kullanicilar/' + ogrUid).set({ kad: ogrKad, ad, rol: 'ogrenci', durum: 'onayli', ogrenci: oid, test: true, kaynak: 'test', olusturma: FV.serverTimestamp(), onayTarihi: FV.serverTimestamp() });
+        await fs.doc('kullanicilar/' + velUid).set({ kad: velKad, ad: 'Veli · ' + ad, rol: 'veli', durum: 'onayli', ogrenci: oid, test: true, kaynak: 'test', olusturma: FV.serverTimestamp(), onayTarihi: FV.serverTimestamp() });
+        S.tpS1 = null; S.tpS2 = null;
+        S.tpKopya = `Koçluk Takip — Gizli Test Profilleri (Sadece Yönetim)\nAdres: https://kocluktakip.com.tr\n\n[Öğrenci Sekmesi]\nKullanıcı adı: ${ogrKad}\nŞifre: ${ogrSif}\n\n[Veli Sekmesi]\nKullanıcı adı: ${velKad}\nŞifre: ${velSif}`;
+        S.tpNot = `<b>Gizli test profilleri hazır (0 veri).</b> Öğrenci: <code>${esc(ogrKad)}</code> / <code>${esc(ogrSif)}</code> · Veli: <code>${esc(velKad)}</code> / <code>${esc(velSif)}</code>. Bu bilgileri yalnızca kendi notunuza kaydedin; başka kimseye vermeyin.`;
+        S.hZorla = true; ciz();
+      } catch (x2) {
+        if (ogrUser) { try { await api('/yonetim', { islem: 'sil', uid: ogrUser.uid }); } catch (e) { } }
+        throw x2;
+      }
+    } catch (x) {
+      if (dug) dug.disabled = false;
+      durumYaz('tpDurum', (x && x.code === 'auth/email-already-in-use') ? 'Bu kullanıcı adlarından biri zaten kullanılıyor; farklı bir kullanıcı adı yazın.' : hataMetni(x));
+    }
+  }
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'tpForm' || S.rol !== 'ogretmen') return;
+    e.preventDefault(); testProfilleriOlustur();
+  });
+  document.addEventListener('change', async e => {
+    const s = e.target.closest && e.target.closest('[data-tp-sinif]');
+    if (!s || S.rol !== 'ogretmen') return;
+    const oid = s.dataset.tpSinif, sn = +s.value || 7;
+    try { await fs.doc('ogrenciler/' + oid).update({ sinif: sn }); durumYaz('tpDurum', `Test profili ${sn}. sınıf olarak güncellendi.`); }
+    catch (x) { durumYaz('tpDurum', 'Güncellenemedi: ' + hataMetni(x)); }
+  });
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-tp-ac],[data-tp-sifirla],[data-tp-kaldir],[data-tp-kopya]');
+    if (!b || S.rol !== 'ogretmen') return;
+    const d = b.dataset;
+    if ('tpKopya' in d) {
+      const m = S.tpKopya || '';
+      try { await navigator.clipboard.writeText(m); b.textContent = 'Kopyalandı ✓'; }
+      catch (x) { prompt('Test giriş bilgilerini kopyala:', m); }
+      return;
+    }
+    if (d.tpAc) { ogrAc(d.tpAc); location.hash = '#ozet'; return; }
+    if (d.tpSifirla) {
+      if (!confirm('Test öğrencisine yüklediğiniz tüm deneme, çizelge, plan, not, etüt ve sunu ilerlemeleri silinip profil tekrar sıfır verili hâle getirilsin mi? (Giriş hesapları korunur.)')) return;
+      b.disabled = true; durumYaz('tpDurum', 'Test verileri temizleniyor…');
+      try { const n = await testVerileriTemizle(d.tpSifirla); S.tpNot = `Test profili sıfırlandı (${n} kayıt temizlendi). Profil yeniden tamamen boş.`; S.hZorla = true; ciz(); }
+      catch (x) { b.disabled = false; durumYaz('tpDurum', 'Temizlenemedi: ' + hataMetni(x)); }
+      return;
+    }
+    if (d.tpKaldir) {
+      const oid = d.tpKaldir;
+      if (S.tpSilOnay !== oid) { S.tpSilOnay = oid; S.hZorla = true; ciz(); return; }
+      S.tpSilOnay = null; b.disabled = true; durumYaz('tpDurum', 'Test profilleri kaldırılıyor…');
+      try {
+        const o = S.ogr.find(x => x.id === oid);
+        await testVerileriTemizle(oid);
+        const H = hesapListesi().filter(h => h.ogrenci === oid || (o && (o.erisenler || []).includes(h.uid)));
+        for (const h of H) { try { await hesapSil(h); } catch (er) { } }
+        await fs.doc('ogrenciler/' + oid).delete();
+        S.tpNot = 'Test profilleri ve tüm test verileri kalıcı olarak kaldırıldı.'; S.tpKopya = ''; S.hZorla = true; ciz();
+      } catch (x) { b.disabled = false; durumYaz('tpDurum', 'Kaldırılamadı: ' + hataMetni(x)); }
+    }
+  });
+
+  window.KT_Koc = { aktarKart, taslakKart, mesajKart, bugunEk, bugunAlt, bugunSonra, taslakUret, haftaMesaji, temizle, esle, cevapAlani, aylikKart, aylikVeri, telafiKart, yedekDeneKart, kilavuzKart, testProfilKart };
 };

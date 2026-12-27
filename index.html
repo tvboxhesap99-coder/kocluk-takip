@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1"){document.documentElement.classList.add("kt-oturum");["app","auth","firestore"].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="fb/firebase-"+a+"-compat-10.12.2.js";document.head.appendChild(l)})}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261227a">
+<meta name="surum" content="20261227b">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -155,7 +155,7 @@ Object.defineProperty(S,'cal',{get(){return birlestir(S.fCal,S.dCal)}});
 try{S.sec=localStorage.getItem('kocluk_ogr')}catch(e){}
 const $=id=>document.getElementById(id);
 
-function ogrenci(){return S.ogr.find(o=>o.id===S.sec)||S.ogr.find(o=>/^taha ömer/i.test(o.ad||''))||S.ogr[0]}
+function ogrenci(){return S.ogr.find(o=>o.id===S.sec)||S.ogr.find(o=>!o.test&&/^taha ömer/i.test(o.ad||''))||S.ogr.find(o=>!o.test)||S.ogr[0]}
 function ogrAc(id){S.sec=id;S.denSec=null;S.denForm=null;S.hafta=null;try{localStorage.setItem('kocluk_ogr',id)}catch(x){}}
 function secDers(o){return (o&&Array.isArray(o.dersler)&&o.dersler.length)?o.dersler:['turkce']}
 function denemeler(o){return S.den.filter(d=>d.ogrenci===o.id).sort((a,b)=>(a.tarih||'').localeCompare(b.tarih||''))}
@@ -193,9 +193,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-acik')){document.body.classList.remove('menu-acik');const b=$('menuAc');if(b){b.setAttribute('aria-expanded','false');b.focus()}}});
 function cizBaslik(){
   const o=ogrenci(),sel=$('ogrSec');
-  const gr={};for(const x of S.ogr)(gr[x.sube||'Diğer']=gr[x.sube||'Diğer']||[]).push(x);
-  sel.innerHTML=S.ogr.length?Object.entries(gr).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(x=>`<option value="${esc(x.id)}"${o&&x.id===o.id?' selected':''}>${esc(x.ad)}${x.no?' ('+esc(x.no)+')':''}</option>`).join('')}</optgroup>`).join(''):'<option>Öğrenci yok</option>';
-  $('baslik').innerHTML=o?esc(o.ad)+n80Isaret(n80Say(o),true):'Koçluk Takip Defteri';
+  const gr={};for(const x of S.ogr.filter(x=>!x.test))(gr[x.sube||'Diğer']=gr[x.sube||'Diğer']||[]).push(x);
+  const testOgr=S.ogr.filter(x=>x.test);if(testOgr.length)gr['Test Profilleri (Gizli)']=testOgr;
+  sel.innerHTML=S.ogr.length?Object.entries(gr).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(x=>`<option value="${esc(x.id)}"${o&&x.id===o.id?' selected':''}>${esc(x.ad)}${x.test?' [TEST]':(x.no?' ('+esc(x.no)+')':'')}</option>`).join('')}</optgroup>`).join(''):'<option>Öğrenci yok</option>';
+  $('baslik').innerHTML=o?esc(o.ad)+n80Isaret(n80Say(o),true)+(o.test&&S.rol==='ogretmen'?' <span class="tag t-mid" style="vertical-align:middle;font-size:11px">TEST</span>':''):'Koçluk Takip Defteri';
   if(o){const dn=denemeler(o);$('altbaslik').textContent=`${o.sube||((o.sinif||7)+'. sınıf')}${o.no?' · no '+o.no:''} · ${dn.length} deneme işlendi${dn.length?' · son: '+trTarih(dn[dn.length-1].tarih):''}${o.hedef?' · hedef: '+o.hedef:''}`;}
   if(o&&S.rol==='ogretmen'){const hs=hesapListesi().filter(h=>h.ogrenci===o.id||(o.erisenler||[]).includes(h.uid)).filter(h=>h.rol!=='veli');if(hs.length){const h=hs[0];$('altbaslik').insertAdjacentHTML('beforeend',` · <span class="cn-bas">${durumNokta(h)}${esc(sonGorulmeMetni(h))}</span>`)}}
   const ders=secDers(o);
@@ -433,7 +434,8 @@ function riskler(o){const L=[],dn=denemeler(o),s3=dn.slice(-3);
 function bugunListe(){
   const simdi=Date.now(),h=czBuHafta(),gun=(new Date(czBugun()+'T12:00:00').getDay()+6)%7,L=[];
   const ekle=(oncelik,baslik,aciklama,link,ogr,ek)=>L.push({oncelik,baslik,aciklama,link,ogr,ek});
-  for(const o of S.ogr){
+  const gercek=S.ogr.filter(o=>!o.test);
+  for(const o of gercek){
     if(!czProgram(o,h))continue;let bek=0,duz=0,eksik=0;const bekG=[];
     for(let g=0;g<7;g++){const d=czDurum(o,h,g,simdi);if(d.k==='bekliyor'){bek++;bekG.push(g)}else if(d.k==='duzelt'||d.k==='sifir')duz++;else if(d.k==='girilmedi')eksik++}
     if(eksik)ekle(1,`${o.ad}: ${eksik} gün çizelge girilmedi`,'Giriş süresi dolan günler boş kaldı.','cizelge',o.id,{tur:'hatirlat',metin:`Merhaba, ${o.ad.split(' ')[0]} bu hafta ${eksik} günün çizelgesini girmedi. Akşamları iki dakika ayırıp doldurmasını hatırlatabilir misiniz?\nkocluktakip.com.tr`});
@@ -441,15 +443,15 @@ function bugunListe(){
     if(duz)ekle(3,`${o.ad}: ${duz} gün düzeltmede`,'Düzeltme ya da baştan giriş istendi; öğrencinin girmesi bekleniyor.','cizelge',o.id);
   }
   const gh=gunEkle(h,-7);
-  for(const o of S.ogr){
+  for(const o of gercek){
     const onG=[0,1,2,3,4,5,6].filter(g=>czDurum(o,gh,g,simdi).k==='onaysiz'),on=onG.length;
     if(on)ekle(1,`${o.ad}: geçen haftadan ${on} gün onaysız`,'Veli onaylamadı. Güne basıp girilenleri görebilir, buradan onaylayabilirsin. Reddetmek için çizelgede geçen haftaya geç.','cizelge',o.id,{tur:'gunler',h:gh,g:onG});
     for(const r of riskler(o))ekle(1,`${o.ad}: ${r.b}`,r.a,r.l,o.id);
   }
   const yeniSoru=(S.dSor||[]).filter(x=>x.durum==='yeni');if(yeniSoru.length){const gs=yeniSoru.filter(x=>/\[Ön görüşme\]/.test(x.soru||'')).length,sr=yeniSoru.length-gs;ekle(1,[gs?`${gs} ön görüşme isteği`:'',sr?`${sr} yeni soru`:''].filter(Boolean).join(', ')+' geldi','Cevap metni hazır; bakıp gönderebilirsin.','sorular')}
   const ist=typeof bekleyenler==='function'?bekleyenler():[];if(ist.length)ekle(1,`${ist.length} kayıt isteği onay bekliyor`,'Öğrenci veya veli hesap açmak istiyor.','hesaplar',null,{tur:'istek'});
-  for(const et of (S.dEtut||[]).filter(x=>x.durum&&x.durum!=='onayli'&&x.durum!=='hazirlaniyor')){const o=S.ogr.find(x=>x.id===et.ogrenci);if(o)ekle(2,`${o.ad}: "${et.konu}" çalışması onayını bekliyor`,'Kazanım çalışması taslağını inceleyip onaylayınca öğrenciye açılır.','etutler',o.id,{tur:'etut',id:et.id})}
-  for(const f of (S.dFas||[]).filter(x=>x.durum!=='hazir')){const o=S.ogr.find(x=>x.id===f.ogrenci);if(o)ekle(2,`${o.ad}: "${f.konu}" için konu anlatımı istedi`,'Öğrenci Kazanım çalışmalarından istedi.','etutler',o.id,{tur:'fas',id:f.id})}
+  for(const et of (S.dEtut||[]).filter(x=>x.durum&&x.durum!=='onayli'&&x.durum!=='hazirlaniyor')){const o=gercek.find(x=>x.id===et.ogrenci);if(o)ekle(2,`${o.ad}: "${et.konu}" çalışması onayını bekliyor`,'Kazanım çalışması taslağını inceleyip onaylayınca öğrenciye açılır.','etutler',o.id,{tur:'etut',id:et.id})}
+  for(const f of (S.dFas||[]).filter(x=>x.durum!=='hazir')){const o=gercek.find(x=>x.id===f.ogrenci);if(o)ekle(2,`${o.ad}: "${f.konu}" için konu anlatımı istedi`,'Öğrenci Kazanım çalışmalarından istedi.','etutler',o.id,{tur:'fas',id:f.id})}
   const sinir=gunEkle(czBugun(),-14);for(const d of (S.dSD||[]).filter(x=>String(x.tarih||'')>=sinir&&!skYayinda(x.id)))ekle(2,`"${d.ad}" sınıf denemesi yayınlanmadı`,'Sınıf Sonuçları sayfasında henüz görünmüyor.','sinifsonuc',null,Object.values(d.satirlar||{}).some(x=>x.length)?{tur:'sinif',id:d.id}:null);
   if(!skAyar())ekle(3,'Bu haftanın sonuç kodu hazırlanıyor','Sınıf denemeleri sayfasında görünecek.','sinifsonuc');
   {const y=(S.yedekler||[])[0];if(S.yedekler&&(!y||simdi-y.zaman>2*864e5||(y.hatalar||[]).length))ekle(1,'Otomatik yedekte sorun var',!y?'Henüz yedek alınmamış.':(y.hatalar||[]).length?'Son yedek eksik alındı.':`Son yedek: ${trTarih(y.gun)}.`,'ogrenciler')}
@@ -529,7 +531,8 @@ function ogrenciler(){
   const durum=x=>{const dn=denemeler(x),son=dn[dn.length-1],nt=son?tumNet(son).reduce((t,r)=>t+r.net,0):null,oz=(()=>{try{return czOzet(x,czBuHafta())}catch(e){return{plan:0}}})(),
       hs=hesapListesi().filter(h=>h.rol!=='veli'&&(h.ogrenci===x.id||(x.erisenler||[]).includes(h.uid))),h=hs[0];
     return `<span class="ogr-durum small">${nt!=null?`Son net <b>${f1(nt)}</b>`:'Deneme yok'}${oz.plan?` · Çizelge <b>${czSay(oz.yap)}/${oz.plan}</b>`:''}${h?` · ${durumNokta(h)}${esc(sonGorulmeMetni(h))}`:' · Giriş hesabı yok'}</span>`};
-  return `<div class="grid2"><section class="card"><h2>Öğrenciler <span class="small">(${S.ogr.length})</span></h2>${S.ogr.length>5?`<input type="search" id="ogrAra" placeholder="Öğrenci ara" aria-label="Öğrenci ara" data-korun value="${esc(S.ogrAra||'')}" style="width:100%;margin-bottom:8px">`:''}${S.ogr.length?`<ul class="plain ogr-liste">${S.ogr.map(x=>`<li style="flex-wrap:wrap" data-ara="${esc(String(x.ad).toLocaleLowerCase('tr'))}"${S.ogrAra&&!String(x.ad).toLocaleLowerCase('tr').includes(S.ogrAra)?' hidden':''}><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a>${n80Isaret(n80Say(x))} <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span><br>${durum(x)}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}${(x.veliKullanicilar||[]).map(v=>`<span class="tag t-gray" title="Velinin giriş adı">veli: ${esc(v)}</span>`).join('')}<button type="button" data-ogr-duz="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Düzenle</button><button type="button" data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span>${S.ogrDuz===x.id?`<form class="ogr-duz-satir" data-ogr-kaydet="${esc(x.id)}"><input name="ad" required value="${esc(x.ad)}" placeholder="Ad Soyad" style="flex:1;min-width:150px"><select name="sinif">${[5,6,7,8].map(s=>`<option value="${s}"${(+x.sinif||7)===s?' selected':''}>${s}. sınıf</option>`).join('')}</select><input name="hedef" value="${esc(x.hedef||'')}" placeholder="Hedef (isteğe bağlı)" style="flex:1;min-width:130px"><button type="submit" class="btn-teal">Kaydet</button><button type="button" data-ogr-duz-iptal>Vazgeç</button></form>`:''}</li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}</section>
+  const gercekOgr=S.ogr.filter(x=>!x.test),testVar=S.ogr.some(x=>x.test);
+  return `<div class="grid2"><section class="card"><h2>Öğrenciler <span class="small">(${gercekOgr.length})</span></h2>${gercekOgr.length>5?`<input type="search" id="ogrAra" placeholder="Öğrenci ara" aria-label="Öğrenci ara" data-korun value="${esc(S.ogrAra||'')}" style="width:100%;margin-bottom:8px">`:''}${gercekOgr.length?`<ul class="plain ogr-liste">${gercekOgr.map(x=>`<li style="flex-wrap:wrap" data-ara="${esc(String(x.ad).toLocaleLowerCase('tr'))}"${S.ogrAra&&!String(x.ad).toLocaleLowerCase('tr').includes(S.ogrAra)?' hidden':''}><span><a href="#ozet" data-git="${esc(x.id)}" style="color:inherit;font-weight:800">${esc(x.ad)}</a>${n80Isaret(n80Say(x))} <span class="small">· ${esc(x.sinif||7)}. sınıf · ${esc(secDers(x).map(dersAd).join(', '))}</span><br>${durum(x)}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${x.kullanici?`<span class="tag t-teal" title="Öğrencinin giriş adı">${esc(x.kullanici)}</span>`:''}${(x.veliKullanicilar||[]).map(v=>`<span class="tag t-gray" title="Velinin giriş adı">veli: ${esc(v)}</span>`).join('')}<button type="button" data-ogr-duz="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Düzenle</button><button type="button" data-ogr-sil="${esc(x.id)}" style="min-height:36px;padding:4px 10px">Sil</button></span>${S.ogrDuz===x.id?`<form class="ogr-duz-satir" data-ogr-kaydet="${esc(x.id)}"><input name="ad" required value="${esc(x.ad)}" placeholder="Ad Soyad" style="flex:1;min-width:150px"><select name="sinif">${[5,6,7,8].map(s=>`<option value="${s}"${(+x.sinif||7)===s?' selected':''}>${s}. sınıf</option>`).join('')}</select><input name="hedef" value="${esc(x.hedef||'')}" placeholder="Hedef (isteğe bağlı)" style="flex:1;min-width:130px"><button type="submit" class="btn-teal">Kaydet</button><button type="button" data-ogr-duz-iptal>Vazgeç</button></form>`:''}</li>`).join('')}</ul>`:'<p class="small">Henüz öğrenci yok.</p>'}${testVar?'<p class="small" style="margin-top:10px">Gizli test profilleri bu listede yer almaz; <a href="#hesaplar">Hesaplar</a> sayfasından yönetilir.</p>':''}</section>
   <section class="card"><h2>Öğrenci ekle</h2><form id="ogrForm" class="stackgap"><input id="fAd" required placeholder="Ad Soyad" aria-label="Ad Soyad" style="width:100%"><div class="row"><select id="fSinif" aria-label="Sınıf" style="width:auto">${[5,6,7,8].map(s=>`<option value="${s}"${s===7?' selected':''}>${s}. sınıf${s===8?' (LGS)':''}</option>`).join('')}</select><input id="fHedef" placeholder="Hedef (isteğe bağlı)" aria-label="Hedef" style="flex:1"></div><button type="submit" class="btn-teal">Ekle ve panelini aç</button><p class="small">Eklenen öğrencinin paneli hemen açılır. Türkçe seçili gelir; diğer dersleri üstteki düğmelerden açarsınız. Bir öğrencinin adına tıklayınca paneli açılır.</p></form><p class="small" id="silOnay"></p></section></div>
   ${arsivKart()}
   <details class="card katla-kart" id="yedekKart"${S.yedekAcik?' open':''}><summary>Yedekler <span class="small">${yedekOzetYazi()}</span></summary>
@@ -540,7 +543,7 @@ function ogrenciler(){
 }
 
 function sinif(o){
-  const ders=secDers(o),sube=o.sube;const ogr=S.ogr.filter(x=>!sube||x.sube===sube);
+  const ders=secDers(o),sube=o.sube;const ogr=S.ogr.filter(x=>!x.test&&(!sube||x.sube===sube));
   const sonDen=x=>{const d=denemeler(x);return d[d.length-1]};
   const sat=ogr.map(x=>{const d=sonDen(x);if(!d)return null;const r=dersNetleri(d,ders);return{x,d,net:r.reduce((s,q)=>s+q.net,0),soru:r.reduce((s,q)=>s+q.soru,0)}}).filter(Boolean).sort((a,b)=>b.net-a.net);
   const K=new Map();for(const s of sat)for(const k of (s.d.konular||[])){if(!ders.includes(k.ders))continue;const key=k.ders+'|'+k.konu;const a=K.get(key)||{ders:k.ders,konu:k.konu,soru:0,d:0,eksik:0};a.soru+=+k.soru;a.d+=+k.d;if(k.soru&&k.d/k.soru<.5)a.eksik++;K.set(key,a)}
@@ -1013,8 +1016,8 @@ function vitrinVerisi(o){const K=kazanilanlar(o),say=[0,0,0,0];for(const x of K)
   return{ogrenci:o.id,ad:kisaAd(o.ad),grup:ogrGrup(o),gelisim:g.hazir?Math.max(0,Math.round(g.oran*100)):null,n80:n80Say(o),puan:K.reduce((s,x)=>s+x.sev,0),bronz:say[1],gumus:say[2],altin:say[3],son:K.slice(-4).reverse().map(x=>({ad:x.ad,ikon:x.ikon,sev:x.sev}))}}
 const vitrinSirala=L=>L.sort((a,b)=>(b.gelisim??-1)-(a.gelisim??-1)||b.puan-a.puan||a.ad.localeCompare(b.ad,'tr')).map((v,i)=>({...v,sira:i+1}));
 // Öğretmen tüm grubu görür. Öğrenci ve veliye yalnızca kendi vitrin kaydı gelir: kendi sırası, grup mevcudu ve ilk 3 (diğer adlar tarayıcıya hiç gönderilmez)
-function vitrinListesi(o){const g=ogrGrup(o);
-  if(S.rol==='ogretmen'){const L=vitrinSirala(S.ogr.filter(x=>ogrGrup(x)===g).map(vitrinVerisi));L.toplam=L.length;return L}
+function vitrinListesi(o){if(o&&o.test){const L=[];L.toplam=0;return L}const g=ogrGrup(o);
+  if(S.rol==='ogretmen'){const L=vitrinSirala(S.ogr.filter(x=>!x.test&&ogrGrup(x)===g).map(vitrinVerisi));L.toplam=L.length;return L}
   const ben=(S.dVit||[]).find(x=>x.ogrenci===o.id);if(!ben||!ben.sira){const L=[];L.toplam=0;return L}
   const L=(ben.ilk||[]).filter(x=>x.ogrenci!==o.id).concat([ben]).sort((a,b)=>a.sira-b.sira);L.toplam=ben.toplam||L.length;return L}
 function rozetSayfa(o){
@@ -1045,13 +1048,13 @@ function rozetSerit(o){const K=kazanilanlar(o);if(!K.length)return '';const gy=g
 // öğretmen paneli açıkken vitrin ve grup alanını güncel tut
 let vitrinZam=null;
 function vitrinEsitle(){if(S.rol!=='ogretmen'||!fs||!S.yuklendi)return;clearTimeout(vitrinZam);vitrinZam=setTimeout(async()=>{
-  const aktif=(S.dOgr||[]).filter(o=>!o.silindi),gruplar=new Map();
+  const aktif=(S.dOgr||[]).filter(o=>!o.silindi&&!o.test),gruplar=new Map();
   for(const o of aktif){const v=vitrinVerisi(o);if(!gruplar.has(v.grup))gruplar.set(v.grup,[]);gruplar.get(v.grup).push(v)}
   const kayit=new Map();for(const L of gruplar.values()){const S2=vitrinSirala(L),ilk=S2.slice(0,3);for(const v of S2)kayit.set(v.ogrenci,{...v,toplam:S2.length,ilk})}
   for(const o of aktif){const v=kayit.get(o.id),eski=(S.dVit||[]).find(x=>x.id===o.id);
     try{if(o.grup!==v.grup)await fs.doc('ogrenciler/'+o.id).update({grup:v.grup});
       const k=x=>JSON.stringify([x.ad,x.grup,x.gelisim??null,x.n80||0,x.puan,x.bronz,x.gumus,x.altin,x.son,x.sira,x.toplam,x.ilk],(_,d)=>d&&typeof d==='object'&&!Array.isArray(d)?Object.fromEntries(Object.keys(d).sort().map(n=>[n,d[n]])):d);if(!eski||k(eski)!==k(v))await fs.doc('vitrin/'+o.id).set({...v,guncelleme:firebase.firestore.FieldValue.serverTimestamp()})}catch(x){}}
-  const ids=new Set((S.dOgr||[]).filter(o=>!o.silindi).map(o=>o.id));for(const v of S.dVit||[])if(!ids.has(v.id))try{await fs.doc('vitrin/'+v.id).delete()}catch(x){}
+  const ids=new Set((S.dOgr||[]).filter(o=>!o.silindi&&!o.test).map(o=>o.id));for(const v of S.dVit||[])if(!ids.has(v.id))try{await fs.doc('vitrin/'+v.id).delete()}catch(x){}
 },2500)}
 // yeni rozet kutlaması (öğrenci ve veli)
 function rozetKutla(){if(!S.kullanici||!salt()||!S.yuklendi||document.querySelector('.rz-kutlama,.n80-kutlama'))return;
@@ -1280,7 +1283,6 @@ function ciz(){
     if(h==='gelisim'||(h==='karne'&&S.karneAlt==='grafik'))grafikCiz();
     canlandir(p,durgun);
   }
-  try{avatarYukle()}catch(x){}
   try{vitrinEsitle();setTimeout(()=>{if(!n80Kutla())rozetKutla();if(window.KT_Bildirim&&S.yuklendi)KT_Bildirim.duyuru()},600)}catch(x){}
 }
 const ro=new ResizeObserver(()=>grafikCiz());ro.observe(document.body);
@@ -1789,12 +1791,13 @@ S.hesapNot={};S.hesapAc=null;
 function hesaplarSayfa(){
   const b=bekleyenler(),L=hesapListesi().filter(h=>h.durum==='onayli').sort((a,c)=>(cevrimici(c)-cevrimici(a))||msOf(c.sonGorulme)-msOf(a.sonGorulme)||String(a.ad).localeCompare(String(c.ad),'tr'));
   const on=L.filter(cevrimici).length,sv=!!AY.sunucu;
-  const satir=h=>{const o=S.ogr.find(x=>x.id===h.ogrenci),acik=S.hesapAc===h.uid,not=S.hesapNot[h.uid];
-    return `<tr><td data-l="Durum"><span class="row" style="gap:7px;flex-wrap:nowrap">${durumNokta(h)}<span class="${cevrimici(h)?'cn-yazi':'small'}">${esc(sonGorulmeMetni(h))}</span></span></td><td data-l="Ad"><b>${esc(h.ad||'—')}</b></td><td data-l="Kullanıcı adı">@${esc(h.kad||'?')}</td><td data-l="Rol"><span class="tag ${h.rol==='veli'?'t-mid':'t-teal'}">${h.rol==='veli'?'Veli':'Öğrenci'}</span></td><td data-l="Öğrenci">${h.rol==='veli'?(()=>{const cc=S.ogr.filter(x=>(x.veliler||[]).includes(h.uid)),ccId=cc.map(x=>x.id),diger=S.ogr.filter(x=>!ccId.includes(x.id));return `${cc.map(x=>esc(x.ad)).join('<br>')||'—'}${diger.length?`<div class="row h-cocuk"><select aria-label="Çocuk ekle">${diger.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}</option>`).join('')}</select><button data-cekle="${esc(h.uid)}">+ Çocuk</button></div>`:''}`})():esc(o?o.ad:'—')}</td>
+  const satir=h=>{const o=S.ogr.find(x=>x.id===h.ogrenci),acik=S.hesapAc===h.uid,not=S.hesapNot[h.uid],testMi=!!(h.test||(o&&o.test));
+    return `<tr><td data-l="Durum"><span class="row" style="gap:7px;flex-wrap:nowrap">${durumNokta(h)}<span class="${cevrimici(h)?'cn-yazi':'small'}">${esc(sonGorulmeMetni(h))}</span></span></td><td data-l="Ad"><b>${esc(h.ad||'—')}</b>${testMi?' <span class="tag t-mid">TEST</span>':''}</td><td data-l="Kullanıcı adı">@${esc(h.kad||'?')}</td><td data-l="Rol"><span class="tag ${h.rol==='veli'?'t-mid':'t-teal'}">${h.rol==='veli'?'Veli':'Öğrenci'}</span></td><td data-l="Öğrenci">${h.rol==='veli'?(()=>{const cc=S.ogr.filter(x=>(x.veliler||[]).includes(h.uid)),ccId=cc.map(x=>x.id),diger=S.ogr.filter(x=>!ccId.includes(x.id)&&!x.test);return `${cc.map(x=>esc(x.ad)).join('<br>')||'—'}${!testMi&&diger.length?`<div class="row h-cocuk"><select aria-label="Çocuk ekle">${diger.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}</option>`).join('')}</select><button data-cekle="${esc(h.uid)}">+ Çocuk</button></div>`:''}`})():esc(o?o.ad:'—')}</td>
     <td data-l="İşlemler"><div class="row h-dug"><button data-hsif="${esc(h.uid)}"${sv?'':' disabled'}>Şifre değiştir</button><button data-hsfr="${esc(h.uid)}"${sv?'':' disabled'}>Sıfırla</button><button class="red" data-hsil="${esc(h.uid)}"${sv?'':' disabled'}>Sil</button></div>
     ${acik?`<form class="row h-form" data-uid="${esc(h.uid)}"><input type="text" class="h-yeni" placeholder="Yeni şifre (en az 6)" minlength="6" required autocomplete="off"><button class="btn-teal">Kaydet</button></form>`:''}${not?`<div class="h-not">${not}</div>`:''}</td></tr>`};
-  return `<div class="stackgap">${guvenlikKart()}<div class="k-kpis"><div class="kpi"><div class="l">Toplam hesap</div><div class="v">${L.length}</div><div class="s">${L.filter(h=>h.rol!=='veli').length} öğrenci · ${L.filter(h=>h.rol==='veli').length} veli</div></div><div class="kpi"><div class="l">Şu an çevrimiçi</div><div class="v up">${on}</div><div class="s">son 3 dakikada sitede</div></div><div class="kpi${b.length?' vurgu':''}"><div class="l">Bekleyen istek</div><div class="v">${b.length}</div><div class="s">${b.length?'onayınızı bekliyor':'hepsi yanıtlandı'}</div></div></div>
-  ${yeniHesapKart()}${window.KT_Koc?KT_Koc.kilavuzKart():''}
+  const gercekL=L.filter(h=>!(h.test||(S.ogr.find(x=>x.id===h.ogrenci)||{}).test));
+  return `<div class="stackgap">${guvenlikKart()}<div class="k-kpis"><div class="kpi"><div class="l">Toplam hesap</div><div class="v">${gercekL.length}</div><div class="s">${gercekL.filter(h=>h.rol!=='veli').length} öğrenci · ${gercekL.filter(h=>h.rol==='veli').length} veli</div></div><div class="kpi"><div class="l">Şu an çevrimiçi</div><div class="v up">${on}</div><div class="s">son 3 dakikada sitede</div></div><div class="kpi${b.length?' vurgu':''}"><div class="l">Bekleyen istek</div><div class="v">${b.length}</div><div class="s">${b.length?'onayınızı bekliyor':'hepsi yanıtlandı'}</div></div></div>
+  ${yeniHesapKart()}${window.KT_Koc?KT_Koc.testProfilKart():''}${window.KT_Koc?KT_Koc.kilavuzKart():''}
   <section class="card"><h2>Kayıtlı öğrenciye giriş hesabı ver</h2><form id="hesapForm" class="stackgap"><div class="row" role="radiogroup" aria-label="Hesap kimin için"><label class="row" style="gap:6px"><input type="radio" name="hTur" value="ogrenci" checked style="min-height:auto"> Öğrenci</label><label class="row" style="gap:6px"><input type="radio" name="hTur" value="veli" style="min-height:auto"> Veli</label></div><select id="hOgr" aria-label="Öğrenci" style="width:100%">${S.ogr.map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}${x.kullanici?' · hesabı var: '+esc(x.kullanici):''}</option>`).join('')}</select><div class="row"><input id="hKad" required placeholder="Kullanıcı adı (ör. taha / taha.veli)" aria-label="Kullanıcı adı" autocomplete="off" style="flex:1"><input id="hSifre" required minlength="6" placeholder="Şifre (en az 6)" aria-label="Şifre" autocomplete="new-password" style="flex:1"></div><button type="submit" class="btn-teal">Hesabı oluştur</button><p class="small" id="hesapDurum">${S.hesapMesaj?`<b class="h-hazir">${esc(S.hesapMesaj)}</b><br>`:''}Öğrenci ve veli yalnızca o öğrencinin sonuçlarını görür, hiçbir şeyi değiştiremez. Veli ayrıca veli raporunu görür. Bir öğrenciye birden fazla veli hesabı açabilirsiniz. Şifreyi bir yere not edin.</p></form></section>
   ${b.length?`<section class="card"><h2>Bekleyen kayıt istekleri</h2><div class="istek-grid">${b.map(k=>istekKart(k,true)).join('')}</div></section>`:''}
   <section class="card"><h2>Hesaplar</h2>${sv?'':'<div class="note">Şifre değiştirme, sıfırlama ve silme, sunucu kurulumu bitince açılacak.</div>'}
@@ -2620,10 +2623,7 @@ function fbYukle(){if(fbYukleniyor||auth)return;fbYukleniyor=true;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb-yeniden]');if(!b)return;if(fbYukleniyor){location.reload();return}b.disabled=true;b.textContent='Deneniyor…';fbDeneme=2;fbYukle()});
 addEventListener('online',()=>{if(S.baglantiYok)fbYukle()});
 // Koç araçları yalnızca öğretmen girişinde indirilir
-function kocYukle(){if(window.KT_Koc||document.querySelector('script[src^="koc.js"]'))return;const s=document.createElement('script');s.src='koc.js?v=4';s.onload=()=>{KT_KocKur({S,fs,$,esc,trTarih,f1,gunEkle,bugun,ogrenci,ogrAc,secDers,denemeler,calismalar,konuIstat,ciz,durumYaz,hataMetni,msOf,adSade,dersAd,toplamNet,planKalemleri,haftaKaydiHam,etBenzer,bekleyenler,istekKart,sdSiniflar,sdSonuclar,sdPuan,sdYayinla,sdYayinYaz,skAyar,skYayinda,skYenile,CZ_GUN,czBuHafta,czBugunGun,czHaftaSon,czGirisSon,czProgram,czHaftaDoc,czGunDoc,czGunProg,czDurum,czToplam,czOzet,czSay,czDers,czGirisOku,net,api,haftaBas,czBugun,yedekTopla,canlan,YEDEK_GERI});ciz()};s.onerror=()=>s.remove();document.head.appendChild(s)}
-// Ödev karakteri: yalnızca öğrenci ve öğretmen girişinde indirilir, her çizimden sonra yerine konur
-function avatarYukle(){if(S.rol!=='ogrenci'&&S.rol!=='ogretmen')return;if(window.KT_Avatar){KT_Avatar.kur();return}if(document.querySelector('script[src^="avatar.js"]'))return;
-  const s=document.createElement('script');s.src='avatar.js?v=1';s.onload=()=>{KT_Avatar.init({S,fs:()=>fs,ciz,esc,trTarih,gunEkle,haftaBas,ogrenci,denemeler,hataMetni,kutlamaGorulen,kutlamaKaydet,czBugun,czGunDoc,czGunProg,czDeger,czDeneme,czGirisSon,czHaftaSon});KT_Avatar.kur()};s.onerror=()=>s.remove();document.head.appendChild(s)}
+function kocYukle(){if(window.KT_Koc||document.querySelector('script[src^="koc.js"]'))return;const s=document.createElement('script');s.src='koc.js?v=5';s.onload=()=>{KT_KocKur({S,fs,$,esc,trTarih,f1,gunEkle,bugun,ogrenci,ogrAc,secDers,denemeler,calismalar,konuIstat,ciz,durumYaz,hataMetni,msOf,adSade,dersAd,toplamNet,planKalemleri,haftaKaydiHam,etBenzer,bekleyenler,istekKart,sdSiniflar,sdSonuclar,sdPuan,sdYayinla,sdYayinYaz,skAyar,skYayinda,skYenile,CZ_GUN,czBuHafta,czBugunGun,czHaftaSon,czGirisSon,czProgram,czHaftaDoc,czGunDoc,czGunProg,czDurum,czToplam,czOzet,czSay,czDers,czGirisOku,net,api,haftaBas,czBugun,yedekTopla,canlan,YEDEK_GERI,AY,kadTemiz,ePosta,ogrtKad,yeniSifre,hesapListesi,cevrimici,sonGorulmeMetni,durumNokta,hesapSil,DERS});ciz()};s.onerror=()=>s.remove();document.head.appendChild(s)}
 // Tanıtım filmi: basılana kadar YouTube'dan hiçbir şey yüklenmez
 document.addEventListener('click',e=>{const a=e.target.closest('[data-film]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
   const f=document.createElement('iframe');f.className='film-cerceve';f.title='Koçluk Takip tanıtım filmi';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
@@ -2636,7 +2636,7 @@ function baglan(){
   try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
   auth.onAuthStateChanged(u=>{
     dinleyiciler.forEach(f=>{try{f()}catch(e){}});dinleyiciler=[];
-    for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dKut=[];S.dSunu=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();if(window.KT_Sunular)KT_Sunular.kapat();if(window.KT_Yanlis)KT_Yanlis.sifirla();if(window.KT_Hata)KT_Hata.sifirla();if(window.KT_Bildirim)KT_Bildirim.sifirla();if(window.KT_Kutuphane)KT_Kutuphane.sifirla();if(window.KT_Avatar)KT_Avatar.sifirla();S.geldi={};S.benimKul=null;S.sohbet=null;varlikDurdur(true);
+    for(const [,k] of KOL)S[k]=[];S.skDinlendi=false;S.skKontrol=false;S.skAyar=null;S.skDoc=null;S.dKul=[];S.dVit=[];S.dEtut=[];S.dEtA=[];S.dBank=[];S.dFas=[];S.dKut=[];S.dSunu=[];S.dSL=[];S.dSD=[];S.etAnah={};S.etDuz=null;S.etTaslak=null;if(S.coz)cozKapat();if(window.KT_Sunular)KT_Sunular.kapat();if(window.KT_Yanlis)KT_Yanlis.sifirla();if(window.KT_Hata)KT_Hata.sifirla();if(window.KT_Bildirim)KT_Bildirim.sifirla();if(window.KT_Kutuphane)KT_Kutuphane.sifirla();S.geldi={};S.benimKul=null;S.sohbet=null;varlikDurdur(true);
     S.authHazir=true;S.onIzleme=false;S.kullanici=u||null;S.hata=null;S.db=null;
     // Kişi "Çıkış"a basmadan oturum kapandıysa nedenini araştırmak için hata kaydına düşer (girişten sonra gönderilir).
     try{if(!u&&localStorage.getItem('kt_oturum')==='1'&&Date.now()-(+localStorage.getItem('kt_cikis')||0)>60000&&window.KT_Hata)KT_Hata.ekle('Oturum kendiliğinden kapandı ('+new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})+')','oturum')}catch(e){}

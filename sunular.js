@@ -1,42 +1,87 @@
-// Koçluk Takip · 7. Sınıf Türkçe 21 Etkileşimli Ders Sunusu & Öğrenci İlerleme Takibi
+// Koçluk Takip · 6, 7 ve 8. Sınıf Türkçe 54 Etkileşimli Ders Sunusu & Öğrenci İlerleme Takibi
 // Sunular içindeki kt-ders / kt-ders-bas postMessage protokolüyle her öğrencinin
 // kaldığı slayt, soru cevapları ve etkinlik hata sayıları Firestore'a (sunuIlerleme) kaydedilir.
 (function () {
   let C = null;
+  let sinifSec = null; // 6, 7 veya 8 (ilk açılışta öğrencinin sınıfına göre otomatik belirlenir)
+  let sonOgrId = null;
   let filtre = 'tumu';
   let acik = null; // { sunu, ogrenciId, saltOkunur, veri, zamanlayici, kirli }
 
-  const KATEGORILER = [
-    { id: 'tumu', ad: 'Tümü (21)' },
-    { id: 'Yazım & Noktalama', ad: 'Yazım & Noktalama' },
-    { id: 'Anlam Bilgisi', ad: 'Anlam Bilgisi' },
-    { id: 'Metin & Şiir', ad: 'Metin & Şiir' },
-    { id: 'Dil Bilgisi', ad: 'Dil Bilgisi' },
-    { id: 'Mantık & Görsel', ad: 'Mantık & Görsel' }
+  const SINIFLAR = [
+    { id: 6, ad: '6. Sınıf', baslik: '6. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '644 Slayt · 476 Soru · 130 Etkinlik' },
+    { id: 7, ad: '7. Sınıf', baslik: '7. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '1.500+ Slayt · 1.280+ Soru · 240+ Etkinlik' },
+    { id: 8, ad: '8. Sınıf (LGS)', baslik: '8. Sınıf LGS Türkçe · Etkileşimli Ders Sunuları', ozet: '800 Slayt · 599 Soru · 144 Etkinlik' }
+  ];
+
+  const KATEGORI_LIST = [
+    'Yazım & Noktalama',
+    'Anlam Bilgisi',
+    'Metin & Şiir',
+    'Dil Bilgisi',
+    'Mantık & Görsel'
   ];
 
   const SUNULAR = [
-    { id: 'noktalama', ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-7/sunular/Noktalama_Isaretleri_Sunusu.html', slayt: 159, soru: 137, etkinlik: 35, acik: true, ozet: '14 noktalama işareti, karıştırılan kurallar, örnek metinler ve 35 etkileşimli etkinlik.' },
-    { id: 'yazim', ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-7/sunular/Yazim_Kurallari_Sunusu.html', slayt: 114, soru: 92, etkinlik: 19, acik: true, ozet: 'Büyük harfler, sayıların, kısaltmaların, de/ki/mi ve birleşik sözcüklerin güncel TDK yazımı.' },
-    { id: 'metinde-anlam', ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metinde_Anlam_Sunusu.html', slayt: 110, soru: 76, etkinlik: 5, acik: true, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, paragraf yapısı, akışı bozan cümle ve derin anlam.' },
-    { id: 'soz-sanatlari', ad: 'Söz Sanatları', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Soz_Sanatlari_Sunusu.html', slayt: 63, soru: 61, etkinlik: 7, acik: true, ozet: 'Benzetme, kişileştirme, konuşturma, karşıtlık ve abartma sanatları; ayırt edici örnekler.' },
-    { id: 'sozcukte-anlam', ad: 'Sözcükte Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Sozcukte_Anlam_Sunusu.html', slayt: 67, soru: 54, etkinlik: 12, acik: false, ozet: 'Gerçek, yan, mecaz, terim anlam; somut-soyut ve nicel-nitel anlam ayrımları.' },
-    { id: 'sozcukler-arasi', ad: 'Sözcükler Arası Anlam İlişkileri', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Sozcukler_Arasi_Anlam_Iliskileri_Sunusu.html', slayt: 46, soru: 38, etkinlik: 8, acik: false, ozet: 'Eş anlam, yakın anlam, zıt anlam, eş sesli sözcükler ve genel-özel anlam ilişkileri.' },
-    { id: 'soz-gruplari', ad: 'Söz Grupları', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Soz_Gruplari_Sunusu.html', slayt: 69, soru: 58, etkinlik: 12, acik: false, ozet: 'Kalıp sözler, nezaket ifadeleri, deyimler, atasözleri ve özdeyişler.' },
-    { id: 'ikilemeler', ad: 'İkilemeler', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Ikilemeler_Sunusu.html', slayt: 38, soru: 41, etkinlik: 9, acik: false, ozet: 'İkilemelerin oluşum yolları, cümleye kattığı anlamlar ve yazım/noktalama kuralları.' },
-    { id: 'cumlede-anlam', ad: 'Cümlede Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Cumlede_Anlam_Sunusu.html', slayt: 108, soru: 98, etkinlik: 14, acik: false, ozet: 'Öznel-nesnel, neden-sonuç, amaç-sonuç, koşul, karşılaştırma ve cümlede duygu.' },
-    { id: 'gecis-baglanti', ad: 'Geçiş ve Bağlantı İfadeleri', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Gecis_ve_Baglanti_Ifadeleri_Sunusu.html', slayt: 59, soru: 54, etkinlik: 6, acik: false, ozet: 'Düşüncenin yönünü değiştiren, destekleyen, özetleyen ve sıralayan ifadeler.' },
-    { id: 'dusunceyi-gelistirme', ad: 'Düşünceyi Geliştirme Yolları', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Dusunceyi_Gelistirme_Yollari_Sunusu.html', slayt: 54, soru: 52, etkinlik: 8, acik: false, ozet: 'Tanımlama, karşılaştırma, örneklendirme, tanık gösterme, sayısal veri ve benzetme.' },
-    { id: 'ikna-teknikleri', ad: 'İkna Teknikleri', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Ikna_Teknikleri_Sunusu.html', slayt: 51, soru: 48, etkinlik: 17, acik: false, ozet: 'Toplumsal kanıt, otorite, kıtlık, karşılıkta bulunma ve etkileşimli ikna sahneleri.' },
-    { id: 'metin-turleri', ad: 'Metin Türleri', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metin_Turleri_Sunusu.html', slayt: 116, soru: 79, etkinlik: 13, acik: false, ozet: 'Söyleşi, deneme, hikâye, roman, masal, fabl, destan, anı, günlük, gezi, mektup, biyografi, tiyatro ve haber.' },
-    { id: 'metin-yapilari', ad: 'Metin Yapıları', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metin_Yapilari_Sunusu.html', slayt: 69, soru: 51, etkinlik: 9, acik: false, ozet: 'Zaman sırası, neden-sonuç, sorun-çözüm, karşılaştırma ve betimleme metin yapıları.' },
-    { id: 'siir-bilgisi', ad: 'Şiir Bilgisi', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Siir_Bilgisi_Sunusu.html', slayt: 76, soru: 68, etkinlik: 11, acik: false, ozet: 'Ölçü, durak, redif, kafiye çeşitleri, kafiye düzeni ve şiir türleri.' },
-    { id: 'isim-cekim', ad: 'İsim Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Isim_Cekim_Ekleri_Sunusu.html', slayt: 62, soru: 51, etkinlik: 11, acik: false, ozet: 'Çoğul, hâl (durum), iyelik ve ilgi ekleri; karıştırılan ek ayrımları.' },
-    { id: 'fiil-cekim', ad: 'Fiil Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Fiil_Cekim_Ekleri_Sunusu.html', slayt: 85, soru: 98, etkinlik: 22, acik: false, ozet: 'Haber (zaman) ve dilek kipleri, kişi ekleri, olumsuzluk ve soru eki.' },
-    { id: 'zarflar', ad: 'Zarflar', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Zarflar_Sunusu.html', slayt: 59, soru: 56, etkinlik: 11, acik: false, ozet: 'Durum, zaman, yer-yön, miktar ve soru zarfları; sıfatla karışan yönler.' },
-    { id: 'islev-temelli', ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 44, soru: 38, etkinlik: 6, acik: false, ozet: 'Edat, bağlaç ve ünlemlerin cümleye kattığı işlev ve anlam ilişkileri.' },
-    { id: 'sozel-mantik', ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 44, soru: 30, etkinlik: 5, acik: false, ozet: 'Sıralama, eşleştirme, tablo kurma, şifreleme ve çoklu olasılık stratejileri.' },
-    { id: 'tablo-grafik', ad: 'Tablo, Grafik ve Görsel Okuma', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Tablo_Grafik_ve_Gorsel_Okuma_Sunusu.html', slayt: 35, soru: 28, etkinlik: 7, acik: false, ozet: 'Sütun, çizgi, daire grafikleri, infografik ve karikatür yorumlama.' }
+    // ================= 6. SINIF (16 SUNU) =================
+    { id: '6-noktalama', sinif: 6, ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-6/sunular/6_Sinif_Noktalama_Isaretleri_Sunusu.html', slayt: 83, soru: 37, etkinlik: 11, acik: true, ozet: '14 noktalama işareti, güncel TDK kuralları, karıştırılan noktalar ve dokunmatik etkinlikler.' },
+    { id: '6-yazim', sinif: 6, ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-6/sunular/6_Sinif_Yazim_Kurallari_Sunusu.html', slayt: 56, soru: 35, etkinlik: 10, acik: true, ozet: 'Büyük harfler, sayıların, kısaltmaların ve de/ki/mi eklerinin güncel TDK yazımı.' },
+    { id: '6-ses-olaylari', sinif: 6, ad: 'Ses Olayları', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Ses_Olaylari_Sunusu.html', slayt: 42, soru: 37, etkinlik: 12, acik: true, ozet: 'Ünlü düşmesi, daralması, türemesi; ünsüz yumuşaması, benzeşmesi, türemesi ve yardımcı sesler.' },
+    { id: '6-soz-sanatlari', sinif: 6, ad: 'Söz Sanatları', kat: 'Metin & Şiir', dosya: 'turkce-6/sunular/6_Sinif_Soz_Sanatlari_Sunusu.html', slayt: 29, soru: 27, etkinlik: 7, acik: true, ozet: 'Benzetme, karşıtlık, kişileştirme, konuşturma ve abartma sanatları; ayırt edici örnekler.' },
+    { id: '6-sozcukte-anlam', sinif: 6, ad: 'Sözcükte Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Sozcukte_Anlam_Sunusu.html', slayt: 52, soru: 50, etkinlik: 16, acik: false, ozet: 'Gerçek, mecaz, yan, terim anlam; somut-soyut, çok anlamlılık, ikilemeler, pekiştirme ve yansıma.' },
+    { id: '6-sozcukler-arasi', sinif: 6, ad: 'Sözcükler Arası Anlam İlişkileri', kat: 'Anlam Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Sozcukler_Arasi_Anlam_Iliskileri_Sunusu.html', slayt: 27, soru: 26, etkinlik: 6, acik: false, ozet: 'Eş anlamlı, zıt anlamlı, eş sesli ve yakın anlamlı sözcükler; ayırt edici testler.' },
+    { id: '6-soz-gruplari', sinif: 6, ad: 'Söz Grupları', kat: 'Anlam Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Soz_Gruplari_Sunusu.html', slayt: 34, soru: 20, etkinlik: 7, acik: false, ozet: 'Söz gruplarında anlam, kalıp sözler, deyimler, atasözleri ve özdeyişler.' },
+    { id: '6-cumlede-anlam', sinif: 6, ad: 'Cümlede Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Cumlede_Anlam_Sunusu.html', slayt: 58, soru: 59, etkinlik: 12, acik: false, ozet: 'Öznel-nesnel, sebep-amaç-koşul, karşılaştırma, örtük anlam, kesin yargı, gerçek-hayal ve duygular.' },
+    { id: '6-gecis-baglanti', sinif: 6, ad: 'Geçiş ve Bağlantı İfadeleri', kat: 'Anlam Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Gecis_ve_Baglanti_Ifadeleri_Sunusu.html', slayt: 30, soru: 27, etkinlik: 9, acik: false, ozet: 'Seçenek, ekleme, zıtlık, sonuç, örnekleme, özetleme ve vurgulama bildiren bağlantı sözleri.' },
+    { id: '6-metinde-anlam', sinif: 6, ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'turkce-6/sunular/6_Sinif_Metinde_Anlam_Sunusu.html', slayt: 64, soru: 40, etkinlik: 8, acik: false, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, yüzey/derin anlam, paragraf yapısı ve hikâye unsurları.' },
+    { id: '6-metin-yapisi', sinif: 6, ad: 'Metin Yapısı', kat: 'Metin & Şiir', dosya: 'turkce-6/sunular/6_Sinif_Metin_Yapisi_Sunusu.html', slayt: 24, soru: 18, etkinlik: 5, acik: false, ozet: 'Bilgilendirici metin, öyküleyici metin (serim-düğüm-çözüm) ve şiirde hece/ahenk.' },
+    { id: '6-ek-kok', sinif: 6, ad: 'Ek ve Kök Bilgisi', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Ek_ve_Kok_Bilgisi_Sunusu.html', slayt: 28, soru: 19, etkinlik: 6, acik: false, ozet: 'İsim ve fiil kökü, yapım ekleri ve isme/fiile gelen çekim eklerinin işlevleri.' },
+    { id: '6-ozne-yuklem', sinif: 6, ad: 'Özne-Yüklem Uyumu', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Ozne_Yuklem_Uyumu_Sunusu.html', slayt: 26, soru: 16, etkinlik: 6, acik: false, ozet: 'Yüklem ve özne bulma, kişi ve tekillik-çoğulluk bakımından özne-yüklem uyumu.' },
+    { id: '6-islev-temelli', sinif: 6, ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 31, soru: 34, etkinlik: 8, acik: false, ozet: 'Sebep, amaç, şart, zıtlık, olumsuzluk, karşılaştırma ve benzerlik bildiren dil yapıları.' },
+    { id: '6-sozel-mantik', sinif: 6, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-6/sunular/6_Sinif_Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 34, soru: 19, etkinlik: 4, acik: false, ozet: 'Tablo kurma, sıralama, yer-yön bulma ve şifreleme stratejileriyle adım adım mantık soruları.' },
+    { id: '6-gorsel-okuma', sinif: 6, ad: 'Görsel Okuma, Grafik ve Tablo', kat: 'Mantık & Görsel', dosya: 'turkce-6/sunular/6_Sinif_Gorsel_Okuma_Grafik_ve_Tablo_Yorumlama_Sunusu.html', slayt: 26, soru: 12, etkinlik: 3, acik: false, ozet: 'Görsel okuma, sütun-çizgi-pasta grafikleri, kroki ve tablo yorumlama etkinlikleri.' },
+
+    // ================= 7. SINIF (21 SUNU — MEVCUT ID'LER KORUNDU) =================
+    { id: 'noktalama', sinif: 7, ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-7/sunular/Noktalama_Isaretleri_Sunusu.html', slayt: 159, soru: 137, etkinlik: 35, acik: true, ozet: '14 noktalama işareti, karıştırılan kurallar, örnek metinler ve 35 etkileşimli etkinlik.' },
+    { id: 'yazim', sinif: 7, ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-7/sunular/Yazim_Kurallari_Sunusu.html', slayt: 114, soru: 92, etkinlik: 19, acik: true, ozet: 'Büyük harfler, sayıların, kısaltmaların, de/ki/mi ve birleşik sözcüklerin güncel TDK yazımı.' },
+    { id: 'metinde-anlam', sinif: 7, ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metinde_Anlam_Sunusu.html', slayt: 110, soru: 76, etkinlik: 5, acik: true, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, paragraf yapısı, akışı bozan cümle ve derin anlam.' },
+    { id: 'soz-sanatlari', sinif: 7, ad: 'Söz Sanatları', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Soz_Sanatlari_Sunusu.html', slayt: 63, soru: 61, etkinlik: 7, acik: true, ozet: 'Benzetme, kişileştirme, konuşturma, karşıtlık ve abartma sanatları; ayırt edici örnekler.' },
+    { id: 'sozcukte-anlam', sinif: 7, ad: 'Sözcükte Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Sozcukte_Anlam_Sunusu.html', slayt: 67, soru: 54, etkinlik: 12, acik: false, ozet: 'Gerçek, yan, mecaz, terim anlam; somut-soyut ve nicel-nitel anlam ayrımları.' },
+    { id: 'sozcukler-arasi', sinif: 7, ad: 'Sözcükler Arası Anlam İlişkileri', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Sozcukler_Arasi_Anlam_Iliskileri_Sunusu.html', slayt: 46, soru: 38, etkinlik: 8, acik: false, ozet: 'Eş anlam, yakın anlam, zıt anlam, eş sesli sözcükler ve genel-özel anlam ilişkileri.' },
+    { id: 'soz-gruplari', sinif: 7, ad: 'Söz Grupları', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Soz_Gruplari_Sunusu.html', slayt: 69, soru: 58, etkinlik: 12, acik: false, ozet: 'Kalıp sözler, nezaket ifadeleri, deyimler, atasözleri ve özdeyişler.' },
+    { id: 'ikilemeler', sinif: 7, ad: 'İkilemeler', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Ikilemeler_Sunusu.html', slayt: 38, soru: 41, etkinlik: 9, acik: false, ozet: 'İkilemelerin oluşum yolları, cümleye kattığı anlamlar ve yazım/noktalama kuralları.' },
+    { id: 'cumlede-anlam', sinif: 7, ad: 'Cümlede Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Cumlede_Anlam_Sunusu.html', slayt: 108, soru: 98, etkinlik: 14, acik: false, ozet: 'Öznel-nesnel, neden-sonuç, amaç-sonuç, koşul, karşılaştırma ve cümlede duygu.' },
+    { id: 'gecis-baglanti', sinif: 7, ad: 'Geçiş ve Bağlantı İfadeleri', kat: 'Anlam Bilgisi', dosya: 'turkce-7/sunular/Gecis_ve_Baglanti_Ifadeleri_Sunusu.html', slayt: 59, soru: 54, etkinlik: 6, acik: false, ozet: 'Düşüncenin yönünü değiştiren, destekleyen, özetleyen ve sıralayan ifadeler.' },
+    { id: 'dusunceyi-gelistirme', sinif: 7, ad: 'Düşünceyi Geliştirme Yolları', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Dusunceyi_Gelistirme_Yollari_Sunusu.html', slayt: 54, soru: 52, etkinlik: 8, acik: false, ozet: 'Tanımlama, karşılaştırma, örneklendirme, tanık gösterme, sayısal veri ve benzetme.' },
+    { id: 'ikna-teknikleri', sinif: 7, ad: 'İkna Teknikleri', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Ikna_Teknikleri_Sunusu.html', slayt: 51, soru: 48, etkinlik: 17, acik: false, ozet: 'Toplumsal kanıt, otorite, kıtlık, karşılıkta bulunma ve etkileşimli ikna sahneleri.' },
+    { id: 'metin-turleri', sinif: 7, ad: 'Metin Türleri', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metin_Turleri_Sunusu.html', slayt: 116, soru: 79, etkinlik: 13, acik: false, ozet: 'Söyleşi, deneme, hikâye, roman, masal, fabl, destan, anı, günlük, gezi, mektup, biyografi, tiyatro ve haber.' },
+    { id: 'metin-yapilari', sinif: 7, ad: 'Metin Yapıları', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metin_Yapilari_Sunusu.html', slayt: 69, soru: 51, etkinlik: 9, acik: false, ozet: 'Zaman sırası, neden-sonuç, sorun-çözüm, karşılaştırma ve betimleme metin yapıları.' },
+    { id: 'siir-bilgisi', sinif: 7, ad: 'Şiir Bilgisi', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Siir_Bilgisi_Sunusu.html', slayt: 76, soru: 68, etkinlik: 11, acik: false, ozet: 'Ölçü, durak, redif, kafiye çeşitleri, kafiye düzeni ve şiir türleri.' },
+    { id: 'isim-cekim', sinif: 7, ad: 'İsim Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Isim_Cekim_Ekleri_Sunusu.html', slayt: 62, soru: 51, etkinlik: 11, acik: false, ozet: 'Çoğul, hâl (durum), iyelik ve ilgi ekleri; karıştırılan ek ayrımları.' },
+    { id: 'fiil-cekim', sinif: 7, ad: 'Fiil Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Fiil_Cekim_Ekleri_Sunusu.html', slayt: 85, soru: 98, etkinlik: 22, acik: false, ozet: 'Haber (zaman) ve dilek kipleri, kişi ekleri, olumsuzluk ve soru eki.' },
+    { id: 'zarflar', sinif: 7, ad: 'Zarflar', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Zarflar_Sunusu.html', slayt: 59, soru: 56, etkinlik: 11, acik: false, ozet: 'Durum, zaman, yer-yön, miktar ve soru zarfları; sıfatla karışan yönler.' },
+    { id: 'islev-temelli', sinif: 7, ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 44, soru: 38, etkinlik: 6, acik: false, ozet: 'Edat, bağlaç ve ünlemlerin cümleye kattığı işlev ve anlam ilişkileri.' },
+    { id: 'sozel-mantik', sinif: 7, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 44, soru: 30, etkinlik: 5, acik: false, ozet: 'Sıralama, eşleştirme, tablo kurma, şifreleme ve çoklu olasılık stratejileri.' },
+    { id: 'tablo-grafik', sinif: 7, ad: 'Tablo, Grafik ve Görsel Okuma', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Tablo_Grafik_ve_Gorsel_Okuma_Sunusu.html', slayt: 35, soru: 28, etkinlik: 7, acik: false, ozet: 'Sütun, çizgi, daire grafikleri, infografik ve karikatür yorumlama.' },
+
+    // ================= 8. SINIF LGS (17 SUNU) =================
+    { id: '8-fiilimsiler', sinif: 8, ad: 'Fiilimsiler', kat: 'Dil Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Fiilimsiler_Sunusu.html', slayt: 55, soru: 51, etkinlik: 14, acik: true, ozet: 'İsim-fiil, sıfat-fiil, zarf-fiil; kalıcı isim, adlaşmış sıfat-fiil ve çekimli fiil ayrımları.' },
+    { id: '8-cumlenin-ogeleri', sinif: 8, ad: 'Cümlenin Ögeleri', kat: 'Dil Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Cumlenin_Ogeleri_Sunusu.html', slayt: 51, soru: 44, etkinlik: 10, acik: true, ozet: 'Yüklem, özne türleri, nesne, yer ve zarf tamlayıcısı, ara söz ve cümle dışı unsurlar.' },
+    { id: '8-noktalama', sinif: 8, ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-8/sunular/8_Sinif_Noktalama_Isaretleri_Sunusu.html', slayt: 96, soru: 36, etkinlik: 10, acik: true, ozet: '14 noktalama işareti, LGS odaklı kurallar, noktalama avı ve pekiştirme testleri.' },
+    { id: '8-yazim', sinif: 8, ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-8/sunular/8_Sinif_Yazim_Kurallari_Sunusu.html', slayt: 69, soru: 44, etkinlik: 12, acik: true, ozet: 'Büyük harfler, pekiştirme, ikileme, kısaltmalar, sayılar, de/ki/mi ve birleşik sözcükler.' },
+    { id: '8-fiilde-cati', sinif: 8, ad: 'Fiilde Çatı', kat: 'Dil Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Fiilde_Cati_Sunusu.html', slayt: 41, soru: 40, etkinlik: 10, acik: false, ozet: 'Öznesine göre etken-edilgen, nesnesine göre geçişli-geçişsiz fiiller ve isim cümlesi uyarısı.' },
+    { id: '8-cumlede-vurgu', sinif: 8, ad: 'Cümlede Vurgu', kat: 'Dil Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Cumlede_Vurgu_Sunusu.html', slayt: 31, soru: 34, etkinlik: 8, acik: false, ozet: 'Fiil, isim, koşul ve soru cümlelerinde vurgu; mi ve de’nin vurguya etkisi.' },
+    { id: '8-anlatim-bozukluklari', sinif: 8, ad: 'Yapısal Anlatım Bozuklukları', kat: 'Dil Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Yapisal_Anlatim_Bozukluklari_Sunusu.html', slayt: 43, soru: 36, etkinlik: 10, acik: false, ozet: 'Özne-yüklem uyumsuzluğu, öge eksikliği, çatı uyuşmazlığı, tamlama, ek ve bağlaç yanlışları.' },
+    { id: '8-sozcukte-anlam', sinif: 8, ad: 'Sözcükte Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Sozcukte_Anlam_Sunusu.html', slayt: 34, soru: 35, etkinlik: 9, acik: false, ozet: 'Gerçek, mecaz, terim, somut-soyut anlam ve çok anlamlılıkta LGS soru kalıpları.' },
+    { id: '8-sozcukler-arasi', sinif: 8, ad: 'Sözcükler Arası Anlam İlişkileri', kat: 'Anlam Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Sozcukler_Arasi_Anlam_Iliskileri_Sunusu.html', slayt: 47, soru: 36, etkinlik: 10, acik: false, ozet: 'Eş/zıt/eş sesli sözcükler, genel-özel, nitel-nicel anlam, yansıma, pekiştirme ve ikilemeler.' },
+    { id: '8-deyim-atasozu', sinif: 8, ad: 'Deyimler, Atasözleri ve Özdeyişler', kat: 'Anlam Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Deyim_Atasozu_ve_Ozdeyisler_Sunusu.html', slayt: 37, soru: 34, etkinlik: 9, acik: false, ozet: 'Deyim, atasözü ve özdeyişlerin özellikleri, ayırt edici farkları ve anlam eşleştirmeleri.' },
+    { id: '8-cumlede-anlam', sinif: 8, ad: 'Cümlede Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Cumlede_Anlam_Sunusu.html', slayt: 56, soru: 45, etkinlik: 9, acik: false, ozet: 'Öznel-nesnel, doğrudan-dolaylı anlatım, sebep-amaç-koşul, duygu/anlam özellikleri ve örtülü anlam.' },
+    { id: '8-gecis-baglanti', sinif: 8, ad: 'Geçiş ve Bağlantı İfadeleri', kat: 'Anlam Bilgisi', dosya: 'turkce-8/sunular/8_Sinif_Gecis_ve_Baglanti_Ifadeleri_Sunusu.html', slayt: 24, soru: 21, etkinlik: 4, acik: false, ozet: 'Düşüncenin yönünü değiştiren, destekleyen, açıklayan ve özetleyen bağlantı ifadeleri.' },
+    { id: '8-parcada-anlam', sinif: 8, ad: 'Parçada Anlam', kat: 'Metin & Şiir', dosya: 'turkce-8/sunular/8_Sinif_Parcada_Anlam_Sunusu.html', slayt: 54, soru: 43, etkinlik: 8, acik: false, ozet: 'Başlık, konu, ana fikir, metnin yapısı, anlatım biçimleri, düşünceyi geliştirme ve anlatıcı.' },
+    { id: '8-metin-turleri', sinif: 8, ad: 'Metin Türleri', kat: 'Metin & Şiir', dosya: 'turkce-8/sunular/8_Sinif_Metin_Turleri_Sunusu.html', slayt: 62, soru: 30, etkinlik: 6, acik: false, ozet: 'Deneme, makale, fıkra, söyleşi, eleştiri, nutuk, hikâye, roman, masal, fabl, anı, günlük, biyografi.' },
+    { id: '8-soz-sanatlari', sinif: 8, ad: 'Söz Sanatları', kat: 'Metin & Şiir', dosya: 'turkce-8/sunular/8_Sinif_Soz_Sanatlari_Sunusu.html', slayt: 31, soru: 32, etkinlik: 8, acik: false, ozet: 'Benzetme, kişileştirme, konuşturma, abartma ve karşıtlık sanatlarında LGS soru örnekleri.' },
+    { id: '8-sozel-mantik', sinif: 8, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-8/sunular/8_Sinif_Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 39, soru: 22, etkinlik: 4, acik: false, ozet: 'Tablo, sıralama, yer-yön, gruplama ve şifreleme stratejileriyle LGS sözel mantık çözümleri.' },
+    { id: '8-tablo-grafik', sinif: 8, ad: 'Tablo, Grafik ve Görsel Okuma', kat: 'Mantık & Görsel', dosya: 'turkce-8/sunular/8_Sinif_Tablo_Grafik_ve_Gorsel_Okuma_Sunusu.html', slayt: 30, soru: 16, etkinlik: 3, acik: false, ozet: 'Tablo, sütun-çizgi-pasta grafikleri, infografik, görsel okuma ve kroki yorumlama.' }
   ];
 
   function stilEkle() {
@@ -44,6 +89,12 @@
     const s = document.createElement('style');
     s.id = 'ktSunuStil';
     s.textContent = `
+      .kts-siniflar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line,#e2e8f0)}
+      .kts-siniflar button{border:1.5px solid var(--line,#cbd5e1);background:var(--bg,#f8fafc);color:var(--ink,#0f172a);border-radius:10px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+      .kts-siniflar button:hover{border-color:var(--teal,#0f766e)}
+      .kts-siniflar button[aria-pressed="true"]{background:#0d1b2f;border-color:#0d1b2f;color:#fff}
+      .kts-siniflar button span{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(15,118,110,.12);color:var(--teal,#0f766e)}
+      .kts-siniflar button[aria-pressed="true"] span{background:rgba(127,224,208,.22);color:#7fe0d0}
       .kts-filtre{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
       .kts-filtre button{border:1px solid var(--line,#dbe3ec);background:var(--bg,#f8fafc);color:var(--ink,#0f172a);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:32px}
       .kts-filtre button[aria-pressed="true"]{background:var(--teal,#0f766e);border-color:var(--teal,#0f766e);color:#fff}
@@ -150,11 +201,11 @@
     modal.className = 'kts-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', sunu.ad);
+    modal.setAttribute('aria-label', `${sunu.sinif}. Sınıf · ${sunu.ad}`);
     modal.innerHTML = `
       <div class="kts-ust">
         <div class="kts-ust-sol">
-          <b>${C.esc(sunu.ad)}</b>
+          <b>${sunu.sinif}. Sınıf · ${C.esc(sunu.ad)}</b>
           <span class="kts-roz${saltOkunur ? ' uyari' : ''}">${saltOkunur ? 'Önizleme (kaydedilmez)' : 'Otomatik Takip Açık'}</span>
         </div>
         <div class="kts-ust-sag">
@@ -218,14 +269,29 @@
     }
   }
 
+  function varsayilanSinif(o) {
+    const s = +(o && o.sinif);
+    if (s === 6 || s === 7 || s === 8) return s;
+    return 7;
+  }
+
   function kart(o) {
     if (!C || !o) return '';
     stilEkle();
+    if (sonOgrId !== o.id) {
+      sonOgrId = o.id;
+      sinifSec = varsayilanSinif(o);
+      filtre = 'tumu';
+    }
+    if (!sinifSec) sinifSec = varsayilanSinif(o);
+
     const rol = C.S.rol;
     const ogrMi = rol === 'ogrenci';
+    const sinifBilgi = SINIFLAR.find(x => x.id === sinifSec) || SINIFLAR[1];
+    const sinifSunular = SUNULAR.filter(s => s.sinif === sinifSec);
 
     let baslanan = 0, biten = 0, topCevap = 0, topEtkinlik = 0, topHata = 0;
-    for (const s of SUNULAR) {
+    for (const s of sinifSunular) {
       const k = kayitBul(o.id, s.id);
       if (!k) continue;
       baslanan++;
@@ -238,7 +304,12 @@
       topHata += et.hata;
     }
 
-    const liste = filtre === 'tumu' ? SUNULAR : SUNULAR.filter(s => s.kat === filtre);
+    const kategoriler = [{ id: 'tumu', ad: `Tümü (${sinifSunular.length})` }].concat(
+      KATEGORI_LIST.filter(k => sinifSunular.some(s => s.kat === k)).map(k => ({ id: k, ad: k }))
+    );
+    if (filtre !== 'tumu' && !kategoriler.some(k => k.id === filtre)) filtre = 'tumu';
+
+    const liste = filtre === 'tumu' ? sinifSunular : sinifSunular.filter(s => s.kat === filtre);
 
     const kartlarHtml = liste.map(s => {
       const k = kayitBul(o.id, s.id);
@@ -287,23 +358,29 @@
       <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
-            <h2 style="margin:0">7. Sınıf Türkçe · Etkileşimli Ders Sunuları</h2>
-            <span class="tag t-teal">21 Sunu · Takipli</span>
-            <span class="tag t-gray">1.500+ Slayt · 1.280+ Soru</span>
+            <h2 style="margin:0">${C.esc(sinifBilgi.baslik)}</h2>
+            <span class="tag t-teal">${sinifSunular.length} Sunu · Takipli</span>
+            <span class="tag t-gray">${C.esc(sinifBilgi.ozet)}</span>
           </div>
           <p class="small" style="margin:6px 0 0">${ogrMi
-            ? 'Tüm 21 konu sunusuna buradan ulaşabilirsin. Kaldığın slayt, verdiğin cevaplar ve etkinliklerin hesabına otomatik kaydedilir.'
-            : `${C.esc(o.ad)} için 21 Türkçe sunusundaki slayt ilerlemesi, çözülen sorular ve etkinlik hata sayıları anlık takip edilir.`}</p>
+            ? `Tüm ${sinifSunular.length} konu sunusuna buradan ulaşabilirsin. Kaldığın slayt, verdiğin cevaplar ve etkinliklerin hesabına otomatik kaydedilir.`
+            : `${C.esc(o.ad)} için ${sinifBilgi.ad} Türkçe sunularındaki slayt ilerlemesi, çözülen sorular ve etkinlik hata sayıları anlık takip edilir.`}</p>
         </div>
       </div>
+      <div class="kts-siniflar" role="group" aria-label="Sınıf düzeyi seçimi">
+        ${SINIFLAR.map(sf => {
+          const adet = SUNULAR.filter(x => x.sinif === sf.id).length;
+          return `<button type="button" data-kts-sinif="${sf.id}" aria-pressed="${sinifSec === sf.id}">${C.esc(sf.ad)} <span>${adet}</span></button>`;
+        }).join('')}
+      </div>
       <div class="kt-kpi">
-        <div><b>${baslanan} / ${SUNULAR.length}</b><span>Başlanan Sunu</span></div>
+        <div><b>${baslanan} / ${sinifSunular.length}</b><span>Başlanan Sunu</span></div>
         <div><b>${biten}</b><span>Tamamlanan</span></div>
         <div><b>${topCevap}</b><span>Cevaplanan Soru</span></div>
         <div><b>${topEtkinlik}${topHata ? ' · ' + topHata + 'H' : ''}</b><span>Etkinlik</span></div>
       </div>
       <div class="kts-filtre" role="group" aria-label="Sunu kategorileri">
-        ${KATEGORILER.map(kt => `<button type="button" data-kts-kat="${C.esc(kt.id)}" aria-pressed="${filtre === kt.id}">${C.esc(kt.ad)}</button>`).join('')}
+        ${kategoriler.map(kt => `<button type="button" data-kts-kat="${C.esc(kt.id)}" aria-pressed="${filtre === kt.id}">${C.esc(kt.ad)}</button>`).join('')}
       </div>
       <div class="kt-grid" style="margin-top:14px">${kartlarHtml}</div>
     </section>`;
@@ -313,6 +390,8 @@
     window.addEventListener('message', mesajDinle);
     window.addEventListener('beforeunload', () => { if (acik && acik.kirli) kaydetSimdi(); });
     document.addEventListener('click', e => {
+      const sf = e.target.closest('[data-kts-sinif]');
+      if (sf) { sinifSec = +sf.dataset.ktsSinif; filtre = 'tumu'; if (C && C.ciz) C.ciz(); return; }
       const kat = e.target.closest('[data-kts-kat]');
       if (kat) { filtre = kat.dataset.ktsKat; if (C && C.ciz) C.ciz(); return; }
       const acBtn = e.target.closest('[data-kts-ac]');

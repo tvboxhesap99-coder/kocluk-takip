@@ -11,6 +11,11 @@
   <meta property="og:title" content="7. Sınıf Türkçe · 21 Etkileşimli Ders Sunusu | Koçluk Takip" />
   <meta property="og:description" content="1.500+ slayt, 1.280+ soru ve 240+ etkileşimli etkinlik. 4 ücretsiz vitrin sunusunu hemen inceleyin, 21 sununun tamamına öğrenci panelinden ulaşın." />
   <meta property="og:url" content="https://kocluktakip.com.tr/turkce-7/sunular.html" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:image" content="https://kocluktakip.com.tr/img/paylasim.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0d1b2e" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"7. Sınıf Türkçe · 21 Etkileşimli Ders Sunusu","inLanguage":"tr","url":"https://kocluktakip.com.tr/turkce-7/sunular.html","description":"7. sınıf Türkçe müfredatının tamamını kapsayan 21 etkileşimli ders sunusu.","publisher":{"@type":"Organization","name":"Koçluk Takip","url":"https://kocluktakip.com.tr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://kocluktakip.com.tr/"},{"@type":"ListItem","position":2,"name":"7. Sınıf Türkçe Ders Sunuları","item":"https://kocluktakip.com.tr/turkce-7/sunular.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1" />
   <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){}</script>
   <style>
@@ -31,7 +36,12 @@
     .wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
 
     /* Sade Üst Çubuk */
-    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);margin-bottom:16px}
+    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+    .grade-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+    .grade-bar span{font-size:.82rem;font-weight:700;color:var(--muted)}
+    .grade-link{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-size:.83rem;font-weight:700}
+    .grade-link:hover{border-color:var(--primary)}
+    .grade-link.active{background:var(--primary);border-color:var(--primary);color:#fff}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
     .badge-kt{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0d1b2f,#0f766e);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
     .brand h1{margin:0;font-size:1.08rem;line-height:1.25}
@@ -142,11 +152,20 @@
       </a>
       <div class="actions">
         <a class="btn" href="../index.html">← Ana Sayfa</a>
+        <a class="btn" href="../turkce-5/sunular.html">5. Sınıf Sunuları</a>
         <a class="btn" href="01-turkce-7-takip-ve-gelisim.html">Yazılı Hazırlık</a>
         <button type="button" class="btn" id="temaBtn" aria-label="Tema değiştir">🌙 Koyu Tema</button>
         <a class="btn btn-primary" href="../index.html#giris">Öğrenci Girişi</a>
       </div>
     </header>
+
+    <nav class="grade-bar" aria-label="Sınıf seçimi">
+      <span>Sınıf Seç:</span>
+      <a class="grade-link" href="../turkce-5/sunular.html">5. Sınıf (16)</a>
+      <a class="grade-link" href="../turkce-6/sunular.html">6. Sınıf (16)</a>
+      <a class="grade-link active" href="sunular.html" aria-current="page">7. Sınıf (21)</a>
+      <a class="grade-link" href="../turkce-8/sunular.html">8. Sınıf LGS (17)</a>
+    </nav>
 
     <section class="hero">
       <div>

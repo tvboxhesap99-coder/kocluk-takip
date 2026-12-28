@@ -1636,7 +1636,7 @@
               '<td>' + ex.correct + ' D / ' + ex.wrong + ' Y / ' + blank + ' B</td>' +
               '<td><span class="badge badge-primary">' + formatNet(net) + '</span></td>' +
               '<td>' + (mistakeNames.length ? escapeHtml(mistakeNames.join(", ")) : '<span style="color:var(--text-muted);">Hata seçilmedi</span>') + '</td>' +
-              '<td><button class="btn btn-sm btn-danger-soft" type="button" data-del-exam="' + ex.id + '">Sil</button></td>' +
+              '<td><button class="btn btn-sm btn-danger-soft" type="button" data-del-exam="' + escapeHtml(ex.id) + '">Sil</button></td>' +
             '</tr>'
           );
         }).join("");
@@ -2042,13 +2042,20 @@
           reader.onload = function () {
             try {
               const parsed = JSON.parse(String(reader.result || ""));
-              if (parsed && typeof parsed === "object" && parsed.topics) {
-                state = Object.assign(createDefaultState(), parsed);
+              if (parsed && typeof parsed === "object" && parsed.topics && typeof parsed.topics === "object") {
+                const base = createDefaultState();
+                state = Object.assign(base, parsed, {
+                  topics: Object.assign({}, base.topics, parsed.topics),
+                  exams: Array.isArray(parsed.exams) ? parsed.exams : base.exams,
+                  lgsScores: (parsed.lgsScores && typeof parsed.lgsScores === "object") ? Object.assign({}, base.lgsScores, parsed.lgsScores) : base.lgsScores
+                });
                 saveState();
                 initRender();
+              } else {
+                window.alert("Seçilen dosya geçerli bir LGS Türkçe yedek dosyası değil.");
               }
             } catch (err) {
-              /* Geçersiz JSON yoksayılır */
+              window.alert("Yedek dosyası okunamadı. Lütfen geçerli bir JSON dosyası seçin.");
             }
           };
           reader.readAsText(file, "UTF-8");

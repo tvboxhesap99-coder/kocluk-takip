@@ -270,7 +270,9 @@
   }
 
   function varsayilanSinif(o) {
-    const s = +(o && o.sinif);
+    const ham = o && o.sinif != null ? String(o.sinif) : '';
+    const m = ham.match(/\b([678])\b/) || ham.match(/([678])/);
+    const s = m ? +m[1] : +ham;
     if (s === 6 || s === 7 || s === 8) return s;
     return 7;
   }

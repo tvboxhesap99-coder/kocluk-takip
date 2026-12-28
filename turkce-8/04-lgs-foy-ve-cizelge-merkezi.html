@@ -267,7 +267,8 @@
 
       let activeFoyIdx = 0;
       let weeklyData = loadWeekly();
-      let theme = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light";
+      let theme = "light";
+      try { theme = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light"; } catch (e) {}
       let printUnlocked = false;
       let printChoice = "weekly-blank";
 
@@ -350,8 +351,8 @@
         saveWeekly(); updateWeeklySummary();
       });
 
-      document.getElementById("clearWeeklyBtn").addEventListener("click", function () { weeklyData = createDefaultWeekly(); saveWeekly(); renderWeekly(); });
-      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; applyTheme(); });
+      document.getElementById("clearWeeklyBtn").addEventListener("click", function () { if (!window.confirm("Haftalık çizelgedeki tüm kayıtlar sıfırlansın mı?")) return; weeklyData = createDefaultWeekly(); saveWeekly(); renderWeekly(); });
+      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; try { localStorage.setItem("kocluk_tema", theme); } catch (e) {} applyTheme(); });
 
       const modal = document.getElementById("teacherModal"), pinInput = document.getElementById("teacherPinInput"), pinErr = document.getElementById("teacherPinError");
       document.getElementById("pdfActionBtn").addEventListener("click", function () {

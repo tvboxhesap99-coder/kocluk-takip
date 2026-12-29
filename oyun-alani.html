@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="kurumsal" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oyun Alanı: Türkçe oyunları · Koçluk Takip</title>
+<meta name="description" content="Tarayıcıda oynanan üç Türkçe oyunu: Mühürlü Konak kaçış macerası, Son Ders, Ceyhan dedektif oyunu ve Cümle Ekspresi tren oyunu.">
+<link rel="canonical" href="https://kocluktakip.com.tr/oyun-alani.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koçluk Takip">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://kocluktakip.com.tr/oyun-alani.html">
+<meta property="og:title" content="Mühürlü Konak · 7. sınıf Türkçe kaçış oyunu">
+<meta property="og:description" content="Grafikleri ve gizli notları birleştir, beş kilidi aç, Taşburun'un sönen fenerlerini yeniden yak.">
+<meta property="og:image" content="https://kocluktakip.com.tr/img/oyun/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css?v=20261220h">
+<style>
+  @font-face{font-family:"Alegreya Oyun";font-weight:700;font-display:swap;src:url(oyun/muhurlu-konak/varlik/yazi/alegreya-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+  @font-face{font-family:"Alegreya Oyun";font-weight:700;font-display:swap;src:url(oyun/muhurlu-konak/varlik/yazi/alegreya-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+  body{display:block!important;margin:0;padding:0!important;background:var(--bg);color:var(--ink);--gece:#0a0d13;--fener:#f2c879;--kitap:"Alegreya Oyun",Georgia,serif}
+  .yy-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 24px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .yy-sol{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .yy-geri{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:border-color .15s ease,background .15s ease,color .15s ease}
+  .yy-geri:hover{border-color:#0f766e;background:#0f766e;color:#fff}
+  .yy-marka{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;letter-spacing:-.2px;white-space:nowrap}
+  .yy-marka b{color:light-dark(#0f766e,#5eead4)}
+  .yy-tema{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+  .yy-bar .yy-tema{padding:0!important}.yy-tema svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Oyun alanı */
+  .oa-sahne{background:#05070a;color:#f6eddc}
+  .oa-cerceve{position:relative;overflow:hidden;height:clamp(470px,calc(100svh - 114px),860px);scroll-margin-top:63px;background:#05070a}
+  .oa-kapak{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%}
+  .oa-cerceve::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070af2 0,#05070ab8 34%,#05070a00 66%),linear-gradient(#0000 62%,#05070ad9);pointer-events:none}
+  .oa-giris{position:absolute;z-index:2;left:max(24px,calc(50vw - 556px));bottom:clamp(26px,7vh,76px);width:min(480px,calc(100% - 48px))}
+  .oa-ust{margin:0 0 10px;font-weight:700;font-size:15px;color:var(--fener)}
+  .oa-giris h1{margin:0;font:700 clamp(48px,6.2vw,88px)/.95 var(--kitap);letter-spacing:-.01em;color:#fff8ea;text-wrap:balance}
+  .oa-soz{margin:16px 0 0;font-size:17px;line-height:1.6;color:#eadfca;max-width:29em}
+  .oa-dug{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+  .oa-oyna{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 34px 0 28px;border-radius:14px;background:var(--fener);color:#23170a;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 14px 34px -12px #f2c87999;transition:transform .18s ease,background-color .18s ease}
+  .oa-oyna:hover{background:#ffdc97;transform:translateY(-2px)}
+  .oa-oyna svg{width:20px;height:20px;fill:currentColor}
+  .oa-ayri{display:inline-flex;align-items:center;min-height:44px;color:#f6eddc;font-weight:600;font-size:15px;text-underline-offset:4px;text-decoration-color:#f6eddc66}
+  .oa-ayri:hover{text-decoration-color:currentColor}
+  .oa-ufak{margin:16px 0 0;font-size:14px;color:#c9bda6}
+  .oa-cerceve iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#05070a}
+  .oa-alt{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:50px;padding:6px max(24px,calc(50vw - 556px));font-size:14px;color:#c9bda6}
+  .oa-alt[hidden]{display:none}
+  .oa-alt span{margin-right:auto}
+  .oa-alt kbd,.oa-tus kbd{display:inline-block;min-width:26px;padding:2px 7px;border-radius:6px;border:1px solid currentColor;font:700 13px/1.35 inherit;text-align:center}
+  .oa-alt button{min-height:38px;padding:6px 16px;border-radius:10px;border:1px solid #f6eddc4d;background:transparent;color:#f6eddc;font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+  .oa-alt button:hover{background:#f6eddc1f;border-color:#f6eddc99}
+  .oa-sahne a:focus-visible,.oa-sahne button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+  /* Alt bölümler */
+  .oa-bol{max-width:1160px;margin:0 auto;padding:clamp(52px,7vw,92px) 24px 0}
+  .oa-bol h2,.oa-gece h2{margin:0;border:0;padding:0;font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);max-width:20em;text-wrap:balance}
+  .oa-bol>p{margin:12px 0 0;font-size:16.5px;line-height:1.7;color:var(--mute);max-width:44em}
+  .oa-adim{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;counter-reset:a}
+  .oa-adim img,.oa-oda img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:#14181f}
+  .oa-adim h3{margin:16px 0 4px;font-size:18.5px;color:var(--ink)}
+  .oa-adim p{margin:0;font-size:15.5px;line-height:1.62;color:var(--mute)}
+  .oa-odalar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 26px;margin-top:30px}
+  .oa-oda{grid-column:span 2}.oa-oda:nth-child(-n+2){grid-column:span 3}
+  .oa-oda:nth-child(-n+2) img{aspect-ratio:16/9}
+  .oa-oda h3{margin:14px 0 4px;font-size:18.5px;color:var(--ink)}
+  .oa-oda p{margin:0;font-size:15.5px;line-height:1.62;color:var(--mute)}
+  .oa-diger .yy-geri{margin-top:14px;min-height:44px}
+  .oa-kart{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:center}
+  .oa-kart img{display:block;width:100%;height:auto;transform:rotate(-1.6deg);border-radius:6px;box-shadow:0 26px 50px -28px rgba(15,23,42,.55)}
+  .oa-kart p{margin:14px 0 0;font-size:16.5px;line-height:1.7;color:var(--mute)}
+
+  /* Taşburun */
+  .oa-gece{margin-top:clamp(56px,8vw,104px);background:var(--gece);color:#efe6d5}
+  .oa-gece>img{display:block;width:100%;height:clamp(260px,46vw,620px);object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+  .oa-gece-ic{max-width:1160px;margin:0 auto;padding:0 24px clamp(48px,6vw,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,72px)}
+  .oa-gece h2{color:#fff8ea}
+  .oa-gece p{margin:14px 0 0;font-size:16.5px;line-height:1.7;color:#cdc3b1}
+  .oa-gece dl{margin:0;display:grid;gap:0}
+  .oa-gece dl div{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:4px 20px;padding:15px 0;border-top:1px solid #efe6d526}
+  .oa-gece dl div:first-child{border-top:0;padding-top:4px}
+  .oa-gece dt{font-weight:700;color:var(--fener)}
+  .oa-gece dd{margin:0;line-height:1.6;color:#dcd2bf}
+
+  .oa-konular{list-style:none;margin:26px 0 0;padding:0;columns:4;column-gap:28px;font-size:16px;font-weight:600;color:var(--ink)}
+  .oa-konular li{padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+  .oa-bilgi{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,5vw,64px)}
+  .oa-bilgi h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
+  .oa-bilgi p{margin:0;font-size:15.5px;line-height:1.65;color:var(--mute)}
+  .oa-tus kbd{color:var(--ink);background:var(--paper);border-color:var(--line)}
+  .oa-son{max-width:1160px;margin:clamp(48px,6vw,80px) auto 0;padding:22px 24px 56px;display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+  .oa-son p{margin:0;max-width:52em;line-height:1.6}
+
+  @media(max-width:1000px){.oa-konular{columns:3}}
+  @media(max-width:860px){
+    .oa-adim{grid-template-columns:minmax(0,1fr);gap:30px}.oa-odalar{grid-template-columns:repeat(2,minmax(0,1fr))}.oa-oda,.oa-oda:nth-child(-n+2){grid-column:span 1}.oa-oda:first-child{grid-column:1/-1}.oa-oda:nth-child(2) img{aspect-ratio:16/10}
+    .oa-kart,.oa-gece-ic{grid-template-columns:minmax(0,1fr)}.oa-konular{columns:2}
+  }
+  @media(max-width:640px){
+    .yy-bar{padding:10px 14px;gap:8px}.yy-bar .lp-ana,.yy-marka{display:none}
+    .oa-cerceve{height:calc(100svh - 60px);min-height:520px;max-height:800px}
+    .oa-kapak{height:72%;object-position:64% 50%}
+    .oa-cerceve::after{background:linear-gradient(#0000 30%,#05070ad9 58%,#05070a 74%)}
+    .oa-giris{left:20px;right:20px;width:auto;bottom:26px}.oa-oyna{width:100%;justify-content:center}.oa-ayri{display:none}
+    .oa-soz{font-size:16px}
+    .oa-bol,.oa-gece-ic{padding-left:18px;padding-right:18px}.oa-odalar{grid-template-columns:minmax(0,1fr)}.oa-bilgi{grid-template-columns:minmax(0,1fr)}
+    .oa-gece dl div{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:420px){.oa-konular{columns:1}}
+  @media(prefers-reduced-motion:reduce){.oa-oyna{transition:none}.oa-oyna:hover{transform:none}}
+</style>
+</head>
+<body class="girissiz">
+<header class="yy-bar">
+  <div class="yy-sol">
+    <a class="yy-geri" href="./">← Ana Sayfa</a>
+    <a class="yy-marka" href="./"><b>Koçluk</b> Takip</a>
+  </div>
+  <div class="row" style="gap:8px;flex-wrap:nowrap">
+    <button type="button" class="yy-tema" id="yyTema" title="Koyu / açık mod" aria-label="Koyu / açık mod"></button>
+    <a class="yy-geri" href="turkce-7/01-turkce-7-takip-ve-gelisim.html">7. Sınıf Türkçe</a>
+    <a class="lp-ana" href="./#sor" style="padding:8px 16px;font-size:13.5px;min-height:38px;white-space:nowrap">Bilgi al →</a>
+  </div>
+</header>
+
+<main>
+  <section class="oa-sahne" aria-label="Oyun alanı">
+    <div class="oa-cerceve" id="oaCerceve">
+      <img class="oa-kapak" src="img/oyun/kapak.webp" width="1920" height="1080" fetchpriority="high" alt="Gece vakti ışıkları yanan eski bir konak. Önünde uzun, karanlık bir gölge duruyor.">
+      <div class="oa-giris">
+        <p class="oa-ust">Oyun Alanı · 7. sınıf Türkçe</p>
+        <h1>Mühürlü Konak</h1>
+        <p class="oa-soz">Fırtınadan kaçıp eski bir konağa sığındın, kapı arkandan kilitlendi. Çıkmanın tek yolu var: Grafikleri oku, gizli notları bul, ikisini birleştir.</p>
+        <div class="oa-dug">
+          <a class="oa-oyna" id="oaOyna" href="oyun/muhurlu-konak/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.6v14.8a1 1 0 0 0 1.5.86l12.6-7.4a1 1 0 0 0 0-1.72L5.5 1.74A1 1 0 0 0 4 2.6z"/></svg>Oyna</a>
+          <a class="oa-ayri" href="oyun/muhurlu-konak/" target="_blank" rel="noopener">Yeni sekmede aç</a>
+        </div>
+        <p class="oa-ufak">Hesap açman gerekmez. Kaldığın yer bu tarayıcıda saklanır.</p>
+      </div>
+    </div>
+    <div class="oa-alt" id="oaAlt" hidden>
+      <span>Fareyi serbest bırakmak için <kbd>Esc</kbd></span>
+      <button type="button" id="oaTam">Tam ekran</button>
+      <button type="button" id="oaKapat">Oyunu kapat</button>
+    </div>
+  </section>
+
+  <section class="oa-bol" id="oyunlar">
+    <h2>Oyun Alanı’nda iki oyun daha var</h2>
+    <div class="oa-odalar oa-diger">
+      <article class="oa-oda"><img src="img/oyun/son-ders.webp" width="1120" height="630" loading="lazy" alt="Sarı duvarlı, kemerli Ceyhan Garı binası"><h3>Son Ders, Ceyhan</h3><p>Türkçe öğretmeni Burak Hoca ortada yok. Gerçek Ceyhan haritasında ipuçlarının peşine düş, tanıkları dinle, zarflardaki soruları çöz. 7. sınıf birinci dönem konuları.</p><a class="yy-geri" href="oyun/son-ders/">Son Ders’i oyna →</a></article>
+      <article class="oa-oda"><img src="img/oyun/cumle-ekspresi.webp" width="1120" height="630" loading="lazy" alt="Üç ayrı raya ayrılan tren yolu. Tabelalarda neden, amaç ve koşul yazıyor"><h3>Cümle Ekspresi</h3><p>Makinist sensin. Cümleyi oku, tren makasa varmadan doğru raya çevir: Neden mi, amaç mı, koşul mu? Her doğru rayda 20 yolcu biner.</p><a class="yy-geri" href="oyun/cumle-ekspresi/">Cümle Ekspresi’ni oyna →</a></article>
+    </div>
+  </section>
+
+  <section class="oa-bol">
+    <h2>Grafik yarısını söyler, not öteki yarısını</h2>
+    <p>Her odada kapıyı açan bilgi ikiye bölünmüştür. Yalnızca grafiğe bakan da yalnızca notu okuyan da kapıda kalır.</p>
+    <ol class="oa-adim">
+      <li><img src="img/oyun/adim-grafik.webp" width="800" height="500" loading="lazy" alt="Kütüphanedeki kara tahtada, yaz ve kış aylarında ödünç alınan kitapları karşılaştıran sütun grafiği"><h3>Grafiği karşılaştır</h3><p>Kara tahtada, perdede ya da panoda iki veriyi yan yana koyan bir grafik seni bekler. En yüksek sütun her zaman aradığın cevap değildir.</p></li>
+      <li><img src="img/oyun/adim-not.webp" width="800" height="500" loading="lazy" alt="Raftaki bir kitabın arasından çıkan el yazısı not"><h3>Saklanan notu bul</h3><p>Nüzhet Hanım her odaya bir not gizlemiş. Kimi bir kitabın arasında, kimi sarkacın arkasında… Grafikte görünmeyen nedeni o anlatır.</p></li>
+      <li><img src="img/oyun/adim-kilit.webp" width="800" height="500" loading="lazy" alt="Kapının üstündeki dört haneli şifre kilidi"><h3>Çıkarımını kilide gir</h3><p>İkisini birleştirince şifre ortaya çıkar. Şifreler her yeni oyunda baştan kurulur; arkadaşının şifresi senin kapını açmaz.</p></li>
+    </ol>
+  </section>
+
+  <section class="oa-bol">
+    <h2>Beş oda, beş ayrı bilmece</h2>
+    <div class="oa-odalar">
+      <article class="oa-oda"><img src="img/oyun/oda-1.webp" width="1120" height="630" loading="lazy" alt="Yüksek kitaplıklarla çevrili kütüphane, ortada çalışma masası ve kara tahta"><h3>Kütüphane</h3><p>Masadaki yedi karttan hangilerini kanıtlayabilirsin? Yorumu, tahmini ve yakıştırmayı ayıkla, geriye şifre kalsın.</p></article>
+      <article class="oa-oda"><img src="img/oyun/oda-2.webp" width="1120" height="630" loading="lazy" alt="Duvarlarında durmuş saatler bulunan salon, karşıda büyük sarkaçlı saat"><h3>Saatli Salon</h3><p>Silikler çizgi grafiğindeki adları silmiş. Hangi çizgi iskele, hangisi çarşı, hangisi okulun önü? Bütün saatler senin cevabını bekliyor.</p></article>
+      <article class="oa-oda"><img src="img/oyun/oda-3.webp" width="800" height="500" loading="lazy" alt="Cam çatılı kış bahçesi, tezgâhta dört renkli saksı"><h3>Kış Bahçesi</h3><p>İki deneyin sonucunu birlikte oku. Her saksıyı en iyi büyüyeceği köşeye götürürsen sarmaşık kapıyı bırakır.</p></article>
+      <article class="oa-oda"><img src="img/oyun/oda-4.webp" width="800" height="500" loading="lazy" alt="Beş resmin asılı olduğu sergi salonu ve film perdesi"><h3>Sergi Salonu</h3><p>Beş resmin ne anlatmak istediğini bul. Her doğru cümle bir harf verir, harflerin sırasını perdedeki grafik söyler.</p></article>
+      <article class="oa-oda"><img src="img/oyun/oda-5.webp" width="800" height="500" loading="lazy" alt="Eğik tavanlı çatı katı, iple bağlanmış ifadelerin asılı olduğu pano"><h3>Çatı Katı</h3><p>Dört tanık aynı geceyi anlatıyor ama ifadeler birbirini tutmuyor. Grafiklerle ve günlükle çelişmeyen tek anlatım kimin?</p></article>
+    </div>
+  </section>
+
+  <section class="oa-bol oa-kart">
+    <img src="img/oyun/kart.webp" width="1200" height="840" loading="lazy" alt="Üzerinde öğrencinin adı ve beş odadaki yıldızları yazan Kaçış Odası Başarı Kartı">
+    <div>
+      <h2>Beşinci kapı açılınca kart senin</h2>
+      <p>Kaçış Odası Başarı Kartı’nın üstünde kendi adın ve her odadan kazandığın yıldızlar yazar. Kartı resim olarak kaydedip öğretmenine ya da ailene gösterebilirsin.</p>
+      <p>Az ipucu alan ve az deneyen daha çok yıldız toplar.</p>
+    </div>
+  </section>
+
+  <section class="oa-gece" aria-label="İkinci bölüm: Taşburun">
+    <img src="img/oyun/tasburun.webp" width="1920" height="900" loading="lazy" alt="Gece vakti Taşburun kıyısı: taş köprü, iskele ve sönmüş deniz feneri">
+    <div class="oa-gece-ic">
+      <div>
+        <h2>Konaktan çıktın. Asıl macera şimdi başlıyor.</h2>
+        <p>Kapının ardında karanlığa gömülmüş bir kasaba var. Sokaklarında, sözcükleri silen gölgeler dolaşıyor: Silikler. Yolunu keserlerse kaçabilirsin. Dağıtmak içinse sorularını doğru cevaplaman gerekir.</p>
+        <p>Her bölgede sönmüş bir Söz Feneri duruyor. Şifresi, yakınlara saklanmış bir yazının içinde. Feneri yakarsan Silikler o bölgeyi bırakıp gider.</p>
+      </div>
+      <dl>
+        <div><dt>Konak Bahçesi</dt><dd>Bahçıvanın mektubu. Şifreyi zarflar saklıyor.</dd></div>
+        <div><dt>Fısıltı Ormanı</dt><dd>Oduncunun rüzgârla dağılan günlüğü. Yaprakları olayların sırasına koy.</dd></div>
+        <div><dt>Taş Köprü</dt><dd>Eski bir gazete. Yazım yanlışlarının arasında bir ad gizli.</dd></div>
+        <div><dt>Eski İskele</dt><dd>Şişeden çıkan şiir ve bir seyir defteri. İkisi birbirini tamamlıyor.</dd></div>
+        <div><dt>Deniz Feneri</dt><dd>Kapıyı bir atasözü açar. Tepede Büyük Sessizlik bekliyor.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="oa-bol">
+    <h2>17 konudan 200 özgün soru</h2>
+    <p>Yanlış cevaptan sonra doğrusu, nedeniyle birlikte ekranda görünür. Takıldığın soru bir süre sonra yeniden karşına çıkar. Hangi konuda güçlü olduğunu defterindeki “Durumum” sayfasından izleyebilirsin.</p>
+    <ul class="oa-konular"><li>Sözcükte anlam</li><li>Deyim ve atasözü</li><li>Cümlede anlam</li><li>İsme gelen ekler</li><li>Fiilde anlam</li><li>Zarflar</li><li>İkilemeler</li><li>Yazım kuralları</li><li>Noktalama</li><li>Geçiş ve bağlantı</li><li>Söz sanatları</li><li>Şiir bilgisi</li><li>Metin türleri</li><li>Anlatım biçimleri</li><li>İkna teknikleri</li><li>Paragraf</li><li>Grafik okuma</li></ul>
+  </section>
+
+  <section class="oa-bol">
+    <h2>Mühürlü Konak’a başlamadan önce</h2>
+    <div class="oa-bilgi">
+      <div class="oa-tus"><h3>Bilgisayarda</h3><p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ile yürü, fareyle bak, <kbd>E</kbd> ile incele. <kbd>F</kbd> el fenerini, <kbd>Tab</kbd> defterini, <kbd>M</kbd> haritayı açar. Takılırsan <kbd>H</kbd> ipucu verir.</p></div>
+      <div><h3>Telefonda ve tablette</h3><p>Soldaki çubukla yürü, ekranı sürükleyerek bak, incelemek istediğin nesneye dokun. Telefonu yan tutarsan daha geniş görürsün.</p></div>
+      <div><h3>İnternet</h3><p>Oyun, bilgisayarda ilk 9 MB, telefonda ilk 4 MB inince başlar; gerisi sen oynarken gelir. Baştan sona bilgisayarda yaklaşık 53 MB, telefonda 30 MB indirir. Mümkünse Wi-Fi ile oyna.</p></div>
+      <div><h3>Veliler ve öğretmenler için</h3><p>Üç oyunda da reklam ve sohbet yok. Öğrencinin yazdığı ad ve ilerlemesi yalnızca oynadığı tarayıcıda durur, bize gönderilmez. Biz yalnızca bir oyunun günde kaç kez açıldığını sayarız. Son Ders’in künyesinde fotoğraf ve harita kaynaklarına giden bağlantılar bulunur. Mühürlü Konak’ta kovalamaca istemeyenler için sakin mod var.</p></div>
+    </div>
+  </section>
+
+  <footer class="oa-son">
+    <p><b>© 2026 Koçluk Takip. Tüm hakları saklıdır.</b> Mühürlü Konak’ın hikâyesi, soruları ve bilmeceleri Koçluk Takip için özgün olarak hazırlandı. Ceyhan Garı fotoğrafı: <a href="https://commons.wikimedia.org/wiki/File:Ceyhan_station_5770.jpg" target="_blank" rel="noopener">Dosseman</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a> (kırpıldı, düzenlendi). Harita verisi: © OpenStreetMap katkıcıları, Overture Maps ve Copernicus Sentinel 2025.</p>
+    <a class="yy-geri" href="./">← Ana sayfaya dön</a>
+  </footer>
+</main>
+
+<script>
+{
+  const k = (i) => document.getElementById(i), cerceve = k('oaCerceve'), oyna = k('oaOyna'), alt = k('oaAlt');
+  const yerinde = () => matchMedia('(min-width:900px) and (pointer:fine)').matches; // telefonda ve tablette oyun kendi sayfasında açılır
+  let f = null;
+  oyna.addEventListener('click', (e) => {
+    if (!yerinde() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); if (f) return;
+    f = document.createElement('iframe'); f.title = 'Mühürlü Konak oyunu'; f.allow = 'fullscreen; autoplay'; f.src = oyna.getAttribute('href');
+    f.addEventListener('load', () => f?.contentWindow?.focus()); cerceve.append(f); alt.hidden = false; cerceve.scrollIntoView({ block: 'start' });
+  });
+  k('oaTam').addEventListener('click', () => { cerceve.requestFullscreen?.().then(() => f?.contentWindow?.focus()).catch(() => {}); });
+  k('oaKapat').addEventListener('click', () => { // önce sayfayı boşalt ki oyun kaldığı yeri kaydetsin
+    if (!f) return; const g = f; f = null; g.addEventListener('load', () => g.remove(), { once: true }); g.src = 'about:blank'; alt.hidden = true; oyna.focus();
+  });
+
+  const td = k('yyTema'), kok = document.documentElement;
+  const temaCiz = () => { td.innerHTML = kok.dataset.theme === 'dark'
+    ? '<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg>'; };
+  td.addEventListener('click', () => { kok.dataset.theme = kok.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('kocluk_tema', kok.dataset.theme); } catch {} temaCiz(); }); temaCiz();
+}
+</script>
+</body>
+</html>

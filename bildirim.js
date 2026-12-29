@@ -100,7 +100,7 @@
   const NE = {
     ogrenci: ['Akşam 20.30\'da, o günün çizelgesi boşsa ya da tekrar soruların varsa', 'Saat 16.00\'da, dünün çizelgesi hâlâ boşsa', 'Yeni deneme karnen, testin, programın ya da koç notun olduğunda'],
     veli: ['Yeni deneme karnesi, haftalık program ya da koç notu geldiğinde', 'Cumartesi akşamı, onayınızı bekleyen gün varsa', 'Pazar 19.00\'da haftanın özeti'],
-    ogretmen: ['Siteden yeni soru ya da kayıt isteği geldiğinde', 'Öğrenci bir testi bitirdiğinde']
+    ogretmen: ['Siteden yeni soru ya da kayıt isteği geldiğinde', 'Öğrenci bir testi bitirdiğinde', 'Sitenin tahmini aylık trafiği 70 GB\'yi geçtiğinde']
   };
   const liste = (L, i) => `<ol class="bld-adim">${L.map((a, n) => `<li><span class="bld-ik" aria-hidden="true">${ik[a[0]]}</span><div><small>${n + 1}. adım</small><p>${a[i]}</p></div></li>`).join('')}</ol>`;
   function kilavuz() {

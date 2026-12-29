@@ -282,6 +282,12 @@ async function fsListe(env, ak, kol, alanlar) {
 const msDeger = v => typeof v === 'number' ? v : v ? Date.parse(v) || 0 : 0;
 async function aboneSil(env, ak, id) { await fetch(`${fsKok(env)}/bildirimAbone/${id}`, { method: 'DELETE', headers: { authorization: `Bearer ${ak}` } }); }
 
+// Son 30 günün tahmini site trafiği (GB). Bir açılışın MB değeri index.html içindeki TRAFIK_MB ile aynı olmalı.
+const TRAFIK_MB = { konak: 53, sonders: 21, cumle: 0.2, ziyaret: 2 }, TRAFIK_UYARI_GB = 70;
+function trafikGB(V, simdi) {
+  const ilk = new Date(simdi + 3 * 3600e3 - 29 * 864e5).toISOString().slice(0, 10), t = (L, a) => (L || []).filter(x => x.id >= ilk).reduce((s, x) => s + (+x[a] || 0), 0), M = TRAFIK_MB;
+  return (t(V.oyunSayac, 'konak') * M.konak + t(V.oyunSayac, 'sonders') * M.sonders + t(V.oyunSayac, 'cumle') * M.cumle + t(V.ziyaret, 'toplam') * M.ziyaret) / 1000;
+}
 // Bir turda kime ne gideceğini hesaplar (ağ isteği yapmaz; sınanabilir)
 function bildirimHesapla(V, simdi, onceki, tur) {
   const T = new Date(simdi + 3 * 3600e3), gunEkle = (t, n) => new Date(Date.parse(t + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -324,6 +330,8 @@ function bildirimHesapla(V, simdi, onceki, tur) {
   const ys = (V.sorular || []).filter(x => x.durum === 'yeni' && icinde(x._ilk)).length, yk = (V.kullanicilar || []).filter(x => x.durum === 'bekliyor' && icinde(x._ilk)).length;
   if (ys) koc('Siteden yeni soru', `${ys} yeni soru geldi.`, '#sorular');
   if (yk) koc('Yeni kayıt isteği', `${yk} kişi hesap onayı bekliyor.`, '#hesaplar');
+  const gb = V.oyunSayac && !V.trafikUyarildi ? trafikGB(V, simdi) : 0;
+  if (gb >= TRAFIK_UYARI_GB) L.push({ uid: V.ogretmen, baslik: 'Site trafiği artıyor', metin: `Son 30 günün tahmini trafiği ${Math.round(gb)} GB. Sınır 100 GB.`, git: '#bugun', etiket: 'trafik' });
   return L;
 }
 // Yanlış defterinde bugün tekrar edilecek soru sayısı (yanlis.js ile aynı kural)
@@ -347,9 +355,12 @@ async function bildirimTuru(env, simdi, tur) {
     ['etutler', ['ogrenci', 'konu', 'durum', 'onay', 'ilerleme', 'silindi']], ['cizelgeHafta', ['ogrenci', 'hafta', 'program']], ['cizelgeGun', ['ogrenci', 'hafta', 'gun', 'onay', 'giris']], ['sorular', ['durum']], ['kullanicilar', ['durum']],
     ['kutuphaneTest', ['ogrenci', 'durum', 'onay', 'bitti', ...(tur === 'aksam' ? ['soruIds', 'cevap', 'anahtar'] : [])]], ...(tur === 'aksam' ? [['yanlisDefteri', ['kayit']], ['etutAnahtar', ['liste']]] : [])];
   await Promise.all(oku.map(async ([k, a]) => { V[k] = await fsListe(env, ak, k, a); }));
+  // Trafik günde bir kez, öğle turunda bakılır; uyarı takvim ayında bir kez gider. Okunamazsa öteki bildirimler yine çıkar.
+  const uyariK = 'trafik/' + new Date(simdi + 3 * 3600e3).toISOString().slice(0, 7);
+  if (tur === 'oglen') try { V.trafikUyarildi = !!(await env.YEDEK.get(uyariK)); if (!V.trafikUyarildi) [V.oyunSayac, V.ziyaret] = await Promise.all([fsListe(env, ak, 'oyunSayac', ['konak', 'sonders', 'cumle']), fsListe(env, ak, 'ziyaret', ['toplam'])]); } catch (e) { V.oyunSayac = null; console.log('trafik', String(e && e.message || e)); }
   const L = bildirimHesapla(V, simdi, onceki, tur), sonuc = { abone: abone.length, ileti: L.length, gitti: 0, silindi: 0, hata: 0 };
   for (const x of L) for (const a of abone.filter(a => a.uid === x.uid && !a.oldu)) {
-    try { const s = await pushGonder(env, a, x); if (s === 404 || s === 410) { a.oldu = true; sonuc.silindi++; await aboneSil(env, ak, a.id); } else if (s >= 200 && s < 300) sonuc.gitti++; else { sonuc.hata++; console.log('push', s); } } catch (e) { sonuc.hata++; console.log('push', String(e && e.message || e)); }
+    try { const s = await pushGonder(env, a, x); if (s === 404 || s === 410) { a.oldu = true; sonuc.silindi++; await aboneSil(env, ak, a.id); } else if (s >= 200 && s < 300) { sonuc.gitti++; if (x.etiket === 'trafik') await env.YEDEK.put(uyariK, '1', { expirationTtl: 40 * 86400 }); } else { sonuc.hata++; console.log('push', s); } } catch (e) { sonuc.hata++; console.log('push', String(e && e.message || e)); }
   }
   console.log('bildirim', tur, JSON.stringify(sonuc));
   return sonuc;

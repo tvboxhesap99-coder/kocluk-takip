@@ -13,13 +13,16 @@ const CIKTI_ARG = process.argv.find(a => a.startsWith('--cikti='));
 const CIKTI_DIR = CIKTI_ARG ? CIKTI_ARG.slice(8) : path.join(os.tmpdir(), 'kocluk-takip-dogrulama');
 fs.mkdirSync(CIKTI_DIR, { recursive: true });
 
-const SAYFALAR = [
-  { ad: 'ana-sayfa', yol: '/index.html' },
-  { ad: 'yaziliya-hazirlik', yol: '/turkce-7/01-turkce-7-takip-ve-gelisim.html' },
-  { ad: 'yayinlar', yol: '/yayinlar.html' },
-  { ad: 'sonuclar', yol: '/sonuclar.html' },
-  { ad: 'rehberlik', yol: '/rehberlik.html' }
-];
+const SAYFA_ARG = process.argv.find(a => a.startsWith('--sayfa='));
+const SAYFALAR = SAYFA_ARG
+  ? [{ ad: SAYFA_ARG.slice(8).split(':')[0], yol: SAYFA_ARG.slice(8).split(':').slice(1).join(':') }]
+  : [
+      { ad: 'ana-sayfa', yol: '/index.html' },
+      { ad: 'yaziliya-hazirlik', yol: '/turkce-7/01-turkce-7-takip-ve-gelisim.html' },
+      { ad: 'yayinlar', yol: '/yayinlar.html' },
+      { ad: 'sonuclar', yol: '/sonuclar.html' },
+      { ad: 'rehberlik', yol: '/rehberlik.html' }
+    ];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -164,7 +167,7 @@ async function ana() {
         const v = olcum.result.value || {};
         const tasir = v.sw > v.iw + 1;
 
-        if (g.etiket !== 'masaustu-koyu' || s.ad === 'ana-sayfa') {
+        if (SAYFA_ARG || g.etiket !== 'masaustu-koyu' || s.ad === 'ana-sayfa') {
           const ss = await cdp.send('Page.captureScreenshot', { format: 'png' });
           fs.writeFileSync(path.join(CIKTI_DIR, `${s.ad}-${g.etiket}.png`), Buffer.from(ss.data, 'base64'));
         }

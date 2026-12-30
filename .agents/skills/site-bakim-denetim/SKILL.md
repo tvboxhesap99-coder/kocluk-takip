@@ -21,29 +21,31 @@ periyodik bakım denetimi için kullanılır.
    ajanın aynı güne ait raporunu **ASLA okuma**.
 3. **Dil:** Tüm rapor, başlıklar ve özetler kesinlikle **Türkçe** yazılır.
 
-## 1. Otomatik Sağlık ve Bütünlük Betiğini Çalıştır
-Aşağıdaki salt-okunur PowerShell betiğini tek seferde çalıştır ve tüm çıktıyı incele:
+## 1. Otomatik Sağlık, Regresyon Kalkanı ve Tarayıcı Doğrulamasını Çalıştır
+Aşağıdaki salt-okunur toplu komutu tek seferde çalıştır ve tüm çıktıyı incele:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\skills\site-bakim-denetim\scripts\site-saglik-denetimi.ps1"
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; & "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\skills\site-bakim-denetim\scripts\site-saglik-denetimi.ps1" -OzTest; node "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\scripts\tarayici-dogrula.js"
 ```
 
-Betik şunları otomatik ölçer:
+Bu toplu çalıştırma şunları otomatik ölçer:
 - Proje dosya sayısı, toplam boyut (MB), en büyük 10 dosya ve 250 KB üzeri sıkıştırılmamış `.jpg`/`.png` adayları
-- Tüm `.js` dosyaları ile tüm `.html` dosyalarındaki satır içi `<script>` bloklarının `node --check` sözdizimi kontrolü
+- Tüm `.js` dosyaları ile tüm `.html` dosyalarındaki satır içi `<script>` bloklarının sözdizimi ve `<script type="importmap">` JSON kontrolü
+- 5 ana sayfanın (`index.html`, `turkce-7/01-turkce-7-takip-ve-gelisim.html`, `yayinlar.html`, `sonuclar.html`, `rehberlik.html`) masaüstü açık, masaüstü koyu ve mobil açık görünümlerinde (`15` kontrol) yatay taşma ve konsol hatası taraması (`tarayici-dogrula.js`)
 - Tüm JSON-LD (`application/ld+json`) bloklarının geçerliliği
 - `sitemap.xml` XML geçerliliği ve tüm `rehber-*.html` dosyalarının haritada yer alması
 - Kırık yerel `src` / `href` dosya bağlantıları
 - `<img>` etiketlerinde eksik `width` / `height` (CLS düzen kayması riski)
 - UTF-8 kodlama / mojibake (bozuk Türkçe karakter) taraması
 - `rehberlik.html` tek `.kart.yeni` kontrolü ve `index.html` `lp-statik` ↔ `girisEkrani()` rehber kart senkronu
-- **6 Kalıcı Regresyon Kuralı (Hata → Kalıcı Kural Kalkanı):**
+- **7 Kalıcı Regresyon Kuralı (Hata → Kalıcı Kural Kalkanı):**
   - `KURAL-01`: Doğrudan UTC bugünün tarihini alma yasağı (`Europe/Istanbul` zorunlu)
   - `KURAL-02`: Geçersiz `zirveLogo({ sabit: true })` parametresi yasağı (`hareket: false` zorunlu)
   - `KURAL-03`: `try/catch` dışında korumasız `localStorage` / `sessionStorage` erişimi kontrolü
   - `KURAL-04`: Sayfalar arası yerel JS/CSS önbellek sürümü (`?v=...`) tutarlılık kontrolü
   - `KURAL-05`: `window.KT_*` kontrolü olmadan global modül çağrısı tespiti
   - `KURAL-06`: Koyu temada kaybolan sabit koyu SVG `<text>` rengi ve sabit açık kart arka planı kontrolü
+  - `KURAL-07`: İstemci kaynak kodunda düz metin `OGRETMEN_ONAY_KODU` tanımı yasağı
 - `git status` (yerelde gönderilmemiş değişiklik kontrolü)
 
 ## 2. Bağımsız Derin İnceleme (Ajan Gözü)

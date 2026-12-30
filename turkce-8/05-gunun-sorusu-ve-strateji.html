@@ -224,7 +224,8 @@
   <script>
     (function () {
       "use strict";
-      const OGRETMEN_ONAY_KODU = "8826";
+      const OGRETMEN_ONAY_KARMA = "6b2723b5|abbc2a5b";
+      function ktKodDogrula(v) { const s = "kt8:" + String(v || "").trim() + ":onay"; let h1 = 0x811c9dc5, h2 = 0x01000193; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0; h2 = Math.imul(h2 ^ (c + i * 17), 0x85ebca6b) >>> 0; } return (h1.toString(16).padStart(8, "0") + "|" + h2.toString(16).padStart(8, "0")) === OGRETMEN_ONAY_KARMA; }
       const STORAGE_KEY = "lgs_turkce_8_m5_tam_v1";
 
       const DAILY_QUESTIONS = [
@@ -406,9 +407,10 @@
       });
       document.getElementById("closeModalBtn").addEventListener("click", function () { modal.classList.remove("open"); });
       modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) modal.classList.remove("open"); });
       document.getElementById("teacherPinForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        if (pinInput.value.trim() === OGRETMEN_ONAY_KODU) { printUnlocked = true; printChoice = document.getElementById("printChoiceSelect").value; modal.classList.remove("open"); updatePrintUI(); buildPrintSheet(); window.print(); }
+        if (ktKodDogrula(pinInput.value)) { printUnlocked = true; printChoice = document.getElementById("printChoiceSelect").value; modal.classList.remove("open"); updatePrintUI(); buildPrintSheet(); window.print(); }
         else { pinErr.classList.add("show"); pinInput.select(); }
       });
       document.getElementById("relockBtn").addEventListener("click", function () { printUnlocked = false; updatePrintUI(); });

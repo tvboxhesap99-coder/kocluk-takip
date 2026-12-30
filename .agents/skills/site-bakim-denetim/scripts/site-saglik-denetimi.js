@@ -73,6 +73,7 @@ const KURAL03_RE = /(?:localStorage|sessionStorage)\.(?:getItem|setItem|removeIt
 const KURAL05_RE = /(?<!window\.)\b(KT_(?:Yanlis|Kutuphane|Koc|Sunular|Etki|Hata|Bildirim))\.[a-zA-Z_]/;
 const KURAL06A_RE = /<text\b[^>]*\bfill\s*=\s*["']#(?:1e3a8a|0f172a|111827|1b2430|000000|000)["']/i;
 const KURAL06B_RE = /\.(?:sd-sayac|zy-sayi>div)\s*\{[^}]*background\s*:\s*#f[0-9a-f]{5}\b/i;
+const KURAL07_RE = /\bOGRETMEN_ONAY_KODU\s*=\s*["']\d+["']/;
 
 let htmlScriptSayisi = 0;
 let jsonLdSayisi = 0;
@@ -128,6 +129,11 @@ function regresyonKontrol(rel, icerik) {
   if (icerik.includes('<text') && KURAL06A_RE.test(icerik)) {
     regresyonIhlal++;
     orta.push(`[KURAL-06 Kontrast] SVG <text> icinde koyu temada okunmayan sabit koyu renk: ${rel}`);
+  }
+  // KURAL-07: İstemci kaynağında düz metin öğretmen onay kodu yasağı
+  if (icerik.includes('OGRETMEN_ONAY_KODU') && KURAL07_RE.test(icerik)) {
+    regresyonIhlal++;
+    orta.push(`[KURAL-07 Guvenlik] Kaynak kodda duz metin OGRETMEN_ONAY_KODU tanimi: ${rel}`);
   }
 }
 
@@ -302,7 +308,7 @@ console.log(`Sitemap URL        : ${sitemapUrlSayisi}`);
 console.log(`Kırık Yerel Link   : ${kirikLinkSayisi}`);
 console.log(`CLS Eksik <img>    : ${eksikClsSayisi}`);
 console.log(`UTF-8 Mojibake     : ${mojibakeSayisi}`);
-console.log(`Regresyon Kalkanı  : ${regresyonIhlal} ihlal (6 kalıcı kural)`);
+console.log(`Regresyon Kalkanı  : ${regresyonIhlal} ihlal (7 kalıcı kural)`);
 console.log(`Git Durumu         : ${gitDurum}`);
 console.log('');
 console.log('--- EN BÜYÜK 10 DOSYA ---');
@@ -325,7 +331,8 @@ if (OZ_TEST) {
     { ad: 'KURAL-03 Depolama',     metin: 'const x = localStorage.getItem("test");',             re: KURAL03_RE },
     { ad: 'KURAL-05 Modül Koruma', metin: 'KT_Yanlis.nedensiz(o, id);',                          re: KURAL05_RE },
     { ad: 'KURAL-06a SVG Kontrast',metin: '<text x="10" y="10" fill="#1e3a8a">15</text>',        re: KURAL06A_RE },
-    { ad: 'KURAL-06b CSS Kontrast',metin: '.sd-sayac{background:#f4f8fb;border:1px solid #ccc}', re: KURAL06B_RE }
+    { ad: 'KURAL-06b CSS Kontrast',metin: '.sd-sayac{background:#f4f8fb;border:1px solid #ccc}', re: KURAL06B_RE },
+    { ad: 'KURAL-07 Düz Metin PIN',metin: 'const OGRETMEN_ONAY_KODU = "8826";',                  re: KURAL07_RE }
   ];
   let gecen = 0;
   for (const t of testler) {

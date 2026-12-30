@@ -29,6 +29,45 @@
     mesaj: ''
   };
 
+  // Soru bankası (cevap anahtarı içermez) için 24 saatlik IndexedDB önbelleği — gizli modda/hatada sessizce Firestore'a düşer
+  const IDB_AD = 'kt_kutuphane_cache_v1', IDB_STORE = 'banka', IDB_KEY = 'sorular_7', IDB_TTL = 24 * 60 * 60 * 1000;
+  function idbAc() {
+    return new Promise((res, rej) => {
+      try {
+        if (!window.indexedDB) return rej(new Error('no-idb'));
+        const req = indexedDB.open(IDB_AD, 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE); };
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      } catch (e) { rej(e); }
+    });
+  }
+  function idbOku() {
+    return idbAc().then(db => new Promise(res => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const g = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        g.onsuccess = () => {
+          const v = g.result;
+          db.close();
+          if (v && Array.isArray(v.sorular) && v.sorular.length && (Date.now() - (+v.t || 0) < IDB_TTL)) res(v.sorular);
+          else res(null);
+        };
+        g.onerror = () => { db.close(); res(null); };
+      } catch (e) { try { db.close(); } catch (_) {} res(null); }
+    })).catch(() => null);
+  }
+  function idbYaz(sorular) {
+    return idbAc().then(db => new Promise(res => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({ t: Date.now(), sorular }, IDB_KEY);
+        tx.oncomplete = () => { db.close(); res(true); };
+        tx.onerror = () => { db.close(); res(false); };
+      } catch (e) { try { db.close(); } catch (_) {} res(false); }
+    })).catch(() => false);
+  }
+
   function bankYukle() {
     if (K.yuklendi || K.yukleniyor) return;
     // Hatadan sonra 30 saniye beklenir; yoksa sayfa her çizimde yeniden yüklemeye çalışır. "Tekrar dene" düğmesi hatayı temizleyip beklemeden dener.
@@ -39,28 +78,37 @@
     // Sorular girişin arkasında (Firestore) durur ve cevap içermez. Cevap anahtarını yalnızca öğretmen okur;
     // öğrenci ve veli, test bittikten sonra sunucunun teste yazdığı anahtarı görür.
     const ogrt = C.S.rol === 'ogretmen';
-    Promise.all([
-      C.fs().collection('kutuphaneSoru').get(),
-      ogrt ? C.fs().doc('kutuphaneAnahtar/7').get() : null
-    ])
-      .then(([sn, an]) => {
+    const bitir = (sorular, an) => {
+      const kopya = ogrt ? sorular.map(q => ({ ...q })) : sorular;
+      const cvp = an && an.exists ? JSON.parse(an.data().cevap) : {};
+      if (ogrt) for (const q of kopya) q.a = cvp[q.id];
+      K.sorular = kopya;
+      K.harita = new Map(K.sorular.map(q => [q.id, q]));
+      K.yuklendi = true;
+      K.yukleniyor = false;
+      if (C) C.ciz();
+    };
+    idbOku().then(onbellek => {
+      if (onbellek) {
+        return (ogrt ? C.fs().doc('kutuphaneAnahtar/7').get() : Promise.resolve(null))
+          .then(an => bitir(onbellek, an));
+      }
+      return Promise.all([
+        C.fs().collection('kutuphaneSoru').get(),
+        ogrt ? C.fs().doc('kutuphaneAnahtar/7').get() : null
+      ]).then(([sn, an]) => {
         const L = sn.docs.map(x => x.data()).sort((a, b) => a.sira - b.sira);
         if (!L.length) throw new Error('soru bulunamadı');
         const sorular = L.flatMap(x => JSON.parse(x.veri));
-        const cvp = an && an.exists ? JSON.parse(an.data().cevap) : {};
-        if (ogrt) for (const q of sorular) q.a = cvp[q.id];
-        K.sorular = sorular;
-        K.harita = new Map(K.sorular.map(q => [q.id, q]));
-        K.yuklendi = true;
-        K.yukleniyor = false;
-        if (C) C.ciz();
-      })
-      .catch(err => {
-        K.yukleniyor = false;
-        K.hataAn = Date.now();
-        K.hata = 'Kütüphane soruları yüklenemedi: ' + (err && err.message ? err.message : err);
-        if (C) C.ciz();
+        idbYaz(sorular);
+        bitir(sorular, an);
       });
+    }).catch(err => {
+      K.yukleniyor = false;
+      K.hataAn = Date.now();
+      K.hata = 'Kütüphane soruları yüklenemedi: ' + (err && err.message ? err.message : err);
+      if (C) C.ciz();
+    });
   }
 
   // Biten testin anahtarını ve sonucunu sunucudan al (sunucu bunları test kaydına da yazar)
@@ -74,7 +122,7 @@
         for (const x of new Set([t, g])) { x.anahtar = r.anahtar; x.sonuc = r.sonuc; }
         return true;
       })
-      .catch(() => false);
+      .catch(() => { istenen.delete(t.id); return false; });
     istenen.set(t.id, is);
     return is;
   }

@@ -1,14 +1,15 @@
-// Koçluk Takip · 6, 7 ve 8. Sınıf Türkçe 54 Etkileşimli Ders Sunusu & Öğrenci İlerleme Takibi
+// Koçluk Takip · 5, 6, 7 ve 8. Sınıf Türkçe 70 Etkileşimli Ders Sunusu & Öğrenci İlerleme Takibi
 // Sunular içindeki kt-ders / kt-ders-bas postMessage protokolüyle her öğrencinin
 // kaldığı slayt, soru cevapları ve etkinlik hata sayıları Firestore'a (sunuIlerleme) kaydedilir.
 (function () {
   let C = null;
-  let sinifSec = null; // 6, 7 veya 8 (ilk açılışta öğrencinin sınıfına göre otomatik belirlenir)
+  let sinifSec = null; // 5, 6, 7 veya 8 (ilk açılışta öğrencinin sınıfına göre otomatik belirlenir)
   let sonOgrId = null;
   let filtre = 'tumu';
   let acik = null; // { sunu, ogrenciId, saltOkunur, veri, zamanlayici, kirli }
 
   const SINIFLAR = [
+    { id: 5, ad: '5. Sınıf', baslik: '5. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '523 Slayt · 393 Soru · 118 Etkinlik' },
     { id: 6, ad: '6. Sınıf', baslik: '6. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '644 Slayt · 476 Soru · 130 Etkinlik' },
     { id: 7, ad: '7. Sınıf', baslik: '7. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '1.500+ Slayt · 1.280+ Soru · 240+ Etkinlik' },
     { id: 8, ad: '8. Sınıf (LGS)', baslik: '8. Sınıf LGS Türkçe · Etkileşimli Ders Sunuları', ozet: '800 Slayt · 599 Soru · 144 Etkinlik' }
@@ -23,6 +24,24 @@
   ];
 
   const SUNULAR = [
+    // ================= 5. SINIF (16 SUNU) =================
+    { id: '5-noktalama', sinif: 5, ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-5/sunular/Noktalama_Isaretleri_Sunusu.html', slayt: 38, soru: 34, etkinlik: 10, acik: true, ozet: 'Nokta, virgül, soru, ünlem, üç nokta, iki nokta, kesme, uzun ve kısa çizgi kuralları ve etkinlikleri.' },
+    { id: '5-yazim', sinif: 5, ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-5/sunular/Yazim_Kurallari_Sunusu.html', slayt: 36, soru: 19, etkinlik: 6, acik: true, ozet: 'Büyük harflerin, özel adların, tarihlerin, yönlerin ve sayıların güncel TDK yazım kuralları.' },
+    { id: '5-metinde-anlam', sinif: 5, ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'turkce-5/sunular/Metinde_Anlam_Sunusu.html', slayt: 64, soru: 37, etkinlik: 8, acik: true, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, paragraf yapısı, hikâye unsurları ve metin yorumlama.' },
+    { id: '5-soz-sanatlari', sinif: 5, ad: 'Söz Sanatları', kat: 'Metin & Şiir', dosya: 'turkce-5/sunular/Soz_Sanatlari_Sunusu.html', slayt: 21, soru: 20, etkinlik: 5, acik: true, ozet: 'Benzetme, kişileştirme ve konuşturma (intak) sanatları; ayırt edici örnekler ve etkinlikler.' },
+    { id: '5-sozcukte-anlam', sinif: 5, ad: 'Sözcükte Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-5/sunular/Sozcukte_Anlam_Sunusu.html', slayt: 42, soru: 33, etkinlik: 14, acik: false, ozet: 'Gerçek, mecaz, yan ve terim anlam; çok anlamlılık, ikileme, pekiştirme ve Türkçesi varken.' },
+    { id: '5-sozcukler-arasi', sinif: 5, ad: 'Sözcükler Arası Anlam İlişkileri', kat: 'Anlam Bilgisi', dosya: 'turkce-5/sunular/Sozcukler_Arasi_Anlam_Iliskileri_Sunusu.html', slayt: 27, soru: 25, etkinlik: 7, acik: false, ozet: 'Eş anlam, zıt anlam, eş sesli (sesteş) ve yakın anlamlı sözcükler; ayırt edici örnekler.' },
+    { id: '5-soz-gruplari', sinif: 5, ad: 'Söz Grupları', kat: 'Anlam Bilgisi', dosya: 'turkce-5/sunular/Soz_Gruplari_Sunusu.html', slayt: 30, soru: 18, etkinlik: 7, acik: false, ozet: 'Deyimler, atasözleri ve özdeyişlerin özellikleri, gerçek-mecaz anlamları ve eşleştirme etkinlikleri.' },
+    { id: '5-cumlede-anlam', sinif: 5, ad: 'Cümlede Anlam', kat: 'Anlam Bilgisi', dosya: 'turkce-5/sunular/Cumlede_Anlam_Sunusu.html', slayt: 45, soru: 38, etkinlik: 10, acik: false, ozet: 'Öznel-nesnel, neden-sonuç, amaç-sonuç, koşul, karşılaştırma, cümle oluşturma ve birleştirme.' },
+    { id: '5-gecis-baglanti', sinif: 5, ad: 'Geçiş ve Bağlantı İfadeleri', kat: 'Anlam Bilgisi', dosya: 'turkce-5/sunular/Gecis_ve_Baglanti_Ifadeleri_Sunusu.html', slayt: 22, soru: 13, etkinlik: 6, acik: false, ozet: 'Ekleme, zıtlık, sonuç, örnekleme ve özetleme bildiren geçiş ve bağlantı ifadeleri.' },
+    { id: '5-metin-yapisi', sinif: 5, ad: 'Metin Yapısı', kat: 'Metin & Şiir', dosya: 'turkce-5/sunular/Metin_Yapisi_Sunusu.html', slayt: 21, soru: 13, etkinlik: 4, acik: false, ozet: 'Bilgilendirici metin, öyküleyici metin (serim-düğüm-çözüm) ve şiir metin çeşitleri.' },
+    { id: '5-isimler', sinif: 5, ad: 'İsimler', kat: 'Dil Bilgisi', dosya: 'turkce-5/sunular/Isimler_Sunusu.html', slayt: 37, soru: 33, etkinlik: 10, acik: false, ozet: 'İsim-fiil ayrımı, özel-cins, tekil-çoğul-topluluk ve somut-soyut isimler.' },
+    { id: '5-sifatlar', sinif: 5, ad: 'İsmi Niteleyen ve Belirten Sözcükler', kat: 'Dil Bilgisi', dosya: 'turkce-5/sunular/Ismi_Niteleyen_ve_Belirten_Sozcukler_Sunusu.html', slayt: 36, soru: 35, etkinlik: 10, acik: false, ozet: 'Niteleme sıfatları ve işaret, sayı, belgisiz, soru yoluyla ismi belirten sözcükler.' },
+    { id: '5-zamirler', sinif: 5, ad: 'İsmin Yerini Tutan Sözcükler', kat: 'Dil Bilgisi', dosya: 'turkce-5/sunular/Ismin_Yerini_Tutan_Sozcukler_Sunusu.html', slayt: 29, soru: 29, etkinlik: 9, acik: false, ozet: 'Kişi, işaret, belgisiz ve soru yoluyla ismin yerini tutan sözcükler ve ayrımları.' },
+    { id: '5-islev-temelli', sinif: 5, ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-5/sunular/Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 18, soru: 15, etkinlik: 4, acik: false, ozet: 'Karşılaştırma, benzerlik, amaç ve neden işlevi kuran dil yapılarının cümledeki görevleri.' },
+    { id: '5-sozel-mantik', sinif: 5, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-5/sunular/Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 32, soru: 20, etkinlik: 5, acik: false, ozet: 'Kesin-olası bilgi ayrımı, tablo kurma, sıralama ve yer-yön mantık stratejileri.' },
+    { id: '5-gorsel-okuma', sinif: 5, ad: 'Görsel Okuma, Grafik ve Tablo Yorumlama', kat: 'Mantık & Görsel', dosya: 'turkce-5/sunular/Gorsel_Okuma_Grafik_ve_Tablo_Yorumlama_Sunusu.html', slayt: 25, soru: 11, etkinlik: 3, acik: false, ozet: 'Fotoğraf, afiş, tablo, sütun-çizgi-daire grafikleri ve kroki yorumlama etkinlikleri.' },
+
     // ================= 6. SINIF (16 SUNU) =================
     { id: '6-noktalama', sinif: 6, ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-6/sunular/6_Sinif_Noktalama_Isaretleri_Sunusu.html', slayt: 83, soru: 37, etkinlik: 11, acik: true, ozet: '14 noktalama işareti, güncel TDK kuralları, karıştırılan noktalar ve dokunmatik etkinlikler.' },
     { id: '6-yazim', sinif: 6, ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-6/sunular/6_Sinif_Yazim_Kurallari_Sunusu.html', slayt: 56, soru: 35, etkinlik: 10, acik: true, ozet: 'Büyük harfler, sayıların, kısaltmaların ve de/ki/mi eklerinin güncel TDK yazımı.' },
@@ -269,17 +288,11 @@
     }
   }
 
-  function besinciSinifMi(o) {
-    if (!o) return false;
-    return (+o.sinif === 5) || /^5(?:[a-zçğıöşü]|\/|-|\s|$)/i.test(String(o.sube || '').trim());
-  }
-
   function varsayilanSinif(o) {
-    if (besinciSinifMi(o)) return 6;
     const ham = o && o.sinif != null ? String(o.sinif) : '';
-    const m = ham.match(/\b([678])\b/) || ham.match(/([678])/);
+    const m = ham.match(/\b([5678])\b/) || ham.match(/([5678])/);
     const s = m ? +m[1] : +ham;
-    if (s === 6 || s === 7 || s === 8) return s;
+    if (s === 5 || s === 6 || s === 7 || s === 8) return s;
     return 7;
   }
 
@@ -362,12 +375,7 @@
       </div>`;
     }).join('');
 
-    const besinciNot = besinciSinifMi(o)
-      ? `<div class="note" style="margin:0 0 12px">5. sınıf etkileşimli Türkçe sunuları hazırlanıyor. Şimdilik temel konuları tekrar etmek için 6. sınıf sunularını inceleyebilirsin.</div>`
-      : '';
-
     return `<section class="card" id="ktSunularBolum">
-      ${besinciNot}
       <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">

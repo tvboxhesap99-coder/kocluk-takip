@@ -5,15 +5,16 @@ Bu belge, `kocluk-takip` projesinde canlı yayına (`origin/main` → `kocluktak
 ## 1. Otomatik Teknik Kalkan (Zorunlu)
 Tek komutla çalıştırılır:
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; & "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\skills\site-bakim-denetim\scripts\site-saglik-denetimi.ps1" -OzTest
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; & "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\skills\site-bakim-denetim\scripts\site-saglik-denetimi.ps1" -OzTest; node "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\scripts\tarayici-dogrula.js"
 ```
 **Geçiş Kriterleri:**
-- [ ] `Kritik = 0`
+- [ ] `Kritik = 0` ve `Orta = 0`
 - [ ] `Kırık Yerel Link = 0`
 - [ ] `CLS Eksik <img> = 0`
 - [ ] `UTF-8 Mojibake = 0`
 - [ ] `Regresyon Kalkanı = 0 ihlal` (`KURAL-01`..`KURAL-06`)
 - [ ] `Öz-Test Sonucu = 6 / 6`
+- [ ] `tarayici-dogrula.js`: 5 ana sayfa × 3 görünüm (`15/15` GEÇTİ, `0` yatay taşma, `0` konsol hatası)
 
 ## 2. Kritik Kullanıcı Akışları (Görsel + İşlevsel Kanıt)
 

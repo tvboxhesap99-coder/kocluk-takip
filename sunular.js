@@ -269,7 +269,13 @@
     }
   }
 
+  function besinciSinifMi(o) {
+    if (!o) return false;
+    return (+o.sinif === 5) || /^5(?:[a-zçğıöşü]|\/|-|\s|$)/i.test(String(o.sube || '').trim());
+  }
+
   function varsayilanSinif(o) {
+    if (besinciSinifMi(o)) return 6;
     const ham = o && o.sinif != null ? String(o.sinif) : '';
     const m = ham.match(/\b([678])\b/) || ham.match(/([678])/);
     const s = m ? +m[1] : +ham;
@@ -356,7 +362,12 @@
       </div>`;
     }).join('');
 
+    const besinciNot = besinciSinifMi(o)
+      ? `<div class="note" style="margin:0 0 12px">5. sınıf etkileşimli Türkçe sunuları hazırlanıyor. Şimdilik temel konuları tekrar etmek için 6. sınıf sunularını inceleyebilirsin.</div>`
+      : '';
+
     return `<section class="card" id="ktSunularBolum">
+      ${besinciNot}
       <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
         <div>
           <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">

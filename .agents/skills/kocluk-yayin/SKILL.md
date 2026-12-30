@@ -12,10 +12,10 @@ description: >-
 - Değişen CSS/JS dosyaları varsa `index.html` ve ortak sayfalar (`yayinlar.html`, `sonuclar.html` vb.) arasındaki `?v=` sürüm parametrelerini ve `<meta name="surum">` etiketini eşitle.
 - Sabit doğrulama listesini kontrol et: `.agents/dogrulama-matrisi.md`.
 
-## 2. Otomatik Sağlık ve Regresyon Kalkanı
-Aşağıdaki tek komutu çalıştır ve **Kritik=0, Regresyon Kalkanı=0 ihlal, Öz-Test=6/6** çıktısını doğrula:
+## 2. Otomatik Sağlık, Regresyon Kalkanı ve Tarayıcı Doğrulaması
+Aşağıdaki tek komutu çalıştır ve **Kritik=0, Orta=0, Regresyon Kalkanı=0 ihlal, Öz-Test=6/6** ile **15/15 tarayıcı kontrolü** sonucunu doğrula:
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; & "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\skills\site-bakim-denetim\scripts\site-saglik-denetimi.ps1" -OzTest
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; & "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\skills\site-bakim-denetim\scripts\site-saglik-denetimi.ps1" -OzTest; node "c:\Users\DELL\Downloads\kitap\kocluk-takip\.agents\scripts\tarayici-dogrula.js"
 ```
 
 ## 3. Görsel Kanıt ("Kanıt Yoksa Yayın Yok")

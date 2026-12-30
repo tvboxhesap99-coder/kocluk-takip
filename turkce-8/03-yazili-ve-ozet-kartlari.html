@@ -293,7 +293,9 @@
       let knownCards = saved.knownCards || {};
       let flippedCards = {};
       let cardFilter = "all";
-      let theme = saved.theme || (localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light");
+      let ktTema = "light";
+      try { ktTema = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light"; } catch (e) {}
+      let theme = saved.theme || ktTema;
       let printUnlocked = false;
       let printMode = "student";
 

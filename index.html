@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1"){document.documentElement.classList.add("kt-oturum");["app","auth","firestore"].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="fb/firebase-"+a+"-compat-10.12.2.js";document.head.appendChild(l)})}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261229b">
+<meta name="surum" content="20261230a">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -684,7 +684,7 @@ function netTrendi(dnList,ders){
     const W=300,H=74,Tp=20,B=8,x=i=>8+i*(W-16)/(son.length-1),y=n=>Tp+(1-Math.max(0,n)/mx)*(H-Tp-B);const pts=v.map((p,i)=>p?[x(i),y(p.n)]:null).filter(Boolean);
     const sonPt=pts[pts.length-1];
     return `<div class="nt"><div class="row" style="justify-content:space-between;align-items:baseline"><b class="nt-a">${esc(dersAd(k))}</b><span class="nt-v">${f1(last.n)}<span class="small"> / ${last.s} soru</span></span></div><div class="small">Son 3 deneme ort. <b>${f1(o3)}</b>${vv.length>3?` · Son ${vv.length} ort. <b>${f1(o6)}</b>`:''}</div>
-    <svg class="ksvg" viewBox="0 0 ${W} ${H}"><path d="M${pts[0][0]},${H-4} L${pts.map(p=>p.join(',')).join(' L')} L${sonPt[0]},${H-4} Z" fill="#3b7cf6" opacity=".12"/><polyline fill="none" stroke="#2563eb" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#1e40af"/>`).join('')}<text x="${sonPt[0]-2}" y="${Math.max(12,sonPt[1]-7)}" text-anchor="end" font-size="10.5" font-weight="800" fill="#1e3a8a">${f1(last.n)}</text></svg></div>`};
+    <svg class="ksvg" viewBox="0 0 ${W} ${H}"><path d="M${pts[0][0]},${H-4} L${pts.map(p=>p.join(',')).join(' L')} L${sonPt[0]},${H-4} Z" fill="#3b7cf6" opacity=".12"/><polyline fill="none" stroke="#2563eb" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#1e40af"/>`).join('')}<text x="${sonPt[0]-2}" y="${Math.max(12,sonPt[1]-7)}" text-anchor="end" font-size="10.5" font-weight="800" fill="var(--ink)">${f1(last.n)}</text></svg></div>`};
   return `<section class="k-sec"><h2>Ders Bazlı Net Trendi</h2><div class="nt-grid">${ders.map(kart).join('')}</div></section>`;
 }
 function soruAnalizi(d,ders,o){
@@ -2146,7 +2146,7 @@ document.addEventListener('keyup',e=>{if(!kisitli())return;if(e.key==='PrintScre
 function lsTurAyar(t){S.lsTur=t;const s=t==='soru';$('lsTur').value=t;$('lsGorusme').hidden=s;$('lsSoruAd').textContent=s?'Sorunuz':'Eklemek istedikleriniz';$('lsSoruIst').hidden=s;$('lsSoru').required=s}
 document.addEventListener('change',e=>{if(e.target.id==='lsTur')lsTurAyar(e.target.value)});
 document.addEventListener('submit',async e=>{if(e.target.id!=='lpSorForm')return;e.preventDefault();if(!window.firebase||!fs){durumYaz('lsDurum',bagMesaj());return}
-  if($('lsWeb').value)return;if(!$('lsKvkk')?.checked)return durumYaz('lsDurum','Devam etmek için KVKK onay kutusunu işaretleyin.');const son=+(localStorage.getItem('kocluk_soru_son')||0);if(Date.now()-son<60000)return durumYaz('lsDurum','Az önce bir soru gönderdiniz; lütfen biraz bekleyin.');
+  if($('lsWeb').value)return;if(!$('lsKvkk')?.checked)return durumYaz('lsDurum','Devam etmek için KVKK onay kutusunu işaretleyin.');let son=0;try{son=+(localStorage.getItem('kocluk_soru_son')||0)}catch(x){}if(Date.now()-son<60000)return durumYaz('lsDurum','Az önce bir soru gönderdiniz; lütfen biraz bekleyin.');
   const hamSoru=$('lsSoru').value.trim(),sn=$('lsSinif')?$('lsSinif').value:'',gor=$('lsTur').value==='gorusme',tek=x=>x.replace(/[·\s]+/g,' ').trim(),hedef=tek($('lsHedef').value),zaman=$('lsZaman').value;S.lsTur=$('lsTur').value;
   const v={ad:$('lsAd').value.trim(),rol:$('lsRol').value,iletisim:$('lsIletisim').value.trim(),soru:((sn?`[${sn}] `:'')+(gor?`[Ön görüşme] Hedef: ${hedef||'belirtilmedi'} · Uygun zaman: ${zaman||'fark etmez'}${hamSoru?'\n':''}`:'')+hamSoru).slice(0,1000),durum:'yeni',olusturma:firebase.firestore.FieldValue.serverTimestamp()};
   if(v.ad.length<2||v.iletisim.length<5||(!gor&&hamSoru.length<5))return durumYaz('lsDurum',gor?'Lütfen adınızı ve iletişim bilginizi yazın.':'Lütfen bütün alanları doldurun.');

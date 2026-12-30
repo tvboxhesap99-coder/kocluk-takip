@@ -275,7 +275,9 @@
       let dailyAnswers = saved.dailyAnswers || {};
       let checks = saved.checks || {};
       let speedIdx = 0;
-      let theme = saved.theme || (localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light");
+      let ktTema = "light";
+      try { ktTema = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light"; } catch (e) {}
+      let theme = saved.theme || ktTema;
       let printUnlocked = false;
       let printChoice = "strategy";
       let timerHandle = null, startTimeMs = 0, speedDone = false;

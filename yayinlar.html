@@ -7,10 +7,20 @@
 <title>Yayınlarımız · Koçluk Takip Yayınları</title>
 <meta name="description" content="Koçluk Takip Yayınları: Türkiye Yüzyılı Maarif Modeli'ne uyumlu 2.500'den fazla özgün soru, 6 ayrı interaktif örnek kitap (Zirve, Öğreten, Tam İnfografik ve Basamak 1-2-3 Serisi).">
 <link rel="canonical" href="https://kocluktakip.com.tr/yayinlar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koçluk Takip">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://kocluktakip.com.tr/yayinlar.html">
+<meta property="og:title" content="Yayınlarımız · Koçluk Takip Yayınları">
+<meta property="og:description" content="Türkiye Yüzyılı Maarif Modeli'ne uyumlu 2.500'den fazla özgün soru, 6 ayrı interaktif örnek kitap (Zirve, Öğreten, Tam İnfografik ve Basamak 1-2-3 Serisi).">
+<meta property="og:image" content="https://kocluktakip.com.tr/img/paylasim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1b2e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Yayınlarımız · Koçluk Takip Yayınları","inLanguage":"tr","url":"https://kocluktakip.com.tr/yayinlar.html","description":"Türkiye Yüzyılı Maarif Modeli'ne uyumlu 2.500'den fazla özgün soru, 6 ayrı interaktif örnek kitap.","publisher":{"@type":"Organization","name":"Koçluk Takip","url":"https://kocluktakip.com.tr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://kocluktakip.com.tr/"},{"@type":"ListItem","position":2,"name":"Yayınlarımız","item":"https://kocluktakip.com.tr/yayinlar.html"}]}]}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261220h">
+<link rel="stylesheet" href="stil.css?v=20261229b">
 <style>
   body{display:block!important;margin:0;padding:0!important;background:var(--bg);color:var(--ink)}
   .yy-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 24px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -218,7 +228,7 @@ const raf = document.getElementById('rafGrid');
 raf.innerHTML = KITAPLAR.map(k => `
   <button type="button" class="kitap-kart" data-kitap-ac="${k.id}">
     <div class="kk-vitrin">
-      <div class="kk-kapak"><img src="img/yayinlar/kitaplar/${k.id}/s1.webp" alt="${k.ad}" loading="lazy" decoding="async"></div>
+      <div class="kk-kapak"><img src="img/yayinlar/kitaplar/${k.id}/s1.webp" alt="${k.ad}" width="840" height="1188" loading="lazy" decoding="async"></div>
       <span class="kk-rozet">${k.rozet}</span>
     </div>
     <div class="kk-bilgi">
@@ -262,12 +272,12 @@ function kitapAc(id) {
     yapraklarHtml += `
       <div class="fb-yaprak" data-yaprak="${y}">
         <div class="fb-yuz on">
-          <img src="${sayfaYol(k, y * 2)}" alt="${k.ad} - Sayfa ${onNo}" draggable="false">
+          <img src="${sayfaYol(k, y * 2)}" alt="${k.ad} - Sayfa ${onNo}" width="840" height="1188" draggable="false">
           <div class="fb-filigran" aria-hidden="true"><span>KOÇLUK TAKİP YAYINLARI · ÖRNEK</span></div>
           <span class="fb-kose">${onNo === 1 ? 'Kapak · Çevir →' : onNo + ' · Çevir →'}</span>
         </div>
         <div class="fb-yuz arka">
-          <img src="${sayfaYol(k, y * 2 + 1)}" alt="${k.ad} - Sayfa ${arkaNo}" draggable="false">
+          <img src="${sayfaYol(k, y * 2 + 1)}" alt="${k.ad} - Sayfa ${arkaNo}" width="840" height="1188" draggable="false">
           <div class="fb-filigran" aria-hidden="true"><span>KOÇLUK TAKİP YAYINLARI · ÖRNEK</span></div>
           <span class="fb-kose">${arkaNo === k.sayfaSay ? '← Geri · Arka Kapak' : '← Geri · ' + arkaNo}</span>
         </div>
@@ -276,7 +286,7 @@ function kitapAc(id) {
 
   const seritHtml = Array.from({ length: k.sayfaSay }, (_, i) => `
     <button type="button" class="fb-mini" data-git-sayfa="${i}" title="Sayfa ${i + 1}">
-      <img src="${sayfaYol(k, i)}" alt="Sayfa ${i + 1}" loading="lazy">
+      <img src="${sayfaYol(k, i)}" alt="Sayfa ${i + 1}" width="48" height="66" loading="lazy">
       <span>${i + 1}</span>
     </button>`).join('');
 
@@ -300,7 +310,7 @@ function kitapAc(id) {
         </div>
       </div>
       <div class="fb-mobil">
-        <div class="fb-m-kart" id="fbMobilKart"><img id="fbMobilImg" src="${sayfaYol(k, 0)}" alt="${k.ad}" draggable="false"><div class="fb-filigran" aria-hidden="true"><span>KOÇLUK TAKİP YAYINLARI · ÖRNEK</span></div></div>
+        <div class="fb-m-kart" id="fbMobilKart"><img id="fbMobilImg" src="${sayfaYol(k, 0)}" alt="${k.ad}" width="840" height="1188" draggable="false"><div class="fb-filigran" aria-hidden="true"><span>KOÇLUK TAKİP YAYINLARI · ÖRNEK</span></div></div>
       </div>
       <div class="fb-kontrol">
         <button type="button" class="fb-btn" id="fbOnceki">← Önceki Sayfa</button>
@@ -407,7 +417,7 @@ function buyutAc(idx) {
         <button type="button" data-by-kapat aria-label="Kapat">✕</button>
       </div>
     </div>
-    <div class="yk-govde"><img src="${sayfaYol(aktifKitap, buyutIdx)}" alt="${aktifKitap.ad} - Sayfa ${buyutIdx + 1}" draggable="false"><div class="fb-filigran" aria-hidden="true"><span>KOÇLUK TAKİP YAYINLARI · ÖRNEK</span></div></div>
+    <div class="yk-govde"><img src="${sayfaYol(aktifKitap, buyutIdx)}" alt="${aktifKitap.ad} - Sayfa ${buyutIdx + 1}" width="840" height="1188" draggable="false"><div class="fb-filigran" aria-hidden="true"><span>KOÇLUK TAKİP YAYINLARI · ÖRNEK</span></div></div>
   </div>`;
 }
 function buyutKapat() {

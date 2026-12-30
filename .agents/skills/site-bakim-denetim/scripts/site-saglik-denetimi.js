@@ -168,6 +168,14 @@ for (const html of htmlDosyalar) {
       }
       continue;
     }
+    if (/type\s*=\s*["']?(?:importmap|application\/json)["']?/i.test(attrs)) {
+      try {
+        JSON.parse(body);
+      } catch (err) {
+        kritik.push(`Geçersiz JSON/importmap bloğu (${html.rel}): ${err.message}`);
+      }
+      continue;
+    }
     if (/\bsrc\s*=/i.test(attrs)) continue;
     if (/type\s*=\s*["']text\/(?!javascript)/i.test(attrs)) continue;
 
@@ -207,10 +215,12 @@ for (const html of htmlDosyalar) {
     }
   }
 
-  // KURAL-04 veri toplama: Yerel script/css ?v= sürüm parametreleri
+  // KURAL-04 veri toplama: Yerel script/css ?v= sürüm parametreleri (gerçek hedef dosya yoluna göre)
   VARLIK_RE.lastIndex = 0;
   while ((m = VARLIK_RE.exec(temizHtml)) !== null) {
-    const dosyaAd = m[1].split('?')[0].toLowerCase();
+    const goreliYol = m[1].split('?')[0];
+    const hedefTam = goreliYol.startsWith('/') ? path.join(ROOT, goreliYol.slice(1)) : path.join(klasor, goreliYol);
+    const dosyaAd = path.relative(ROOT, hedefTam).replace(/\\/g, '/').toLowerCase();
     const ver = m[2] || '(surumsuz)';
     if (!surumHaritasi.has(dosyaAd)) surumHaritasi.set(dosyaAd, new Map());
     const vmMap = surumHaritasi.get(dosyaAd);

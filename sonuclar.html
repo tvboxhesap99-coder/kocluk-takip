@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20261219215000">
+<meta name="surum" content="20261228132000">
 <title>Sınıf Sonuçları · Koçluk Takip</title>
 <meta name="description" content="Haftalık Türkçe denemelerinin cevap anahtarları, sınıf ortalamaları ve kodla sonuç sorgulama.">
 <link rel="canonical" href="https://kocluktakip.com.tr/sonuclar.html">
@@ -242,8 +242,8 @@ footer nav a.sosyal:hover{border-color:var(--teal);color:var(--teal);text-decora
 </div></section>
 <footer><div class="ic"><span>© 2026 Koçluk Takip. Tüm hakları saklıdır. <small class="surum" style="opacity:.55">· s.19.12-2150</small></span><nav aria-label="Sosyal medya ve yasal bağlantılar"><a class="sosyal" href="https://www.instagram.com/kocluktakip/" target="_blank" rel="noopener">Instagram</a><a class="sosyal" href="https://www.youtube.com/channel/UCRxxpvT37JZJUc8kUIxP0bA" target="_blank" rel="noopener">YouTube</a><a class="sosyal" href="https://x.com/kocluktakip" target="_blank" rel="noopener" aria-label="Koçluk Takip X">X</a><a href="mailto:iletisim@kocluktakip.com.tr">iletisim@kocluktakip.com.tr</a><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="gizlilik.html">Gizlilik Politikası</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a></nav></div></footer>
 
-<script src="ayar.js?v=5"></script>
-<script src="zirve-logo.js"></script>
+<script src="ayar.js?v=6"></script>
+<script src="zirve-logo.js?v=2"></script>
 <script src="fb/firebase-app-compat-10.12.2.js"></script>
 <script src="fb/firebase-firestore-compat-10.12.2.js"></script>
 <script>
@@ -410,14 +410,15 @@ function kodGoster(){
   const x=D.find(y=>y.id===sec),k=$('kod').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),el=$('sonuc');if(!x||!el)return;
   if(!k){el.innerHTML='';return}
   const i=x.liste.findIndex(o=>o.kod===k);if(i<0){el.innerHTML='<p class="hata">Bu kodla bir sonuç bulunamadı. Kodu kontrol edip yeniden dene.</p>';return}
-  const o=x.liste[i],sL=x.liste.filter(y=>y.sinif===o.sinif),si=sL.indexOf(o),sn=x.siniflar.find(s=>s.ad===o.sinif),fark=o.net-sn.ort,A=(x.anahtar||'').toUpperCase();
-  el.innerHTML=`<div class="sn-ust"><div><b>${f2(o.net)}</b><span>Net (${o.d} D · ${o.y} Y · ${o.b} B)</span></div><div><b>${sL.findIndex(z=>Math.round(z.net*100)===Math.round(o.net*100))+1}/${sL.length}</b><span>${esc(o.sinif)} sınıf sırası</span></div><div><b>${i+1}/${x.liste.length}</b><span>Genel sıra</span></div><div><b style="color:${fark>=0?'var(--teal)':'var(--red)'}">${fark>=0?'+':''}${f2(fark)}</b><span>Sınıf ortalamasına göre</span></div></div>
+  const o=x.liste[i],sL=x.liste.filter(y=>y.sinif===o.sinif),sn=x.siniflar.find(s=>s.ad===o.sinif),fark=sn?o.net-sn.ort:0,A=(x.anahtar||'').toUpperCase(),gSira=x.liste.findIndex(z=>Math.round(z.net*100)===Math.round(o.net*100))+1;
+  el.innerHTML=`<div class="sn-ust"><div><b>${f2(o.net)}</b><span>Net (${o.d} D · ${o.y} Y · ${o.b} B)</span></div><div><b>${sL.findIndex(z=>Math.round(z.net*100)===Math.round(o.net*100))+1}/${sL.length}</b><span>${esc(o.sinif)} sınıf sırası</span></div><div><b>${gSira}/${x.liste.length}</b><span>Genel sıra</span></div><div><b style="color:${fark>=0?'var(--teal)':'var(--red)'}">${fark>=0?'+':''}${f2(fark)}</b><span>Sınıf ortalamasına göre</span></div></div>
    ${o.c!=null&&A?`<div class="cevaplar">${[...A].map((a,q)=>{const c=(o.c[q]||' ').toUpperCase(),bos=c===' '||c==='-'||c==='.';return `<div class="${bos?'bo':c===a?'d':'y'}">${q+1}<b>${bos?'–':esc(c)}</b>${!bos&&c!==a?`<small>Doğru: ${a}</small>`:''}</div>`}).join('')}</div>`:''}`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('#temaDug');if(t){const r=document.documentElement,y=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=y;try{localStorage.setItem('kocluk_tema',y)}catch(x){}return}
   const m=e.target.closest('#menuDug');if(m){const ac=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',ac);m.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');$('mmenu').hidden=!ac;return}
   if(e.target.closest('[data-yildiz]')){yildizGosteri();return}
   const b=e.target.closest('[data-d]');if(b){sec=b.dataset.d;try{history.replaceState(null,'','#'+sec)}catch(x){}denemeCiz()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('mmenu'),d=$('menuDug');if(m&&!m.hidden){m.hidden=true;if(d){d.setAttribute('aria-expanded','false');d.setAttribute('aria-label','Menüyü aç');d.focus()}}}});
 document.addEventListener('submit',e=>{if(e.target.id==='araForm'){e.preventDefault();kodGoster()}if(e.target.id==='sinifForm'){e.preventDefault();kodAc($('sinifKod').value)}});
 document.addEventListener('input',e=>{if(e.target.id==='kod'&&e.target.value.trim().length===5)kodGoster()});
 
@@ -435,7 +436,7 @@ try{
 (function(){const benim=()=>(document.querySelector('meta[name=surum]')||{}).content||'';let son=0;
   async function bak(){if(Date.now()-son<30000||document.querySelector('.gok'))return;son=Date.now();
     try{const t=await (await fetch(location.pathname+'?s='+Date.now(),{cache:'no-store'})).text();const m=t.match(/<meta name="surum" content="([^"]+)"/);
-      if(m&&m[1]!==benim()){const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.value)return;location.reload()}}catch(x){}}
+      if(m&&m[1]!==benim()){const k='kt_sonuc_yenile_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.value)return;location.reload()}}catch(x){}}
   addEventListener('load',()=>setTimeout(bak,800));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')bak()});setInterval(bak,3*60000)})();
 </script>
 </body>

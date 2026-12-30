@@ -28,7 +28,7 @@
       (t.soruIds || []).forEach((id, i) => {
         const dg = t.anahtar[i], v = (t.cevap || {})[i] || '';
         if (!dg || v === dg) return;
-        const q = window.KT_Kutuphane.soru(id);
+        const q = window.KT_Kutuphane ? window.KT_Kutuphane.soru(id) : null;
         ekle('k_' + id, { tur: 'kut', test: t.id, soru: id, ders: q ? q.d : t.ders, konu: q ? q.k : t.baslik, dg, cev: v, t: +t.bitti });
       });
     }
@@ -97,7 +97,7 @@
       ${veli ? '' : `<details class="card katla-kart" style="margin-top:16px"><summary>Defterdeki sorular <span class="small">(${s.acik.length})</span></summary><ul class="plain yd-liste">${s.acik.slice(0, 60).map(x => satir(x, true)).join('')}</ul></details>`}`;
   }
   function sayfa(o) {
-    window.KT_Kutuphane.yukle();
+    if (window.KT_Kutuphane) window.KT_Kutuphane.yukle();
     return C.S.rol === 'ogrenci' ? ogrSayfa(o) : ozetSayfa(o, C.S.rol === 'veli');
   }
   // Öğrencinin "Bugün" ekranındaki hatırlatma
@@ -129,10 +129,11 @@
         <button type="button" class="btn-teal" data-yd-kapat>Deftere dön</button></div>`;
       return;
     }
-    const x = c.L[c.i], KT = window.KT_Kutuphane, q = x.tur === 'kut' ? KT.soru(x.soru) : x.q;
+    const x = c.L[c.i], KT = window.KT_Kutuphane, q = x.tur === 'kut' ? (KT ? KT.soru(x.soru) : null) : x.q;
     if (!q) {
-      d.innerHTML = `<div class="cz-ust"><div><b>${bas}</b></div><button type="button" class="cz-kapat" data-yd-kapat aria-label="Kapat">✕</button></div><div class="cz-sonuc"><p>${KT.hazir() ? 'Bu soru kütüphaneden kaldırılmış.' : 'Soru yükleniyor…'}</p>${KT.hazir() ? '<button type="button" class="btn-teal" data-yd-sonraki>Devam et</button>' : ''}</div>`;
-      if (!KT.hazir()) { KT.yukle(); clearTimeout(Y.zam); Y.zam = setTimeout(ciz, 500); }
+      const hazir = !KT || KT.hazir();
+      d.innerHTML = `<div class="cz-ust"><div><b>${bas}</b></div><button type="button" class="cz-kapat" data-yd-kapat aria-label="Kapat">✕</button></div><div class="cz-sonuc"><p>${hazir ? 'Bu soru kütüphaneden kaldırılmış.' : 'Soru yükleniyor…'}</p>${hazir ? '<button type="button" class="btn-teal" data-yd-sonraki>Devam et</button>' : ''}</div>`;
+      if (KT && !KT.hazir()) { KT.yukle(); clearTimeout(Y.zam); Y.zam = setTimeout(ciz, 500); }
       return;
     }
     const govde = x.tur === 'kut' ? KT.govde(q) : `${q.gorsel ? `<img src="${C.esc(q.gorsel)}" alt="Soru görseli" draggable="false">` : ''}<div class="cz-metin">${C.etMetin(q.metin || '')}</div>`;

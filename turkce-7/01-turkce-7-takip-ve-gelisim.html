@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7. Sınıf Türkçe · Ortak Yazılı Hazırlık</title>
+  <title>7. Sınıf Türkçe · Ortak Yazılı Hazırlık | Koçluk Takip</title>
+  <meta name="description" content="7. sınıf Türkçe Ortak Yazılı Hazırlık Merkezi: MEB Ek-1 detaylı konu anlatımı, indirilebilir 5 yazılı provası PDF, 14 çevirmeli özet kartı ve kazanım takibi." />
+  <link rel="canonical" href="https://kocluktakip.com.tr/turkce-7/01-turkce-7-takip-ve-gelisim.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Koçluk Takip" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://kocluktakip.com.tr/turkce-7/01-turkce-7-takip-ve-gelisim.html" />
+  <meta property="og:title" content="7. Sınıf Türkçe · Ortak Yazılı Hazırlık Merkezi | Koçluk Takip" />
+  <meta property="og:description" content="MEB Ek-1 detaylı konu anlatımı, 5 indirilebilir yazılı provası PDF, 14 özet kartı ve etkileşimli kazanım takibi." />
+  <meta property="og:image" content="https://kocluktakip.com.tr/img/paylasim.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0d1b2e" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"7. Sınıf Türkçe Ortak Yazılı Hazırlık Merkezi","educationalLevel":"7. Sınıf","learningResourceType":"Konu Anlatımı ve Yazılı Provası","inLanguage":"tr","isAccessibleForFree":true,"url":"https://kocluktakip.com.tr/turkce-7/01-turkce-7-takip-ve-gelisim.html","provider":{"@type":"Organization","name":"Koçluk Takip","url":"https://kocluktakip.com.tr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://kocluktakip.com.tr/"},{"@type":"ListItem","position":2,"name":"7. Sınıf Türkçe Ortak Yazılı Hazırlık","item":"https://kocluktakip.com.tr/turkce-7/01-turkce-7-takip-ve-gelisim.html"}]}]}</script>
+  <script>try{var t=localStorage.getItem("kocluk_tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -659,6 +673,8 @@
           state.provaRubrics = state.provaRubrics || {};
           state.knownCards = state.knownCards || {};
         }
+        const ktTema = localStorage.getItem("kocluk_tema");
+        if (ktTema === "dark" || ktTema === "light") state.theme = ktTema;
       } catch (e) {}
 
       let activeProvaIdx = 0;
@@ -916,6 +932,7 @@
       // Etkileşim Bağlantıları
       document.getElementById("themeToggleBtn").addEventListener("click", function () {
         state.theme = state.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("kocluk_tema", state.theme); } catch (e) {}
         save();
         applyTheme();
       });

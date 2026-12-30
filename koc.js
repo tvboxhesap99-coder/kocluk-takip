@@ -357,7 +357,7 @@ window.KT_KocKur = function (B) {
   function pencere(html) { const w = window.open('', '_blank'); if (!w) { alert('Yazdırma penceresi açılamadı. Tarayıcının açılır pencere iznini kontrol et.'); return false; } w.document.write(html); w.document.close(); return true; }
   const YAZDIR = '<script>addEventListener("load",function(){setTimeout(function(){print()},250)})<\/script>';
   // Logo sayfanın içine çizilir; yazdırma penceresi resim beklemez
-  const logoSvg = () => { const d = document.createElement('div'); try { window.zirveLogo(d, { oran: 1, sabit: true }); } catch (x) { } return (d.querySelector('svg') || { outerHTML: '' }).outerHTML; };
+  const logoSvg = () => { const d = document.createElement('div'); try { window.zirveLogo(d, { oran: 1, hareket: false }); } catch (x) { } return (d.querySelector('svg') || { outerHTML: '' }).outerHTML; };
   function aylikHtml(o, ay, t) {
     const v = aylikVeri(o, ay), c = v.c, L = v.seri.slice(-6), mx = Math.max(1, ...L.map(x => x.net), v.basla ? v.basla.net : 0), G = [...(v.basla && !v.seri.some(x => x.tarih === v.basla.tarih && x.ad === v.basla.ad) ? [{ ...v.basla, eski: 1 }] : []), ...L];
     const kpi = (b, a) => `<div class="k"><b>${b}</b><span>${a}</span></div>`, li = (A, f, bos) => A.length ? `<ul>${A.map(f).join('')}</ul>` : `<p class="b">${bos}</p>`, yz = x => '%' + Math.round(x * 100), hd = t.hd.filter(Boolean);

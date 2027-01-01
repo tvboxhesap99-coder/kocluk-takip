@@ -20,6 +20,7 @@
   V['soruTakip/t1'] = { ogrenci: 'o1', hafta: pztOf(gun(23)), kalemler: { 'matematik|Rasyonel Sayılar': { ders: 'matematik', konu: 'Rasyonel Sayılar', seviye: 'kritik', hedef: 40, cozulen: 70, dogru: 40 } } };
   V['kutuphaneSoru/p1'] = { sira: 1, veri: JSON.stringify(Array.from({ length: 30 }, (_, i) => ({ id: 's' + i, ders: i % 2 ? 'turkce' : 'matematik', unite: 'Ünite 1', konu: 'Örnek konu', kaynak: 'basamak', soru: 'Örnek soru ' + (i + 1), metin: 'Örnek soru ' + (i + 1), siklar: ['A', 'B', 'C', 'D'], s: ['A', 'B', 'C', 'D'] }))) };
   V['kutuphaneAnahtar/7'] = { cevap: JSON.stringify(Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['s' + i, 'A']))) };
+  V['kutuphaneSoru/icerik'] = { sira: 9999, veri: '[]', anahtar: btoa('0123456789abcdef0123456789abcdef') };
   if (localStorage.getItem('sahte_kutuphane_yok')) delete V['kutuphaneSoru/p1'];
   window.__OKUMA = {};
   window.__VERI = V;

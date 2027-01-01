@@ -294,6 +294,22 @@ with sync_playwright() as pw:
     e.p.evaluate("()=>{location.hash='#yanlis'}"); e.p.wait_for_timeout(1200); e.p.evaluate("()=>{location.hash='#kutuphane'}"); e.p.wait_for_timeout(1200)
     kontrol('sayfa donmuyor, sürekli yeniden yüklemiyor', e.p.evaluate("__OKUMA.kutuphaneSoru") <= 2 and e.p.locator('[data-kt-tekrar]').count() == 1); e.c.close()
 
+    print('Kilitli içerik')
+    enc = sorted(KOK.glob('turkce-*/**/*.enc')); sizan = [f for f in enc if f.name.endswith('.html.enc') and (len((KOK / str(f)[:-4]).read_bytes()) > 1500 or 'data-kilit' not in pathlib.Path(str(f)[:-4]).read_text(encoding='utf-8'))] + [f for f in enc if f.name.endswith('.pdf.enc') and pathlib.Path(str(f)[:-4]).exists()]
+    kontrol('kilitli dosyaların açık kopyası yok', len(enc) > 200 and not sizan, str(sizan[:3]))
+    acik = [a for g in '5678' for s in __import__('json').loads(__import__('re').search(r'KONULAR = (\[.*?\]);', (KOK / f'turkce-{g}/etkinlik-ve-testler.html').read_text(encoding='utf-8'), 16)[1]) if not s['vitrin'] for a in [f'turkce-{g}/interaktif-testler/{s["slug"]}.html'] if s['ca'] or not (KOK / (a + '.enc')).exists()]
+    kontrol('kilitli konuların hepsi şifreli, cevapları sayfada yok', not acik, str(acik[:3]))
+    SAYFA = 'turkce-6/interaktif-testler/ek-ve-kok-bilgisi.html'
+    e = Ekran(b, TEL); e.git(SAYFA); e.p.wait_for_timeout(700)
+    kontrol('girişsiz açılmıyor', e.p.locator('a[href="/index.html#giris"]').count() == 1 and e.p.evaluate("typeof SORULAR") == 'undefined' and e.tasma() <= 0); e.c.close()
+    e = Ekran(b, TEL, rol='ogrenci'); e.git(); e.p.wait_for_timeout(1500)
+    sifreli = e.p.evaluate("""async()=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode('0123456789abcdef0123456789abcdef'),'AES-GCM',false,['encrypt']);const iv=new Uint8Array(12);
+      const s=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode('<!DOCTYPE html><html lang="tr"><body><h1>Kilit açıldı ğüşıöç</h1><script>window.calisti=1<\\/script></body></html>')));return [...iv,...s]}""")
+    e.p.route('**/*.enc*', lambda r: r.fulfill(body=bytes(sifreli), content_type='application/octet-stream')); e.git(SAYFA); e.p.wait_for_timeout(700)
+    kontrol('giriş yapan öğrencide açılıyor', e.p.locator('h1').inner_text() == 'Kilit açıldı ğüşıöç' and e.p.evaluate('window.calisti') == 1)
+    e.git(); e.p.wait_for_timeout(1500); e.pencereKapat(); e.p.locator('#cikis').click(); e.p.wait_for_timeout(1500)
+    kontrol('çıkışta anahtar siliniyor', e.p.evaluate("localStorage.getItem('kt_icerik')") is None); e.c.close()
+
     print('Hata kaydı')
     e = Ekran(b, TEL, rol='ogrenci'); e.git(); e.p.wait_for_timeout(1500)
     for _ in range(3):

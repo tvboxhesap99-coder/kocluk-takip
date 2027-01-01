@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";if(localStorage.getItem("kt_oturum")==="1"){document.documentElement.classList.add("kt-oturum");["app","auth","firestore"].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="script";l.href="fb/firebase-"+a+"-compat-10.12.2.js";document.head.appendChild(l)})}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="surum" content="20270101c">
+<meta name="surum" content="20270101d">
 <title>Koçluk Takip · 5, 6, 7. sınıf ve LGS öğrenci koçluğu</title>
 <meta name="description" content="Deneme sonuçlarından haftalık plan çıkaran öğrenci koçluğu: konu konu eksik analizi, öğrenci ve veliye ayrı giriş, düzenli takip. 5, 6, 7. sınıf ve LGS öğrencileri için.">
 <link rel="canonical" href="https://kocluktakip.com.tr/">
@@ -122,8 +122,9 @@
 <script src="hata.js?v=2"></script>
 <script src="ayar.js?v=6"></script>
 <script src="zirve-logo.js?v=2"></script>
-<script src="kutuphane.js?v=15"></script>
-<script src="sunular.js?v=6"></script>
+<script src="kutuphane.js?v=16"></script>
+<script src="kilit.js?v=1"></script>
+<script src="sunular.js?v=7"></script>
 <script src="yanlis.js?v=3"></script>
 <script src="etki.js?v=2"></script>
 <script src="bildirim.js?v=3"></script>
@@ -2669,8 +2670,9 @@ function baglan(){
     // Kişi "Çıkış"a basmadan oturum kapandıysa nedenini araştırmak için hata kaydına düşer (girişten sonra gönderilir).
     try{if(!u&&localStorage.getItem('kt_oturum')==='1'&&Date.now()-(+localStorage.getItem('kt_cikis')||0)>60000&&window.KT_Hata)KT_Hata.ekle('Oturum kendiliğinden kapandı ('+new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})+')','oturum')}catch(e){}
     try{u?localStorage.setItem('kt_oturum','1'):localStorage.removeItem('kt_oturum')}catch(e){}
+    if(!u&&window.KT_Kilit)KT_Kilit.sil();
     if(!u){S.rol=null;S.yuklendi=true;if(S.lpOnCizim&&document.querySelector('.giris.lp')){S.lpOnCizim=false;sohbetGorunum();return}const girisIstek=location.hash==='#giris';if(girisIstek)S.girisAcik=true;S.lpOnCizim=false;ciz();if(girisIstek)requestAnimationFrame(()=>girisPencere(true));return}
-    S.rol=ogretmenEposta(u.email)?'ogretmen':'ogrenci';if(S.rol==='ogretmen'){kocYukle();try{localStorage.setItem('kt_ben','1')}catch(e){}ziyaretYukle(true)}
+    S.rol=ogretmenEposta(u.email)?'ogretmen':'ogrenci';if(window.KT_Kilit)KT_Kilit.al(fs);if(S.rol==='ogretmen'){kocYukle();try{localStorage.setItem('kt_ben','1')}catch(e){}ziyaretYukle(true)}
     S.db=S.rol==='ogretmen'?fs:null;S.yuklendi=false;ciz();
     const zam=setTimeout(()=>{if(!S.yuklendi){S.hata='Veriye şu an ulaşılamıyor; bağlantınızı kontrol edin.';S.yuklendi=true;ciz()}},10000);
     let cizZ=null;const cizPlanla=()=>{clearTimeout(cizZ);cizZ=setTimeout(ciz,45)};

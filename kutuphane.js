@@ -97,7 +97,7 @@
         C.fs().collection('kutuphaneSoru').get(),
         ogrt ? C.fs().doc('kutuphaneAnahtar/7').get() : null
       ]).then(([sn, an]) => {
-        const L = sn.docs.map(x => x.data()).sort((a, b) => a.sira - b.sira);
+        const L = sn.docs.filter(x => x.id !== 'icerik').map(x => x.data()).sort((a, b) => a.sira - b.sira);
         if (!L.length) throw new Error('soru bulunamadı');
         const sorular = L.flatMap(x => JSON.parse(x.veri));
         idbYaz(sorular);

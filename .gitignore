@@ -3,3 +3,7 @@ kutuphane-7.json
 *yedek*.json
 ekranlar/
 __pycache__/
+
+# Kilitli içerik: anahtar ve çözülmüş dosyalar depoya girmez
+kilit-anahtari.txt
+acik/

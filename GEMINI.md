@@ -20,6 +20,12 @@ Bu depo kocluktakip.com.tr sitesidir. `main` dalına gönderilen her değişikli
 - `stil.css` değişince `index.html` içindeki `stil.css?v=` numarasını, her yayında `surum` etiketini yenile.
 - Gerçek öğrenci bilgisi, şifre, gizli anahtar ve cevaplı soru dosyası (`kutuphane-7.json`) depoya girmez.
 
+## Kilitli içerik
+
+- Öğrenci panelindeki (vitrin dışı) testler, etkinlikler, PDF'ler ve sunular depoda şifreli `.enc` dosyası olarak durur. Aynı addaki `.html` yalnızca kısa bir açılış sayfasıdır; içerik oraya yazılmaz.
+- Düzenlemek için: `python araclar/kilit.py ac`, `acik/` içindeki dosyayı değiştir, sonra `python araclar/kilit.py kilitle`. Anahtar `kilit-anahtari.txt` dosyasındadır.
+- `acik/` klasörü, `kilit-anahtari.txt` ve kilitli konuların cevap anahtarı (`ca`) depoya girmez.
+
 ## Yayından önce
 
 1. `python testler/calistir.py` çalıştır (kurulum: `pip install playwright` ve `playwright install chromium`). Hata varsa yayınlama. Kontrolü geçirmek için testi silme ya da gevşetme.

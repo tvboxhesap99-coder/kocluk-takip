@@ -43,7 +43,8 @@
 
   const EKSTRA_KONULAR = [
     { id: '7-anlamca-celisen', slug: 'anlamca-celisen-sozcukler', sinif: 7, ad: 'Anlamca Çelişen Sözcükler', kat: 'Dil Bilgisi', ozet: 'Kesinlik ile olasılık/yaklaşıklık bildiren sözcüklerin aynı cümlede çelişmesi (2026–2027 TYMM).' },
-    { id: '8-cumle-turleri', slug: 'cumle-turleri', sinif: 8, ad: 'Cümle Türleri', kat: 'Dil Bilgisi', ozet: 'Yüklemin türüne, ögelerin dizilişine, anlamına ve yapısına göre cümleler.' }
+    { id: '8-cumle-turleri', slug: 'cumle-turleri', sinif: 8, ad: 'Cümle Türleri', kat: 'Dil Bilgisi', ozet: 'Yüklemin türüne, ögelerin dizilişine, anlamına ve yapısına göre cümleler.' },
+    { id: '8-anlamsal-bozukluk', slug: 'anlamsal-anlatim-bozukluklari', sinif: 8, ad: 'Anlamsal Anlatım Bozuklukları', kat: 'Dil Bilgisi', ozet: 'Gereksiz, çelişen, yanlış anlamda ve yanlış yerde kullanılan sözcükler.' }
   ];
 
   const SINIFLAR = [
@@ -447,7 +448,7 @@
       </div>
       <div class="kt-grid" style="margin-top:14px">${kartlarHtml}</div>` : (() => {
         const klasor = 'turkce-' + sinifSec;
-        const tumKonular = sinifSunular.map(s => ({ id: s.id, slug: SLUG_MAP[s.id] || s.id, ad: s.ad, kat: s.kat, ozet: s.ozet }))
+        const tumKonular = sinifSunular.map(s => ({ id: s.id, slug: SLUG_MAP[s.id] || s.id, ad: s.ad, kat: s.kat, ozet: s.ozet, acik: s.acik }))
           .concat(EKSTRA_KONULAR.filter(x => x.sinif === sinifSec));
         const kats2 = [{ id: 'tumu', ad: `Tümü (${tumKonular.length})` }].concat(
           KATEGORI_LIST.filter(k => tumKonular.some(x => x.kat === k)).map(k => ({ id: k, ad: k }))
@@ -455,13 +456,14 @@
         const fListe = filtre === 'tumu' ? tumKonular : tumKonular.filter(x => x.kat === filtre);
         const kHtml = fListe.map(k => {
           let acts = '';
+          const kl = k.acik ? '' : ' data-kt-kilitli'; // kilitli PDF şifreli durur, tıklanınca çözülüp indirilir
           if (turSec === 'cevrimici') {
             acts = `<a class="btn-teal" href="${klasor}/cevrimici-etkinlikler/${C.esc(k.slug)}.html" target="_blank" rel="noopener">Etkinliğe Başla →</a>`;
           } else if (turSec === 'pdf-etkinlik') {
-            acts = `<a class="btn-teal" href="${klasor}/pdf-etkinlikler/pdf/${C.esc(k.slug)}-cevapsiz.pdf" download>⬇ Cevapsız PDF</a>` +
-                   `<a class="btn-ghost" href="${klasor}/pdf-etkinlikler/pdf/${C.esc(k.slug)}-cevapli.pdf" download>✓ Cevaplı PDF</a>`;
+            acts = `<a class="btn-teal" href="${klasor}/pdf-etkinlikler/pdf/${C.esc(k.slug)}-cevapsiz.pdf" download${kl}>⬇ Cevapsız PDF</a>` +
+                   `<a class="btn-ghost" href="${klasor}/pdf-etkinlikler/pdf/${C.esc(k.slug)}-cevapli.pdf" download${kl}>✓ Cevaplı PDF</a>`;
           } else if (turSec === 'pdf-test') {
-            acts = `<a class="btn-teal" href="${klasor}/pdf-testler/pdf/${C.esc(k.slug)}-test-1.pdf" download>⬇ PDF İndir</a>` +
+            acts = `<a class="btn-teal" href="${klasor}/pdf-testler/pdf/${C.esc(k.slug)}-test-1.pdf" download${kl}>⬇ PDF İndir</a>` +
                    `<a class="btn-ghost" href="${klasor}/interaktif-testler/${C.esc(k.slug)}.html" target="_blank" rel="noopener">▶ Çevrim İçi Çöz</a>`;
           } else {
             acts = `<a class="btn-teal" href="${klasor}/interaktif-testler/${C.esc(k.slug)}.html" target="_blank" rel="noopener">İnteraktif Testi Başlat →</a>`;
@@ -496,6 +498,16 @@
       if (kat) { filtre = kat.dataset.ktsKat; if (C && C.ciz) C.ciz(); return; }
       const acBtn = e.target.closest('[data-kts-ac]');
       if (acBtn && C) { sunuAc(acBtn.dataset.ktsAc, C.ogrenci()); return; }
+      const kp = e.target.closest('[data-kt-kilitli]');
+      if (kp) {
+        e.preventDefault();
+        if (kp.dataset.mesgul) return;
+        const yazi = kp.textContent; kp.dataset.mesgul = '1'; kp.textContent = 'Hazırlanıyor…';
+        KT_Kilit.pdf(kp.getAttribute('href')).catch(err => {
+          alert(err.kod === 'giris' ? 'Dosya açılamadı. Çıkış yapıp yeniden giriş yapın.' : 'Dosya indirilemedi. Bağlantınızı kontrol edip yeniden deneyin.');
+        }).finally(() => { kp.textContent = yazi; delete kp.dataset.mesgul; });
+        return;
+      }
       if (e.target.closest('[data-kts-kapat]')) { sunuKapat(); return; }
     });
     document.addEventListener('keydown', e => {

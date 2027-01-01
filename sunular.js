@@ -6,7 +6,44 @@
   let sinifSec = null; // 5, 6, 7 veya 8 (ilk açılışta öğrencinin sınıfına göre otomatik belirlenir)
   let sonOgrId = null;
   let filtre = 'tumu';
+  let turSec = 'sunular'; // 'sunular' | 'cevrimici' | 'pdf-etkinlik' | 'pdf-test' | 'interaktif-test'
   let acik = null; // { sunu, ogrenciId, saltOkunur, veri, zamanlayici, kirli }
+
+  const TURLER = [
+    { id: 'sunular', ad: '📽️ Ders Sunuları' },
+    { id: 'cevrimici', ad: '🧩 Çevrim İçi Etkinlikler' },
+    { id: 'pdf-etkinlik', ad: '📄 PDF Etkinlikler' },
+    { id: 'pdf-test', ad: '📝 PDF Testler' },
+    { id: 'interaktif-test', ad: '✅ İnteraktif Testler' }
+  ];
+
+  const SLUG_MAP = {
+    '5-noktalama': 'noktalama-isaretleri', '5-yazim': 'yazim-kurallari', '5-metinde-anlam': 'metinde-anlam', '5-soz-sanatlari': 'soz-sanatlari',
+    '5-sozcukte-anlam': 'sozcukte-anlam', '5-sozcukler-arasi': 'sozcukler-arasi-anlam-iliskileri', '5-soz-gruplari': 'soz-gruplari',
+    '5-cumlede-anlam': 'cumlede-anlam', '5-gecis-baglanti': 'gecis-ve-baglanti-ifadeleri', '5-metin-yapisi': 'metin-yapisi',
+    '5-isimler': 'isimler', '5-sifatlar': 'ismi-niteleyen-ve-belirten-sozcukler', '5-zamirler': 'ismin-yerini-tutan-sozcukler',
+    '5-islev-temelli': 'islev-temelli-dil-yapilari', '5-sozel-mantik': 'sozel-mantik-ve-muhakeme', '5-gorsel-okuma': 'gorsel-okuma-grafik-ve-tablo',
+    '6-noktalama': 'noktalama-isaretleri', '6-yazim': 'yazim-kurallari', '6-ses-olaylari': 'ses-olaylari', '6-soz-sanatlari': 'soz-sanatlari',
+    '6-sozcukte-anlam': 'sozcukte-anlam', '6-sozcukler-arasi': 'sozcukler-arasi-anlam-iliskileri', '6-soz-gruplari': 'soz-gruplari',
+    '6-cumlede-anlam': 'cumlede-anlam', '6-gecis-baglanti': 'gecis-ve-baglanti-ifadeleri', '6-metinde-anlam': 'metinde-anlam',
+    '6-metin-yapisi': 'metin-yapisi', '6-ek-kok': 'ek-ve-kok-bilgisi', '6-ozne-yuklem': 'ozne-yuklem-uyumu',
+    '6-islev-temelli': 'islev-temelli-dil-yapilari', '6-sozel-mantik': 'sozel-mantik-ve-muhakeme', '6-gorsel-okuma': 'gorsel-okuma-grafik-ve-tablo',
+    'noktalama': 'noktalama-isaretleri', 'yazim': 'yazim-kurallari', 'metinde-anlam': 'metinde-anlam', 'soz-sanatlari': 'soz-sanatlari',
+    'sozcukte-anlam': 'sozcukte-anlam', 'sozcukler-arasi': 'sozcukler-arasi-anlam-iliskileri', 'soz-gruplari': 'soz-gruplari',
+    'ikilemeler': 'ikilemeler', 'cumlede-anlam': 'cumlede-anlam', 'gecis-baglanti': 'gecis-ve-baglanti-ifadeleri',
+    'dusunceyi-gelistirme': 'dusunceyi-gelistirme-yollari', 'ikna-teknikleri': 'ikna-teknikleri', 'metin-turleri': 'metin-turleri',
+    'metin-yapilari': 'metin-yapilari', 'siir-bilgisi': 'siir-bilgisi', 'isim-cekim': 'isim-cekim-ekleri', 'fiil-cekim': 'fiil-cekim-ekleri',
+    'zarflar': 'zarflar', 'islev-temelli': 'islev-temelli-dil-yapilari', 'sozel-mantik': 'sozel-mantik-ve-muhakeme', 'tablo-grafik': 'tablo-grafik-ve-gorsel-okuma',
+    '8-fiilimsiler': 'fiilimsiler', '8-cumlenin-ogeleri': 'cumlenin-ogeleri', '8-noktalama': 'noktalama-isaretleri', '8-yazim': 'yazim-kurallari',
+    '8-fiilde-cati': 'fiilde-cati', '8-cumlede-vurgu': 'cumlede-vurgu', '8-anlatim-bozukluklari': 'yapisal-anlatim-bozukluklari',
+    '8-sozcukte-anlam': 'sozcukte-anlam', '8-sozcukler-arasi': 'sozcukler-arasi-anlam-iliskileri', '8-deyim-atasozu': 'deyimler-atasozleri-ve-ozdeyisler',
+    '8-cumlede-anlam': 'cumlede-anlam', '8-gecis-baglanti': 'gecis-ve-baglanti-ifadeleri', '8-parcada-anlam': 'parcada-anlam',
+    '8-metin-turleri': 'metin-turleri', '8-soz-sanatlari': 'soz-sanatlari', '8-sozel-mantik': 'sozel-mantik-ve-muhakeme', '8-tablo-grafik': 'tablo-grafik-ve-gorsel-okuma'
+  };
+
+  const EKSTRA_KONULAR = [
+    { id: '7-anlamca-celisen', slug: 'anlamca-celisen-sozcukler', sinif: 7, ad: 'Anlamca Çelişen Sözcükler', kat: 'Dil Bilgisi', ozet: 'Kesinlik ile olasılık/yaklaşıklık bildiren sözcüklerin aynı cümlede çelişmesi (2026–2027 TYMM).' }
+  ];
 
   const SINIFLAR = [
     { id: 5, ad: '5. Sınıf', baslik: '5. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '523 Slayt · 393 Soru · 118 Etkinlik' },
@@ -75,11 +112,11 @@
     { id: 'ikna-teknikleri', sinif: 7, ad: 'İkna Teknikleri', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Ikna_Teknikleri_Sunusu.html', slayt: 51, soru: 48, etkinlik: 17, acik: false, ozet: 'Toplumsal kanıt, otorite, kıtlık, karşılıkta bulunma ve etkileşimli ikna sahneleri.' },
     { id: 'metin-turleri', sinif: 7, ad: 'Metin Türleri', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metin_Turleri_Sunusu.html', slayt: 116, soru: 79, etkinlik: 13, acik: false, ozet: 'Söyleşi, deneme, hikâye, roman, masal, fabl, destan, anı, günlük, gezi, mektup, biyografi, tiyatro ve haber.' },
     { id: 'metin-yapilari', sinif: 7, ad: 'Metin Yapıları', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metin_Yapilari_Sunusu.html', slayt: 69, soru: 51, etkinlik: 9, acik: false, ozet: 'Zaman sırası, neden-sonuç, sorun-çözüm, karşılaştırma ve betimleme metin yapıları.' },
-    { id: 'siir-bilgisi', sinif: 7, ad: 'Şiir Bilgisi', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Siir_Bilgisi_Sunusu.html', slayt: 76, soru: 68, etkinlik: 11, acik: false, ozet: 'Ölçü, durak, redif, kafiye çeşitleri, kafiye düzeni ve şiir türleri.' },
+    { id: 'siir-bilgisi', sinif: 7, ad: 'Şiir Bilgisi', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Siir_Bilgisi_Sunusu.html', slayt: 76, soru: 68, etkinlik: 11, acik: false, ozet: 'Dize, kıta, nakarat, hece ölçüsü, ses benzerliği (kafiye/redif), duygu ve tema çözümlemesi.' },
     { id: 'isim-cekim', sinif: 7, ad: 'İsim Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Isim_Cekim_Ekleri_Sunusu.html', slayt: 62, soru: 51, etkinlik: 11, acik: false, ozet: 'Çoğul, hâl (durum), iyelik ve ilgi ekleri; karıştırılan ek ayrımları.' },
-    { id: 'fiil-cekim', sinif: 7, ad: 'Fiil Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Fiil_Cekim_Ekleri_Sunusu.html', slayt: 85, soru: 98, etkinlik: 22, acik: false, ozet: 'Haber (zaman) ve dilek kipleri, kişi ekleri, olumsuzluk ve soru eki.' },
-    { id: 'zarflar', sinif: 7, ad: 'Zarflar', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Zarflar_Sunusu.html', slayt: 59, soru: 56, etkinlik: 11, acik: false, ozet: 'Durum, zaman, yer-yön, miktar ve soru zarfları; sıfatla karışan yönler.' },
-    { id: 'islev-temelli', sinif: 7, ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 44, soru: 38, etkinlik: 6, acik: false, ozet: 'Edat, bağlaç ve ünlemlerin cümleye kattığı işlev ve anlam ilişkileri.' },
+    { id: 'fiil-cekim', sinif: 7, ad: 'Fiil Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Fiil_Cekim_Ekleri_Sunusu.html', slayt: 85, soru: 98, etkinlik: 22, acik: false, ozet: 'TYMM 4 işlevsel zaman boyutu (gerçekleşme anı, öncesi, sonrası, süreklilik), dilek-istek-gereklilik-emir, kişi ve soru eki.' },
+    { id: 'zarflar', sinif: 7, ad: 'Zarflar', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Zarflar_Sunusu.html', slayt: 59, soru: 56, etkinlik: 11, acik: false, ozet: 'Fiilleri durum, zaman, yer-yön, miktar ve soru yönünden belirten söz varlığı ile zaman-durum işlevli yapılar.' },
+    { id: 'islev-temelli', sinif: 7, ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 44, soru: 38, etkinlik: 6, acik: false, ozet: 'Zıtlık, sınırlama, istek, olumsuzluk ve zaman yönüyle başlangıç-bitiş bildiren işlevsel dil yapıları.' },
     { id: 'sozel-mantik', sinif: 7, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 44, soru: 30, etkinlik: 5, acik: false, ozet: 'Sıralama, eşleştirme, tablo kurma, şifreleme ve çoklu olasılık stratejileri.' },
     { id: 'tablo-grafik', sinif: 7, ad: 'Tablo, Grafik ve Görsel Okuma', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Tablo_Grafik_ve_Gorsel_Okuma_Sunusu.html', slayt: 35, soru: 28, etkinlik: 7, acik: false, ozet: 'Sütun, çizgi, daire grafikleri, infografik ve karikatür yorumlama.' },
 
@@ -394,6 +431,10 @@
           return `<button type="button" data-kts-sinif="${sf.id}" aria-pressed="${sinifSec === sf.id}">${C.esc(sf.ad)} <span>${adet}</span></button>`;
         }).join('')}
       </div>
+      <div class="kts-filtre" role="group" aria-label="İçerik türü seçimi" style="margin-top:10px">
+        ${TURLER.map(t => `<button type="button" data-kts-tur="${t.id}" aria-pressed="${turSec === t.id}">${t.ad}</button>`).join('')}
+      </div>
+      ${turSec === 'sunular' ? `
       <div class="kt-kpi">
         <div><b>${baslanan} / ${sinifSunular.length}</b><span>Başlanan Sunu</span></div>
         <div><b>${biten}</b><span>Tamamlanan</span></div>
@@ -403,7 +444,42 @@
       <div class="kts-filtre" role="group" aria-label="Sunu kategorileri">
         ${kategoriler.map(kt => `<button type="button" data-kts-kat="${C.esc(kt.id)}" aria-pressed="${filtre === kt.id}">${C.esc(kt.ad)}</button>`).join('')}
       </div>
-      <div class="kt-grid" style="margin-top:14px">${kartlarHtml}</div>
+      <div class="kt-grid" style="margin-top:14px">${kartlarHtml}</div>` : (() => {
+        const klasor = 'turkce-' + sinifSec;
+        const tumKonular = sinifSunular.map(s => ({ id: s.id, slug: SLUG_MAP[s.id] || s.id, ad: s.ad, kat: s.kat, ozet: s.ozet }))
+          .concat(EKSTRA_KONULAR.filter(x => x.sinif === sinifSec));
+        const kats2 = [{ id: 'tumu', ad: `Tümü (${tumKonular.length})` }].concat(
+          KATEGORI_LIST.filter(k => tumKonular.some(x => x.kat === k)).map(k => ({ id: k, ad: k }))
+        );
+        const fListe = filtre === 'tumu' ? tumKonular : tumKonular.filter(x => x.kat === filtre);
+        const kHtml = fListe.map(k => {
+          let acts = '';
+          if (turSec === 'cevrimici') {
+            acts = `<a class="btn-teal" href="${klasor}/cevrimici-etkinlikler/${C.esc(k.slug)}.html" target="_blank" rel="noopener">Etkinliğe Başla →</a>`;
+          } else if (turSec === 'pdf-etkinlik') {
+            acts = `<a class="btn-teal" href="${klasor}/pdf-etkinlikler/pdf/${C.esc(k.slug)}-cevapsiz.pdf" download>⬇ Cevapsız PDF</a>` +
+                   `<a class="btn-ghost" href="${klasor}/pdf-etkinlikler/pdf/${C.esc(k.slug)}-cevapli.pdf" download>✓ Cevaplı PDF</a>`;
+          } else if (turSec === 'pdf-test') {
+            acts = `<a class="btn-teal" href="${klasor}/pdf-testler/pdf/${C.esc(k.slug)}-test-1.pdf" download>⬇ PDF İndir</a>` +
+                   `<a class="btn-ghost" href="${klasor}/interaktif-testler/${C.esc(k.slug)}.html" target="_blank" rel="noopener">▶ Çevrim İçi Çöz</a>`;
+          } else {
+            acts = `<a class="btn-teal" href="${klasor}/interaktif-testler/${C.esc(k.slug)}.html" target="_blank" rel="noopener">İnteraktif Testi Başlat →</a>`;
+          }
+          return `<div class="kt-tkart">
+            <div class="row" style="justify-content:space-between;gap:6px;align-items:center">
+              <span class="tag t-teal">${C.esc(k.kat)}</span>
+              <span class="tag t-ok">✓ Açık</span>
+            </div>
+            <h3 class="kt-tbas">${C.esc(k.ad)}</h3>
+            <p class="small kt-tkonu">${C.esc(k.ozet)}</p>
+            <div class="row" style="gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap">${acts}</div>
+          </div>`;
+        }).join('');
+        return `<div class="kts-filtre" role="group" aria-label="Konu kategorileri">
+          ${kats2.map(kt => `<button type="button" data-kts-kat="${C.esc(kt.id)}" aria-pressed="${filtre === kt.id}">${C.esc(kt.ad)}</button>`).join('')}
+        </div>
+        <div class="kt-grid" style="margin-top:14px">${kHtml}</div>`;
+      })()}
     </section>`;
   }
 
@@ -413,6 +489,8 @@
     document.addEventListener('click', e => {
       const sf = e.target.closest('[data-kts-sinif]');
       if (sf) { sinifSec = +sf.dataset.ktsSinif; filtre = 'tumu'; if (C && C.ciz) C.ciz(); return; }
+      const tr = e.target.closest('[data-kts-tur]');
+      if (tr) { turSec = tr.dataset.ktsTur; filtre = 'tumu'; if (C && C.ciz) C.ciz(); return; }
       const kat = e.target.closest('[data-kts-kat]');
       if (kat) { filtre = kat.dataset.ktsKat; if (C && C.ciz) C.ciz(); return; }
       const acBtn = e.target.closest('[data-kts-ac]');

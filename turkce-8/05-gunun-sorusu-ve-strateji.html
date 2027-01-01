@@ -2,6 +2,7 @@
 <html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>try{var t=localStorage.getItem("kocluk_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8. Sınıf Türkçe • Günün LGS Sorusu, Paragraf Hızı & Sınav Stratejisi</title>
   <style>
@@ -272,13 +273,20 @@
 
       function loadSaved() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {}; } catch (e) { return {}; } }
       const saved = loadSaved();
-      let dailyIdx = new Date().getDate() % DAILY_QUESTIONS.length;
+      function getIstanbulDay() {
+        try {
+          return parseInt(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", day: "numeric" }).format(new Date()), 10) || new Date().getDate();
+        } catch (e) {
+          return new Date().getDate();
+        }
+      }
+      let dailyIdx = getIstanbulDay() % DAILY_QUESTIONS.length;
       let dailyAnswers = saved.dailyAnswers || {};
       let checks = saved.checks || {};
       let speedIdx = 0;
-      let ktTema = "light";
-      try { ktTema = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light"; } catch (e) {}
-      let theme = saved.theme || ktTema;
+      let ktTema = null;
+      try { const v = localStorage.getItem("kocluk_tema"); if (v === "dark" || v === "light") ktTema = v; } catch (e) {}
+      let theme = ktTema || saved.theme || "light";
       let printUnlocked = false;
       let printChoice = "strategy";
       let timerHandle = null, startTimeMs = 0, speedDone = false;
@@ -398,7 +406,7 @@
         timerHandle = setInterval(function () { document.getElementById("speedClock").textContent = formatClock(Math.floor((Date.now() - startTimeMs) / 1000)); }, 500);
       });
 
-      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; saveAll(); applyTheme(); });
+      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; try { localStorage.setItem("kocluk_tema", theme); } catch (e) {} saveAll(); applyTheme(); });
 
       const modal = document.getElementById("teacherModal"), pinInput = document.getElementById("teacherPinInput"), pinErr = document.getElementById("teacherPinError");
       document.getElementById("pdfActionBtn").addEventListener("click", function () {

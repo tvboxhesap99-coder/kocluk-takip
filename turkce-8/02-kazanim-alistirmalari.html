@@ -2,6 +2,7 @@
 <html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>try{var t=localStorage.getItem("kocluk_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8. Sınıf Türkçe • Kazanım Bazlı Etkileşimli Alıştırmalar (32 Soru)</title>
   <style>
@@ -1029,7 +1030,9 @@
       let indexByCat = Object.assign({ fiilimsi: 0, ogeler: 0, yazim: 0, mantik: 0 }, saved.indexByCat || {});
       let results = saved.results || {};
       let streak = saved.streak || 0;
-      let theme = saved.theme || "light";
+      let ktTema = null;
+      try { const t = localStorage.getItem("kocluk_tema"); if (t === "dark" || t === "light") ktTema = t; } catch (e) {}
+      let theme = ktTema || saved.theme || "light";
       let printUnlocked = false;
       let printMode = "student";
       let printScope = "current";
@@ -1268,6 +1271,7 @@
 
       document.getElementById("themeToggleBtn").addEventListener("click", function () {
         theme = theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("kocluk_tema", theme); } catch (e) {}
         saveProgress();
         applyTheme();
       });

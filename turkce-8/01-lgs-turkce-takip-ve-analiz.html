@@ -2,6 +2,7 @@
 <html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>try{var t=localStorage.getItem("kocluk_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8. Sınıf Türkçe • LGS Takip ve Hata Analiz Panosu</title>
   <style>
@@ -1306,7 +1307,7 @@
           lgsScores[l.key] = { d: 0, y: 0 };
         });
         return {
-          theme: "light",
+          theme: (function () { try { var t = localStorage.getItem("kocluk_tema"); return (t === "dark" || t === "light") ? t : "light"; } catch (e) { return "light"; } })(),
           studentName: "",
           examDate: getDefaultExamDate(),
           topics: topicMap,
@@ -1323,6 +1324,7 @@
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== "object") return fallback;
           const merged = Object.assign({}, fallback, parsed);
+          try { var st = localStorage.getItem("kocluk_tema"); if (st === "dark" || st === "light") merged.theme = st; } catch (e) {}
           merged.topics = Object.assign({}, fallback.topics, parsed.topics || {});
           merged.lgsScores = Object.assign({}, fallback.lgsScores, parsed.lgsScores || {});
           if (!Array.isArray(merged.exams)) merged.exams = [];
@@ -1829,6 +1831,7 @@
 
         document.getElementById("themeToggleBtn").addEventListener("click", function () {
           state.theme = state.theme === "dark" ? "light" : "dark";
+          try { localStorage.setItem("kocluk_tema", state.theme); } catch (e) {}
           saveState();
           applyTheme();
         });

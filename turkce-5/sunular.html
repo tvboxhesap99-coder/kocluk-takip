@@ -40,6 +40,12 @@
     .grade-link{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-size:.83rem;font-weight:700}
     .grade-link:hover{border-color:var(--primary)}
     .grade-link.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .module-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:16px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+    .module-bar span{font-size:.79rem;font-weight:700;color:var(--muted);margin-right:2px}
+    .mod-link{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);text-decoration:none;font-size:.81rem;font-weight:700;transition:border-color .13s,background .13s}
+    .mod-link:hover{border-color:var(--primary)}
+    .mod-link.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .mod-badge{font-size:.69rem;padding:1px 6px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:800}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
     .badge-kt{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0d1b2f,#0f766e);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
     .brand h1{margin:0;font-size:1.08rem;line-height:1.25}
@@ -144,6 +150,15 @@
       <a class="grade-link" href="../turkce-6/sunular.html">6. Sınıf (16)</a>
       <a class="grade-link" href="../turkce-7/sunular.html">7. Sınıf (21)</a>
       <a class="grade-link" href="../turkce-8/sunular.html">8. Sınıf LGS (17)</a>
+    </nav>
+
+    <nav class="module-bar" aria-label="5. Sınıf Türkçe içerik türleri">
+      <span>5. Sınıf İçerikleri:</span>
+      <a class="mod-link active" href="sunular.html" aria-current="page">📽️ Ders Sunuları</a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#cevrimici-etkinlik">🧩 Çevrim İçi Etkinlikler <i class="mod-badge">Yeni</i></a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#pdf-etkinlik">📄 PDF Etkinlikler</a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#pdf-test">📝 PDF Testler</a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#interaktif-test">✅ İnteraktif Testler</a>
     </nav>
 
     <section class="hero">

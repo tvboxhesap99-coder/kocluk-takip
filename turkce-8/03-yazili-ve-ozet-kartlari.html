@@ -2,6 +2,7 @@
 <html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>try{var t=localStorage.getItem("kocluk_tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>8. Sınıf Türkçe • Ortak Yazılı Simülatörü & 16 Özet Kartı</title>
   <style>
@@ -294,9 +295,9 @@
       let knownCards = saved.knownCards || {};
       let flippedCards = {};
       let cardFilter = "all";
-      let ktTema = "light";
-      try { ktTema = localStorage.getItem("kocluk_tema") === "dark" ? "dark" : "light"; } catch (e) {}
-      let theme = saved.theme || ktTema;
+      let ktTema = null;
+      try { const v = localStorage.getItem("kocluk_tema"); if (v === "dark" || v === "light") ktTema = v; } catch (e) {}
+      let theme = ktTema || saved.theme || "light";
       let printUnlocked = false;
       let printMode = "student";
 
@@ -441,7 +442,7 @@
         answers = {}; checkedRubrics = {}; saveAll(); renderExam(); updateTotalScore();
       });
 
-      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; saveAll(); applyTheme(); });
+      document.getElementById("themeToggleBtn").addEventListener("click", function () { theme = theme === "dark" ? "light" : "dark"; try { localStorage.setItem("kocluk_tema", theme); } catch (e) {} saveAll(); applyTheme(); });
 
       const modal = document.getElementById("teacherModal"), pinInput = document.getElementById("teacherPinInput"), pinErr = document.getElementById("teacherPinError");
       document.getElementById("pdfActionBtn").addEventListener("click", function () {

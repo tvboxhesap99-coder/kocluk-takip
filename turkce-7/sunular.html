@@ -37,11 +37,17 @@
 
     /* Sade Üst Çubuk */
     .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow);margin-bottom:12px}
-    .grade-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+    .grade-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
     .grade-bar span{font-size:.82rem;font-weight:700;color:var(--muted)}
     .grade-link{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-size:.83rem;font-weight:700}
     .grade-link:hover{border-color:var(--primary)}
     .grade-link.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .module-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:16px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+    .module-bar span{font-size:.79rem;font-weight:700;color:var(--muted);margin-right:2px}
+    .mod-link{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);text-decoration:none;font-size:.81rem;font-weight:700;transition:border-color .13s,background .13s}
+    .mod-link:hover{border-color:var(--primary)}
+    .mod-link.active{background:var(--primary);border-color:var(--primary);color:#fff}
+    .mod-badge{font-size:.69rem;padding:1px 6px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:800}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
     .badge-kt{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0d1b2f,#0f766e);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
     .brand h1{margin:0;font-size:1.08rem;line-height:1.25}
@@ -167,6 +173,16 @@
       <a class="grade-link" href="../turkce-8/sunular.html">8. Sınıf LGS (17)</a>
     </nav>
 
+    <nav class="module-bar" aria-label="7. Sınıf Türkçe içerik türleri">
+      <span>7. Sınıf İçerikleri:</span>
+      <a class="mod-link active" href="sunular.html" aria-current="page">📽️ Ders Sunuları</a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#cevrimici-etkinlik">🧩 Çevrim İçi Etkinlikler <i class="mod-badge">Yeni</i></a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#pdf-etkinlik">📄 PDF Etkinlikler</a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#pdf-test">📝 PDF Testler</a>
+      <a class="mod-link" href="etkinlik-ve-testler.html#interaktif-test">✅ İnteraktif Testler</a>
+      <a class="mod-link" href="01-turkce-7-takip-ve-gelisim.html">🎯 Yazılı Hazırlık</a>
+    </nav>
+
     <section class="hero">
       <div>
         <span class="hero-eyebrow">7. Sınıf Türkçe · Tam Müfredat</span>
@@ -270,11 +286,11 @@
         { ad: 'İkna Teknikleri', kat: 'Metin & Şiir', slayt: 51, soru: 48, etkinlik: 17, ozet: 'Toplumsal kanıt, otorite, kıtlık, karşılıkta bulunma ve etkileşimli ikna sahneleri.' },
         { ad: 'Metin Türleri', kat: 'Metin & Şiir', slayt: 116, soru: 79, etkinlik: 13, ozet: 'Söyleşi, deneme, hikâye, roman, masal, fabl, destan, anı, günlük, gezi, mektup, biyografi, tiyatro ve haber.' },
         { ad: 'Metin Yapıları', kat: 'Metin & Şiir', slayt: 69, soru: 51, etkinlik: 9, ozet: 'Zaman sırası, neden-sonuç, sorun-çözüm, karşılaştırma ve betimleme metin yapıları.' },
-        { ad: 'Şiir Bilgisi', kat: 'Metin & Şiir', slayt: 76, soru: 68, etkinlik: 11, ozet: 'Ölçü, durak, redif, kafiye çeşitleri, kafiye düzeni ve şiir türleri.' },
+        { ad: 'Şiir Bilgisi', kat: 'Metin & Şiir', slayt: 76, soru: 68, etkinlik: 11, ozet: 'Dize, kıta, nakarat, hece ölçüsü, ses benzerliği (kafiye/redif), duygu ve tema çözümlemesi.' },
         { ad: 'İsim Çekim Ekleri', kat: 'Dil Bilgisi', slayt: 62, soru: 51, etkinlik: 11, ozet: 'Çoğul, hâl (durum), iyelik ve ilgi ekleri; karıştırılan ek ayrımları.' },
-        { ad: 'Fiil Çekim Ekleri', kat: 'Dil Bilgisi', slayt: 85, soru: 98, etkinlik: 22, ozet: 'Haber (zaman) ve dilek kipleri, kişi ekleri, olumsuzluk ve soru eki.' },
-        { ad: 'Zarflar', kat: 'Dil Bilgisi', slayt: 59, soru: 56, etkinlik: 11, ozet: 'Durum, zaman, yer-yön, miktar ve soru zarfları; sıfatla karışan yönler.' },
-        { ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', slayt: 44, soru: 38, etkinlik: 6, ozet: 'Edat, bağlaç ve ünlemlerin cümleye kattığı işlev ve anlam ilişkileri.' },
+        { ad: 'Fiil Çekim Ekleri', kat: 'Dil Bilgisi', slayt: 85, soru: 98, etkinlik: 22, ozet: 'TYMM 4 işlevsel zaman boyutu (gerçekleşme anı, öncesi, sonrası, süreklilik), dilek-istek-gereklilik-emir, kişi ve soru eki.' },
+        { ad: 'Zarflar', kat: 'Dil Bilgisi', slayt: 59, soru: 56, etkinlik: 11, ozet: 'Fiilleri durum, zaman, yer-yön, miktar ve soru yönünden belirten söz varlığı ile zaman-durum işlevli yapılar.' },
+        { ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', slayt: 44, soru: 38, etkinlik: 6, ozet: 'Zıtlık, sınırlama, istek, olumsuzluk ve zaman yönüyle başlangıç-bitiş bildiren işlevsel dil yapıları.' },
         { ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', slayt: 44, soru: 30, etkinlik: 5, ozet: 'Sıralama, eşleştirme, tablo kurma, şifreleme ve çoklu olasılık stratejileri.' },
         { ad: 'Tablo, Grafik ve Görsel Okuma', kat: 'Mantık & Görsel', slayt: 35, soru: 28, etkinlik: 7, ozet: 'Sütun, çizgi, daire grafikleri, infografik ve karikatür yorumlama.' }
       ];

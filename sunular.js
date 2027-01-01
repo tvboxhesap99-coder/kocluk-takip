@@ -42,12 +42,13 @@
   };
 
   const EKSTRA_KONULAR = [
-    { id: '7-anlamca-celisen', slug: 'anlamca-celisen-sozcukler', sinif: 7, ad: 'Anlamca Çelişen Sözcükler', kat: 'Dil Bilgisi', ozet: 'Kesinlik ile olasılık/yaklaşıklık bildiren sözcüklerin aynı cümlede çelişmesi (2026–2027 TYMM).' }
+    { id: '7-anlamca-celisen', slug: 'anlamca-celisen-sozcukler', sinif: 7, ad: 'Anlamca Çelişen Sözcükler', kat: 'Dil Bilgisi', ozet: 'Kesinlik ile olasılık/yaklaşıklık bildiren sözcüklerin aynı cümlede çelişmesi (2026–2027 TYMM).' },
+    { id: '8-cumle-turleri', slug: 'cumle-turleri', sinif: 8, ad: 'Cümle Türleri', kat: 'Dil Bilgisi', ozet: 'Yüklemin türüne, ögelerin dizilişine, anlamına ve yapısına göre cümleler.' }
   ];
 
   const SINIFLAR = [
     { id: 5, ad: '5. Sınıf', baslik: '5. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '523 Slayt · 393 Soru · 118 Etkinlik' },
-    { id: 6, ad: '6. Sınıf', baslik: '6. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '644 Slayt · 476 Soru · 130 Etkinlik' },
+    { id: 6, ad: '6. Sınıf', baslik: '6. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '618 Slayt · 460 Soru · 124 Etkinlik' },
     { id: 7, ad: '7. Sınıf', baslik: '7. Sınıf Türkçe · Etkileşimli Ders Sunuları', ozet: '1.500+ Slayt · 1.280+ Soru · 240+ Etkinlik' },
     { id: 8, ad: '8. Sınıf (LGS)', baslik: '8. Sınıf LGS Türkçe · Etkileşimli Ders Sunuları', ozet: '800 Slayt · 599 Soru · 144 Etkinlik' }
   ];
@@ -79,7 +80,7 @@
     { id: '5-sozel-mantik', sinif: 5, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-5/sunular/Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 32, soru: 20, etkinlik: 5, acik: false, ozet: 'Kesin-olası bilgi ayrımı, tablo kurma, sıralama ve yer-yön mantık stratejileri.' },
     { id: '5-gorsel-okuma', sinif: 5, ad: 'Görsel Okuma, Grafik ve Tablo Yorumlama', kat: 'Mantık & Görsel', dosya: 'turkce-5/sunular/Gorsel_Okuma_Grafik_ve_Tablo_Yorumlama_Sunusu.html', slayt: 25, soru: 11, etkinlik: 3, acik: false, ozet: 'Fotoğraf, afiş, tablo, sütun-çizgi-daire grafikleri ve kroki yorumlama etkinlikleri.' },
 
-    // ================= 6. SINIF (16 SUNU) =================
+    // ================= 6. SINIF (15 SUNU) =================
     { id: '6-noktalama', sinif: 6, ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-6/sunular/6_Sinif_Noktalama_Isaretleri_Sunusu.html', slayt: 83, soru: 37, etkinlik: 11, acik: true, ozet: '14 noktalama işareti, güncel TDK kuralları, karıştırılan noktalar ve dokunmatik etkinlikler.' },
     { id: '6-yazim', sinif: 6, ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-6/sunular/6_Sinif_Yazim_Kurallari_Sunusu.html', slayt: 56, soru: 35, etkinlik: 10, acik: true, ozet: 'Büyük harfler, sayıların, kısaltmaların ve de/ki/mi eklerinin güncel TDK yazımı.' },
     { id: '6-ses-olaylari', sinif: 6, ad: 'Ses Olayları', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Ses_Olaylari_Sunusu.html', slayt: 42, soru: 37, etkinlik: 12, acik: true, ozet: 'Ünlü düşmesi, daralması, türemesi; ünsüz yumuşaması, benzeşmesi, türemesi ve yardımcı sesler.' },
@@ -92,12 +93,11 @@
     { id: '6-metinde-anlam', sinif: 6, ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'turkce-6/sunular/6_Sinif_Metinde_Anlam_Sunusu.html', slayt: 64, soru: 40, etkinlik: 8, acik: false, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, yüzey/derin anlam, paragraf yapısı ve hikâye unsurları.' },
     { id: '6-metin-yapisi', sinif: 6, ad: 'Metin Yapısı', kat: 'Metin & Şiir', dosya: 'turkce-6/sunular/6_Sinif_Metin_Yapisi_Sunusu.html', slayt: 24, soru: 18, etkinlik: 5, acik: false, ozet: 'Bilgilendirici metin, öyküleyici metin (serim-düğüm-çözüm) ve şiirde hece/ahenk.' },
     { id: '6-ek-kok', sinif: 6, ad: 'Ek ve Kök Bilgisi', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Ek_ve_Kok_Bilgisi_Sunusu.html', slayt: 28, soru: 19, etkinlik: 6, acik: false, ozet: 'İsim ve fiil kökü, yapım ekleri ve isme/fiile gelen çekim eklerinin işlevleri.' },
-    { id: '6-ozne-yuklem', sinif: 6, ad: 'Özne-Yüklem Uyumu', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Ozne_Yuklem_Uyumu_Sunusu.html', slayt: 26, soru: 16, etkinlik: 6, acik: false, ozet: 'Yüklem ve özne bulma, kişi ve tekillik-çoğulluk bakımından özne-yüklem uyumu.' },
     { id: '6-islev-temelli', sinif: 6, ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-6/sunular/6_Sinif_Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 31, soru: 34, etkinlik: 8, acik: false, ozet: 'Sebep, amaç, şart, zıtlık, olumsuzluk, karşılaştırma ve benzerlik bildiren dil yapıları.' },
     { id: '6-sozel-mantik', sinif: 6, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-6/sunular/6_Sinif_Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 34, soru: 19, etkinlik: 4, acik: false, ozet: 'Tablo kurma, sıralama, yer-yön bulma ve şifreleme stratejileriyle adım adım mantık soruları.' },
     { id: '6-gorsel-okuma', sinif: 6, ad: 'Görsel Okuma, Grafik ve Tablo', kat: 'Mantık & Görsel', dosya: 'turkce-6/sunular/6_Sinif_Gorsel_Okuma_Grafik_ve_Tablo_Yorumlama_Sunusu.html', slayt: 26, soru: 12, etkinlik: 3, acik: false, ozet: 'Görsel okuma, sütun-çizgi-pasta grafikleri, kroki ve tablo yorumlama etkinlikleri.' },
 
-    // ================= 7. SINIF (21 SUNU — MEVCUT ID'LER KORUNDU) =================
+    // ================= 7. SINIF (22 SUNU — MEVCUT ID'LER KORUNDU) =================
     { id: 'noktalama', sinif: 7, ad: 'Noktalama İşaretleri', kat: 'Yazım & Noktalama', dosya: 'turkce-7/sunular/Noktalama_Isaretleri_Sunusu.html', slayt: 159, soru: 137, etkinlik: 35, acik: true, ozet: '14 noktalama işareti, karıştırılan kurallar, örnek metinler ve 35 etkileşimli etkinlik.' },
     { id: 'yazim', sinif: 7, ad: 'Yazım Kuralları', kat: 'Yazım & Noktalama', dosya: 'turkce-7/sunular/Yazim_Kurallari_Sunusu.html', slayt: 114, soru: 92, etkinlik: 19, acik: true, ozet: 'Büyük harfler, sayıların, kısaltmaların, de/ki/mi ve birleşik sözcüklerin güncel TDK yazımı.' },
     { id: 'metinde-anlam', sinif: 7, ad: 'Metinde Anlam', kat: 'Metin & Şiir', dosya: 'turkce-7/sunular/Metinde_Anlam_Sunusu.html', slayt: 110, soru: 76, etkinlik: 5, acik: true, ozet: 'Konu, başlık, ana fikir, yardımcı fikir, paragraf yapısı, akışı bozan cümle ve derin anlam.' },
@@ -116,6 +116,7 @@
     { id: 'isim-cekim', sinif: 7, ad: 'İsim Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Isim_Cekim_Ekleri_Sunusu.html', slayt: 62, soru: 51, etkinlik: 11, acik: false, ozet: 'Çoğul, hâl (durum), iyelik ve ilgi ekleri; karıştırılan ek ayrımları.' },
     { id: 'fiil-cekim', sinif: 7, ad: 'Fiil Çekim Ekleri', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Fiil_Cekim_Ekleri_Sunusu.html', slayt: 85, soru: 98, etkinlik: 22, acik: false, ozet: 'TYMM 4 işlevsel zaman boyutu (gerçekleşme anı, öncesi, sonrası, süreklilik), dilek-istek-gereklilik-emir, kişi ve soru eki.' },
     { id: 'zarflar', sinif: 7, ad: 'Zarflar', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Zarflar_Sunusu.html', slayt: 59, soru: 56, etkinlik: 11, acik: false, ozet: 'Fiilleri durum, zaman, yer-yön, miktar ve soru yönünden belirten söz varlığı ile zaman-durum işlevli yapılar.' },
+    { id: '6-ozne-yuklem', sinif: 7, ad: 'Özne-Yüklem Uyumu', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Ozne_Yuklem_Uyumu_Sunusu.html', slayt: 26, soru: 16, etkinlik: 6, acik: false, ozet: 'Yüklem ve özne bulma, kişi ve tekillik-çoğulluk bakımından özne-yüklem uyumu.' },
     { id: 'islev-temelli', sinif: 7, ad: 'İşlev Temelli Dil Yapıları', kat: 'Dil Bilgisi', dosya: 'turkce-7/sunular/Islev_Temelli_Dil_Yapilari_Sunusu.html', slayt: 44, soru: 38, etkinlik: 6, acik: false, ozet: 'Zıtlık, sınırlama, istek, olumsuzluk ve zaman yönüyle başlangıç-bitiş bildiren işlevsel dil yapıları.' },
     { id: 'sozel-mantik', sinif: 7, ad: 'Sözel Mantık ve Muhakeme', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Sozel_Mantik_ve_Muhakeme_Sunusu.html', slayt: 44, soru: 30, etkinlik: 5, acik: false, ozet: 'Sıralama, eşleştirme, tablo kurma, şifreleme ve çoklu olasılık stratejileri.' },
     { id: 'tablo-grafik', sinif: 7, ad: 'Tablo, Grafik ve Görsel Okuma', kat: 'Mantık & Görsel', dosya: 'turkce-7/sunular/Tablo_Grafik_ve_Gorsel_Okuma_Sunusu.html', slayt: 35, soru: 28, etkinlik: 7, acik: false, ozet: 'Sütun, çizgi, daire grafikleri, infografik ve karikatür yorumlama.' },

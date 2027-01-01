@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>6. Sınıf Türkçe · Özne-Yüklem Uyumu Çevrim İçi Etkinlikler | Koçluk Takip</title>
-  <meta name="description" content="6. Sınıf Türkçe Özne-Yüklem Uyumu konusu için 4 farklı etkileşimli etkinlik türü ve 24 maddelik çevrim içi çalışma paketi." />
+  <title>8. Sınıf LGS Türkçe · Cümle Türleri Çevrim İçi Etkinlikler | Koçluk Takip</title>
+  <meta name="description" content="8. Sınıf LGS Türkçe Cümle Türleri konusu için 4 farklı etkileşimli etkinlik türü ve 24 maddelik çevrim içi çalışma paketi." />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=1" />
   <script>try{var t=localStorage.getItem("kocluk_tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){}</script>
   <style>
@@ -81,7 +81,7 @@
   <div class="wrap">
     <header class="topbar">
       <div class="title-box">
-        <h1>6. Sınıf Türkçe · Özne-Yüklem Uyumu — Çevrim İçi Etkinlikler</h1>
+        <h1>8. Sınıf LGS Türkçe · Cümle Türleri — Çevrim İçi Etkinlikler</h1>
         <p>4 Etkileşimli Bölüm · 24 Madde · Akıllı Tahta &amp; Mobil Uyumlu</p>
       </div>
       <div class="tools">
@@ -97,23 +97,23 @@
       <div class="prog-bar"><i id="progDolgu"></i></div>
     </section>
     <div class="etk-tabs" role="tablist" aria-label="Etkinlik bölümleri">
-      <button type="button" class="etk-tab" role="tab" data-bolum="1" aria-selected="true"><strong>Özne-Yüklem Uyumu Doğru mu?</strong><small>Cümlede özne ile yüklem arasında uyum hatası olup olmadığını belirle.</small></button>
-      <button type="button" class="etk-tab" role="tab" data-bolum="2" aria-selected="false"><strong>Özneleri Doğru Yüklem Kutularına Eşle</strong><small>Her özneyi uyumlu olduğu yüklem biçimine göre kutuya yerleştir.</small></button>
-      <button type="button" class="etk-tab" role="tab" data-bolum="3" aria-selected="false"><strong>Yüklemi Doğru Tamamla</strong><small>Özneyle uyumlu yüklemi seçerek cümleyi tamamla.</small></button>
-      <button type="button" class="etk-tab" role="tab" data-bolum="4" aria-selected="false"><strong>Uyumsuz Yüklemi Bul</strong><small>Her cümlede özneyle uyumsuz olan sözcüğü işaretle.</small></button>
+      <button type="button" class="etk-tab" role="tab" data-bolum="1" aria-selected="true"><strong>1. Yapısına Göre Türünü Bul</strong><small>Cümlenin yapısına göre türünü seç (8)</small></button>
+      <button type="button" class="etk-tab" role="tab" data-bolum="2" aria-selected="false"><strong>2. Cümleleri Kutulara Ayır</strong><small>Yüklemin türüne ve yerine göre grupla (8)</small></button>
+      <button type="button" class="etk-tab" role="tab" data-bolum="3" aria-selected="false"><strong>3. Anlam Özelliği Eşleştirme</strong><small>Cümleleri anlam özelliğiyle eşleştir (4)</small></button>
+      <button type="button" class="etk-tab" role="tab" data-bolum="4" aria-selected="false"><strong>4. Sözcük Avı</strong><small>İstenen sözcüğe tıkla (4)</small></button>
     </div>
     <main class="panel" id="sahne"></main>
   </div>
   <script>
     (function(){
       "use strict";
-      const D = {"e1":[{"c":"<mark>Ben ve kardeşim</mark> yarın kütüphaneye gideceğiz.","a":"Uyumlu","n":"'Ben ve o' öznesi 1. çoğul kişi (biz) olduğu için yüklem 'gideceğiz' ile uyumludur."},{"c":"<mark>Sonbaharda yapraklar</mark> birer birer sarardılar.","a":"Uyumsuz","n":"İnsan dışındaki varlıklar çoğul özne olduğunda (kişileştirme yoksa) yüklem tekil olur: 'sarardı'."},{"c":"<mark>Üç öğrenci</mark> bu projede görev aldılar.","a":"Uyumsuz","n":"Sayı sıfatıyla kurulan öznelerde yüklem tekil olur: 'görev aldı'."},{"c":"<mark>Sen ve Ayşe</mark> sınıfı çok güzel süslemişsiniz.","a":"Uyumlu","n":"'Sen ve o' öznesi 2. çoğul kişi (siz) olduğu için yüklem uyumludur."},{"c":"<mark>Kuşlar</mark> sabah erkenden güneye göç etti.","a":"Uyumlu","n":"İnsan dışı çoğul öznede yüklemin tekil olması doğrudur."},{"c":"<mark>Gözlerim</mark> yorgunluktan çok ağrıyorlar.","a":"Uyumsuz","n":"Organ adları çoğul özne olduğunda yüklem tekil olur: 'ağrıyor'."},{"c":"<mark>Herkes</mark> konferans salonunda sessizce oturuyor.","a":"Uyumlu","n":"Belgisiz zamir 'herkes' özne olduğunda yüklem tekil olur."},{"c":"<mark>Yıllar</mark> göz açıp kapayıncaya kadar geçtiler.","a":"Uyumsuz","n":"Zaman adları çoğul özne olduğunda yüklem tekil olur: 'geçti'."}],"e1Sec":["Uyumlu","Uyumsuz"],"e2Kutular":[{"id":"k1","ad":"1. Çoğul (Biz)"},{"id":"k2","ad":"2. Çoğul (Siz)"},{"id":"k3","ad":"3. Tekil (Tekil Yüklem)"},{"id":"k4","ad":"Tekil veya Çoğul Yüklem"}],"e2":[{"id":"m1","yazi":"Ben ve arkadaşım","kat":"k1"},{"id":"m2","yazi":"Sen, ben ve Ali","kat":"k1"},{"id":"m3","yazi":"Sen ve kardeşin","kat":"k2"},{"id":"m4","yazi":"Sen ve sınıf arkadaşların","kat":"k2"},{"id":"m5","yazi":"Ağaçtaki elmalar","kat":"k3"},{"id":"m6","yazi":"Beş yarışmacı","kat":"k3"},{"id":"m7","yazi":"Öğrenciler","kat":"k4"},{"id":"m8","yazi":"Misafirler","kat":"k4"}],"e3":[{"c":"Ben ve sen bu yarışı mutlaka ( ).","d":"kazanacağız"},{"c":"Sen ve Kerem yarın ödevi ( ).","d":"sunacaksınız"},{"c":"Bahçedeki çiçekler sabahleyin ( ).","d":"açtı"},{"c":"Hiç kimse bu soruyu yanlış ( ).","d":"yapmadı"}],"e3Sec":["açtı","kazanacağız","sunacaksınız","yapmadı"],"e4":[{"yonerge":"Özneyle uyumsuz olan yüklemi seç.","kelimeler":["Kış","gelince","günler","epey","kısaldılar."],"dogru":4,"not":"'günler' zaman adı çoğul özne olduğu için yüklem tekil ('kısaldı') olmalıdır."},{"yonerge":"Özneyle uyumsuz olan yüklemi seç.","kelimeler":["Sen","ve","Zeynep","yarın","erken","gelmelisin."],"dogru":5,"not":"'Sen ve Zeynep' 2. çoğul kişi (siz) olduğu için yüklem 'gelmelisiniz' olmalıdır."},{"yonerge":"Özneyle uyumsuz olan yüklemi seç.","kelimeler":["İki","çocuk","bahçede","top","oynuyorlar."],"dogru":4,"not":"Sayı sıfatıyla kurulan öznelerde yüklem tekil ('oynuyor') olur."},{"yonerge":"Özneyle uyumsuz olan yüklemi seç.","kelimeler":["Ben","ve","dayım","balık","tutmaya","gittim."],"dogru":5,"not":"'Ben ve dayım' 1. çoğul kişi (biz) olduğu için yüklem 'gittik' olmalıdır."}]};
-      const E1_BAS = "Özne-Yüklem Uyumu Doğru mu?";
-      const E2_BAS = "Özneleri Doğru Yüklem Kutularına Eşle";
-      const E3_BAS = "Yüklemi Doğru Tamamla";
-      const E3_YON = "Her cümlede boşluğa özneyle uyumlu yüklemi eşleştir.";
-      const E4_BAS = "Uyumsuz Yüklemi Bul";
-      const TEST_URL = "../interaktif-testler/ozne-yuklem-uyumu.html";
+      const D = {"e1":[{"c":"Annem bu sabah pazardan taze sebze <mark>aldı</mark>.","a":"Basit","n":"Cümlede tek yüklem vardır ve yan cümlecik yoktur."},{"c":"Zil <mark>çalınca</mark> öğrenciler bahçeye çıktı.","a":"Birleşik","n":"'Zil çalınca' yan cümleciktir; temel yargıya bağlanmıştır."},{"c":"Perdeyi <mark>açtı, pencereden baktı</mark>.","a":"Sıralı","n":"İki yargı virgülle birbirinden ayrılmıştır."},{"c":"Erken çıktık <mark>ama</mark> otobüsü kaçırdık.","a":"Bağlı","n":"İki yargı 'ama' bağlacıyla birbirine bağlanmıştır."},{"c":"Hava güzel <mark>olursa</mark> pikniğe gideriz.","a":"Birleşik","n":"'Hava güzel olursa' koşul bildiren yan cümleciktir."},{"c":"Köyümüzün havası çok <mark>temizdir</mark>.","a":"Basit","n":"Tek yargı vardır; yan cümlecik yoktur."},{"c":"Yağmur <mark>dindi; güneş açtı</mark>.","a":"Sıralı","n":"İki yargı noktalı virgülle birbirinden ayrılmıştır."},{"c":"Kitabı bir günde okudum <mark>ve</mark> arkadaşıma verdim.","a":"Bağlı","n":"'Okudum' ve 'verdim' yargıları 've' bağlacıyla bağlanmıştır."}],"e1Sec":["Basit","Birleşik","Sıralı","Bağlı"],"e2Kutular":[{"id":"k1","ad":"Kurallı Fiil Cümlesi"},{"id":"k2","ad":"Devrik Fiil Cümlesi"},{"id":"k3","ad":"Kurallı İsim Cümlesi"},{"id":"k4","ad":"Devrik İsim Cümlesi"}],"e2":[{"id":"m1","yazi":"Bu sokak çok sakindir.","kat":"k3"},{"id":"m2","yazi":"Durdu birden eski saat.","kat":"k2"},{"id":"m3","yazi":"Kardeşim ödevini bitirdi.","kat":"k1"},{"id":"m4","yazi":"Güzeldir yaylaların sabahı.","kat":"k4"},{"id":"m5","yazi":"Özledim çocukluğumun sokaklarını.","kat":"k2"},{"id":"m6","yazi":"En yakın arkadaşım Elif'tir.","kat":"k3"},{"id":"m7","yazi":"Uzundu o kış geceleri.","kat":"k4"},{"id":"m8","yazi":"Kuşlar güneye göç etti.","kat":"k1"}],"e3":[{"c":"Bu konuda ne konuştu ne yazdı.","d":"Biçimce olumlu, anlamca olumsuz cümle"},{"c":"Mahallede onu tanımayan yok.","d":"Biçimce olumsuz, anlamca olumlu cümle"},{"c":"Eyvah, anahtarı evde unuttum!","d":"Ünlem cümlesi"},{"c":"Bu resmi sen mi yaptın?","d":"Soru cümlesi"}],"e3Sec":["Biçimce olumlu, anlamca olumsuz cümle","Biçimce olumsuz, anlamca olumlu cümle","Soru cümlesi","Ünlem cümlesi"],"e4":[{"yonerge":"İsim cümlesinin yüklemini seç.","kelimeler":["Bahçedeki","ağaçlar","bu yıl","oldukça verimliydi."],"dogru":3,"not":"'Oldukça verimliydi' isim soylu bir yüklemdir; bu nedenle cümle isim cümlesidir."},{"yonerge":"Cümleyi bağlı cümle yapan sözcüğü seç.","kelimeler":["Çok","aradım","fakat","kalemimi","bulamadım."],"dogru":2,"not":"'Fakat' bağlacı iki yargıyı birbirine bağlar."},{"yonerge":"Birleşik cümlede yan cümleciği kuran fiilimsiyi seç.","kelimeler":["Eve","dönünce","hemen","seni","ararım."],"dogru":1,"not":"'Dönünce' zarf-fiildir ve yan cümlecik kurar."},{"yonerge":"Devrik cümlenin yüklemini seç.","kelimeler":["Açıldı","sonunda","köyün","yolu."],"dogru":0,"not":"Yüklem olan 'açıldı' cümlenin başındadır; cümle devriktir."}]};
+      const E1_BAS = "1. Yapısına Göre Türünü Bul";
+      const E2_BAS = "2. Cümleleri Kutulara Ayır";
+      const E3_BAS = "3. Anlam Özelliği Eşleştirme";
+      const E3_YON = "Her cümleyi anlam özelliğiyle eşleştir.";
+      const E4_BAS = "4. Sözcük Avı";
+      const TEST_URL = "../interaktif-testler/cumle-turleri.html";
       const TOPLAM = D.e1.length + D.e2.length + D.e3.length + D.e4.length;
 
       let aktifBolum = 1, e1Idx = 0, e1Seri = 0, e1Cevap = {};

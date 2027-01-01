@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>6. Sınıf Özne-Yüklem Uyumu Sunusu</title>
-<meta name="claude:search" content="6. sınıf Türkçe dersi için Özne-Yüklem Uyumu konu anlatım sunusu. Akıllı tahtada slayt slayt ilerlenir; kavram haritası, örnekler, dokunarak yanıtlanan etkinlikler ve test soruları vardır. Beyaz zemin üzerinde mavi başlıklar ve renkli numaralı örnek kutuları kullanılır.">
+<title>7. Sınıf Özne-Yüklem Uyumu Sunusu</title>
+<meta name="claude:search" content="7. sınıf Türkçe dersi için Özne-Yüklem Uyumu konu anlatım sunusu. Akıllı tahtada slayt slayt ilerlenir; kavram haritası, örnekler, dokunarak yanıtlanan etkinlikler ve test soruları vardır. Beyaz zemin üzerinde mavi başlıklar ve renkli numaralı örnek kutuları kullanılır.">
 <style>
 :root{--mavi:#0f766e;--acik:#5cc9b8;--koyu:#12263f;--pembe:#c2334d;--mor:#8a5bb0;--turkuaz:#0fa9b8;--kirmizi:#e0194f;--lacivert:#0b62a8;--turuncu:#e97b12;--sari:#d9a400;--yesil:#2c9a43;--metin:#22272b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -230,7 +230,7 @@ const logo=`<svg viewBox="60 118 530 372" xmlns="http://www.w3.org/2000/svg">
   <path d="M64 474 H578" stroke="#1e262c" stroke-width="10" stroke-linecap="butt"/>
 </svg>`;
 
-/* 6. sınıf Özne-Yüklem Uyumu. */
+/* 7. sınıf Özne-Yüklem Uyumu. */
 const BIL={ad:'ÖZNE - YÜKLEM UYUMU',kapak:'Özne - Yüklem Uyumu',alt:'Yüklem, özne, kişi bakımından uyum, tekillik-çoğulluk bakımından uyum, etkinlikler ve testler',
 bol:['Yüklem ve özne','Kişi bakımından uyum','Tekillik-çoğulluk bakımından uyum'],
 kisa:['Yüklem ve özne','Kişi uyumu','Tekillik-çoğulluk uyumu'],
@@ -341,7 +341,7 @@ function govde(s){
  const d=durum[n]??={};
  if(s.tip=='kapak')return `<div style="position:absolute;inset:0;background:linear-gradient(120deg,#0d1b2f 0 46%,#0f4c4b)"></div><div style="position:absolute;right:-120px;top:-40px;width:800px;height:800px;border-radius:50%;background:#fff"></div>
  <div class="kapaklogo" style="position:absolute;left:820px;top:232px;width:380px">${logo}</div>${KONU.kapakSus()}
- <div style="position:absolute;left:60px;top:64px;color:#fff;width:590px"><p style="font-size:30px;font-weight:700;color:#7fe0d0">6. SINIF TÜRKÇE</p><h1 style="font-size:84px;line-height:1.02;margin-top:26px;font-weight:800">${KONU.kapak}</h1><p style="font-size:27px;line-height:1.4;margin-top:26px;color:#dbe7ec;max-width:500px">${KONU.alt}</p><button class="dug" data-git="1" style="font-size:34px;border-radius:12px;padding:16px 52px;margin-top:44px;background:#f4a261;color:#12263f">Başla</button><p style="margin-top:54px;font-size:26px;font-weight:700">Koçluk Takip <span style="color:#7fe0d0;margin-left:10px">kocluktakip.com.tr</span></p></div>`;
+ <div style="position:absolute;left:60px;top:64px;color:#fff;width:590px"><p style="font-size:30px;font-weight:700;color:#7fe0d0">7. SINIF TÜRKÇE</p><h1 style="font-size:84px;line-height:1.02;margin-top:26px;font-weight:800">${KONU.kapak}</h1><p style="font-size:27px;line-height:1.4;margin-top:26px;color:#dbe7ec;max-width:500px">${KONU.alt}</p><button class="dug" data-git="1" style="font-size:34px;border-radius:12px;padding:16px 52px;margin-top:44px;background:#f4a261;color:#12263f">Başla</button><p style="margin-top:54px;font-size:26px;font-weight:700">Koçluk Takip <span style="color:#7fe0d0;margin-left:10px">kocluktakip.com.tr</span></p></div>`;
  if(s.tip=='harita'){const H=KONU.harita,yar=Math.ceil(H.length/2),ar=yar>5?55:yar>4?86:yar>2?122:154,bh=yar>5?48:yar>4?70:yar>2?86:92,y0=yar>5?170:yar>4?172:yar>2?222:246;const yy=i=>y0+(i<yar?i:i-yar)*ar;const son=[yy(yar-1),yy(H.length-1)].map(v=>v+bh/2);
  return `<svg style="position:absolute;inset:0" width="1280" height="612" aria-hidden="true"><path d="M640 128v26M40 154h640V${son[1]}M40 154v${son[0]-154}${H.map((_,i)=>`M${i<yar?40:680} ${yy(i)+bh/2}h26`).join('')}" fill="none" stroke="#12263f" stroke-width="3"/></svg><div class="map"><div class="kok">${KONU.ad}</div>${H.map((x,i)=>`<button data-git="${KONU.bas?KONU.bas[i]:S.findIndex(z=>z.m===i)}" style="left:${i<yar?64:704}px;top:${yy(i)}px;height:${bh}px;${i<yar?'':'width:540px'}"><b style="height:${bh}px${bh<60?';font-size:28px':''}">${i+1}</b>${x}</button>`).join('')}</div>`}
  if(s.tip=='sec'){
@@ -365,7 +365,7 @@ function govde(s){
 function ciz(){
  const s=S[n];
  const kap=s.tip=='kapak';$.className=KONU.kitap&&!kap?'kit '+(s.sinif||''):'';
- $.innerHTML=(kap?'':KONU.kitap?KONU.kitap(s):`<header class="ust">${KONU.ad}<i></i><b>6. SINIF</b></header>`)+`<div class="${kap?'':'govde'} ${KONU.yeni?'yeni':''}">${govde(s)}</div>`+(kap?'':`<nav class="alt"><button class="ok" style="left:14px" data-git="${n-1}" aria-label="Önceki slayt">‹</button><button class="ok" style="left:70px" data-git="${n+1}" ${n==S.length-1?'disabled':''} aria-label="Sonraki slayt">›</button>${KONU.harita.length?`<button class="harita" data-git="1">☰ ${KONU.dug||(KONU.kitap?'İşaretler':'Kavram Haritası')}</button>`:''}<div class="marka">${logo}<b>Koçluk Takip</b><span>kocluktakip.com.tr</span></div><span class="no">${n+1} / ${S.length}</span>${tamDugme()}<button class="ok" style="right:70px" data-git="${n-1}" aria-label="Önceki slayt">‹</button><button class="ok" style="right:14px" data-git="${n+1}" ${n==S.length-1?'disabled':''} aria-label="Sonraki slayt">›</button><div id="serit">${S.map((x,i)=>`<button tabindex="-1" data-git="${i}" title="${i+1}. ${x.t}" aria-label="${i+1}. slayt" class="${i<=n?'g':''} ${x.tip&&x.tip!='kapak'&&x.tip!='harita'?'e':''}"></button>`).join('')}</div></nav>`)}
+ $.innerHTML=(kap?'':KONU.kitap?KONU.kitap(s):`<header class="ust">${KONU.ad}<i></i><b>7. SINIF</b></header>`)+`<div class="${kap?'':'govde'} ${KONU.yeni?'yeni':''}">${govde(s)}</div>`+(kap?'':`<nav class="alt"><button class="ok" style="left:14px" data-git="${n-1}" aria-label="Önceki slayt">‹</button><button class="ok" style="left:70px" data-git="${n+1}" ${n==S.length-1?'disabled':''} aria-label="Sonraki slayt">›</button>${KONU.harita.length?`<button class="harita" data-git="1">☰ ${KONU.dug||(KONU.kitap?'İşaretler':'Kavram Haritası')}</button>`:''}<div class="marka">${logo}<b>Koçluk Takip</b><span>kocluktakip.com.tr</span></div><span class="no">${n+1} / ${S.length}</span>${tamDugme()}<button class="ok" style="right:70px" data-git="${n-1}" aria-label="Önceki slayt">‹</button><button class="ok" style="right:14px" data-git="${n+1}" ${n==S.length-1?'disabled':''} aria-label="Sonraki slayt">›</button><div id="serit">${S.map((x,i)=>`<button tabindex="-1" data-git="${i}" title="${i+1}. ${x.t}" aria-label="${i+1}. slayt" class="${i<=n?'g':''} ${x.tip&&x.tip!='kapak'&&x.tip!='harita'?'e':''}"></button>`).join('')}</div></nav>`)}
 /* ---- Takip: sitedeki panelin içinde açılınca hangi slaytta olunduğunu ve verilen cevapları panele bildirir; tek başına açılınca hiçbir şey yapmaz ---- */
 const KT=window.parent!==window,ktBil=(olay,v={})=>{if(KT)parent.postMessage({tur:'kt-ders',olay,...v},location.origin=='null'?'*':location.origin)};
 {const v={},kim=x=>{let h=5381;for(const c of String(x).replace(/<svg.*?<\/svg>/gs,'').replace(/<[^>]+>|\s+/g,''))h=(h*33^c.codePointAt(0))>>>0;const k='s'+h.toString(36);v[k]=(v[k]||0)+1;return v[k]>1?k+'_'+v[k]:k};
